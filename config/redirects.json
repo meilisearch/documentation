@@ -1269,7 +1269,7 @@
   },
   {
     "source": "/learn/advanced/meilisearch_vs_elasticsearch",
-    "destination": "/resources/comparisons/elasticsearch"
+    "destination": "https://www.meilisearch.com/comparisons/meilisearch-vs-elasticsearch"
   },
   {
     "source": "/learn/filtering_and_sorting/filter_expression_syntax",
@@ -1717,7 +1717,7 @@
   },
   {
     "source": "/learn/comparison/elasticsearch",
-    "destination": "/resources/comparisons/elasticsearch"
+    "destination": "https://www.meilisearch.com/comparisons/meilisearch-vs-elasticsearch"
   },
   {
     "source": "/learn/security/encryption_at_rest",
@@ -1825,11 +1825,11 @@
   },
   {
     "source": "/learn/advanced/algolia_migration",
-    "destination": "/resources/comparisons/algolia"
+    "destination": "https://www.meilisearch.com/comparisons/meilisearch-vs-algolia"
   },
   {
     "source": "/learn/comparison/algolia",
-    "destination": "/resources/comparisons/algolia"
+    "destination": "https://www.meilisearch.com/comparisons/meilisearch-vs-algolia"
   },
   {
     "source": "/learn/getting_started/filtering_and_sorting",
@@ -1977,7 +1977,7 @@
   },
   {
     "source": "/learn/advanced/differences_with_elasticsearch",
-    "destination": "/resources/comparisons/elasticsearch"
+    "destination": "https://www.meilisearch.com/comparisons/meilisearch-vs-elasticsearch"
   },
   {
     "source": "/guides/ai/openai",
@@ -3229,7 +3229,7 @@
   },
   {
     "source": "/resources/comparisons/vs_elasticsearch",
-    "destination": "/resources/comparisons/elasticsearch"
+    "destination": "https://www.meilisearch.com/comparisons/meilisearch-vs-elasticsearch"
   },
   {
     "source": "/learn/security/multitenancy_and_tenant_tokens",
@@ -3345,7 +3345,7 @@
   },
   {
     "source": "/learn/what_is_meilisearch/comparison_to_elasticsearch",
-    "destination": "/resources/comparisons/elasticsearch"
+    "destination": "https://www.meilisearch.com/comparisons/meilisearch-vs-elasticsearch"
   },
   {
     "source": "/reference/api/settings/update-settings",
@@ -4730,5 +4730,37 @@
   {
     "source": "/reference/errors/overview",
     "destination": "/reference/errors"
+  },
+  {
+    "source": "/resources/comparisons/elasticsearch",
+    "destination": "https://www.meilisearch.com/comparisons/meilisearch-vs-elasticsearch"
+  },
+  {
+    "source": "/resources/comparisons/algolia",
+    "destination": "https://www.meilisearch.com/comparisons/meilisearch-vs-algolia"
+  },
+  {
+    "source": "/resources/comparisons/typesense",
+    "destination": "https://www.meilisearch.com/comparisons/meilisearch-vs-typesense"
+  },
+  {
+    "source": "/resources/comparisons/postgresql",
+    "destination": "https://www.meilisearch.com/comparisons/meilisearch-vs-postgresql"
+  },
+  {
+    "source": "/resources/comparisons/pinecone",
+    "destination": "https://www.meilisearch.com/comparisons/meilisearch-vs-pinecone"
+  },
+  {
+    "source": "/resources/comparisons/qdrant",
+    "destination": "https://www.meilisearch.com/comparisons/meilisearch-vs-qdrant"
+  },
+  {
+    "source": "/resources/comparisons/opensearch",
+    "destination": "https://www.meilisearch.com/comparisons/meilisearch-vs-opensearch"
+  },
+  {
+    "source": "/resources/comparisons/mongodb",
+    "destination": "https://www.meilisearch.com/comparisons/meilisearch-vs-mongodb"
   }
 ]
