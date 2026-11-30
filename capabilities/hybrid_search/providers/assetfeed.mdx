@@ -4,6 +4,9 @@ sidebarTitle: AssetFeed
 description: Set up Meilisearch with the AssetFeed embedding model for semantic search.
 ---
 
+import CodeSamplesUpdateExperimentalFeaturesCompositeEmbedders1 from '/snippets/generated-code-samples/code_samples_update_experimental_features_composite_embedders_1.mdx';
+import CodeSamplesUpdateEmbeddersAssetfeed1 from '/snippets/generated-code-samples/code_samples_update_embedders_assetfeed_1.mdx';
+
 AssetFeed provides a text embedding model through an OpenAI-compatible API. This guide shows you how to configure Meilisearch with AssetFeed embeddings using the REST embedder.
 
 ## Requirements
@@ -29,66 +32,11 @@ The model takes an `input_type` parameter, either `"query"` or `"document"` (def
 
 Composite embedders are experimental. Enable the `compositeEmbedders` flag first:
 
-```sh
-curl \
-  -X PATCH 'MEILISEARCH_URL/experimental-features' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "compositeEmbedders": true
-  }'
-```
+<CodeSamplesUpdateExperimentalFeaturesCompositeEmbedders1 />
 
 Then send the embedder configuration. Both sub-embedders use the same model and dimensions. Only `input_type` differs, and `documentTemplate` is set on the indexing embedder only:
 
-```sh
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "embedders": {
-      "assetfeed": {
-        "source": "composite",
-        "indexingEmbedder": {
-          "source": "rest",
-          "url": "https://api.assetfeed.com/api/v1/models/embeddings",
-          "apiKey": "<ASSETFEED_API_KEY>",
-          "dimensions": 1024,
-          "documentTemplate": "A product named '\''{{doc.name}}'\'': {{doc.description}}",
-          "request": {
-            "model": "assetfeed/assetfeed-embed-v1",
-            "input_type": "document",
-            "input": ["{{text}}", "{{..}}"]
-          },
-          "response": {
-            "data": [
-              { "embedding": "{{embedding}}" },
-              "{{..}}"
-            ]
-          }
-        },
-        "searchEmbedder": {
-          "source": "rest",
-          "url": "https://api.assetfeed.com/api/v1/models/embeddings",
-          "apiKey": "<ASSETFEED_API_KEY>",
-          "dimensions": 1024,
-          "request": {
-            "model": "assetfeed/assetfeed-embed-v1",
-            "input_type": "query",
-            "input": ["{{text}}", "{{..}}"]
-          },
-          "response": {
-            "data": [
-              { "embedding": "{{embedding}}" },
-              "{{..}}"
-            ]
-          }
-        }
-      }
-    }
-  }'
-```
+<CodeSamplesUpdateEmbeddersAssetfeed1 />
 
 Replace `<ASSETFEED_API_KEY>` with your AssetFeed API key.
 

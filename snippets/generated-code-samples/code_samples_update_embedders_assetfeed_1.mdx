@@ -1,0 +1,51 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "embedders": {
+      "assetfeed": {
+        "source": "composite",
+        "indexingEmbedder": {
+          "source": "rest",
+          "url": "https://api.assetfeed.com/api/v1/models/embeddings",
+          "apiKey": "<ASSETFEED_API_KEY>",
+          "dimensions": 1024,
+          "documentTemplate": "A product named '\''{{doc.name}}'\'': {{doc.description}}",
+          "request": {
+            "model": "assetfeed/assetfeed-embed-v1",
+            "input_type": "document",
+            "input": ["{{text}}", "{{..}}"]
+          },
+          "response": {
+            "data": [
+              { "embedding": "{{embedding}}" },
+              "{{..}}"
+            ]
+          }
+        },
+        "searchEmbedder": {
+          "source": "rest",
+          "url": "https://api.assetfeed.com/api/v1/models/embeddings",
+          "apiKey": "<ASSETFEED_API_KEY>",
+          "dimensions": 1024,
+          "request": {
+            "model": "assetfeed/assetfeed-embed-v1",
+            "input_type": "query",
+            "input": ["{{text}}", "{{..}}"]
+          },
+          "response": {
+            "data": [
+              { "embedding": "{{embedding}}" },
+              "{{..}}"
+            ]
+          }
+        }
+      }
+    }
+  }'
+```
+</CodeGroup>
