@@ -2,6 +2,7 @@
 title: Errors
 sidebarTitle: Errors
 description: How the Management API reports errors, with its status codes, error types, response format, and the exhaustive list of its error codes.
+tag: "Experimental"
 ---
 
 The Management API reports a failed request with a standard HTTP status code and a JSON body describing what went wrong. The body always contains a `code` field identifying the error. Branch on that `code` rather than on the human-readable `message`, which may change between releases.
