@@ -19,5 +19,5 @@
       "node"
     ]
   },
-  "include": ["app", "agent", "shared", "api", "vite.config.ts"]
+  "include": ["app", "agent", "shared", "api", "evals", "vite.config.ts"]
 }

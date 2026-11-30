@@ -9,6 +9,10 @@ Canonical setup and commands stay in [CONTRIBUTING.md](CONTRIBUTING.md). These d
 - Start the site with `npx mint dev --no-open`. It listens on `http://localhost:3000`. `/` redirects to `/getting_started/overview`.
 - Reading pages does not require a Mintlify account. Full-text search in the preview requires `mint login`.
 
+## Tests
+
+`npm run chat:eval` runs the docs assistant evals. It needs `OPENROUTER_API_KEY` in `.env`, costs money, and is not part of `npm test`. It uses `MEILISEARCH_KEY`, or `MEILISEARCH_API_KEY` when that is unset. `.env.evals` overrides the Meilisearch URL and index names.
+
 ## Moving pages
 
 Putting an existing page under another navigation group, tab, or section is a page move, even when the request only names the group. Use the `move-page` skill: it moves the file to a path that matches the new group, updates `config/navigation.json` and internal links, and adds redirects in `config/redirects.json`. Do not only edit `config/navigation.json`.

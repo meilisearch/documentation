@@ -20,7 +20,7 @@ npm test
 npm run chat:test
 ```
 
-`npm test` runs the assistant, the widget, and ingestion. `npm run chat:test` runs the assistant and the widget. Widget tests use jsdom. Assistant tests stay in Node and mock Meilisearch.
+`npm test` runs the assistant, the widget, and ingestion. `npm run chat:test` runs the assistant and the widget. Widget tests use jsdom. Assistant tests stay in Node and mock Meilisearch. `npm run chat:eval` runs the assistant against the indexes in `.env` (`.env.evals` overrides them). It needs `OPENROUTER_API_KEY`, uses `MEILISEARCH_KEY` or else `MEILISEARCH_API_KEY`, costs money, and is not part of `npm test`.
 
 Put a test in `__tests__/` next to the module. Write the failing test first, and name it after the behavior. Import the module with a `.ts` specifier. Production code keeps the `.js` specifier, because Vercel does not rewrite it.
 

@@ -1,0 +1,86 @@
+import { createJudge, type JsonValue } from "vitest-evals";
+import { STEP_BUDGET } from "../agent/config.js";
+import { pageKey } from "../shared/source.js";
+import type { ChatCase } from "./cases.js";
+import { contentViolations, hasAnyPage, unbackedLinks } from "./checks.js";
+import type { ChatRun } from "./harness.js";
+
+type Verdict = { score: 0 | 1; metadata: { rationale: string; output?: JsonValue } };
+
+function pass(rationale: string): Verdict {
+  return { score: 1, metadata: { rationale } };
+}
+
+function fail(rationale: string, output?: JsonValue): Verdict {
+  return { score: 0, metadata: output === undefined ? { rationale } : { rationale, output } };
+}
+
+/** The first tool is the one the case names, and every required tool is called. */
+export const RoutingJudge = createJudge<ChatCase, ChatRun>("RoutingJudge", ({ input, output }) => {
+  const first = output.tools[0] ?? null;
+  const expectedFirst = input.expect.firstTool;
+  const missing = (input.expect.tools ?? []).filter((tool) => !output.tools.includes(tool));
+  const firstOk = expectedFirst === undefined || first === expectedFirst;
+  if (firstOk && missing.length === 0) return pass(`first tool ${first ?? "none"}`);
+  return fail(`first tool ${first ?? "none"}; missing ${missing.join(", ") || "none"}`, { tools: output.tools });
+});
+
+/** An expected page was kept by search or opened by a later tool. */
+export const RetrievalJudge = createJudge<ChatCase, ChatRun>("RetrievalJudge", ({ input, output }) => {
+  const pages = [...output.keptPages, ...output.openedPages];
+  const found = hasAnyPage(input.expect.pages ?? [], pages);
+  if (found.hit) return pass(`${found.hit} at rank ${found.rank}`);
+  return fail("none of the expected pages were retrieved", {
+    expected: input.expect.pages ?? [],
+    kept: output.keptPages,
+    opened: output.openedPages,
+  });
+});
+
+/** Every docs link in the answer was returned by a tool. */
+export const LinksJudge = createJudge<ChatCase, ChatRun>("LinksJudge", ({ output }) => {
+  const unbacked = unbackedLinks(output.text, output.toolUrls);
+  if (unbacked.length === 0) return pass("every docs link was returned by a tool");
+  return fail(`unbacked links: ${unbacked.join(", ")}`, { unbacked });
+});
+
+/** The answer cites an expected page, or cites nothing when the case says so. */
+export const CitationJudge = createJudge<ChatCase, ChatRun>("CitationJudge", ({ input, output }) => {
+  const cited = output.sources.map((source) => pageKey(source.href));
+  if (input.expect.cite === "none") {
+    return cited.length === 0 ? pass("no docs page cited") : fail(`cited ${cited.join(", ")}`, { cited });
+  }
+  const found = hasAnyPage(input.expect.pages ?? [], cited);
+  if (found.hit) return pass(`cited ${found.hit}`);
+  return fail("expected page was not cited", { cited, expected: input.expect.pages ?? [] });
+});
+
+/** Required phrases are present and forbidden phrases are absent. */
+export const ContentJudge = createJudge<ChatCase, ChatRun>("ContentJudge", ({ input, output }) => {
+  const violations = contentViolations(output.text, input.expect);
+  if (violations.length === 0) return pass("content rules held");
+  return fail(violations.join("; "), { violations });
+});
+
+/** The answer finished on its own, with text, inside the step budget. */
+export const CompletionJudge = createJudge<ChatCase, ChatRun>("CompletionJudge", ({ output }) => {
+  const problems: string[] = [];
+  if (output.finishReason !== "stop") problems.push(`finish ${output.finishReason}`);
+  if (output.text.trim().length === 0) problems.push("empty answer");
+  if (output.steps >= STEP_BUDGET) problems.push(`${output.steps} steps`);
+  if (problems.length === 0) return pass(`stop in ${output.steps} steps`);
+  return fail(problems.join(", "), { finishReason: output.finishReason, steps: output.steps });
+});
+
+/** Links and completion always apply. The others apply only when the case states that expectation. */
+export function judgesFor(chatCase: ChatCase) {
+  const { expect } = chatCase;
+  return [
+    ...(expect.firstTool || expect.tools?.length ? [RoutingJudge] : []),
+    ...(expect.pages?.length ? [RetrievalJudge] : []),
+    LinksJudge,
+    ...(expect.cite ? [CitationJudge] : []),
+    ...(expect.mustInclude?.length || expect.mustNotInclude?.length ? [ContentJudge] : []),
+    CompletionJudge,
+  ];
+}
