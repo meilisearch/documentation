@@ -71,6 +71,8 @@ For production use cases, we recommend using a managed Meilisearch via [Meilisea
 Read the [Meilisearch Cloud quick start](/getting_started/first_project).
 </Tip>
 
+Already running Meilisearch on your own server? Move it to Meilisearch Cloud in one CLI command with [`meili teleport`](/resources/migration/migrating_cloud).
+
 ## Making Eloquent models searchable
 
 With Scout installed and configured, add the `Laravel\Scout\Searchable` trait to your Eloquent models to make them searchable. This trait will use Laravel’s model observers to keep the data in your model in sync with Meilisearch.

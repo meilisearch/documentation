@@ -10,7 +10,7 @@ This guide walks you through setting up Meilisearch with Java.
 
 - Java 17 or higher
 - Maven or Gradle
-- A Meilisearch instance ([Cloud](https://cloud.meilisearch.com) or [self-hosted](/resources/self_hosting/getting_started/quick_start))
+- A Meilisearch instance. The fastest way to get one is a [Meilisearch Cloud project](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=docs&utm_medium=java-quick-start): 14-day free trial, no credit card required. You can also [run Meilisearch locally](/resources/self_hosting/getting_started/quick_start) for development
 
 ## 1. Install the SDK
 
@@ -50,10 +50,10 @@ public class Main {
 <Note>
 **Set your environment variables:**
 ```bash
-export MEILISEARCH_URL="https://your-instance.meilisearch.io"  # or http://localhost:7700
+export MEILISEARCH_URL="https://your-instance.meilisearch.io"  # your Cloud project URL, or http://localhost:7700 when running locally
 export MEILISEARCH_KEY="your_api_key"
 ```
-[Get a free Cloud instance →](https://cloud.meilisearch.com)
+[Start a 14-day free trial on Meilisearch Cloud](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=docs&utm_medium=java-quick-start), no credit card required.
 </Note>
 
 ## 3. Add documents
