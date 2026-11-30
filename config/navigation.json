@@ -1100,6 +1100,7 @@
           "root": "changelog",
           "expanded": false,
           "pages": [
+            "changelog/v1.59",
             "changelog/v1.58",
             "changelog/v1.57",
             "changelog/v1.56",
