@@ -4902,5 +4902,17 @@
   {
     "source": "/postman/meilisearch-collection.json",
     "destination": "/getting_started/integrations/postman"
+  },
+  {
+    "source": "/guides/deployment/running_meilisearch_in_docker",
+    "destination": "/resources/self_hosting/getting_started/docker"
+  },
+  {
+    "source": "/learn/performance/benchmarks",
+    "destination": "/resources/self_hosting/performance/ram_multithreading"
+  },
+  {
+    "source": "/api/rate-limits",
+    "destination": "/reference/management-api/rate-limit"
   }
 ]
