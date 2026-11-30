@@ -1,0 +1,23 @@
+---
+title: "Meilisearch v1.59 release notes"
+sidebarTitle: "v1.59"
+description: "Released November 30, 2026"
+---
+
+## New Features
+
+### Extended vector filters for multimodal debugging
+
+Two new `_vector` filters are now available to help debug the embedding phase during indexing:
+
+- `_vectors.{embedder_name}.renderingError EXIST`: Returns documents that failed rendering using the specified embedder's template
+- `_vectors.{embedder_name}.embeddingError EXIST`: Returns documents that failed to be embedded using the specified embedder
+
+## Improvements
+
+### Enhanced federated search performance details
+
+Federated search now includes an additional performance step in the performance details: `process > execute local > distinct`. This step measures the time spent on distinct operations in federated search queries, giving you more granular insights into query performance.
+
+[Find more information on GitHub](https://github.com/meilisearch/meilisearch/releases/tag/v1.59.0)
+
