@@ -4902,5 +4902,97 @@
   {
     "source": "/postman/meilisearch-collection.json",
     "destination": "/getting_started/integrations/postman"
+  },
+  {
+    "source": "/resources/faq",
+    "destination": "/resources/help/faq"
+  },
+  {
+    "source": "/sdks/overview",
+    "destination": "/resources/help/sdks"
+  },
+  {
+    "source": "/learn/configuration/telemetry",
+    "destination": "/resources/help/telemetry"
+  },
+  {
+    "source": "/resources/telemetry",
+    "destination": "/resources/help/telemetry"
+  },
+  {
+    "source": "/learn/configuration/languages",
+    "destination": "/resources/help/language"
+  },
+  {
+    "source": "/learn/resources/languages",
+    "destination": "/resources/help/language"
+  },
+  {
+    "source": "/learn/resources/language_support",
+    "destination": "/resources/help/language"
+  },
+  {
+    "source": "/learn/primary_key",
+    "destination": "/resources/internals/primary_key"
+  },
+  {
+    "source": "/learn/engine/store_data/primary_key",
+    "destination": "/resources/internals/primary_key"
+  },
+  {
+    "source": "/reference/under_the_hood/datatypes",
+    "destination": "/resources/internals/datatypes"
+  },
+  {
+    "source": "/learn/getting_started/algolia_migration",
+    "destination": "/resources/migration/algolia_migration"
+  },
+  {
+    "source": "/learn/self_hosted/getting_started_with_docker",
+    "destination": "/resources/self_hosting/getting_started/docker"
+  },
+  {
+    "source": "/learn/self_hosted/dumps",
+    "destination": "/resources/self_hosting/data_backup/dumps"
+  },
+  {
+    "source": "/reference/features/snapshots",
+    "destination": "/resources/self_hosting/data_backup/snapshots"
+  },
+  {
+    "source": "/references/version",
+    "destination": "/reference/api/version/get-version"
+  },
+  {
+    "source": "/references/health",
+    "destination": "/reference/api/health/get-health"
+  },
+  {
+    "source": "/references/stats",
+    "destination": "/reference/api/stats/get-stats-of-all-indexes"
+  },
+  {
+    "source": "/references/stop_words",
+    "destination": "/reference/api/settings/list-all-settings"
+  },
+  {
+    "source": "/references/stop-words",
+    "destination": "/reference/api/settings/list-all-settings"
+  },
+  {
+    "source": "/docs/getting_started/overview",
+    "destination": "/getting_started/overview"
+  },
+  {
+    "source": "/docs/capabilities/overview",
+    "destination": "/capabilities/overview"
+  },
+  {
+    "source": "/docs/resources/comparisons/alternatives",
+    "destination": "/resources/comparisons/alternatives"
+  },
+  {
+    "source": "/docs/changelog",
+    "destination": "/changelog"
   }
 ]
