@@ -9,6 +9,8 @@ info:
   description: |-
     Manages Meilisearch Cloud organizations, teams and projects. Request and response fields are camelCase.
 
+    **This API is experimental.** It may change in breaking ways without notice.
+
     ## Authentication
 
     Send `Authorization: Bearer <token>` with a Personal Access Token or an OAuth2 access token. OAuth2 tokens need the `read` scope for GET requests and `write` for every other method. See [Authentication](https://www.meilisearch.com/docs/reference/management-api/authentication).
