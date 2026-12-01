@@ -50,28 +50,34 @@ Then, update the environment variables in your `.env` file:
 
 ```sh
 SCOUT_DRIVER=meilisearch
-# Use the host below if you're running Meilisearch via Laravel Sail
-MEILISEARCH_HOST=http://meilisearch:7700
-MEILISEARCH_KEY=masterKey
+MEILISEARCH_HOST=YOUR_PROJECT_URL
+MEILISEARCH_KEY=YOUR_API_KEY
 ```
 
-### Local development
+### Meilisearch Cloud
 
-Laravel’s official Docker development environment, Laravel Sail, comes with a Meilisearch service out-of-the-box. Please note that when running Meilisearch via Sail, Meilisearch’s host is `http://meilisearch:7700` (instead of say, `http://localhost:7700`).
-
-<Note>
-Check out Docker [Bridge network driver](https://docs.docker.com/network/drivers/bridge/#differences-between-user-defined-bridges-and-the-default-bridge) documentation for further detail.
-</Note>
-
-### Running in production
-
-For production use cases, we recommend using a managed Meilisearch via [Meilisearch Cloud](https://www.meilisearch.com/cloud?utm_campaign=laravel&utm_source=docs&utm_medium=laravel-scout-guide). On Meilisearch Cloud, you can find your host URL in your project settings.
+We recommend [Meilisearch Cloud](https://www.meilisearch.com/cloud?utm_campaign=laravel&utm_source=docs&utm_medium=laravel-scout-guide) for this guide and for production. Replace `YOUR_PROJECT_URL` and `YOUR_API_KEY` with the URL and the API key from your project settings.
 
 <Tip>
 Read the [Meilisearch Cloud quick start](/getting_started/first_project).
 </Tip>
 
 Already running Meilisearch on your own server? Move it to Meilisearch Cloud in one CLI command with [`meili teleport`](/resources/migration/migrating_cloud).
+
+### Local development with Laravel Sail
+
+Laravel Sail, the official Docker development environment for Laravel, includes a Meilisearch service. When you run Meilisearch with Sail, use these values:
+
+```sh
+MEILISEARCH_HOST=http://meilisearch:7700
+MEILISEARCH_KEY=masterKey
+```
+
+The host is `http://meilisearch:7700`, not `http://localhost:7700`, because Sail services reach each other by service name.
+
+<Note>
+See the Docker [bridge network driver](https://docs.docker.com/network/drivers/bridge/#differences-between-user-defined-bridges-and-the-default-bridge) documentation for more detail.
+</Note>
 
 ## Making Eloquent models searchable
 
