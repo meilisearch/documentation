@@ -6,23 +6,23 @@ description: "Released November 30, 2026"
 
 ## New Features
 
-### Extended Vector Filters for Multimodal Embedders
+### Extended `_vectors` filters
 
-Two new filters are available for the `multimodal` experimental feature to help debug the embedding phase of indexing:
+The experimental multimodal embedder adds two [`_vectors` filters](/capabilities/filtering_sorting_faceting/advanced/filter_expression_syntax#vector-filters). Use them to find documents that failed during the embedding phase of indexing:
 
-- `_vectors.{embedder_name}.renderingError EXIST` — lists documents that failed rendering with that embedder's template.
-- `_vectors.{embedder_name}.embeddingError EXIST` — lists documents that failed to be embedded by that embedder.
+- `_vectors.{embedder_name}.renderingError EXISTS` matches documents whose template failed to render for that embedder.
+- `_vectors.{embedder_name}.embeddingError EXISTS` matches documents that failed to embed with that embedder.
 
 ## Improvements
 
-### Federated Search Performance Details
+### Federated search performance details
 
-A new measurement step, `process > execute local > distinct`, is now included in performance details for federated search. It measures time spent on distinct processing in federated search (not including distinct computation inside each query process).
+Federated search performance details include `process > execute local > distinct`. It measures the time spent making the federated results distinct. It does not include the time spent computing distinct results inside each query.
 
 ## Other
 
-### Total Hits Now Respects `pagination.maxTotalHits`
+### Search totals respect `pagination.maxTotalHits`
 
-Total hits metadata now correctly respects the `pagination.maxTotalHits` setting. Previously, results could exceed the configured limit.
+`totalHits`, `totalPages`, and `estimatedTotalHits` now stop at [`pagination.maxTotalHits`](/reference/api/settings/update-pagination). Before this release, those fields could report a higher number. The documents in `hits` were already limited by this setting.
 
 [Find more information on GitHub](https://github.com/meilisearch/meilisearch/releases/tag/v1.59.0)
