@@ -3,7 +3,7 @@ import { resolveMeilisearchConfig, type UserConfig } from "../config.ts";
 
 const required = {
   MEILISEARCH_URL: "https://example.meilisearch.io",
-  MEILISEARCH_API_KEY: "key",
+  MEILISEARCH_ADMIN_KEY: "key",
   VOYAGE_API_KEY: "voyage",
 };
 

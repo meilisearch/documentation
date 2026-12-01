@@ -20,15 +20,15 @@ function allowOrigins() {
 }
 
 function configure() {
-  process.env.OPENROUTER_API_KEY = "openrouter-key";
+  process.env.OPENAI_API_KEY = "openai-key";
   process.env.MEILISEARCH_URL = "http://meili.test";
-  process.env.MEILISEARCH_KEY = "meili-key";
+  process.env.MEILISEARCH_SEARCH_KEY = "meili-key";
   process.env.VOYAGE_API_KEY = "voyage-key";
   allowOrigins();
 }
 
 function clearRequired() {
-  for (const name of ["OPENROUTER_API_KEY", "MEILISEARCH_URL", "MEILISEARCH_KEY", "VOYAGE_API_KEY"]) {
+  for (const name of ["OPENAI_API_KEY", "MEILISEARCH_URL", "MEILISEARCH_SEARCH_KEY", "VOYAGE_API_KEY"]) {
     delete process.env[name];
   }
 }
@@ -121,7 +121,7 @@ describe("POST", () => {
       expect.objectContaining({
         user: { codeLanguage: null },
         config: expect.objectContaining({
-          openrouterKey: "openrouter-key",
+          openaiKey: "openai-key",
           meiliUrl: "http://meili.test",
           meiliKey: "meili-key",
           voyageKey: "voyage-key",

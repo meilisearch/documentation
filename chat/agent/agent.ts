@@ -1,4 +1,3 @@
-import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import {
   convertToModelMessages,
   createUIMessageStream,
@@ -9,8 +8,9 @@ import {
   type LanguageModel,
   type UIMessage,
 } from "ai";
-import { OPENAI_PROVIDER, STEP_BUDGET } from "./config.js";
+import { STEP_BUDGET } from "./config.js";
 import { DECLINE_MESSAGE, systemInstructions } from "./instructions.js";
+import { openAIModel } from "./models.js";
 import { routeQuestion } from "./router.js";
 import type { AgentContext } from "./state.js";
 import { otelTelemetry, runtimeContextFor, telemetrySettings, type ChatTelemetry } from "./telemetry.js";
@@ -26,15 +26,11 @@ export type ChatModels = {
   router: LanguageModel;
 };
 
-function openRouterModels(ctx: AgentContext): ChatModels {
-  if (!ctx.config.openrouterKey) throw new Error("Chat is not configured");
-  const openrouter = createOpenRouter({ apiKey: ctx.config.openrouterKey });
+function openAIModels(ctx: AgentContext): ChatModels {
+  if (!ctx.config.openaiKey) throw new Error("Chat is not configured");
   return {
-    main: openrouter(ctx.config.model, { reasoning: { effort: "medium" }, provider: OPENAI_PROVIDER }),
-    router: openrouter(ctx.config.queryModel, {
-      reasoning: { effort: "low", exclude: true },
-      provider: OPENAI_PROVIDER,
-    }),
+    main: openAIModel(ctx.config.openaiKey, ctx.config.model, "medium"),
+    router: openAIModel(ctx.config.openaiKey, ctx.config.model, "low"),
   };
 }
 
@@ -62,7 +58,7 @@ export async function createChatResponse(
   messages: UIMessage[],
   now: Date,
   headers: HeadersInit,
-  models: ChatModels = openRouterModels(ctx),
+  models: ChatModels = openAIModels(ctx),
   telemetry: ChatTelemetry = otelTelemetry,
 ): Promise<Response> {
   const turn = telemetry.startTurn();

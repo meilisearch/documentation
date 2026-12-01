@@ -1,7 +1,7 @@
-import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import { generateText, Output } from "ai";
 import { z } from "zod";
-import { OPENAI_PROVIDER, readConfig } from "../agent/config.js";
+import { readConfig } from "../agent/config.js";
+import { openAIModel } from "../agent/models.js";
 
 const groundingDecisionSchema = z.object({
   /** True when a real feature, setting, or error code is presented as the thing asked for. */
@@ -49,13 +49,9 @@ export async function judgeGrounding(
 /** Live completion for chat:eval. A missing key or an empty verdict throws, so the test fails. */
 export async function completeGrounding(prompt: string): Promise<GroundingDecision> {
   const config = readConfig();
-  if (!config.openrouterKey) throw new Error("Chat evals are not configured: OpenRouter");
-  const openrouter = createOpenRouter({ apiKey: config.openrouterKey });
+  if (!config.openaiKey) throw new Error("Chat evals are not configured: OpenAI");
   const { output } = await generateText({
-    model: openrouter(config.queryModel, {
-      reasoning: { effort: "low", exclude: true },
-      provider: OPENAI_PROVIDER,
-    }),
+    model: openAIModel(config.openaiKey, config.model, "low"),
     prompt,
     output: Output.object({ schema: groundingDecisionSchema }),
   });

@@ -53,14 +53,14 @@ export function resolveMeilisearchConfig(
   user: UserConfig = {},
   env: NodeJS.ProcessEnv = process.env,
 ): MeilisearchConfig {
-  const required = ["MEILISEARCH_URL", "MEILISEARCH_API_KEY", "VOYAGE_API_KEY"] as const;
+  const required = ["MEILISEARCH_URL", "MEILISEARCH_ADMIN_KEY", "VOYAGE_API_KEY"] as const;
   const missing = required.filter((name) => !env[name]);
   if (missing.length > 0) {
     throw new Error(`Missing environment variables: ${missing.join(", ")}. Add them to .env.`);
   }
   return {
     host: env.MEILISEARCH_URL!,
-    apiKey: env.MEILISEARCH_API_KEY!,
+    apiKey: env.MEILISEARCH_ADMIN_KEY!,
     indexUid: env.MEILISEARCH_DOCS_INDEX || user.meilisearch?.indexUid || "docs-chunks",
     routesIndexUid: env.MEILISEARCH_ROUTES_INDEX || user.meilisearch?.routesIndexUid || "api-routes",
     changelogIndexUid: env.MEILISEARCH_CHANGELOG_INDEX || user.meilisearch?.changelogIndexUid || "changelog-chunks",

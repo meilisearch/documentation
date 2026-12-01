@@ -7,12 +7,11 @@ import { createSourcePool } from "../lib/sources.ts";
 import type { AgentContext } from "../state.ts";
 
 export const testConfig: ChatConfig = {
-  openrouterKey: "openrouter-key",
+  openaiKey: "openai-key",
   meiliUrl: "http://meili.test",
   meiliKey: "meili-key",
   voyageKey: "voyage-key",
-  model: "openai/test",
-  queryModel: "openai/test-fast",
+  model: "test",
   allowedOrigins: ["meilisearch.com", "*.meilisearch.com"],
   docsIndex: "docs-chunks",
   routesIndex: "api-routes",

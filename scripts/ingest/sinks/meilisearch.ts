@@ -122,7 +122,7 @@ export class MeilisearchSink implements Sink {
     } catch (cause) {
       if (isPermissionError(cause)) {
         throw new Error(
-          "MEILISEARCH_API_KEY lacks admin permissions (needs indexes.create, settings.update, documents.*, tasks.get)",
+          "MEILISEARCH_ADMIN_KEY lacks admin permissions (needs indexes.create, settings.update, documents.*, tasks.get)",
           { cause },
         );
       }

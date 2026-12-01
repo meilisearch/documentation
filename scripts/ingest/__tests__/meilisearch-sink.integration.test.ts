@@ -178,7 +178,7 @@ describe("MeilisearchSink", () => {
       const target = new MeilisearchSink({ client: searchOnlyClient, indexUid, embedder: null });
 
       await expect(target.ensureSettings()).rejects.toThrow(
-        "MEILISEARCH_API_KEY lacks admin permissions (needs indexes.create, settings.update, documents.*, tasks.get)",
+        "MEILISEARCH_ADMIN_KEY lacks admin permissions (needs indexes.create, settings.update, documents.*, tasks.get)",
       );
     } finally {
       await client.deleteKey(key.key);

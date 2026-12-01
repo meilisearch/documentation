@@ -35,8 +35,8 @@ jobs:
       - name: Ingest
         run: npm run ingest -- ${{ github.event_name == 'workflow_dispatch' && inputs.force && '--force' || '' }}
         env:
-          MEILISEARCH_URL: ${{ vars.CHAT_MEILISEARCH_URL }}
-          MEILISEARCH_API_KEY: ${{ secrets.CHAT_MEILISEARCH_API_KEY }}
+          MEILISEARCH_URL: ${{ vars.MEILISEARCH_URL }}
+          MEILISEARCH_ADMIN_KEY: ${{ secrets.MEILISEARCH_ADMIN_KEY }}
           VOYAGE_API_KEY: ${{ secrets.VOYAGE_API_KEY }}
           MEILISEARCH_DOCS_INDEX: ${{ vars.MEILISEARCH_DOCS_INDEX }}
           MEILISEARCH_ROUTES_INDEX: ${{ vars.MEILISEARCH_ROUTES_INDEX }}

@@ -152,7 +152,7 @@ export const chatHarness = createHarness<ChatCase, ChatRun>({
       })),
     };
     const usage: UsageSummary = {
-      provider: "openrouter",
+      provider: "openai",
       model: config.model,
       toolCalls: output.tools.length,
     };

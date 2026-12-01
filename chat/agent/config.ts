@@ -1,7 +1,4 @@
-export const DEFAULT_MODEL = "openai/gpt-6-luna";
-export const DEFAULT_QUERY_MODEL = "openai/gpt-6-luna";
-/** Reasoning ciphertext only decrypts on the upstream that created it. */
-export const OPENAI_PROVIDER = { only: ["openai"], allow_fallbacks: false };
+export const DEFAULT_MODEL = "gpt-6-luna";
 const DEFAULT_ALLOWED_ORIGINS = "meilisearch.com,*.meilisearch.com,*.mintlify.site";
 
 export const MAX_MESSAGES = 30;
@@ -16,12 +13,12 @@ export const RETRIEVE = 50;
 export const STEP_BUDGET = 8;
 
 export type ChatConfig = {
-  openrouterKey: string | undefined;
+  openaiKey: string | undefined;
   meiliUrl: string | undefined;
   meiliKey: string | undefined;
   voyageKey: string | undefined;
+  /** Answers, routes, and judges evals. Only the reasoning effort differs. */
   model: string;
-  queryModel: string;
   allowedOrigins: string[];
   docsIndex: string;
   routesIndex: string;
@@ -37,12 +34,11 @@ export type ChatConfig = {
 /** Reads every setting once. Empty strings fall back to the defaults. */
 export function readConfig(env: NodeJS.ProcessEnv = process.env): ChatConfig {
   return {
-    openrouterKey: env.OPENROUTER_API_KEY,
+    openaiKey: env.OPENAI_API_KEY,
     meiliUrl: env.MEILISEARCH_URL,
-    meiliKey: env.MEILISEARCH_KEY,
+    meiliKey: env.MEILISEARCH_SEARCH_KEY,
     voyageKey: env.VOYAGE_API_KEY,
     model: env.CHAT_MODEL || DEFAULT_MODEL,
-    queryModel: env.CHAT_QUERY_MODEL || DEFAULT_QUERY_MODEL,
     allowedOrigins: (env.CHAT_ALLOWED_ORIGINS || DEFAULT_ALLOWED_ORIGINS)
       .split(",")
       .map((entry) => entry.trim())
@@ -60,7 +56,7 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): ChatConfig {
 
 /** Env var names that are unset. The check matches what the process actually has. */
 export function missingSettings(env: NodeJS.ProcessEnv = process.env): string[] {
-  return (["OPENROUTER_API_KEY", "MEILISEARCH_URL", "MEILISEARCH_KEY", "VOYAGE_API_KEY"] as const).filter(
+  return (["OPENAI_API_KEY", "MEILISEARCH_URL", "MEILISEARCH_SEARCH_KEY", "VOYAGE_API_KEY"] as const).filter(
     (name) => !env[name],
   );
 }

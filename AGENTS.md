@@ -11,7 +11,7 @@ Canonical setup and commands stay in [CONTRIBUTING.md](CONTRIBUTING.md). These d
 
 ## Tests
 
-`npm run chat:eval` runs the docs assistant evals. It needs `OPENROUTER_API_KEY` in `.env`, costs money, and is not part of `npm test`. It uses `MEILISEARCH_KEY`, or `MEILISEARCH_API_KEY` when that is unset. `.env.evals` overrides the Meilisearch URL and index names.
+`npm run chat:eval` runs the docs assistant evals. It needs `OPENAI_API_KEY` in `.env`, costs money, and is not part of `npm test`. It uses `MEILISEARCH_SEARCH_KEY`, or `MEILISEARCH_ADMIN_KEY` when that is unset. `.env.evals` overrides the Meilisearch URL and index names.
 
 ## Moving pages
 
