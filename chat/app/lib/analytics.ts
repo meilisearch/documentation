@@ -17,11 +17,10 @@ export function createChatAnalytics(options: {
 }): ChatAnalytics {
   const send = (event: Record<string, unknown>) => {
     const id = options.identity();
-    if (!id) return;
     const body = {
       ...event,
-      distinctId: id.distinctId,
-      ...(id.sessionId ? { sessionId: id.sessionId } : {}),
+      ...(id ? { distinctId: id.distinctId } : {}),
+      ...(id?.sessionId ? { sessionId: id.sessionId } : {}),
       url: location.href,
     };
     void (options.fetch ?? fetch)(`${options.apiBase}/api/events`, {

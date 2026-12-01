@@ -105,7 +105,7 @@ describe("POST", () => {
     expect(eventsClient.flush).toHaveBeenCalledTimes(1);
   });
 
-  it("uses the conversation id when feedback has no distinct id", async () => {
+  it("uses the conversation id and omits $session_id when feedback has no distinct id", async () => {
     const response = await POST(
       request(
         "POST",
@@ -115,14 +115,24 @@ describe("POST", () => {
           traceId: TRACE,
           conversationId: CONVERSATION,
           messageId: "msg-1",
+          url: "https://www.meilisearch.com/docs/x",
         }),
       ),
     );
 
     expect(response.status).toBe(202);
-    expect(eventsClient.capture).toHaveBeenCalledWith(
-      expect.objectContaining({ distinctId: CONVERSATION, event: "docs chat feedback submitted" }),
-    );
+    expect(eventsClient.capture).toHaveBeenCalledWith({
+      distinctId: CONVERSATION,
+      event: "docs chat feedback submitted",
+      properties: {
+        rating: "down",
+        $ai_trace_id: TRACE,
+        $ai_session_id: CONVERSATION,
+        message_id: "msg-1",
+        $current_url: "https://www.meilisearch.com/docs/x",
+        $process_person_profile: false,
+      },
+    });
   });
 
   it("captures regenerate and retry, and leaves out a missing trace, session, and url", async () => {

@@ -110,23 +110,39 @@ describe("createChatAnalytics", () => {
     expect(parsed).not.toHaveProperty("traceId");
   });
 
-  it("sends nothing without an identity, and a rejected fetch does not throw", async () => {
-    const fetchImpl = eventFetch(() => Promise.reject(new Error("offline")));
-    const silent = createChatAnalytics({
+  it("posts anonymous feedback without distinctId or sessionId when there is no identity", () => {
+    const fetchImpl = eventFetch();
+    const anonymous = createChatAnalytics({
       apiBase: "https://chat.test",
       identity: () => null,
       fetch: fetchImpl,
     });
 
-    expect(() => silent.feedback(trace, "down")).not.toThrow();
-    expect(fetchImpl).not.toHaveBeenCalled();
-    expect(silent.requestHeaders()).toEqual({});
+    anonymous.feedback(trace, "down");
 
+    expect(anonymous.requestHeaders()).toEqual({});
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    const body = JSON.parse(String(fetchImpl.mock.calls[0]?.[1]?.body)) as Record<string, unknown>;
+    expect(body).toEqual({
+      type: "feedback",
+      rating: "down",
+      traceId: "4bf92f3577b34da6a3ce929d0e0e4736",
+      conversationId: "c0ffee00-0000-4000-8000-000000000001",
+      messageId: "msg-1",
+      url: page,
+    });
+    expect(body).not.toHaveProperty("distinctId");
+    expect(body).not.toHaveProperty("sessionId");
+  });
+
+  it("does not throw when the fetch rejects", async () => {
+    const fetchImpl = eventFetch(() => Promise.reject(new Error("offline")));
     const rejecting = createChatAnalytics({
       apiBase: "https://chat.test",
       identity: () => visitor,
       fetch: fetchImpl,
     });
+
     expect(() => rejecting.feedback(trace, "down")).not.toThrow();
     await Promise.resolve();
     expect(fetchImpl).toHaveBeenCalledTimes(1);
