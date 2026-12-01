@@ -105,11 +105,15 @@ export function rememberRead(
 ): void {
   const resolved = isRecord(body) && typeof body.page === "string" ? body.page : undefined;
   const matched = isRecord(body) && typeof body.matched === "string" ? body.matched : undefined;
+  const page = resolved ?? (tool === "expand_page" ? arg : undefined);
   ctx.details.reads.set(toolCallId, {
     bytes: utf8Bytes(body),
-    page: resolved ?? (tool === "expand_page" ? arg : undefined),
+    page,
     matched,
     meili: summarizeSpans(spans),
   });
   ctx.details.opened.push({ tool, arg, page: tool === "expand_page" ? arg : resolved });
+  if (page && isRecord(body) && typeof body.title === "string") {
+    ctx.pool.rememberPage({ page, title: body.title, tab: null, group: null }, 1);
+  }
 }

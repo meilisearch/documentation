@@ -87,7 +87,7 @@ export async function createChatResponse(
     const result = turn.run(() =>
       streamText({
         model: models.main,
-        instructions: systemInstructions(now),
+        instructions: systemInstructions(now, ctx.user.codeLanguage),
         messages: modelMessages,
         runtimeContext,
         telemetry: telemetrySettings("docs-chat-answer"),

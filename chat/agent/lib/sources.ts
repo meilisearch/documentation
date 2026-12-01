@@ -1,4 +1,4 @@
-import { pageHref, pageKey, type Source } from "../../shared/source.js";
+import { linkTargets, pageHref, pageKey, type Source } from "../../shared/source.js";
 import type { Release } from "./releases.js";
 
 type PooledSource = Source & { key: string; score: number; order: number };
@@ -51,12 +51,7 @@ export function createSourcePool(): SourcePool {
       }
     },
     cited(answerText) {
-      const citedKeys = new Set(
-        [...answerText.matchAll(/\]\(\s*<?([^)\s>]+)>?|(https?:\/\/[^\s)<>"'\]]+)/g)].flatMap((match) => {
-          const target = (match[1] ?? match[2])?.replace(/[.,;:!?]+$/, "");
-          return target ? [pageKey(target)] : [];
-        }),
-      );
+      const citedKeys = new Set(linkTargets(answerText).map((target) => pageKey(target)));
       return [...pageSources.values()]
         .filter((source) => citedKeys.has(source.key))
         .sort((a, b) => b.score - a.score || a.order - b.order)

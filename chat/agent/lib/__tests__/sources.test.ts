@@ -54,4 +54,28 @@ describe("createSourcePool", () => {
       { title: "Meilisearch v1.57 release notes", href: "/changelog/v1.57", breadcrumb: "Changelog" },
     ]);
   });
+
+  it("matches a markdown link whose path has backslash escapes", () => {
+    const pool = createSourcePool();
+
+    pool.rememberPage(
+      {
+        page: "capabilities/full_text_search/how_to/configure_displayed_attributes",
+        title: "Displayed attributes",
+        tab: "Capabilities",
+        group: "Full-text search",
+      },
+      0.8,
+    );
+
+    expect(
+      pool.cited(String.raw`Set [displayedAttributes](\/capabilities/full_text_search/how_to/configure_displayed_attributes).`),
+    ).toEqual([
+      {
+        title: "Displayed attributes",
+        href: "/capabilities/full_text_search/how_to/configure_displayed_attributes",
+        breadcrumb: "Capabilities > Full-text search",
+      },
+    ]);
+  });
 });

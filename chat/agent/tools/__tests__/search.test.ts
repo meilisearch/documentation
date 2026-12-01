@@ -78,7 +78,6 @@ describe("createSearchTool", () => {
           hybrid,
           showRankingScore: true,
           attributesToRetrieve: [...fields, "release_section", "description"],
-          federationOptions: { weight: 0.8 },
         },
       ],
     });

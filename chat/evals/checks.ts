@@ -1,33 +1,30 @@
 import { languageName, normalizeLanguage } from "../shared/samples.js";
-import { pageKey } from "../shared/source.js";
+import { linkTargets, pageKey } from "../shared/source.js";
 
 /** Top-level documentation sections. Other site paths, including `/assets`, are not pages. */
 const DOCS_SECTION = /^(?:getting_started|capabilities|reference|resources|changelog)(?:\/|$)/;
-const TRAILING_PUNCTUATION = /[.,;:!?]+$/;
-const DOCS_LINK = /\]\(\s*<?([^)\s>]+)>?|(https?:\/\/[^\s)<>"'\]]+)/g;
 const URL_FIELDS = new Set(["url", "page", "href"]);
 
 /** Page key for a docs link, or null when `target` is not a documentation page. */
 function docsPageKey(target: string): string | null {
-  const cleaned = target.replace(TRAILING_PUNCTUATION, "");
-  if (!cleaned) return null;
+  if (!target) return null;
 
-  if (/^https?:\/\//i.test(cleaned)) {
+  if (/^https?:\/\//i.test(target)) {
     let url: URL;
     try {
-      url = new URL(cleaned);
+      url = new URL(target);
     } catch {
       return null;
     }
     const docsHost = url.hostname === "meilisearch.com" || url.hostname === "www.meilisearch.com";
     const docsPath = url.pathname === "/docs" || url.pathname.startsWith("/docs/");
     if (!docsHost || !docsPath) return null;
-    const key = pageKey(cleaned);
+    const key = pageKey(target);
     return key === "/" ? null : key;
   }
 
-  const key = pageKey(cleaned);
-  if (key === "/" || (!isDocsMount(cleaned) && !DOCS_SECTION.test(key))) return null;
+  const key = pageKey(target);
+  if (key === "/" || (!isDocsMount(target) && !DOCS_SECTION.test(key))) return null;
   return key;
 }
 
@@ -44,10 +41,8 @@ function isDocsMount(target: string): boolean {
 export function docsLinks(text: string): string[] {
   const keys: string[] = [];
   const seen = new Set<string>();
-  for (const match of text.matchAll(DOCS_LINK)) {
-    const raw = match[1] ?? match[2];
-    if (!raw) continue;
-    const key = docsPageKey(raw);
+  for (const target of linkTargets(text)) {
+    const key = docsPageKey(target);
     if (!key || seen.has(key)) continue;
     seen.add(key);
     keys.push(key);

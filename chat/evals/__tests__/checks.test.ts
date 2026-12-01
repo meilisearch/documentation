@@ -26,6 +26,13 @@ describe("docsLinks", () => {
 
     expect(docsLinks(answer)).toEqual(["capabilities/filtering"]);
   });
+
+  it("reads markdown links whose leading slash is backslash-escaped", () => {
+    const answer = String.raw`Set [displayedAttributes](\/capabilities/full_text_search/how_to/configure_displayed_attributes).`;
+
+    expect(docsLinks(answer)).toEqual(["capabilities/full_text_search/how_to/configure_displayed_attributes"]);
+    expect(unbackedLinks(answer, ["/capabilities/full_text_search/how_to/configure_displayed_attributes"])).toEqual([]);
+  });
 });
 
 describe("unbackedLinks", () => {

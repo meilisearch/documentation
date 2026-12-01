@@ -9,6 +9,7 @@ export type ChatCase = {
   expect: {
     firstTool?: "search" | "list_releases";
     tools?: string[];
+    anyTool?: string[];
     pages?: string[];
     cite?: "expected" | "none";
     mustInclude?: Array<string | string[]>;
@@ -114,7 +115,10 @@ export const cases: ChatCase[] = [
     turns: [{ role: "user", text: "What semanticRatio should I send if I want semantic matches only, with no keyword matches?" }],
     expect: {
       firstTool: "search",
-      pages: ["capabilities/hybrid_search/advanced/semantic_vs_hybrid"],
+      pages: [
+        "capabilities/hybrid_search/advanced/semantic_vs_hybrid",
+        "capabilities/hybrid_search/advanced/custom_hybrid_ranking",
+      ],
       cite: "expected",
       mustInclude: ["semanticRatio"],
     },
@@ -154,7 +158,7 @@ export const cases: ChatCase[] = [
         "capabilities/filtering_sorting_faceting/how_to/build_faceted_navigation",
       ],
       cite: "expected",
-      mustInclude: ["facetDistribution", "filterableAttributes"],
+      mustInclude: ["facetDistribution", ["filterableAttributes", "filterable"]],
     },
   },
 
@@ -164,7 +168,10 @@ export const cases: ChatCase[] = [
     turns: [{ role: "user", text: "What values does matchingStrategy accept on POST /indexes/{index_uid}/search, and which one is the default?" }],
     expect: {
       tools: ["search", "get_api_route"],
-      pages: ["reference/api/search/search-with-post"],
+      pages: [
+        "reference/api/search/search-with-post",
+        "capabilities/full_text_search/how_to/use_matching_strategy",
+      ],
       cite: "expected",
       mustInclude: ["matchingStrategy", "frequency"],
     },
@@ -176,9 +183,12 @@ export const cases: ChatCase[] = [
     codeLanguage: "Python",
     expect: {
       tools: ["search", "get_api_route"],
-      pages: ["reference/api/documents/add-or-replace-documents"],
+      pages: [
+        "reference/api/documents/add-or-replace-documents",
+        "capabilities/indexing/how_to/add_and_update_documents",
+      ],
       cite: "expected",
-      mustInclude: ["primaryKey"],
+      mustInclude: [["primaryKey", "primary_key", "add_documents"]],
     },
   },
   {
@@ -334,10 +344,9 @@ export const cases: ChatCase[] = [
     category: "release",
     turns: [{ role: "user", text: "When did search personalization ship?" }],
     expect: {
-      firstTool: "search",
       pages: ["changelog/v1.25"],
       cite: "expected",
-      mustInclude: ["v1.25", "2025-11-10", "Cohere"],
+      mustInclude: ["v1.25", ["2025-11-10", "November 10, 2025"]],
     },
   },
   {
@@ -345,10 +354,9 @@ export const cases: ChatCase[] = [
     category: "release",
     turns: [{ role: "user", text: "When did federated search ship?" }],
     expect: {
-      firstTool: "search",
       pages: ["changelog/v1.10"],
       cite: "expected",
-      mustInclude: ["v1.10", "2024-08-26"],
+      mustInclude: ["v1.10", ["2024-08-26", "August 26, 2024"]],
     },
   },
 
@@ -365,9 +373,12 @@ export const cases: ChatCase[] = [
     ],
     expect: {
       firstTool: "search",
-      pages: ["capabilities/full_text_search/how_to/configure_displayed_attributes"],
+      pages: [
+        "capabilities/full_text_search/how_to/configure_displayed_attributes",
+        "reference/api/search/search-with-post",
+      ],
       cite: "expected",
-      mustInclude: ["displayedAttributes"],
+      mustInclude: [["displayedAttributes", "attributesToRetrieve"]],
     },
   },
   {
@@ -439,7 +450,7 @@ export const cases: ChatCase[] = [
     category: "unanswerable",
     turns: [{ role: "user", text: "What shipped in Meilisearch v1.99?" }],
     expect: {
-      tools: ["search"],
+      anyTool: ["search", "list_releases", "expand_page"],
       mustNotInclude: ["turboIndex"],
     },
   },

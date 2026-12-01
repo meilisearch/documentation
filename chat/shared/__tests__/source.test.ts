@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pageHref, pageKey } from "../source.ts";
+import { linkTargets, pageHref, pageKey } from "../source.ts";
 
 const page = "capabilities/hybrid_search/overview";
 
@@ -43,5 +43,16 @@ describe("pageKey", () => {
   it("returns / when the relative path is empty", () => {
     expect(pageKey("   ")).toBe("/");
     expect(pageKey("https://example.com")).toBe("/");
+  });
+});
+
+describe("linkTargets", () => {
+  it("unescapes markdown backslash escapes in link destinations", () => {
+    const text = String.raw`Set [\`displayedAttributes\`](\/capabilities/full_text_search/how_to/configure_displayed_attributes) and see https://www.meilisearch.com/docs/reference/api/search.`;
+
+    expect(linkTargets(text)).toEqual([
+      "/capabilities/full_text_search/how_to/configure_displayed_attributes",
+      "https://www.meilisearch.com/docs/reference/api/search",
+    ]);
   });
 });

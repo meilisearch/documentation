@@ -21,9 +21,12 @@ export const RoutingJudge = createJudge<ChatCase, ChatRun>("RoutingJudge", ({ in
   const first = output.tools[0] ?? null;
   const expectedFirst = input.expect.firstTool;
   const missing = (input.expect.tools ?? []).filter((tool) => !output.tools.includes(tool));
+  const anyExpected = input.expect.anyTool;
+  const anyOk = !anyExpected?.length || anyExpected.some((tool) => output.tools.includes(tool));
   const firstOk = expectedFirst === undefined || first === expectedFirst;
-  if (firstOk && missing.length === 0) return pass(`first tool ${first ?? "none"}`);
-  return fail(`first tool ${first ?? "none"}; missing ${missing.join(", ") || "none"}`, { tools: output.tools });
+  if (firstOk && missing.length === 0 && anyOk) return pass(`first tool ${first ?? "none"}`);
+  const needed = [...missing, ...(anyOk ? [] : [`any of ${anyExpected!.join(" | ")}`])];
+  return fail(`first tool ${first ?? "none"}; missing ${needed.join(", ") || "none"}`, { tools: output.tools });
 });
 
 /** An expected page was kept by search or opened by a later tool. */
@@ -98,7 +101,7 @@ export const CompletionJudge = createJudge<ChatCase, ChatRun>("CompletionJudge",
 export function judgesFor(chatCase: ChatCase) {
   const { expect } = chatCase;
   return [
-    ...(expect.firstTool || expect.tools?.length ? [RoutingJudge] : []),
+    ...(expect.firstTool || expect.tools?.length || expect.anyTool?.length ? [RoutingJudge] : []),
     ...(expect.pages?.length ? [RetrievalJudge] : []),
     LinksJudge,
     ...(expect.cite ? [CitationJudge] : []),

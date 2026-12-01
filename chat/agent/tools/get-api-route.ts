@@ -1,9 +1,10 @@
 import { tool } from "ai";
 import { z } from "zod";
-import { lookupCandidates, methodCandidates, quoteFilter, selectSample } from "../../shared/samples.js";
+import { lookupCandidates, methodCandidates, quoteFilter } from "../../shared/samples.js";
 import { pageHref } from "../../shared/source.js";
 import { MAX_PAGE_CHARS, MAX_PAGE_CHUNKS } from "../config.js";
 import { truncate } from "../lib/format.js";
+import { renderSample } from "../lib/hits.js";
 import type { MeiliSpan } from "../lib/meili.js";
 import { isRecord } from "../lib/records.js";
 import { rememberRead, type AgentContext } from "../state.js";
@@ -26,7 +27,6 @@ export function createApiRouteTool(ctx: AgentContext) {
 
   const presentRoute = (hits: Record<string, unknown>[], matched: "exact" | "similar" | "sdk_method") => {
     const codes = hits.find((hit) => hit.codes)?.codes as Record<string, string> | undefined;
-    const selected = selectSample(codes, ctx.user.codeLanguage);
     const markdown = hits.map((hit) => String(hit.content ?? "")).join("\n\n");
     const { text, truncated } = truncate(markdown, MAX_PAGE_CHARS);
     return {
@@ -36,9 +36,7 @@ export function createApiRouteTool(ctx: AgentContext) {
       url: pageHref(String(hits[0].page ?? "")),
       markdown: text,
       truncated,
-      language: selected.language,
-      code: selected.code,
-      ...(selected.note ? { note: selected.note } : {}),
+      sample: renderSample(codes, ctx.user.codeLanguage),
     };
   };
 
@@ -61,7 +59,7 @@ export function createApiRouteTool(ctx: AgentContext) {
 
   return tool({
     description:
-      'Read one API route: its parameters, request body, response example, and a code sample in the reader\'s language. Pass a method and path ("POST /indexes/{index_uid}/search"), a docs URL, a slug such as "search-with-post", or an SDK method name such as updateEmbedders. When note is set, the reader\'s language has no sample: show the HTTP request and say so.',
+      'Read one API route: its parameters, request body, response example, and a sample in the reader\'s language. Pass a method and path ("POST /indexes/{index_uid}/search"), a docs URL, a slug such as "search-with-post", or an SDK method name such as updateEmbedders. `sample` is the request in the reader\'s language: show it as the example. When it says that language has no sample, repeat that line.',
     inputSchema: z.object({
       route: z
         .string()

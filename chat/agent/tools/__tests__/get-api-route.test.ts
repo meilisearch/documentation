@@ -19,7 +19,12 @@ function routePage(page: string, title: string) {
   ];
 }
 
-function presented(page: string, title: string, matched: "exact" | "similar" | "sdk_method") {
+function presented(
+  page: string,
+  title: string,
+  matched: "exact" | "similar" | "sdk_method",
+  sample = "```javascript\nclient.search()\n```",
+) {
   return {
     matched,
     title,
@@ -27,8 +32,7 @@ function presented(page: string, title: string, matched: "exact" | "similar" | "
     url: `/${page}`,
     markdown: "Parameters\n\nResponse",
     truncated: false,
-    language: "js",
-    code: "client.search()",
+    sample,
   };
 }
 
@@ -124,6 +128,24 @@ describe("createApiRouteTool", () => {
       expect.objectContaining({ filter: 'page = "reference/api/search/search-with-post"' }),
     );
     expect(result).toEqual(presented(page, "Search with POST", "similar"));
+  });
+
+  it("includes the HTTP fallback note when the reader's language has no sample", async () => {
+    const ctx = fakeContext({ user: { codeLanguage: "Python" } });
+    const page = "reference/api/search/search-with-post";
+    ctx.meili.routes.search.mockResolvedValue({ hits: routePage(page, "Search with POST"), processingTimeMs: 2 });
+    const tool = createApiRouteTool(ctx);
+
+    const result = await tool.execute({ route: "POST /indexes/{index_uid}/search" }, call());
+
+    expect(result).toEqual(
+      presented(
+        page,
+        "Search with POST",
+        "exact",
+        "```bash\ncurl search\n```\n\nNo Python sample for this route. Showing the HTTP request.",
+      ),
+    );
   });
 
   it("returns an error when nothing matches the route", async () => {

@@ -50,7 +50,6 @@ export function createSearchTool(ctx: AgentContext, deps: { rerank: typeof reran
         hybrid: { embedder: ctx.config.embedder, semanticRatio: 0.5 },
         showRankingScore: true,
         attributesToRetrieve: [...HIT_FIELDS, "release_section", "description"],
-        federationOptions: { weight: 0.8 },
       };
       const searchIndexes = (queries: Array<typeof docsQuery | typeof routesQuery | typeof changelogQuery>) =>
         ctx.spans.run(spans, () =>
