@@ -8,10 +8,10 @@ description: "Released November 30, 2026"
 
 ### Extended vector filters for multimodal debugging
 
-Two new `_vector` filters are now available to help debug the embedding phase during indexing:
+Two new `_vectors` filters are now available to help debug the embedding phase during indexing:
 
-- `_vectors.{embedder_name}.renderingError EXIST`: Returns documents that failed rendering using the specified embedder's template
-- `_vectors.{embedder_name}.embeddingError EXIST`: Returns documents that failed to be embedded using the specified embedder
+- `_vectors.{embedder_name}.renderingError EXISTS`: Returns documents that failed rendering using the specified embedder's template
+- `_vectors.{embedder_name}.embeddingError EXISTS`: Returns documents that failed to be embedded using the specified embedder
 
 ## Improvements
 
