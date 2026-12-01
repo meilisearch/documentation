@@ -20,6 +20,8 @@ export const testConfig: ChatConfig = {
   embedder: "voyage",
   posthogToken: "phc_test",
   posthogHost: "https://eu.i.posthog.com",
+  feedbackSurveyId: "survey-1",
+  feedbackQuestionId: "question-1",
 };
 
 export const testUser: ChatUser = { codeLanguage: "JS" };

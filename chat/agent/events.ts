@@ -2,7 +2,7 @@ import { waitUntil } from "@vercel/functions";
 import { z } from "zod";
 import { readConfig, type ChatConfig } from "./config.js";
 import { conversationId, corsHeaders, isAllowedOrigin, json, opaqueId, traceId } from "./http.js";
-import { getPostHogClient } from "./posthog.js";
+import { getPostHogClient, warnMissingVariable } from "./posthog.js";
 
 function requiredString(sanitize: (value: unknown) => string | undefined) {
   return z.unknown().transform((value, ctx) => {
@@ -48,20 +48,42 @@ const shared = {
 };
 
 type ChatEvent = z.infer<typeof eventSchema>;
+type CapturedEvent = Parameters<EventsClient["capture"]>[0];
 
-function captureEvent(event: ChatEvent): { distinctId: string; event: string; properties: Record<string, unknown> } {
+/** PostHog AI analytics reads thumbs on a trace from `survey sent` events: 1 is up, 2 is down. */
+function surveyResponse(
+  event: Extract<ChatEvent, { type: "feedback" }>,
+  config: ChatConfig,
+): Record<string, unknown> | null {
+  if (!config.feedbackSurveyId || !config.feedbackQuestionId) {
+    warnMissingVariable(!config.feedbackSurveyId ? "POSTHOG_FEEDBACK_SURVEY_ID" : "POSTHOG_FEEDBACK_QUESTION_ID");
+    return null;
+  }
+  return {
+    $survey_id: config.feedbackSurveyId,
+    [`$survey_response_${config.feedbackQuestionId}`]: event.rating === "up" ? 1 : 2,
+    $survey_submission_id: event.traceId,
+    $survey_completed: true,
+  };
+}
+
+function captureEvent(event: ChatEvent, config: ChatConfig): CapturedEvent | null {
   const properties: Record<string, unknown> = {
     $ai_session_id: event.conversationId,
     $process_person_profile: false,
   };
+  if (event.type === "feedback") {
+    const response = surveyResponse(event, config);
+    if (!response) return null;
+    Object.assign(properties, response);
+  }
   if (event.traceId) properties.$ai_trace_id = event.traceId;
   if ("messageId" in event && event.messageId) properties.message_id = event.messageId;
   if (event.sessionId) properties.$session_id = event.sessionId;
   if (event.url) properties.$current_url = event.url;
-  if (event.type === "feedback") properties.rating = event.rating;
   const name =
     event.type === "feedback"
-      ? "docs chat feedback submitted"
+      ? "survey sent"
       : event.type === "regenerate"
         ? "docs chat message regenerated"
         : "docs chat retried";
@@ -119,8 +141,9 @@ export function createEventsHandler(deps: {
     const parsed = eventSchema.safeParse(payload);
     if (!parsed.success) return json(400, { error: "Invalid event" }, headers);
     const client = typeof deps.client === "function" ? deps.client(config) : deps.client;
-    if (client) {
-      client.capture(captureEvent(parsed.data));
+    const captured = client ? captureEvent(parsed.data, config) : null;
+    if (client && captured) {
+      client.capture(captured);
       waitUntil(
         Promise.resolve()
           .then(() => client.flush())

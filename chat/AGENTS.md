@@ -26,4 +26,4 @@ Put a test in `__tests__/` next to the module. Write the failing test first, and
 
 ## Observability
 
-PostHog traces one assistant message as `$ai_trace_id` and one conversation as `$ai_session_id`. Clicks go to `/api/events`, falling back to the conversation id when PostHog analytics consent or identity is absent and attaching PostHog ids only when consent allows. The environment variables are `POSTHOG_PROJECT_TOKEN` and `POSTHOG_HOST`. Missing configuration never breaks the chat.
+PostHog traces one assistant message as `$ai_trace_id` and one conversation as `$ai_session_id`. Clicks go to `/api/events`, falling back to the conversation id when PostHog analytics consent or identity is absent and attaching PostHog ids only when consent allows. Thumbs up and down are sent as `survey sent` responses to the survey in `POSTHOG_FEEDBACK_SURVEY_ID`, so they appear on the trace in AI analytics. The environment variables are `POSTHOG_PROJECT_TOKEN`, `POSTHOG_HOST`, `POSTHOG_FEEDBACK_SURVEY_ID`, and `POSTHOG_FEEDBACK_QUESTION_ID`. Missing configuration never breaks the chat.

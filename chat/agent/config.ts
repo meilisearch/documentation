@@ -29,6 +29,9 @@ export type ChatConfig = {
   embedder: string;
   posthogToken: string | undefined;
   posthogHost: string | undefined;
+  /** PostHog survey whose first question is a thumbs up/down. Feedback is dropped without it. */
+  feedbackSurveyId: string | undefined;
+  feedbackQuestionId: string | undefined;
 };
 
 /** Reads every setting once. Empty strings fall back to the defaults. */
@@ -50,6 +53,8 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): ChatConfig {
     embedder: env.MEILISEARCH_EMBEDDER || "voyage",
     posthogToken: env.POSTHOG_PROJECT_TOKEN,
     posthogHost: env.POSTHOG_HOST,
+    feedbackSurveyId: env.POSTHOG_FEEDBACK_SURVEY_ID,
+    feedbackQuestionId: env.POSTHOG_FEEDBACK_QUESTION_ID,
   };
 }
 

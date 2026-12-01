@@ -4,19 +4,22 @@ import type { ChatConfig } from "./config.js";
 const CLIENT = Symbol.for("meili-chat.posthog");
 const WARNED = Symbol.for("meili-chat.posthog-warning");
 
+/** Warns once per variable outside production. */
+export function warnMissingVariable(variable: string): void {
+  if (process.env.NODE_ENV === "production") return;
+  const warned = ((globalThis as Record<symbol, Set<string> | undefined>)[WARNED] ??= new Set());
+  if (warned.has(variable)) return;
+  warned.add(variable);
+  console.warn(
+    `${variable} variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once ${variable} is configured`,
+  );
+}
+
 /** True when tracing and capture must stay off. Warns once outside production. */
 export function warnMissingPostHog(config: { posthogToken?: string; posthogHost?: string }): boolean {
   const variable = !config.posthogToken ? "POSTHOG_PROJECT_TOKEN" : !config.posthogHost ? "POSTHOG_HOST" : undefined;
   if (!variable) return false;
-  if (process.env.NODE_ENV !== "production") {
-    const warned = ((globalThis as Record<symbol, Set<string> | undefined>)[WARNED] ??= new Set());
-    if (!warned.has(variable)) {
-      warned.add(variable);
-      console.warn(
-        `${variable} variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once ${variable} is configured`,
-      );
-    }
-  }
+  warnMissingVariable(variable);
   return true;
 }
 

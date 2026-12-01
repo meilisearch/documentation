@@ -70,7 +70,7 @@ describe("POST", () => {
     expect(eventsClient.capture).not.toHaveBeenCalled();
   });
 
-  it("captures feedback and returns 202", async () => {
+  it("captures feedback as a completed survey response linked to the trace", async () => {
     const response = await POST(
       request(
         "POST",
@@ -91,9 +91,12 @@ describe("POST", () => {
     expect(eventsClient.capture).toHaveBeenCalledTimes(1);
     expect(eventsClient.capture).toHaveBeenCalledWith({
       distinctId: "ph-visitor-1",
-      event: "docs chat feedback submitted",
+      event: "survey sent",
       properties: {
-        rating: "up",
+        $survey_id: "survey-1",
+        "$survey_response_question-1": 1,
+        $survey_submission_id: TRACE,
+        $survey_completed: true,
         $ai_trace_id: TRACE,
         $ai_session_id: CONVERSATION,
         message_id: "msg-1",
@@ -105,7 +108,7 @@ describe("POST", () => {
     expect(eventsClient.flush).toHaveBeenCalledTimes(1);
   });
 
-  it("uses the conversation id and omits $session_id when feedback has no distinct id", async () => {
+  it("sends 2 for a thumbs down, uses the conversation id, and omits $session_id without a distinct id", async () => {
     const response = await POST(
       request(
         "POST",
@@ -123,9 +126,12 @@ describe("POST", () => {
     expect(response.status).toBe(202);
     expect(eventsClient.capture).toHaveBeenCalledWith({
       distinctId: CONVERSATION,
-      event: "docs chat feedback submitted",
+      event: "survey sent",
       properties: {
-        rating: "down",
+        $survey_id: "survey-1",
+        "$survey_response_question-1": 2,
+        $survey_submission_id: TRACE,
+        $survey_completed: true,
         $ai_trace_id: TRACE,
         $ai_session_id: CONVERSATION,
         message_id: "msg-1",
@@ -210,6 +216,33 @@ describe("POST", () => {
           conversationId: CONVERSATION,
           messageId: "msg-1",
           distinctId: "ph-visitor-1",
+        }),
+      ),
+    );
+
+    expect(response.status).toBe(202);
+    expect(eventsClient.capture).not.toHaveBeenCalled();
+  });
+
+  it("returns 202 without capturing feedback when the feedback survey is not configured", async () => {
+    const unconfigured = createEventsHandler({
+      readConfig: () => ({
+        ...testConfig,
+        allowedOrigins: ["example.com", "*.example.com"],
+        feedbackSurveyId: undefined,
+      }),
+      client: eventsClient,
+    });
+
+    const response = await unconfigured.POST(
+      request(
+        "POST",
+        JSON.stringify({
+          type: "feedback",
+          rating: "up",
+          traceId: TRACE,
+          conversationId: CONVERSATION,
+          messageId: "msg-1",
         }),
       ),
     );

@@ -24,6 +24,8 @@ describe("readConfig", () => {
       MEILISEARCH_EMBEDDER: "embed",
       POSTHOG_PROJECT_TOKEN: "phc_token",
       POSTHOG_HOST: "https://eu.i.posthog.com",
+      POSTHOG_FEEDBACK_SURVEY_ID: "survey",
+      POSTHOG_FEEDBACK_QUESTION_ID: "question",
     });
 
     expect(config).toEqual({
@@ -40,6 +42,8 @@ describe("readConfig", () => {
       embedder: "embed",
       posthogToken: "phc_token",
       posthogHost: "https://eu.i.posthog.com",
+      feedbackSurveyId: "survey",
+      feedbackQuestionId: "question",
     });
   });
 
