@@ -95,7 +95,7 @@ export function createSearchTool(ctx: AgentContext, deps: { rerank: typeof reran
       ctx.details.searches.push(detail);
       ctx.details.byCall.set(toolCallId, detail);
       if (pool.length === 0) return { hits: [] };
-      const reranked = await deps.rerank(q, pool);
+      const reranked = await deps.rerank(q, pool, ctx.config);
       const selected = selectHits(reranked.ranked, ctx.pool.seenChunks);
       const kept = selected.kept;
       detail.rerankMs = reranked.ms;

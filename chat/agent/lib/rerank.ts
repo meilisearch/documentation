@@ -1,5 +1,6 @@
-import { voyage } from "@ai-sdk/voyage";
+import { createVoyage } from "@ai-sdk/voyage";
 import { rerank } from "ai";
+import type { ChatConfig } from "../config.js";
 import { average, elapsedMs } from "./format.js";
 
 /** Voyage rerank keeps this many, then the score trim drops the weak tail. */
@@ -71,12 +72,13 @@ export function selectHits<T extends { page?: string; anchor?: string | null }>(
 export async function rerankHits<T extends { breadcrumb: string; content: string }>(
   query: string,
   pool: T[],
+  config: Pick<ChatConfig, "voyageKey" | "rerankingModel">,
 ): Promise<{ ranked: RankedHit<T>[]; ms: number }> {
   const started = performance.now();
   const documents = pool.map(rerankDocument);
   try {
     const { ranking } = await rerank({
-      model: voyage.reranking("rerank-3"),
+      model: createVoyage({ apiKey: config.voyageKey }).reranking(config.rerankingModel),
       query,
       documents,
       topN: RERANK_TOP,

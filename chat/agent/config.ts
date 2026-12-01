@@ -1,4 +1,5 @@
 export const DEFAULT_MODEL = "gpt-6-luna";
+export const DEFAULT_RERANKING_MODEL = "rerank-3";
 const DEFAULT_ALLOWED_ORIGINS = "meilisearch.com,*.meilisearch.com,*.mintlify.site";
 
 export const MAX_MESSAGES = 30;
@@ -19,6 +20,8 @@ export type ChatConfig = {
   voyageKey: string | undefined;
   /** Answers, routes, and judges evals. Only the reasoning effort differs. */
   model: string;
+  /** Voyage model that reranks the Meilisearch hits. */
+  rerankingModel: string;
   allowedOrigins: string[];
   docsIndex: string;
   routesIndex: string;
@@ -39,6 +42,7 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): ChatConfig {
     meiliKey: env.MEILISEARCH_SEARCH_KEY,
     voyageKey: env.VOYAGE_API_KEY,
     model: env.CHAT_MODEL || DEFAULT_MODEL,
+    rerankingModel: env.CHAT_RERANKING_MODEL || DEFAULT_RERANKING_MODEL,
     allowedOrigins: (env.CHAT_ALLOWED_ORIGINS || DEFAULT_ALLOWED_ORIGINS)
       .split(",")
       .map((entry) => entry.trim())

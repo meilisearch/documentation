@@ -12,6 +12,7 @@ export const testConfig: ChatConfig = {
   meiliKey: "meili-key",
   voyageKey: "voyage-key",
   model: "test",
+  rerankingModel: "rerank-test",
   allowedOrigins: ["meilisearch.com", "*.meilisearch.com"],
   docsIndex: "docs-chunks",
   routesIndex: "api-routes",

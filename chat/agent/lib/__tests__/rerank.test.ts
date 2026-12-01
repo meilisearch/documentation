@@ -1,5 +1,18 @@
-import { describe, expect, it } from "vitest";
-import { MAX_DROP, MIN_KEEP, MIN_SCORE, rerankDocument, scoreCurve, selectHits, type RankedHit } from "../rerank.ts";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  MAX_DROP,
+  MIN_KEEP,
+  MIN_SCORE,
+  rerankDocument,
+  rerankHits,
+  scoreCurve,
+  selectHits,
+  type RankedHit,
+} from "../rerank.ts";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 function hit(page: string, score: number, anchor: string | null = null): RankedHit<{ page: string; anchor: string | null }> {
   return { hit: { page, anchor }, score, originalIndex: 0 };
@@ -31,6 +44,35 @@ describe("rerankDocument", () => {
 
   it("returns the content alone when there is no heading", () => {
     expect(rerankDocument({ breadcrumb: "", content: "body" })).toBe("body");
+  });
+});
+
+describe("rerankHits", () => {
+  it("calls Voyage with the configured reranking model and key", async () => {
+    const requests: Array<{ body: Record<string, unknown>; auth: string | null }> = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+        requests.push({
+          body: JSON.parse(String(init?.body)) as Record<string, unknown>,
+          auth: new Headers(init?.headers).get("authorization"),
+        });
+        return new Response(JSON.stringify({ object: "list", data: [{ index: 0, relevance_score: 0.9 }], model: "rerank-test", usage: { total_tokens: 1 } }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }),
+    );
+
+    const { ranked } = await rerankHits("query", [{ breadcrumb: "", content: "body" }], {
+      voyageKey: "voyage-key",
+      rerankingModel: "rerank-test",
+    });
+
+    expect(requests).toHaveLength(1);
+    expect(requests[0]?.body.model).toBe("rerank-test");
+    expect(requests[0]?.auth).toBe("Bearer voyage-key");
+    expect(ranked.map((item) => item.score)).toEqual([0.9]);
   });
 });
 

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { DEFAULT_MODEL, missingSettings, readConfig } from "../config.ts";
+import { DEFAULT_MODEL, DEFAULT_RERANKING_MODEL, missingSettings, readConfig } from "../config.ts";
 
 const ORIGINAL = { ...process.env };
 
@@ -16,6 +16,7 @@ describe("readConfig", () => {
       MEILISEARCH_SEARCH_KEY: "key",
       VOYAGE_API_KEY: "voyage",
       CHAT_MODEL: "model",
+      CHAT_RERANKING_MODEL: "reranker",
       CHAT_ALLOWED_ORIGINS: " example.com , *.example.com ",
       MEILISEARCH_DOCS_INDEX: "docs",
       MEILISEARCH_ROUTES_INDEX: "routes",
@@ -33,6 +34,7 @@ describe("readConfig", () => {
       meiliKey: "key",
       voyageKey: "voyage",
       model: "model",
+      rerankingModel: "reranker",
       allowedOrigins: ["example.com", "*.example.com"],
       docsIndex: "docs",
       routesIndex: "routes",
@@ -48,6 +50,7 @@ describe("readConfig", () => {
   it("falls back when optional values are empty", () => {
     const config = readConfig({
       CHAT_MODEL: "",
+      CHAT_RERANKING_MODEL: "",
       CHAT_ALLOWED_ORIGINS: "",
       MEILISEARCH_DOCS_INDEX: "",
       MEILISEARCH_ROUTES_INDEX: "",
@@ -58,6 +61,7 @@ describe("readConfig", () => {
     });
 
     expect(config.model).toBe(DEFAULT_MODEL);
+    expect(config.rerankingModel).toBe(DEFAULT_RERANKING_MODEL);
     expect(config.allowedOrigins).toEqual(["meilisearch.com", "*.meilisearch.com", "*.mintlify.site"]);
     expect(config.docsIndex).toBe("docs-chunks");
     expect(config.routesIndex).toBe("api-routes");
@@ -67,8 +71,9 @@ describe("readConfig", () => {
     expect(config.posthogHost).toBe("");
   });
 
-  it("defaults to an OpenAI model id without a provider prefix", () => {
+  it("defaults to an OpenAI model id without a provider prefix and to Voyage rerank-3", () => {
     expect(DEFAULT_MODEL).toBe("gpt-6-luna");
+    expect(DEFAULT_RERANKING_MODEL).toBe("rerank-3");
   });
 });
 
