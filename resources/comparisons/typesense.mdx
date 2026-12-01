@@ -14,7 +14,7 @@ Typesense is an open-source search engine started in 2015 and first publicly rel
 | **Built with** | Rust | C++ |
 | **Data storage** | Disk (memory-mapped) | RAM-only |
 | **Sharding** | Yes (Enterprise Edition) | No |
-| **Replication** | Yes (Enterprise Edition) | Built in (Raft, three or more nodes) |
+| **Replication** | Yes (Enterprise Edition) | Built in (Raft, three nodes to tolerate one failure) |
 | **Language support** | Optimized for CJK, Arabic, Hebrew, Thai | Unicode-based (limited CJK) |
 | **Auto language detection** | Yes | No |
 | **Analytics** | Full dashboard (Cloud) | Query analytics, event tracking |
@@ -46,7 +46,7 @@ In Meilisearch, [replication](/resources/self_hosting/sharding/overview) require
 
 ### Your dataset can grow beyond available RAM
 
-This is one of the most important architectural differences. Meilisearch uses disk-based storage with memory mapping, so your dataset size is not limited by available RAM. Typesense stores indexes entirely in memory, and its documentation gives two to three times the size of the searchable fields as the RAM to plan for ([Typesense system requirements](https://typesense.org/docs/guide/system-requirements.html), read on December 1, 2026). This means a growing dataset on Typesense requires increasingly expensive hardware, and large datasets can become impractical or prohibitively costly.
+This is one of the most important architectural differences. Meilisearch uses disk-based storage with memory mapping, so your dataset size is not limited by available RAM. Typesense stores indexes entirely in memory, and its documentation gives two to three times the size of the searchable fields as the RAM to plan for keyword search, with vector search adding to that ([Typesense system requirements](https://typesense.org/docs/guide/system-requirements.html), read on December 1, 2026). This means a growing dataset on Typesense requires increasingly expensive hardware, and large datasets can become impractical or prohibitively costly.
 
 ### You need to scale horizontally with sharding
 
