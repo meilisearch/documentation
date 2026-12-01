@@ -1,0 +1,72 @@
+---
+title: Meilisearch Cloud or self-hosted
+sidebarTitle: Cloud or self-hosted
+description: Choose between Meilisearch Cloud and a self-hosted instance. Meilisearch Cloud is the recommended option for most projects. Self-host when a requirement rules out a managed service.
+---
+
+Meilisearch Cloud and a self-hosted instance run the same search engine and expose the same API. Meilisearch Cloud is the recommended option for most projects, because our team operates the infrastructure for you. Self-host when a requirement rules out a managed service.
+
+## Quick comparison
+
+|  | Meilisearch Cloud | Self-hosted |
+|---|---|---|
+| **Search engine and API** | Same engine, same API | Same engine, same API |
+| **Provisioning** | Create a project from the dashboard | You provision servers, storage, and network |
+| **Engine upgrades** | Started from the dashboard | You plan and run each upgrade |
+| **Backups** | Automatic | You schedule dumps and snapshots |
+| **Scaling** | Resize the project from the dashboard | You resize or replace servers |
+| **Monitoring and analytics** | Built-in dashboards | You collect Prometheus metrics in your own tools |
+| **Sharding and replication** | Enterprise tier, configured by our team | Enterprise Edition, configured by you |
+| **Regions** | A [list of regions](/capabilities/platform/infrastructure/regions) | Any location you operate |
+| **License** | Commercial service | MIT (Community Edition) or BUSL-1.1 (Enterprise Edition) |
+
+For prices, trial length, and tier limits, see the [pricing page](https://www.meilisearch.com/pricing).
+
+## When to choose Meilisearch Cloud
+
+Choose Meilisearch Cloud when any of these apply:
+
+- **You are starting a new project.** A Cloud project is ready to use as soon as you create it. Follow the [first project tutorial](/getting_started/first_project).
+- **You run search in production with a small team.** Our team handles upgrades, backups, and scaling, so your team works on search quality.
+- **You want analytics and monitoring without extra tools.** Meilisearch Cloud includes [search analytics](/capabilities/analytics/overview) and [monitoring dashboards](/capabilities/platform/monitoring/overview).
+- **You expect your data or traffic to grow.** You can resize a project from the dashboard. The Enterprise tier adds [sharding and replication](/capabilities/platform/infrastructure/sharding_and_replication).
+
+## When to self-host
+
+Self-host Meilisearch when a requirement rules out a managed service:
+
+- **Air-gapped networks.** Meilisearch Cloud needs an internet connection between your application and the project.
+- **Data location.** Your data must stay on-premises, or in a location outside the Meilisearch Cloud regions.
+- **Infrastructure control.** You must choose the servers, the network configuration, and the storage yourself.
+- **Local development and tests.** A local instance works offline and is free to run.
+
+The [self-hosting overview](/resources/self_hosting/overview) lists what you need to run Meilisearch yourself.
+
+## Limits of this recommendation
+
+Meilisearch Cloud is a commercial service. If your project has no budget for search, the Community Edition is free under the MIT license, and you take on the operations work.
+
+Replication reduces downtime for search requests. It is available on the Enterprise tier of Meilisearch Cloud and in the self-hosted Enterprise Edition. Other Cloud projects and the Community Edition run on a single instance.
+
+## Move between the two
+
+Your application code stays the same when you move, because both options expose the same API. You change the instance URL and the API key.
+
+To move a self-hosted instance to Meilisearch Cloud, use [`meili teleport`](/resources/migration/migrating_cloud). It moves your instance to a Meilisearch Cloud project in one command.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Create your first project" icon="rocket" href="/getting_started/first_project">
+    Set up Meilisearch Cloud and run your first search.
+  </Card>
+  <Card title="Self-hosting overview" icon="server" href="/resources/self_hosting/overview">
+    See what you need to run Meilisearch on your own infrastructure.
+  </Card>
+  <Card title="Migrate to Meilisearch Cloud" icon="cloud" href="/resources/migration/migrating_cloud">
+    Move a self-hosted instance to Meilisearch Cloud.
+  </Card>
+  <Card title="Enterprise and Community editions" icon="scale-balanced" href="/resources/self_hosting/enterprise_edition">
+    Compare the two self-hosted editions.
+  </Card>
+</CardGroup>
