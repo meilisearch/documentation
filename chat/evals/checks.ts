@@ -1,3 +1,4 @@
+import { languageName, normalizeLanguage } from "../shared/samples.js";
 import { pageKey } from "../shared/source.js";
 
 /** Top-level documentation sections. Other site paths, including `/assets`, are not pages. */
@@ -106,18 +107,40 @@ export function hasAnyPage(
   return { hit: null, rank: null };
 }
 
+/** A required phrase, or a group that passes when any alternative appears. */
+export type IncludeTerm = string | readonly string[];
+
+function missingInclude(haystack: string, term: IncludeTerm): string | null {
+  const alternatives = typeof term === "string" ? [term] : term;
+  if (alternatives.some((alternative) => haystack.includes(alternative.toLowerCase()))) return null;
+  return `missing: ${alternatives.join(" | ")}`;
+}
+
 /** Case-insensitive literal substring violations of include and exclude rules. */
 export function contentViolations(
   text: string,
-  rules: { mustInclude?: readonly string[]; mustNotInclude?: readonly string[] },
+  rules: { mustInclude?: readonly IncludeTerm[]; mustNotInclude?: readonly string[] },
 ): string[] {
   const haystack = text.toLowerCase();
   const violations: string[] = [];
   for (const term of rules.mustInclude ?? []) {
-    if (!haystack.includes(term.toLowerCase())) violations.push(`missing: ${term}`);
+    const violation = missingInclude(haystack, term);
+    if (violation) violations.push(violation);
   }
   for (const term of rules.mustNotInclude ?? []) {
     if (haystack.includes(term.toLowerCase())) violations.push(`forbidden: ${term}`);
   }
   return violations;
+}
+
+const FENCE_LABEL = /```([^\s`]+)/g;
+
+/** Fence languages that are not the reader's language, unless the HTTP fallback note is present. */
+export function sampleLanguageViolations(text: string, codeLanguage: string | null | undefined): string[] {
+  if (!codeLanguage?.trim()) return [];
+  const expected = normalizeLanguage(codeLanguage);
+  if (text.includes(`No ${languageName(expected)} sample`)) return [];
+  const labels = [...text.matchAll(FENCE_LABEL)].map((match) => match[1] ?? "");
+  if (labels.length === 0 || labels.some((label) => normalizeLanguage(label) === expected)) return [];
+  return [`sample language ${labels.map((label) => normalizeLanguage(label)).join(", ")}`];
 }

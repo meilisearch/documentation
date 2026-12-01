@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { collectUrls, contentViolations, docsLinks, hasAnyPage, unbackedLinks } from "../checks.ts";
+import { collectUrls, contentViolations, docsLinks, hasAnyPage, sampleLanguageViolations, unbackedLinks } from "../checks.ts";
 
 describe("docsLinks", () => {
   it("collapses a markdown link and a bare docs URL to the same page key", () => {
@@ -109,5 +109,41 @@ describe("contentViolations", () => {
 
   it("returns no violations for empty rules", () => {
     expect(contentViolations("v1.10", {})).toEqual([]);
+  });
+
+  it("accepts an answer that uses any phrase from an include group", () => {
+    expect(
+      contentViolations("Changing stop words reindexes the documents", {
+        mustInclude: [["re-index", "reindex", "reindexing"]],
+      }),
+    ).toEqual([]);
+  });
+
+  it("names every alternative when an include group is missing", () => {
+    expect(
+      contentViolations("Changing stop words rebuilds the documents", {
+        mustInclude: [["re-index", "reindex", "reindexing"], "stop words"],
+      }),
+    ).toEqual(["missing: re-index | reindex | reindexing"]);
+  });
+});
+
+describe("sampleLanguageViolations", () => {
+  it("accepts a fence in the requested language", () => {
+    expect(sampleLanguageViolations("```python\nclient.index('products')\n```", "Python")).toEqual([]);
+  });
+
+  it("accepts the HTTP fallback note when no sample exists for the language", () => {
+    const answer = "No Python sample for this route. Showing the HTTP request.\n\n```bash\ncurl -X POST\n```";
+
+    expect(sampleLanguageViolations(answer, "Python")).toEqual([]);
+  });
+
+  it("rejects a curl fence when the reader asked for Python", () => {
+    expect(sampleLanguageViolations("```bash\ncurl -X POST\n```", "Python")).toEqual(["sample language bash"]);
+  });
+
+  it("ignores an answer with no code fence", () => {
+    expect(sampleLanguageViolations("Set the primaryKey query parameter.", "Python")).toEqual([]);
   });
 });

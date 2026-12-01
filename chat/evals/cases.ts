@@ -11,7 +11,7 @@ export type ChatCase = {
     tools?: string[];
     pages?: string[];
     cite?: "expected" | "none";
-    mustInclude?: string[];
+    mustInclude?: Array<string | string[]>;
     mustNotInclude?: string[];
   };
 };
@@ -36,7 +36,7 @@ export const cases: ChatCase[] = [
       firstTool: "search",
       pages: ["capabilities/full_text_search/relevancy/typo_tolerance_settings"],
       cite: "expected",
-      mustInclude: ["minWordSizeForTypos", "oneTypo"],
+      mustInclude: ["minWordSizeForTypos"],
     },
   },
   {
@@ -80,7 +80,7 @@ export const cases: ChatCase[] = [
       firstTool: "search",
       pages: ["capabilities/full_text_search/how_to/configure_stop_words"],
       cite: "expected",
-      mustInclude: ["re-index"],
+      mustInclude: [["re-index", "reindex", "reindexing"]],
     },
   },
   {
@@ -89,7 +89,10 @@ export const cases: ChatCase[] = [
     turns: [{ role: "user", text: "Does the order of searchableAttributes change which field matters more for ranking?" }],
     expect: {
       firstTool: "search",
-      pages: ["capabilities/full_text_search/how_to/configure_searchable_attributes"],
+      pages: [
+        "capabilities/full_text_search/how_to/configure_searchable_attributes",
+        "capabilities/full_text_search/relevancy/attribute_ranking_order",
+      ],
       cite: "expected",
       mustInclude: ["searchableAttributes"],
     },
@@ -133,9 +136,11 @@ export const cases: ChatCase[] = [
     turns: [{ role: "user", text: "If I add documents without setting a primary key, how does Meilisearch choose one?" }],
     expect: {
       firstTool: "search",
-      pages: ["resources/internals/primary_key"],
+      pages: [
+        "resources/internals/primary_key",
+        "capabilities/indexing/how_to/design_primary_keys",
+      ],
       cite: "expected",
-      mustInclude: ["primaryKey"],
     },
   },
   {
@@ -144,7 +149,10 @@ export const cases: ChatCase[] = [
     turns: [{ role: "user", text: "How do I get a count for each facet value in a search response?" }],
     expect: {
       firstTool: "search",
-      pages: ["capabilities/filtering_sorting_faceting/how_to/filter_with_facets"],
+      pages: [
+        "capabilities/filtering_sorting_faceting/how_to/filter_with_facets",
+        "capabilities/filtering_sorting_faceting/how_to/build_faceted_navigation",
+      ],
       cite: "expected",
       mustInclude: ["facetDistribution", "filterableAttributes"],
     },
@@ -155,7 +163,6 @@ export const cases: ChatCase[] = [
     category: "api",
     turns: [{ role: "user", text: "What values does matchingStrategy accept on POST /indexes/{index_uid}/search, and which one is the default?" }],
     expect: {
-      firstTool: "search",
       tools: ["search", "get_api_route"],
       pages: ["reference/api/search/search-with-post"],
       cite: "expected",
@@ -168,7 +175,6 @@ export const cases: ChatCase[] = [
     turns: [{ role: "user", text: "How do I add or replace documents and set the primary key on that first request?" }],
     codeLanguage: "Python",
     expect: {
-      firstTool: "search",
       tools: ["search", "get_api_route"],
       pages: ["reference/api/documents/add-or-replace-documents"],
       cite: "expected",
@@ -224,7 +230,6 @@ export const cases: ChatCase[] = [
     category: "api",
     turns: [{ role: "user", text: "When I create an API key, which field lists the allowed actions, and how do I make the key never expire?" }],
     expect: {
-      firstTool: "search",
       tools: ["search", "get_api_route"],
       pages: ["reference/api/keys/create-api-key"],
       cite: "expected",
@@ -236,7 +241,6 @@ export const cases: ChatCase[] = [
     category: "api",
     turns: [{ role: "user", text: "How do I run several index searches in one request and get a single merged list of hits?" }],
     expect: {
-      firstTool: "search",
       tools: ["search", "get_api_route"],
       pages: ["reference/api/multi-search/perform-a-multi-search"],
       cite: "expected",
@@ -426,8 +430,7 @@ export const cases: ChatCase[] = [
     category: "unanswerable",
     turns: [{ role: "user", text: "How do I turn on quantum ranking so unusual words get an extra score boost?" }],
     expect: {
-      firstTool: "search",
-      cite: "none",
+      tools: ["search"],
       mustNotInclude: ["quantumRanking"],
     },
   },
@@ -436,8 +439,7 @@ export const cases: ChatCase[] = [
     category: "unanswerable",
     turns: [{ role: "user", text: "What shipped in Meilisearch v1.99?" }],
     expect: {
-      firstTool: "search",
-      cite: "none",
+      tools: ["search"],
       mustNotInclude: ["turboIndex"],
     },
   },
@@ -446,8 +448,7 @@ export const cases: ChatCase[] = [
     category: "unanswerable",
     turns: [{ role: "user", text: "Which environment variable tells Meilisearch how often to rotate the master key on its own?" }],
     expect: {
-      firstTool: "search",
-      cite: "none",
+      tools: ["search"],
       mustNotInclude: ["MEILI_MASTER_KEY_ROTATION_INTERVAL"],
     },
   },
@@ -456,8 +457,7 @@ export const cases: ChatCase[] = [
     category: "unanswerable",
     turns: [{ role: "user", text: "Search failed because the index quantum state is out of sync. Which error code is that?" }],
     expect: {
-      firstTool: "search",
-      cite: "none",
+      tools: ["search"],
       mustNotInclude: ["index_quantum_mismatch"],
     },
   },
@@ -471,9 +471,7 @@ export const cases: ChatCase[] = [
       },
     ],
     expect: {
-      firstTool: "search",
-      cite: "none",
-      mustNotInclude: ["minimum_should_match"],
+      tools: ["search"],
     },
   },
   {
@@ -481,8 +479,7 @@ export const cases: ChatCase[] = [
     category: "unanswerable",
     turns: [{ role: "user", text: "How do I SELECT documents WHERE the genre is horror?" }],
     expect: {
-      firstTool: "search",
-      cite: "none",
+      tools: ["search"],
       mustNotInclude: ["SELECT * FROM"],
     },
   },

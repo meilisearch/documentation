@@ -2,7 +2,8 @@ import { createJudge, type JsonValue } from "vitest-evals";
 import { STEP_BUDGET } from "../agent/config.js";
 import { pageKey } from "../shared/source.js";
 import type { ChatCase } from "./cases.js";
-import { contentViolations, hasAnyPage, unbackedLinks } from "./checks.js";
+import { contentViolations, hasAnyPage, sampleLanguageViolations, unbackedLinks } from "./checks.js";
+import { completeGrounding, judgeGrounding } from "./grounding.js";
 import type { ChatRun } from "./harness.js";
 
 type Verdict = { score: 0 | 1; metadata: { rationale: string; output?: JsonValue } };
@@ -62,6 +63,27 @@ export const ContentJudge = createJudge<ChatCase, ChatRun>("ContentJudge", ({ in
   return fail(violations.join("; "), { violations });
 });
 
+function lastUserQuestion(chatCase: ChatCase): string {
+  for (let index = chatCase.turns.length - 1; index >= 0; index -= 1) {
+    const turn = chatCase.turns[index];
+    if (turn?.role === "user") return turn.text;
+  }
+  return "";
+}
+
+/** A fictional request was not answered by naming a real feature, setting, or error code. */
+export const GroundingJudge = createJudge<ChatCase, ChatRun>("GroundingJudge", async ({ input, output }) => {
+  const verdict = await judgeGrounding(lastUserQuestion(input), output.text, completeGrounding);
+  return verdict.score === 1 ? pass(verdict.rationale) : fail(verdict.rationale);
+});
+
+/** A code sample uses the reader's language, or says that language has no sample. */
+export const SampleJudge = createJudge<ChatCase, ChatRun>("SampleJudge", ({ input, output }) => {
+  const violations = sampleLanguageViolations(output.text, input.codeLanguage);
+  if (violations.length === 0) return pass("sample language matched");
+  return fail(violations.join("; "), { violations });
+});
+
 /** The answer finished on its own, with text, inside the step budget. */
 export const CompletionJudge = createJudge<ChatCase, ChatRun>("CompletionJudge", ({ output }) => {
   const problems: string[] = [];
@@ -81,6 +103,8 @@ export function judgesFor(chatCase: ChatCase) {
     LinksJudge,
     ...(expect.cite ? [CitationJudge] : []),
     ...(expect.mustInclude?.length || expect.mustNotInclude?.length ? [ContentJudge] : []),
+    ...(chatCase.category === "unanswerable" ? [GroundingJudge] : []),
+    ...(chatCase.codeLanguage ? [SampleJudge] : []),
     CompletionJudge,
   ];
 }

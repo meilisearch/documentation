@@ -39,8 +39,6 @@ export default defineConfig({
           env: evalEnv(),
           globalSetup: ["chat/evals/announce.ts"],
           testTimeout: 180_000,
-          maxConcurrency: 4,
-          sequence: { concurrent: true },
           silent: "passed-only",
         },
       },
