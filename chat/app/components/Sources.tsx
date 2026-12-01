@@ -5,7 +5,7 @@ export function Sources({ sources }: { sources: Source[] }) {
   if (sources.length === 0) return null;
 
   return (
-    <details className="group mt-3 rounded-lg border border-black/10 text-[13px] dark:border-white/10">
+    <details className="group rounded-lg border border-black/10 text-[13px] dark:border-white/10">
       <summary className="cursor-pointer list-none px-3 py-2 text-black/60 select-none dark:text-white/60">
         <span className="mr-1 inline-block transition-transform group-open:rotate-90">›</span>
         {sources.length} {sources.length === 1 ? "source" : "sources"}

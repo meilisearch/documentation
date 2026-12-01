@@ -23,7 +23,7 @@ export function MessageActions({ trace, feedback, canRegenerate, analytics, onFe
   };
 
   return (
-    <div className="mt-1 flex items-center gap-1">
+    <div className="flex items-center gap-1">
       <button
         type="button"
         aria-label="Good response"

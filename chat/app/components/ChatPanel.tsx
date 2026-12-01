@@ -224,7 +224,7 @@ export function ChatPanel({ apiBase, analytics }: { apiBase: string; analytics: 
               const streaming = busy && index === lastIndex;
               const trace = traceRefFor(message, conversationId, streaming);
               return (
-                <div key={message.id}>
+                <div key={message.id} className="flex flex-col gap-5">
                   <Message message={message} streaming={streaming} />
                   {trace && (
                     <MessageActions

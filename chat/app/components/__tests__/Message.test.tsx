@@ -130,4 +130,36 @@ describe("Message", () => {
     expect(link).toHaveAttribute("href", `${window.location.origin}/reference/api/search`);
     expect(screen.getByText("API")).toBeInTheDocument();
   });
+
+  it("keeps a blank text part from opening a gap in the reply", () => {
+    const { container } = render(
+      <Message
+        streaming={false}
+        message={message("assistant", [
+          {
+            type: "tool-search",
+            toolCallId: "search-one",
+            state: "output-available",
+            input: { q: "one" },
+            output: {},
+          },
+          { type: "text", text: "   " },
+          {
+            type: "tool-search",
+            toolCallId: "search-two",
+            state: "output-available",
+            input: { q: "two" },
+            output: {},
+          },
+          { type: "text", text: "Answer." },
+        ] as ChatMessage["parts"])}
+      />,
+    );
+
+    expect(document.querySelectorAll("[data-streamdown]")).toHaveLength(1);
+    expect(screen.getByText("Searched the docs: \u201Cone\u201D")).toBeInTheDocument();
+    expect(screen.getByText("Searched the docs: \u201Ctwo\u201D")).toBeInTheDocument();
+    expect(container.querySelector(".gap-5")?.children).toHaveLength(2);
+    expect(container.querySelector(".gap-1")?.children).toHaveLength(2);
+  });
 });
