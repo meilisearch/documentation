@@ -99,6 +99,7 @@ When using `showPerformanceDetails` at the `federation` level, you see these sta
 | `partition queries` | Organizing queries by index and remote host. |
 | `start remote search` | Initiating search requests to remote Meilisearch instances. Only appears when using [network search](/resources/self_hosting/sharding/overview). |
 | `execute local search` | Executing queries against local indexes. |
+| `distinct` | Time spent making the federated results distinct. Reported as `process > execute local > distinct`. This does not include the time spent computing distinct results inside each query. |
 | `wait for remote results` | Waiting for remote instances to respond. High values indicate network latency or slow remote instances. |
 | `merge` | Merging and deduplicating results from all sources into a single ranked list. |
 | `merge facets` | Combining facet distributions from all sources. |
