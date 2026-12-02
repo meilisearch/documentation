@@ -8,12 +8,13 @@ describe("systemInstructions", () => {
     expect(systemInstructions(now)).toContain("Today is 2024-01-02 (Tuesday, January 2, 2024).");
   });
 
-  it("names the reader's code language", () => {
+  it("names the reader's code language and directs route samples through get_api_route", () => {
     const now = new Date(Date.UTC(2024, 0, 2, 15, 30));
 
     expect(systemInstructions(now, "Python")).toContain("The reader writes Python.");
     expect(systemInstructions(now, "JS")).toContain("Show code in JavaScript.");
-    expect(systemInstructions(now, null)).toContain("The reader writes HTTP.");
+    expect(systemInstructions(now, null)).toContain("The reader writes cURL.");
+    expect(systemInstructions(now, null)).toContain("get_api_route");
   });
 });
 

@@ -1,4 +1,4 @@
-import { languageName, normalizeLanguage } from "../shared/samples.js";
+import { fenceLanguage, languageName, normalizeLanguage } from "../shared/samples.js";
 import { linkTargets, pageKey } from "../shared/source.js";
 
 /** Top-level documentation sections. Other site paths, including `/assets`, are not pages. */
@@ -130,12 +130,21 @@ export function contentViolations(
 
 const FENCE_LABEL = /```([^\s`]+)/g;
 
-/** Fence languages that are not the reader's language, unless the HTTP fallback note is present. */
+/** Fence languages that are not the reader's language, unless the cURL fallback note is present. */
 export function sampleLanguageViolations(text: string, codeLanguage: string | null | undefined): string[] {
   if (!codeLanguage?.trim()) return [];
   const expected = normalizeLanguage(codeLanguage);
   if (text.includes(`No ${languageName(expected)} sample`)) return [];
   const labels = [...text.matchAll(FENCE_LABEL)].map((match) => match[1] ?? "");
-  if (labels.length === 0 || labels.some((label) => normalizeLanguage(label) === expected)) return [];
+  const fence = fenceLanguage(expected);
+  if (
+    labels.length === 0 ||
+    labels.some((label) => {
+      const normalized = normalizeLanguage(label);
+      return normalized === expected || normalized === fence;
+    })
+  ) {
+    return [];
+  }
   return [`sample language ${labels.map((label) => normalizeLanguage(label)).join(", ")}`];
 }

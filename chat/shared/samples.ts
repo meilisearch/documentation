@@ -25,7 +25,7 @@ const LABELS: Record<string, string> = {
 };
 
 const DISPLAY: Record<string, string> = {
-  http: "HTTP",
+  http: "cURL",
   cli: "CLI",
   js: "JavaScript",
   python: "Python",
@@ -74,7 +74,7 @@ export function selectSample(
   return {
     language: "http",
     code,
-    note: `No ${languageName(language)} sample for this route. Showing the HTTP request.`,
+    note: `No ${languageName(language)} sample for this route. Showing the ${languageName("http")} request.`,
   };
 }
 

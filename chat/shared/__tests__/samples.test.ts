@@ -39,7 +39,7 @@ describe("selectSample", () => {
     expect(selectSample(codes, "Python")).toEqual({
       language: "http",
       code: "curl search",
-      note: "No Python sample for this route. Showing the HTTP request.",
+      note: "No Python sample for this route. Showing the cURL request.",
     });
     expect(selectSample(codes, "JS")).toEqual({ language: "js", code: "client.search()", note: null });
     expect(selectSample(codes, null)).toEqual({ language: "http", code: "curl search", note: null });
@@ -49,7 +49,7 @@ describe("selectSample", () => {
     expect(selectSample(undefined, "JS")).toEqual({
       language: "http",
       code: "",
-      note: "No JavaScript sample for this route. Showing the HTTP request.",
+      note: "No JavaScript sample for this route. Showing the cURL request.",
     });
   });
 });
@@ -108,6 +108,7 @@ describe("fenceLanguage and filters", () => {
   });
 
   it("names a known language and title-cases an unknown one", () => {
+    expect(languageName("http")).toBe("cURL");
     expect(languageName("csharp")).toBe("C#");
     expect(languageName("kotlin")).toBe("Kotlin");
   });

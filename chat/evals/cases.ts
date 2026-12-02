@@ -257,6 +257,17 @@ export const cases: ChatCase[] = [
       mustInclude: ["queries", "federation"],
     },
   },
+  {
+    name: "hybrid-search-setup",
+    category: "api",
+    codeLanguage: "HTTP request",
+    turns: [{ role: "user", text: "How do I set up hybrid search?" }],
+    expect: {
+      tools: ["search", "get_api_route"],
+      mustInclude: ["curl", "embedders"],
+      mustNotInclude: ["```http"],
+    },
+  },
 
   {
     name: "releases-last-three-months",

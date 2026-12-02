@@ -143,7 +143,7 @@ describe("createApiRouteTool", () => {
         page,
         "Search with POST",
         "exact",
-        "```bash\ncurl search\n```\n\nNo Python sample for this route. Showing the HTTP request.",
+        "```bash\ncurl search\n```\n\nNo Python sample for this route. Showing the cURL request.",
       ),
     );
   });

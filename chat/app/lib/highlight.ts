@@ -86,11 +86,10 @@ export const code: CodeHighlighterPlugin = {
   supportsLanguage: (language) => resolveLanguage(language) !== undefined,
   getSupportedLanguages: () => [...aliases.keys()],
   getThemes: () => [LIGHT, DARK],
-  highlight({ code: source, language }): HighlightResult | null {
-    const lang = resolveLanguage(language);
-    if (!lang) return null;
+  // Streamdown keeps the first streamed snapshot when highlight returns null.
+  highlight({ code: source, language }): HighlightResult {
     return getHighlighter().codeToTokens(source, {
-      lang,
+      lang: resolveLanguage(language) ?? "text",
       themes: { light: LIGHT, dark: DARK },
     });
   },

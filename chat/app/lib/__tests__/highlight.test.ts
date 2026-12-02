@@ -10,7 +10,7 @@ describe("code", () => {
     expect(code.getSupportedLanguages()).toContain("js");
   });
 
-  it("highlights a typescript snippet and skips an unknown language", () => {
+  it("highlights a typescript snippet and falls back to plaintext for unknown or empty languages", () => {
     const themes = code.getThemes();
     const highlighted = code.highlight({
       code: "const answer: number = 1;",
@@ -20,6 +20,15 @@ describe("code", () => {
 
     expect(highlighted).not.toBeNull();
     expect(highlighted?.tokens.length).toBeGreaterThan(0);
-    expect(code.highlight({ code: "???", language: "brainfuck", themes })).toBeNull();
+
+    for (const [language, source] of [
+      ["brainfuck", "+++[>++<-]>."],
+      ["", "PATCH /indexes/products/settings/embedders\n{}"],
+    ]) {
+      const fallback = code.highlight({ code: source, language, themes });
+      expect(fallback).not.toBeNull();
+      const text = fallback?.tokens.map((line) => line.map((token) => token.content).join("")).join("\n");
+      expect(text).toBe(source);
+    }
   }, 30_000);
 });

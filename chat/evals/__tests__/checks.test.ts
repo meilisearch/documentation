@@ -140,10 +140,15 @@ describe("sampleLanguageViolations", () => {
     expect(sampleLanguageViolations("```python\nclient.index('products')\n```", "Python")).toEqual([]);
   });
 
-  it("accepts the HTTP fallback note when no sample exists for the language", () => {
-    const answer = "No Python sample for this route. Showing the HTTP request.\n\n```bash\ncurl -X POST\n```";
+  it("accepts the cURL fallback note when no sample exists for the language", () => {
+    const answer = "No Python sample for this route. Showing the cURL request.\n\n```bash\ncurl -X POST\n```";
 
     expect(sampleLanguageViolations(answer, "Python")).toEqual([]);
+  });
+
+  it("accepts a bash fence when the reader's language is HTTP/cURL", () => {
+    expect(sampleLanguageViolations("```bash\ncurl -X POST\n```", "HTTP request")).toEqual([]);
+    expect(sampleLanguageViolations("```bash\ncurl -X POST\n```", "cURL")).toEqual([]);
   });
 
   it("rejects a curl fence when the reader asked for Python", () => {

@@ -114,7 +114,7 @@ describe("toHit", () => {
       "Python",
     );
 
-    expect(hit.content).toBe("```bash\ncurl search\n```\n\nNo Python sample for this route. Showing the HTTP request.");
+    expect(hit.content).toBe("```bash\ncurl search\n```\n\nNo Python sample for this route. Showing the cURL request.");
     expect(hit.content_type).toBe("code_sample");
   });
 
@@ -132,6 +132,6 @@ describe("renderSample", () => {
   });
 
   it("returns the note alone when the fallback has no HTTP sample", () => {
-    expect(renderSample(undefined, "Python")).toBe("No Python sample for this route. Showing the HTTP request.");
+    expect(renderSample(undefined, "Python")).toBe("No Python sample for this route. Showing the cURL request.");
   });
 });
