@@ -19,7 +19,7 @@ export function ChatHeader({
   onClose: () => void;
 }) {
   return (
-    <header className={`flex shrink-0 items-center justify-between ${desktop ? "h-16 px-12" : "h-14 px-5"}`}>
+    <header className={`flex shrink-0 items-center justify-between px-panel-x ${desktop ? "h-16" : "h-14"}`}>
       <h2 className="meili-chat-title">
         <SparkleIcon />
         <span className="truncate">Ask Meilisearch</span>

@@ -21,12 +21,13 @@ export function createSourcePool(): SourcePool {
       const { page, title, tab, group } = hit;
       if (!page) return;
       const key = pageKey(page);
+      const breadcrumb = [tab, group].filter((part): part is string => typeof part === "string" && part.length > 0).join(" > ");
       const previous = pageSources.get(key);
       if (previous) {
         previous.score = Math.max(previous.score, score);
+        if (!previous.breadcrumb && breadcrumb) previous.breadcrumb = breadcrumb;
         return;
       }
-      const breadcrumb = [tab, group].filter((part): part is string => typeof part === "string" && part.length > 0).join(" > ");
       pageSources.set(key, {
         key,
         title: title || key,

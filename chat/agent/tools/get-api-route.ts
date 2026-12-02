@@ -9,7 +9,7 @@ import type { MeiliSpan } from "../lib/meili.js";
 import { isRecord } from "../lib/records.js";
 import { rememberRead, type AgentContext } from "../state.js";
 
-const ROUTE_ATTRIBUTES = ["title", "page", "content", "chunk_index", "codes"];
+const ROUTE_ATTRIBUTES = ["title", "page", "tab", "group", "content", "chunk_index", "codes"];
 
 export function createApiRouteTool(ctx: AgentContext) {
   const loadRoute = async (filter: string, spans: MeiliSpan[]) => {
@@ -83,20 +83,24 @@ export function createApiRouteTool(ctx: AgentContext) {
     }),
     execute: async ({ route, language }, { toolCallId }) => {
       const spans: MeiliSpan[] = [];
-      const finish = (body: unknown) => {
-        rememberRead(ctx, toolCallId, "get_api_route", route, body, spans);
+      const finish = (body: unknown, hits?: Record<string, unknown>[]) => {
+        const first = hits?.[0];
+        const meta = first
+          ? { tab: typeof first.tab === "string" && first.tab ? first.tab : "API Reference", group: first.group }
+          : undefined;
+        rememberRead(ctx, toolCallId, "get_api_route", route, body, spans, meta);
         return body;
       };
       const candidates = lookupCandidates(route);
       if (candidates.length === 0) return finish({ error: "Provide a method and path, a docs URL, a slug, or an SDK method name." });
       const exact = await loadRoute(`lookup_keys IN [${candidates.map(quoteFilter).join(", ")}]`, spans);
-      if (exact.length > 0) return finish(presentRoute(exact, "exact", language));
+      if (exact.length > 0) return finish(presentRoute(exact, "exact", language), exact);
 
       const methods = methodCandidates(route);
       if (methods.length > 0) {
         const methodHits = await loadRoute(`sdk_methods IN [${methods.map(quoteFilter).join(", ")}]`, spans);
         const pages = pagesOf(methodHits);
-        if (pages.length === 1) return finish(presentRoute(methodHits, "sdk_method", language));
+        if (pages.length === 1) return finish(presentRoute(methodHits, "sdk_method", language), methodHits);
         if (pages.length > 1) {
           return finish({
             matches: pages.slice(0, 8),
@@ -117,7 +121,7 @@ export function createApiRouteTool(ctx: AgentContext) {
       if (!page) return finish({ error: `No API route found for "${route}".` });
       const hits = await loadRoute(`page = ${quoteFilter(page)}`, spans);
       if (hits.length === 0) return finish({ error: `No API route found for "${route}".` });
-      return finish(presentRoute(hits, "similar", language));
+      return finish(presentRoute(hits, "similar", language), hits);
     },
   });
 }

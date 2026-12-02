@@ -78,4 +78,18 @@ describe("createSourcePool", () => {
       },
     ]);
   });
+
+  it("backfills a missing breadcrumb when the same page is later remembered with tab and group", () => {
+    const pool = createSourcePool();
+
+    pool.rememberPage({ page: "reference/api/search/search-with-post", title: "Search with POST", tab: null, group: null }, 1);
+    pool.rememberPage(
+      { page: "reference/api/search/search-with-post", title: "Search with POST", tab: "API Reference", group: "Search" },
+      0.7,
+    );
+
+    expect(pool.cited("See [Search](/reference/api/search/search-with-post).")).toEqual([
+      { title: "Search with POST", href: "/reference/api/search/search-with-post", breadcrumb: "API Reference > Search" },
+    ]);
+  });
 });

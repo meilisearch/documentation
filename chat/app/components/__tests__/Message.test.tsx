@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ChatMessage, Source } from "../../../shared/source.ts";
 import { Message } from "../Message.tsx";
@@ -36,12 +36,12 @@ describe("Message", () => {
     );
 
     expect(screen.getByText("Hello there")).toBeInTheDocument();
-    expect(screen.queryByText(/Searching the docs/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Searching/)).not.toBeInTheDocument();
   });
 
-  it("describes search, release, and page tools, and lists cited sources", () => {
+  it("hides tool calls inside a collapsed-by-default disclosure with search and document icons", () => {
     const sources: Source[] = [{ title: "Filters", href: "/reference/api/search", breadcrumb: "API" }];
-    render(
+    const { container } = render(
       <Message
         streaming={false}
         message={message(
@@ -108,6 +108,13 @@ describe("Message", () => {
               input: {},
               errorText: "unavailable",
             },
+            {
+              type: "tool-get_api_route",
+              toolCallId: "route-done",
+              state: "output-available",
+              input: { route: "POST /indexes/{index_uid}/search" },
+              output: { title: "Search with POST" },
+            },
           ] as ChatMessage["parts"],
           sources,
         )}
@@ -115,15 +122,25 @@ describe("Message", () => {
     );
 
     expect(document.querySelector("[data-streamdown]")).toHaveTextContent("Here is the answer.");
-    expect(screen.getByText("Searching the docs: \u201Cquery\u201D")).toBeInTheDocument();
-    expect(screen.getByText("Searched the docs")).toBeInTheDocument();
+
+    const [toolsDetails] = container.querySelectorAll("details");
+    expect(toolsDetails).not.toHaveAttribute("open");
+    expect(toolsDetails.querySelector("summary")).toHaveTextContent("Searching \u201Cquery\u201D\u2026");
+
+    fireEvent.click(toolsDetails.querySelector("summary")!);
+    expect(screen.getByText("Searching \u201Cquery\u201D")).toBeInTheDocument();
+    expect(screen.getByText("Searched docs")).toBeInTheDocument();
     expect(screen.getByText("Search failed")).toBeInTheDocument();
-    expect(screen.getByText("Listing releases")).toBeInTheDocument();
-    expect(screen.getByText("Listed every release")).toBeInTheDocument();
-    expect(screen.getByText("Could not list releases")).toBeInTheDocument();
-    expect(screen.getByText("Reading the full page: /getting_started/overview")).toBeInTheDocument();
-    expect(screen.getByText("Read the full page: Overview")).toBeInTheDocument();
-    expect(screen.getByText("Could not read the page")).toBeInTheDocument();
+    expect(screen.getByText("Reading releases")).toBeInTheDocument();
+    expect(screen.getByText("Read releases")).toBeInTheDocument();
+    expect(screen.getByText("Could not read releases")).toBeInTheDocument();
+    expect(screen.getByText("Reading /getting_started/overview")).toBeInTheDocument();
+    expect(screen.getByText("Read Overview")).toBeInTheDocument();
+    expect(screen.getByText("Could not read page")).toBeInTheDocument();
+    expect(screen.getByText("Read Search with POST")).toBeInTheDocument();
+
+    expect(toolsDetails.querySelectorAll('[data-icon="search"]')).toHaveLength(3);
+    expect(toolsDetails.querySelectorAll('[data-icon="document"]')).toHaveLength(7);
 
     expect(screen.getByText(/1 source/)).toBeInTheDocument();
     const link = screen.getByRole("link", { name: /Filters/ });
@@ -131,7 +148,7 @@ describe("Message", () => {
     expect(screen.getByText("API")).toBeInTheDocument();
   });
 
-  it("keeps a blank text part from opening a gap in the reply", () => {
+  it("keeps a blank text part from opening a gap in the reply and summarizes settled steps", () => {
     const { container } = render(
       <Message
         streaming={false}
@@ -157,9 +174,12 @@ describe("Message", () => {
     );
 
     expect(document.querySelectorAll("[data-streamdown]")).toHaveLength(1);
-    expect(screen.getByText("Searched the docs: \u201Cone\u201D")).toBeInTheDocument();
-    expect(screen.getByText("Searched the docs: \u201Ctwo\u201D")).toBeInTheDocument();
+    const details = container.querySelector("details")!;
+    expect(details).not.toHaveAttribute("open");
+    expect(details.querySelector("summary")).toHaveTextContent("2 steps");
+    expect(screen.getByText("Searched \u201Cone\u201D")).toBeInTheDocument();
+    expect(screen.getByText("Searched \u201Ctwo\u201D")).toBeInTheDocument();
     expect(container.querySelector(".gap-5")?.children).toHaveLength(2);
-    expect(container.querySelector(".gap-1")?.children).toHaveLength(2);
+    expect(details.querySelectorAll("li")).toHaveLength(2);
   });
 });

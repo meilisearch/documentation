@@ -12,10 +12,10 @@ function empty() {
   return { hits: [], processingTimeMs: 1 };
 }
 
-function routePage(page: string, title: string) {
+function routePage(page: string, title: string, extra: Record<string, unknown> = {}) {
   return [
-    { title, page, content: "Parameters", chunk_index: 0 },
-    { title, page, content: "Response", chunk_index: 1, codes },
+    { title, page, content: "Parameters", chunk_index: 0, ...extra },
+    { title, page, content: "Response", chunk_index: 1, codes, ...extra },
   ];
 }
 
@@ -40,7 +40,10 @@ describe("createApiRouteTool", () => {
   it("returns an exact lookup_keys match with the reader's code sample", async () => {
     const ctx = fakeContext({ user: { codeLanguage: "JS" } });
     const page = "reference/api/search/search-with-post";
-    ctx.meili.routes.search.mockResolvedValue({ hits: routePage(page, "Search with POST"), processingTimeMs: 2 });
+    ctx.meili.routes.search.mockResolvedValue({
+      hits: routePage(page, "Search with POST", { tab: "API Reference", group: "Search" }),
+      processingTimeMs: 2,
+    });
     const tool = createApiRouteTool(ctx);
 
     const result = await tool.execute({ route: "POST /indexes/{index_uid}/search" }, call());
@@ -50,10 +53,13 @@ describe("createApiRouteTool", () => {
       filter: 'lookup_keys IN ["POST /indexes/{index_uid}/search"]',
       sort: ["chunk_index:asc"],
       limit: 1000,
-      attributesToRetrieve: ["title", "page", "content", "chunk_index", "codes"],
+      attributesToRetrieve: ["title", "page", "tab", "group", "content", "chunk_index", "codes"],
       showPerformanceDetails: true,
     });
     expect(result).toEqual(presented(page, "Search with POST", "exact"));
+    expect(ctx.pool.cited(`See [Search](/${page}).`)).toEqual([
+      { title: "Search with POST", href: `/${page}`, breadcrumb: "API Reference > Search" },
+    ]);
   });
 
   it("returns the single page for an SDK method when there is no exact hit", async () => {
@@ -72,6 +78,9 @@ describe("createApiRouteTool", () => {
       expect.objectContaining({ filter: 'sdk_methods IN ["updateEmbedders"]' }),
     );
     expect(result).toEqual(presented(page, "Update embedders", "sdk_method"));
+    expect(ctx.pool.cited(`See [Update embedders](/${page}).`)).toEqual([
+      { title: "Update embedders", href: `/${page}`, breadcrumb: "API Reference" },
+    ]);
   });
 
   it("lists the matching pages when one SDK method hits several routes", async () => {

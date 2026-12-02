@@ -199,11 +199,11 @@ export function ChatPanel({ apiBase, analytics }: { apiBase: string; analytics: 
           onClose={() => setOpen(false)}
         />
 
-        <div ref={scrollRef} onScroll={onScroll} className="min-w-0 flex-1 space-y-5 overflow-y-auto px-4 py-4">
+        <div ref={scrollRef} onScroll={onScroll} className="min-w-0 flex-1 space-y-5 overflow-y-auto px-panel-x py-5">
           {messages.length === 0 ? (
             <div className="pt-6">
-              <p className="text-[15px] font-medium">Ask anything about Meilisearch</p>
-              <p className="mt-1 text-[13px] text-black/60 dark:text-white/60">
+              <p className="text-base font-medium">Ask anything about Meilisearch</p>
+              <p className="mt-1 text-sm text-black/60 dark:text-white/60">
                 Answers come from the documentation, with links to the sources.
               </p>
               <div className="mt-4 flex flex-col gap-2">
@@ -212,7 +212,7 @@ export function ChatPanel({ apiBase, analytics }: { apiBase: string; analytics: 
                     key={suggestion}
                     type="button"
                     onClick={() => submit(suggestion)}
-                    className="cursor-pointer rounded-xl border border-black/10 px-3 py-2 text-left text-[13px] hover:border-brand hover:text-brand dark:border-white/10"
+                    className="cursor-pointer rounded-xl border border-black/10 px-3 py-2 text-left text-sm hover:border-brand hover:text-brand dark:border-white/10"
                   >
                     {suggestion}
                   </button>
@@ -249,10 +249,10 @@ export function ChatPanel({ apiBase, analytics }: { apiBase: string; analytics: 
             })
           )}
 
-          {status === "submitted" && <p className="animate-pulse text-[13px] text-black/50 dark:text-white/50">Thinking…</p>}
+          {status === "submitted" && <p className="animate-pulse text-sm text-black/50 dark:text-white/50">Thinking…</p>}
 
           {error && (
-            <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-[13px]">
+            <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm">
               Something went wrong.{" "}
               <button
                 type="button"

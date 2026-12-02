@@ -3,17 +3,48 @@ import { Streamdown } from "streamdown";
 import type { ChatMessage } from "../../shared/source";
 import { code } from "../lib/highlight";
 import { linkTarget, localizeHref } from "../lib/links";
-import { expandedPageLabel, isExpandPart, isReleasesPart, isSearchPart, searchQuery } from "../lib/parts";
+import {
+  apiRouteLabel,
+  expandedPageLabel,
+  isApiRoutePart,
+  isExpandPart,
+  isReleasesPart,
+  isSearchPart,
+  searchQuery,
+} from "../lib/parts";
+import { DocumentIcon, SearchIcon } from "./icons";
 import { Sources } from "./Sources";
 
-function ToolStatus({ state, label }: { state: string; label: string }) {
-  const done = state === "output-available";
-  const failed = state === "output-error";
+type ToolIcon = "search" | "document";
+type ToolItem = { key: number; state: string; label: string; icon: ToolIcon };
+
+function ToolCalls({ items }: { items: ToolItem[] }) {
+  const pending = items.find((item) => item.state !== "output-available" && item.state !== "output-error");
+  const summary = pending
+    ? `${pending.label}…`
+    : `${items.length} ${items.length === 1 ? "step" : "steps"}`;
+
   return (
-    <div className="flex items-center gap-2 text-[12.5px] text-black/50 dark:text-white/50">
-      <span className={done || failed ? "" : "animate-pulse"}>{failed ? "!" : done ? "✓" : "●"}</span>
-      <span className="truncate">{label}</span>
-    </div>
+    <details className="group text-sm text-black/60 dark:text-white/60">
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 select-none hover:text-black/80 dark:hover:text-white/80">
+        <span className="inline-block transition-transform group-open:rotate-90">›</span>
+        <span className={pending ? "animate-pulse" : ""}>{summary}</span>
+      </summary>
+      <ul className="mt-2 flex flex-col gap-1.5 pl-4">
+        {items.map((item) => {
+          const failed = item.state === "output-error";
+          const running = item.state !== "output-available" && !failed;
+          return (
+            <li key={item.key} className="flex items-center gap-2 text-black/55 dark:text-white/55">
+              <span className={failed ? "text-red-500" : running ? "animate-pulse" : ""}>
+                {item.icon === "search" ? <SearchIcon /> : <DocumentIcon />}
+              </span>
+              <span className="truncate">{item.label}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
   );
 }
 
@@ -31,37 +62,32 @@ const components = { a: Link };
 
 type Part = ChatMessage["parts"][number];
 
-function toolStatus(part: Part): { state: string; label: string } | null {
+function toolStatus(part: Part): { state: string; label: string; icon: ToolIcon } | null {
   if (isSearchPart(part)) {
     const q = searchQuery(part);
-    const verb =
-      part.state === "output-error"
-        ? "Search failed"
-        : part.state === "output-available"
-          ? "Searched the docs"
-          : "Searching the docs";
-    return { state: part.state, label: `${verb}${q ? `: “${q}”` : ""}` };
-  }
-
-  if (isReleasesPart(part)) {
-    const verb =
-      part.state === "output-error"
-        ? "Could not list releases"
-        : part.state === "output-available"
-          ? "Listed every release"
-          : "Listing releases";
-    return { state: part.state, label: verb };
+    if (part.state === "output-error") return { state: part.state, label: "Search failed", icon: "search" };
+    const verb = part.state === "output-available" ? "Searched" : "Searching";
+    return { state: part.state, label: q ? `${verb} “${q}”` : `${verb} docs`, icon: "search" };
   }
 
   if (isExpandPart(part)) {
     const page = expandedPageLabel(part);
-    const verb =
-      part.state === "output-error"
-        ? "Could not read the page"
-        : part.state === "output-available"
-          ? "Read the full page"
-          : "Reading the full page";
-    return { state: part.state, label: `${verb}${page ? `: ${page}` : ""}` };
+    if (part.state === "output-error") return { state: part.state, label: "Could not read page", icon: "document" };
+    const verb = part.state === "output-available" ? "Read" : "Reading";
+    return { state: part.state, label: page ? `${verb} ${page}` : `${verb} page`, icon: "document" };
+  }
+
+  if (isApiRoutePart(part)) {
+    const route = apiRouteLabel(part);
+    if (part.state === "output-error") return { state: part.state, label: "Could not read page", icon: "document" };
+    const verb = part.state === "output-available" ? "Read" : "Reading";
+    return { state: part.state, label: route ? `${verb} ${route}` : `${verb} API reference`, icon: "document" };
+  }
+
+  if (isReleasesPart(part)) {
+    if (part.state === "output-error") return { state: part.state, label: "Could not read releases", icon: "document" };
+    const verb = part.state === "output-available" ? "Read" : "Reading";
+    return { state: part.state, label: `${verb} releases`, icon: "document" };
   }
 
   return null;
@@ -69,7 +95,7 @@ function toolStatus(part: Part): { state: string; label: string } | null {
 
 type ReplyBlock =
   | { kind: "text"; key: number; text: string; animate: boolean }
-  | { kind: "tools"; key: number; items: { key: number; state: string; label: string }[] };
+  | { kind: "tools"; key: number; items: ToolItem[] };
 
 /** Consecutive tool lines stay one block. Blank text does not open a gap. */
 function replyBlocks(parts: ChatMessage["parts"], streaming: boolean): ReplyBlock[] {
@@ -99,7 +125,7 @@ export const Message = memo(function Message({ message, streaming }: { message: 
     const text = message.parts.map((part) => (part.type === "text" ? part.text : "")).join("");
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-2xl rounded-br-md bg-brand px-3.5 py-2 text-[14px] whitespace-pre-wrap text-white">
+        <div className="max-w-[85%] rounded-2xl rounded-br-md bg-brand px-3.5 py-2 text-base whitespace-pre-wrap text-white">
           {text}
         </div>
       </div>
@@ -112,11 +138,7 @@ export const Message = memo(function Message({ message, streaming }: { message: 
     <div className="flex flex-col gap-5">
       {replyBlocks(message.parts, streaming).map((block) =>
         block.kind === "tools" ? (
-          <div key={block.key} className="flex flex-col gap-1">
-            {block.items.map((item) => (
-              <ToolStatus key={item.key} state={item.state} label={item.label} />
-            ))}
-          </div>
+          <ToolCalls key={block.key} items={block.items} />
         ) : (
           <div key={block.key} className="meili-prose">
             <Streamdown

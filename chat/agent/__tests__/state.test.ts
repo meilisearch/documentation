@@ -69,14 +69,17 @@ describe("rememberRead", () => {
     expect(ctx.details.reads.get("without-page")?.matched).toBeUndefined();
   });
 
-  it("remembers an opened page in the source pool so a direct citation is kept", () => {
+  it("remembers an opened page in the source pool with its breadcrumb so a direct citation is kept", () => {
     const ctx = fakeContext();
     const route = { page: "reference/api/search/search-with-post", title: "Search with POST", matched: "exact" };
 
-    rememberRead(ctx, "call-1", "get_api_route", "POST /indexes/{index_uid}/search", route, []);
+    rememberRead(ctx, "call-1", "get_api_route", "POST /indexes/{index_uid}/search", route, [], {
+      tab: "API Reference",
+      group: "Search",
+    });
 
     expect(ctx.pool.cited("See [Search](/reference/api/search/search-with-post).")).toEqual([
-      { title: "Search with POST", href: "/reference/api/search/search-with-post" },
+      { title: "Search with POST", href: "/reference/api/search/search-with-post", breadcrumb: "API Reference > Search" },
     ]);
   });
 });

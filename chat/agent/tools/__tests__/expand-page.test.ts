@@ -39,7 +39,7 @@ describe("createExpandPageTool", () => {
       filter: 'page = "changelog/v1.58"',
       sort: ["chunk_index:asc"],
       limit: 1000,
-      attributesToRetrieve: ["title", "content", "content_type", "codes"],
+      attributesToRetrieve: ["title", "tab", "group", "content", "content_type", "codes"],
       showPerformanceDetails: true,
     });
     expect(ctx.meili.docs.search).not.toHaveBeenCalled();
@@ -56,8 +56,8 @@ describe("createExpandPageTool", () => {
     const ctx = fakeContext();
     ctx.meili.docs.search.mockResolvedValue(
       searchResult([
-        { title: "Hybrid search", content: "Keyword.", content_type: "prose" },
-        { title: "Hybrid search", content: "Semantic.", content_type: "prose" },
+        { title: "Hybrid search", tab: "Capabilities", group: "Hybrid search", content: "Keyword.", content_type: "prose" },
+        { title: "Hybrid search", tab: "Capabilities", group: "Hybrid search", content: "Semantic.", content_type: "prose" },
       ]),
     );
     const tool = createExpandPageTool(ctx);
@@ -68,7 +68,7 @@ describe("createExpandPageTool", () => {
       filter: 'page = "learn/hybrid_search"',
       sort: ["chunk_index:asc"],
       limit: 1000,
-      attributesToRetrieve: ["title", "content", "content_type", "codes"],
+      attributesToRetrieve: ["title", "tab", "group", "content", "content_type", "codes"],
       showPerformanceDetails: true,
     });
     expect(ctx.meili.changelog.search).not.toHaveBeenCalled();
@@ -78,6 +78,9 @@ describe("createExpandPageTool", () => {
       markdown: "# Hybrid search\n\nKeyword.\n\nSemantic.",
       truncated: false,
     });
+    expect(ctx.pool.cited("See [Hybrid search](/learn/hybrid_search).")).toEqual([
+      { title: "Hybrid search", href: "/learn/hybrid_search", breadcrumb: "Capabilities > Hybrid search" },
+    ]);
   });
 
   it("overrides the preset code language when language is passed", async () => {

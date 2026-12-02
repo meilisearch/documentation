@@ -38,7 +38,7 @@ export function createExpandPageTool(ctx: AgentContext) {
           filter: `page = "${resolved}"`, // the schema regex rejects quotes and backslashes
           sort: ["chunk_index:asc"],
           limit: MAX_PAGE_CHUNKS,
-          attributesToRetrieve: ["title", "content", "content_type", "codes"],
+          attributesToRetrieve: ["title", "tab", "group", "content", "content_type", "codes"],
           showPerformanceDetails: true,
         }),
       );
@@ -60,7 +60,10 @@ export function createExpandPageTool(ctx: AgentContext) {
         markdown: text,
         truncated: truncated || (estimatedTotalHits ?? hits.length) > hits.length,
       };
-      rememberRead(ctx, toolCallId, "expand_page", resolved, body, spans);
+      rememberRead(ctx, toolCallId, "expand_page", resolved, body, spans, {
+        tab: hits[0].tab,
+        group: hits[0].group,
+      });
       return body;
     },
   });

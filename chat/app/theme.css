@@ -12,6 +12,7 @@
   --color-brand: #ff5cb2;
   --color-ink-dark: #1a1033;
   --color-ink-darker: #1a003b;
+  --spacing-panel-x: 1.25rem;
 }
 
 /* Matches the custom search bar in meilisearch-search-bar.css. */
@@ -115,8 +116,8 @@
 
 /* Markdown rendered by Streamdown */
 .meili-prose {
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.65;
 }
 
 .meili-prose>*+* {
@@ -170,7 +171,7 @@
 .meili-prose table {
   display: block;
   overflow-x: auto;
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 
 .meili-prose th,
