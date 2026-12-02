@@ -2,19 +2,34 @@ import { describe, expect, it } from "vitest";
 import { DECLINE_MESSAGE, routerInstructions, systemInstructions } from "../instructions.ts";
 
 describe("systemInstructions", () => {
-  it("includes the ISO date of the date it is given", () => {
+  it("keeps the prompt identical before Reader context across dates and code languages", () => {
+    const a = systemInstructions(new Date(Date.UTC(2024, 0, 2, 15, 30)), "Python");
+    const b = systemInstructions(new Date(Date.UTC(2026, 10, 20, 0, 0)), "JS");
+    const marker = "\nReader context\n";
+    const splitA = a.indexOf(marker);
+    const splitB = b.indexOf(marker);
+
+    expect(splitA).toBeGreaterThan(0);
+    expect(a.slice(0, splitA)).toBe(b.slice(0, splitB));
+    expect(a.slice(0, splitA)).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+    expect(a.slice(0, splitA)).not.toMatch(/\b(Python|JavaScript|cURL)\b/);
+  });
+
+  it("places today's date and the preset code language in Reader context", () => {
     const now = new Date(Date.UTC(2024, 0, 2, 15, 30));
 
     expect(systemInstructions(now)).toContain("Today is 2024-01-02 (Tuesday, January 2, 2024).");
+    expect(systemInstructions(now, "Python")).toContain("Preset code language: Python.");
+    expect(systemInstructions(now, "JS")).toContain("Preset code language: JavaScript.");
+    expect(systemInstructions(now, null)).toContain("Preset code language: cURL.");
   });
 
-  it("names the reader's code language and directs route samples through get_api_route", () => {
-    const now = new Date(Date.UTC(2024, 0, 2, 15, 30));
+  it("directs route samples through get_api_route and lets the reader override the preset", () => {
+    const instructions = systemInstructions(new Date(Date.UTC(2024, 0, 2, 15, 30)), "JS");
 
-    expect(systemInstructions(now, "Python")).toContain("The reader writes Python.");
-    expect(systemInstructions(now, "JS")).toContain("Show code in JavaScript.");
-    expect(systemInstructions(now, null)).toContain("The reader writes cURL.");
-    expect(systemInstructions(now, null)).toContain("get_api_route");
+    expect(instructions).toContain("get_api_route");
+    expect(instructions).toContain("expand_page");
+    expect(instructions).toContain("reader's language");
   });
 });
 

@@ -148,6 +148,49 @@ describe("createApiRouteTool", () => {
     );
   });
 
+  it("overrides the preset code language when language is passed", async () => {
+    const ctx = fakeContext({ user: { codeLanguage: "JS" } });
+    const page = "reference/api/search/search-with-post";
+    ctx.meili.routes.search.mockResolvedValue({
+      hits: [
+        { title: "Search with POST", page, content: "Parameters", chunk_index: 0 },
+        {
+          title: "Search with POST",
+          page,
+          content: "Response",
+          chunk_index: 1,
+          codes: { ...codes, python: "client.index('movies').search('')" },
+        },
+      ],
+      processingTimeMs: 2,
+    });
+    const tool = createApiRouteTool(ctx);
+
+    const result = await tool.execute({ route: "POST /indexes/{index_uid}/search", language: "Python" }, call());
+
+    expect(result).toEqual(
+      presented(page, "Search with POST", "exact", "```python\nclient.index('movies').search('')\n```"),
+    );
+  });
+
+  it("returns the cURL fallback note when the requested language has no sample", async () => {
+    const ctx = fakeContext({ user: { codeLanguage: "JS" } });
+    const page = "reference/api/search/search-with-post";
+    ctx.meili.routes.search.mockResolvedValue({ hits: routePage(page, "Search with POST"), processingTimeMs: 2 });
+    const tool = createApiRouteTool(ctx);
+
+    const result = await tool.execute({ route: "POST /indexes/{index_uid}/search", language: "Python" }, call());
+
+    expect(result).toEqual(
+      presented(
+        page,
+        "Search with POST",
+        "exact",
+        "```bash\ncurl search\n```\n\nNo Python sample for this route. Showing the cURL request.",
+      ),
+    );
+  });
+
   it("returns an error when nothing matches the route", async () => {
     const ctx = fakeContext();
     ctx.meili.routes.search.mockResolvedValue(empty());

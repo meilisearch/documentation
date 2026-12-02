@@ -6,7 +6,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function requestBody(effort: "low" | "medium"): Promise<Record<string, unknown>> {
+async function requestBody(effort: "low" | "medium", cacheKey?: string): Promise<Record<string, unknown>> {
   const bodies: string[] = [];
   vi.stubGlobal(
     "fetch",
@@ -18,7 +18,9 @@ async function requestBody(effort: "low" | "medium"): Promise<Record<string, unk
       });
     }),
   );
-  await expect(generateText({ model: openAIModel("openai-key", "gpt-6-luna", effort), prompt: "hi" })).rejects.toThrow();
+  await expect(
+    generateText({ model: openAIModel("openai-key", "gpt-6-luna", effort, cacheKey), prompt: "hi" }),
+  ).rejects.toThrow();
   expect(bodies).toHaveLength(1);
   return JSON.parse(bodies[0]!) as Record<string, unknown>;
 }
@@ -35,5 +37,11 @@ describe("openAIModel", () => {
     const body = await requestBody("low");
     expect(body.store).toBe(false);
     expect(body.include).toEqual(["reasoning.encrypted_content"]);
+  });
+
+  it("forwards promptCacheKey as prompt_cache_key when set", async () => {
+    expect((await requestBody("medium", "docs-chat-answer")).prompt_cache_key).toBe("docs-chat-answer");
+    expect((await requestBody("low", "docs-chat-router")).prompt_cache_key).toBe("docs-chat-router");
+    expect((await requestBody("low")).prompt_cache_key).toBeUndefined();
   });
 });

@@ -82,7 +82,7 @@ export const GroundingJudge = createJudge<ChatCase, ChatRun>("GroundingJudge", a
 
 /** A code sample uses the reader's language, or says that language has no sample. */
 export const SampleJudge = createJudge<ChatCase, ChatRun>("SampleJudge", ({ input, output }) => {
-  const violations = sampleLanguageViolations(output.text, input.codeLanguage);
+  const violations = sampleLanguageViolations(output.text, input.expect.sampleLanguage ?? input.codeLanguage);
   if (violations.length === 0) return pass("sample language matched");
   return fail(violations.join("; "), { violations });
 });
@@ -107,7 +107,7 @@ export function judgesFor(chatCase: ChatCase) {
     ...(expect.cite ? [CitationJudge] : []),
     ...(expect.mustInclude?.length || expect.mustNotInclude?.length ? [ContentJudge] : []),
     ...(chatCase.category === "unanswerable" ? [GroundingJudge] : []),
-    ...(chatCase.codeLanguage ? [SampleJudge] : []),
+    ...(chatCase.codeLanguage || expect.sampleLanguage ? [SampleJudge] : []),
     CompletionJudge,
   ];
 }

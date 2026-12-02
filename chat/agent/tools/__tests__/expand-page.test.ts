@@ -80,6 +80,49 @@ describe("createExpandPageTool", () => {
     });
   });
 
+  it("overrides the preset code language when language is passed", async () => {
+    const ctx = fakeContext({ user: { codeLanguage: "JS" } });
+    ctx.meili.docs.search.mockResolvedValue(
+      searchResult([
+        {
+          title: "Add documents",
+          content: "ignored",
+          content_type: "code_sample",
+          codes: { js: "client.search()", python: "client.index('movies').add_documents([])", http: "curl search" },
+        },
+      ]),
+    );
+    const tool = createExpandPageTool(ctx);
+
+    const result = await tool.execute({ page: "learn/add_documents", language: "Python" }, call());
+
+    expect(result).toMatchObject({
+      markdown: "# Add documents\n\n```python\nclient.index('movies').add_documents([])\n```",
+    });
+  });
+
+  it("returns the cURL fallback note when the requested language has no sample", async () => {
+    const ctx = fakeContext({ user: { codeLanguage: "JS" } });
+    ctx.meili.docs.search.mockResolvedValue(
+      searchResult([
+        {
+          title: "Add documents",
+          content: "ignored",
+          content_type: "code_sample",
+          codes: { js: "client.search()", http: "curl search" },
+        },
+      ]),
+    );
+    const tool = createExpandPageTool(ctx);
+
+    const result = await tool.execute({ page: "learn/add_documents", language: "Python" }, call());
+
+    expect(result).toMatchObject({
+      markdown:
+        "# Add documents\n\n```bash\ncurl search\n```\n\nNo Python sample for this route. Showing the cURL request.",
+    });
+  });
+
   it("returns an error and records the read when the page has no hits", async () => {
     const ctx = fakeContext();
     ctx.meili.docs.search.mockResolvedValue(searchResult([]));

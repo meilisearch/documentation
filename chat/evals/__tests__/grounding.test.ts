@@ -53,12 +53,15 @@ describe("judgesFor", () => {
     expect(names("offtopic")).not.toContain("GroundingJudge");
   });
 
-  it("checks the sample language only when the case sets one", () => {
+  it("checks the sample language when the case sets codeLanguage or expect.sampleLanguage", () => {
     const python = cases.find((chatCase) => chatCase.codeLanguage);
-    const plain = cases.find((chatCase) => !chatCase.codeLanguage);
+    const plain = cases.find((chatCase) => !chatCase.codeLanguage && !chatCase.expect.sampleLanguage);
     if (!python || !plain) throw new Error("missing case");
 
     expect(judgesFor(python).map((judge) => judge.name)).toContain("SampleJudge");
     expect(judgesFor(plain).map((judge) => judge.name)).not.toContain("SampleJudge");
+    expect(
+      judgesFor({ ...plain, expect: { ...plain.expect, sampleLanguage: "Python" } }).map((judge) => judge.name),
+    ).toContain("SampleJudge");
   });
 });

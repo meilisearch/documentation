@@ -12,7 +12,7 @@ export function createExpandPageTool(ctx: AgentContext) {
   // Chunks of one page are ordered by chunk_index. Joining them rebuilds the page, samples included.
   return tool({
     description:
-      'Read one page in full: markdown, code samples in the reader\'s language, and its url. Pass the "page" field of a search result, or a version such as "v1.58" for release notes.',
+      'Read one page in full: markdown, code samples in the preset (or in `language` when passed), and its url. Pass the "page" field of a search result, or a version such as "v1.58" for release notes.',
     inputSchema: z.object({
       page: z
         .string()
@@ -20,8 +20,16 @@ export function createExpandPageTool(ctx: AgentContext) {
         .max(300)
         .regex(/^[\w\-/.]+$/)
         .describe('The "page" field of a search result, or a version such as "v1.58"'),
+      language: z
+        .string()
+        .min(1)
+        .max(40)
+        .optional()
+        .describe(
+          'The reader\'s language when it differs from the preset, such as "Python" or "cURL". Omit to use the preset.',
+        ),
     }),
-    execute: async ({ page }, { toolCallId }) => {
+    execute: async ({ page, language }, { toolCallId }) => {
       const resolved = resolvePage(page);
       const spans: MeiliSpan[] = [];
       const pageIndex = resolved.startsWith("changelog/v") ? ctx.meili.changelog : ctx.meili.docs;
@@ -40,7 +48,9 @@ export function createExpandPageTool(ctx: AgentContext) {
         return missing;
       }
       const parts = hits.map((hit) =>
-        hit.content_type === "code_sample" ? renderSample(hit.codes as Record<string, string> | undefined, ctx.user.codeLanguage) : String(hit.content ?? ""),
+        hit.content_type === "code_sample"
+          ? renderSample(hit.codes as Record<string, string> | undefined, language ?? ctx.user.codeLanguage)
+          : String(hit.content ?? ""),
       );
       const markdown = [`# ${hits[0].title}`, ...parts.filter(Boolean)].join("\n\n");
       const { text, truncated } = truncate(markdown, MAX_PAGE_CHARS);

@@ -29,8 +29,8 @@ export type ChatModels = {
 function openAIModels(ctx: AgentContext): ChatModels {
   if (!ctx.config.openaiKey) throw new Error("Chat is not configured");
   return {
-    main: openAIModel(ctx.config.openaiKey, ctx.config.model, "medium"),
-    router: openAIModel(ctx.config.openaiKey, ctx.config.model, "low"),
+    main: openAIModel(ctx.config.openaiKey, ctx.config.model, "medium", "docs-chat-answer"),
+    router: openAIModel(ctx.config.openaiKey, ctx.config.model, "low", "docs-chat-router"),
   };
 }
 
