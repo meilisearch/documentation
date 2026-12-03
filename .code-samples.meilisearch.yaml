@@ -2740,3 +2740,58 @@ rbac_multi_level_1: |-
       "q": "sensitive",
       "filter": "_foreign(access, (user = \"jeremy@meilisearch.com\" AND roles IN [\"editor\", \"owner\"]) OR (teams IN [\"product\", \"engineering\"] AND roles IN [\"editor\"]))"
     }'
+update_experimental_features_composite_embedders_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/experimental-features/' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "compositeEmbedders": true
+    }'
+update_embedders_assetfeed_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "embedders": {
+        "assetfeed": {
+          "source": "composite",
+          "indexingEmbedder": {
+            "source": "rest",
+            "url": "https://api.assetfeed.com/api/v1/models/embeddings",
+            "apiKey": "<ASSETFEED_API_KEY>",
+            "dimensions": 1024,
+            "documentTemplate": "A product named '\''{{doc.name}}'\'': {{doc.description}}",
+            "request": {
+              "model": "assetfeed/assetfeed-embed-v1",
+              "input_type": "document",
+              "input": ["{{text}}", "{{..}}"]
+            },
+            "response": {
+              "data": [
+                { "embedding": "{{embedding}}" },
+                "{{..}}"
+              ]
+            }
+          },
+          "searchEmbedder": {
+            "source": "rest",
+            "url": "https://api.assetfeed.com/api/v1/models/embeddings",
+            "apiKey": "<ASSETFEED_API_KEY>",
+            "dimensions": 1024,
+            "request": {
+              "model": "assetfeed/assetfeed-embed-v1",
+              "input_type": "query",
+              "input": ["{{text}}", "{{..}}"]
+            },
+            "response": {
+              "data": [
+                { "embedding": "{{embedding}}" },
+                "{{..}}"
+              ]
+            }
+          }
+        }
+      }
+    }'

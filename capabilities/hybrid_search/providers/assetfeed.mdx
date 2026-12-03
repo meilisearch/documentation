@@ -1,0 +1,64 @@
+---
+title: Semantic Search with AssetFeed Embeddings
+sidebarTitle: AssetFeed
+description: Set up Meilisearch with the AssetFeed embedding model for semantic search.
+---
+
+import CodeSamplesUpdateExperimentalFeaturesCompositeEmbedders1 from '/snippets/generated-code-samples/code_samples_update_experimental_features_composite_embedders_1.mdx';
+import CodeSamplesUpdateEmbeddersAssetfeed1 from '/snippets/generated-code-samples/code_samples_update_embedders_assetfeed_1.mdx';
+
+AssetFeed provides a text embedding model through an OpenAI-compatible API. This guide shows you how to configure Meilisearch with AssetFeed embeddings using the REST embedder.
+
+## Requirements
+
+- A Meilisearch project
+- An [AssetFeed](https://assetfeed.com/models/embeddings) account with an API key. Create a key on the [API keys page](https://assetfeed.com/api-keys). Free accounts get 100 credits a month. See [pricing](https://assetfeed.com/pricing).
+
+<Note>
+Requests paid for with free-plan credits may be stored for up to 24 months and used to train AssetFeed models ([inference data policy](https://assetfeed.com/inference-data-policy)).
+</Note>
+
+## Available model
+
+| Model | Dimensions | Notes |
+|-------|-----------|-------|
+| `assetfeed/assetfeed-embed-v1` | 1,024, 512, or 256 | Up to 64 inputs per request. Queries are truncated at 512 tokens, documents at 1,024 tokens |
+
+The default output has 1,024 dimensions. To use 512 or 256, add `"dimensions"` to the `request` object and set the same value in the embedder's `dimensions` setting. See the [AssetFeed embeddings API reference](https://assetfeed.com/models/embeddings/api) for all request fields.
+
+The model takes an `input_type` parameter, either `"query"` or `"document"` (default `"document"`). Use `"document"` when indexing and `"query"` when searching. Meilisearch can send a different request for each with a [composite embedder](/capabilities/hybrid_search/advanced/composite_embedders).
+
+## Configure the embedder
+
+Composite embedders are experimental. Enable the `compositeEmbedders` flag first:
+
+<CodeSamplesUpdateExperimentalFeaturesCompositeEmbedders1 />
+
+Then send the embedder configuration. Both sub-embedders use the same model and dimensions. Only `input_type` differs, and `documentTemplate` is set on the indexing embedder only:
+
+<CodeSamplesUpdateEmbeddersAssetfeed1 />
+
+Replace `<ASSETFEED_API_KEY>` with your AssetFeed API key.
+
+If you prefer not to use experimental features, configure a single `rest` embedder with the `indexingEmbedder` settings above, without `"source": "composite"` and the `searchEmbedder` object. The default `input_type` is `"document"`, so queries are then embedded as documents.
+
+Meilisearch handles batching and rate limiting automatically. Monitor the [tasks queue](/reference/api/tasks/list-tasks) to track indexing progress.
+
+## Test the search
+
+```json
+{
+  "q": "comfortable shoes for walking",
+  "hybrid": {
+    "semanticRatio": 0.5,
+    "embedder": "assetfeed"
+  }
+}
+```
+
+## Next steps
+
+- [Composite embedders](/capabilities/hybrid_search/advanced/composite_embedders) for the rules that apply to the indexing and search embedders
+- [Document template best practices](/capabilities/hybrid_search/advanced/document_template_best_practices) to optimize which fields are embedded
+- [Custom hybrid ranking](/capabilities/hybrid_search/advanced/custom_hybrid_ranking) to tune the balance between keyword and semantic results
+- [Embedder settings reference](/reference/api/settings/list-all-settings) for all configuration options
