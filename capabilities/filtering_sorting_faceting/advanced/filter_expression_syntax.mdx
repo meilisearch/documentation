@@ -157,6 +157,8 @@ When using AI-powered search, you may also use `EXISTS` to filter documents cont
 - `_vectors.{embedder_name}.documentTemplate EXISTS`: matches all documents with an embedding generated from a document template. Excludes user-provided embeddings
 - `_vectors.{embedder_name}.regenerate EXISTS`: matches all documents with an embedding scheduled for regeneration
 - `_vectors.{embedder_name}.fragments.{fragment_name} EXISTS`: matches all documents with an embedding generated from the given multimodal fragment. Excludes user-provided embeddings
+- `_vectors.{embedder_name}.renderingError EXISTS`: matches all documents that failed the rendering for the given embedder template
+- `_vectors.{embedder_name}.embeddingError EXISTS`: matches all documents that failed to be embedded for the given embedder
 
 `_vectors` is only compatible with the `EXISTS` operator.
 
