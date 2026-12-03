@@ -942,6 +942,7 @@
           "group": "Comparisons",
           "pages": [
             "resources/comparisons/alternatives",
+            "resources/comparisons/cloud_vs_self_hosted",
             "resources/comparisons/elasticsearch",
             "resources/comparisons/algolia",
             "resources/comparisons/typesense",
