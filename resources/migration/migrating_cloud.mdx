@@ -14,6 +14,10 @@ import CodeSamplesExportPost1 from '/snippets/generated-code-samples/code_sample
 
 You do not need a Meilisearch Cloud account. `meili teleport` creates one for you.
 
+<Note>
+No data to move? `meili trial start` creates your account and an empty trial project in one command. See the [CLI quick start](/getting_started/cli#2-connect-to-meilisearch).
+</Note>
+
 ---
 
 ## Teleport with the CLI
@@ -73,7 +77,7 @@ The command asks its questions in the terminal. It:
 Open your [Cloud project](https://cloud.meilisearch.com) and run a few searches to confirm all data transferred correctly.
 
 <Tip>
-To migrate without questions, for example in a script, first run `meili auth login` yourself: it opens your browser to log in to Meilisearch Cloud. The script can then run `meili project add` and `meili export`. See the [CLI README](https://github.com/meilisearch/cli#readme).
+To migrate without questions, for example in a script or from an AI agent, run `meili trial start` to create the Cloud project, then `meili export` to send your data to it. If your account has already used its free trial, run `meili auth login` and `meili project add` instead of `meili trial start`. See the [CLI README](https://github.com/meilisearch/cli#readme).
 </Tip>
 
 ---
