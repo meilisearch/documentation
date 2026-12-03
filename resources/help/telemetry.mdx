@@ -232,6 +232,22 @@ This list is liable to change with every new version of Meilisearch. It's not be
 | `infos.experimental_reduce_indexing_memory_usage`  | `true` if `--experimental-reduce-indexing-memory-usage` is specified at launch              | false
 | `infos.experimental_logs_mode`                     | `human` or `json` depending on the value specified                                          | human
 | `infos.experimental_enable_logs_route`             | `true` if  `--experimental-enable-logs-route` is specified at launch                        | false
+| `infos.experimental_drop_search_after`              | Value of `--experimental-drop-search-after` in seconds                                      | 60
+| `infos.experimental_nb_searches_per_core`           | Value of `--experimental-nb-searches-per-core`                                              | 4
+| `infos.experimental_enable_tasks_streaming_route`   | `true` if `--experimental-enable-tasks-streaming-route` is specified at launch              | false
+| `infos.experimental_dynamic_search_rules`           | `true` if the `dynamicSearchRules` experimental feature is enabled                          | false
+| `infos.experimental_max_number_of_batched_tasks`    | Value of `--experimental-max-number-of-batched-tasks`                                       | 1000
+| `infos.experimental_limit_batched_tasks_total_size` | Value of `--experimental-limit-batched-tasks-total-size` in bytes, or `null` if not set     | null
+| `infos.experimental_chat_completions`               | `true` if the `chatCompletions` experimental feature is enabled                             | false
+| `infos.experimental_get_task_documents_route`       | `true` if the `getTaskDocumentsRoute` experimental feature is enabled                       | false
+| `infos.experimental_task_queue_compaction_route`    | `true` if the `taskQueueCompactionRoute` experimental feature is enabled                    | false
+| `infos.experimental_foreign_keys`                   | `true` if the `foreignKeys` experimental feature is enabled                                 | false
+| `infos.experimental_legacy_search`                  | `true` if the `legacySearch` runtime feature is enabled. When unset, uses the legacy-search default configured at launch | false
+| `infos.experimental_personalization`                | `true` if `--experimental-personalization-api-key` is specified at launch                   | false
+| `infos.experimental_allowed_ip_networks`            | `true` if `--experimental-allowed-ip-networks` contains at least one network                | false
+| `infos.experimental_tasks_streaming_route`          | `true` if the `tasksStreamingRoute` experimental feature is enabled                         | false
+| `infos.experimental_mcp_route`                      | `true` if the `mcpRoute` experimental feature is enabled                                    | false
+| `infos.experimental_config_embedder_failure_modes`  | `true` if `ignoreEmbedderFailure` is enabled or `--experimental-config-embedder-failure-modes` is set | false
 | `infos.gpu_enabled`                                | `true` if Meilisearch was compiled with CUDA support                                        | false
 | `swap_operation_number`                            | Number of swap operations                                                                   | 2
 | `pagination.most_used_navigation`                  | Most used search results navigation                                                         | estimated
@@ -265,7 +281,7 @@ This list is liable to change with every new version of Meilisearch. It's not be
 | `network_has_self`                                 | `true` if the network object has a non-null self field                                      | true
 | `network_size`                                     | Number of declared remotes                                                                  | 0
 | `network`                                          | `true` when the network experimental feature is enabled                                     | true
-| `experimental_network`                             | `true` when the network experimental feature is enabled                                     | true
+| `infos.experimental_network`                       | `true` when the network experimental feature is enabled                                     | true
 | `remotes.total_distinct_remote_count`              | Sum of the number of distinct remotes appearing in each search request of the aggregate     | 48
 | `remotes.avg_distinct_remote_count`                | Average number of distinct remotes appearing in a search request of the aggregate           | 2.33
 | `multimodal` | `true` when multimodal search is enabled via the `/experimental-features` route | true
