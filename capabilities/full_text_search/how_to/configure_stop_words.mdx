@@ -70,7 +70,13 @@ After resetting, Meilisearch treats all words as meaningful during indexing and 
 
 ## Effect on phrase search
 
-Stop words are also ignored inside [phrase searches](/capabilities/full_text_search/getting_started/phrase_search). If "the" is a stop word, searching for `"the great gatsby"` effectively matches the same documents as searching for `"great gatsby"`, because "the" is removed from the query.
+A stop word at the start of a [phrase search](/capabilities/full_text_search/getting_started/phrase_search) can be skipped. For example, when `the` is a stop word, `"the window"` can match a document containing only `window`. A stop word between two terms can also match a different word in that position. For example, `"window near the door"` can match `window near bright door`.
+
+## Effect on the last word of a query
+
+When [prefix search](/capabilities/full_text_search/how_to/configure_prefix_search) is enabled, Meilisearch treats the last unfinished word as a prefix, even if it matches a stop word. For example, if `the` is a stop word, `window the` can match `theater window`. Add a space after `window the` to mark `the` as complete, so Meilisearch skips it and searches for `window`.
+
+If Meilisearch skips every word in the query, it runs a [placeholder search](/capabilities/full_text_search/getting_started/placeholder_search). For example, `the` followed by a space is equivalent to an empty query when `the` is the only term and is a stop word.
 
 <Info>
 For the full API reference, see [get stop words](/reference/api/settings/get-stopwords).
