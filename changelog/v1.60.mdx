@@ -1,0 +1,48 @@
+---
+title: "Meilisearch v1.60 release notes"
+sidebarTitle: "v1.60"
+description: "Released December 7, 2026"
+---
+
+## New Features
+
+### Embedder failure handling experimental feature
+
+Embedder failure handling is now a runtime experimental feature called `ignoreEmbedderFailure`. When enabled, rendering or embedding errors are skipped during indexing. This new feature replaces the `MEILI_EXPERIMENTAL_CONFIG_EMBEDDER_FAILURE_MODES` environment variable.
+
+### Stabilized `/render-template` route
+
+The `/render-template` route is now stable and no longer requires enabling the `renderRoute` experimental feature. You can use it directly in production without any additional configuration.
+
+## Improvements
+
+### Stabilized `_vectors` EXISTS filters
+
+Several `_vectors` EXISTS filters are now stable and no longer require the `multimodal` experimental feature:
+
+- `_vectors`
+- `_vectors.{embedder_name}.userProvided`
+- `_vectors.{embedder_name}.documentTemplate`
+- `_vectors.{embedder_name}.regenerate`
+- `_vectors.{embedder_name}.renderingError`
+- `_vectors.{embedder_name}.embeddingError`
+
+Note: The `_vectors.{embedder_name}.fragments.{fragment_name}` filter still requires the `multimodal` experimental feature.
+
+## Other
+
+### Security improvements
+
+- API keys are now redacted from logs, preventing accidental credential exposure
+- Renaming an index now correctly checks authorization against the target UID
+- The APT publish workflow now verifies the `rustup-init` checksum
+
+### Bug fixes
+
+- Fixed a bug where reindexing was not triggered correctly when `typoTolerance.disableOnNumbers` changed
+
+### Removed experimental feature
+
+The `disableDocumentsFetchQueue` experimental feature has been removed. Document routes now always rely on the search queue.
+
+[Find more information on GitHub](https://github.com/meilisearch/meilisearch/releases/tag/v1.60.0)
