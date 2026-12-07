@@ -1,14 +1,14 @@
 ---
 title: Meilisearch CLI quick start
 sidebarTitle: CLI
-description: Get started with Meilisearch from your terminal using the meili command line tool in 5 minutes.
+description: Install meili, start a free Meilisearch Cloud trial with meili trial start, then add and search documents from your terminal or an AI coding agent.
 ---
 
 This guide walks you through setting up Meilisearch with `meili`, the Meilisearch command line tool. `meili` works with Meilisearch Cloud projects and with self-hosted instances.
 
 ## Prerequisites
 
-- A Meilisearch instance. The fastest way to get one is a [Meilisearch Cloud project](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=docs&utm_medium=cli-quick-start): 14-day free trial, no credit card required. You can also [run Meilisearch locally](/resources/self_hosting/getting_started/quick_start) for development
+- A command-line terminal. You do not need a Meilisearch account or project: `meili trial start` creates both. To use a self-hosted instance instead, [run Meilisearch locally](/resources/self_hosting/getting_started/quick_start)
 - Node.js 22 or later, only if you install the CLI with npm
 
 ## 1. Install the CLI
@@ -47,7 +47,20 @@ meili version
 The CLI stores your projects in a config file, `~/.config/meili/config.json` by default. Each project has a name, a URL, and an API key.
 
 <Tabs>
-<Tab title="Meilisearch Cloud">
+<Tab title="New to Meilisearch Cloud">
+Start a free trial project:
+
+```bash
+meili trial start
+```
+
+The command opens your browser to log in, or to create your Meilisearch Cloud account. It then creates a free trial project, waits until the project is running, and adds it to your config file with its master key. See the [pricing page](https://www.meilisearch.com/pricing) for the trial terms.
+
+By default, the project takes the name of the current directory and runs in the closest region that offers a free trial. Change these with `--name` and `--region-id`. If your account belongs to several teams, give `--team-id`.
+
+The command prints the name of the project in the config file and a link to the project in the dashboard. Use the name with `--project` in the next steps, or open the dashboard link to work with the project in your browser.
+</Tab>
+<Tab title="Existing Cloud account">
 Log in to Meilisearch Cloud in your browser, then add your Cloud projects to the config file:
 
 ```bash
@@ -78,10 +91,10 @@ List the projects of the config file:
 meili config list
 ```
 
-Every command takes the project name with `--project` (or `-p`). Check that the instance is available:
+Every command takes the project name with `--project` (or `-p`). In the next steps, replace `PROJECT_NAME` with the name of your project. Check that the project is available:
 
 ```bash
-meili health --project local
+meili health --project PROJECT_NAME
 # status  available
 ```
 
@@ -102,7 +115,7 @@ EOF
 Add the documents to the `movies` index (`--index` or `-i`):
 
 ```bash
-meili document add --project local --index movies --file movies.json --wait
+meili document add --project PROJECT_NAME --index movies --file movies.json --wait
 ```
 
 Meilisearch creates the `movies` index if it does not exist. Adding documents is an [asynchronous operation](/capabilities/indexing/tasks_and_batches/async_operations): without `--wait`, the CLI prints the task and returns at once. `--wait` follows the task until indexing is complete, then prints the final task.
@@ -110,7 +123,7 @@ Meilisearch creates the `movies` index if it does not exist. Adding documents is
 ## 4. Search
 
 ```bash
-meili search --project local --index movies --q matrix
+meili search --project PROJECT_NAME --index movies --q matrix
 ```
 
 The CLI prints the results as a table:
@@ -130,14 +143,14 @@ Add `--json` to print the JSON response of Meilisearch instead.
 First, configure filterable attributes:
 
 ```bash
-meili settings update --project local --index movies \
+meili settings update --project PROJECT_NAME --index movies \
   --filterable-attributes genres,year --wait
 ```
 
 Then search with filters:
 
 ```bash
-meili search --project local --index movies \
+meili search --project PROJECT_NAME --index movies \
   --filter 'genres = "Sci-Fi" AND year > 2000'
 ```
 
@@ -146,17 +159,26 @@ Without `--q`, Meilisearch runs a placeholder search and returns all documents t
 ## Full example
 
 ```bash
-# Connect to your instance
-meili config set --project local \
-  --project-url http://localhost:7700 \
-  --project-api-key YOUR_API_KEY
+# Create a free trial project, and note the project name it prints
+meili trial start
 
 # Add documents
-meili document add -p local -i movies --file movies.json --wait
+meili document add -p PROJECT_NAME -i movies --file movies.json --wait
 
 # Search
-meili search -p local -i movies --q inter
+meili search -p PROJECT_NAME -i movies --q inter
 ```
+
+## Start a trial from an AI agent
+
+`meili trial start` asks no questions, so an AI coding agent can run it for you:
+
+- The command writes the login URL to stderr. The agent shows it to you, and you approve it in your browser. With `--no-login`, the command fails instead of opening a browser when nobody is logged in.
+- The command writes one JSON object to stdout, with the fields `created`, `configProject`, `dashboardUrl`, and `project`. The output never contains the master key, which stays in the config file.
+- Running the command again is safe. When the account already has an active free trial project, the command creates nothing and returns that project with `"created": false`.
+- When the account belongs to several teams, the command fails and lists them. Run it again with `--team-id`.
+
+The agent then passes the `configProject` value to `--project` in the other commands.
 
 ## Move a self-hosted instance to Meilisearch Cloud
 
@@ -166,7 +188,7 @@ Move your self-hosted instance, local or in production, to Meilisearch Cloud in 
 meili teleport
 ```
 
-The command creates your Cloud account if needed, creates the project, and sends your data to it. See [Migrating to Meilisearch Cloud](/resources/migration/migrating_cloud).
+The command creates your Cloud account if needed, creates the project, and sends your data to it. Unlike `meili trial start`, it asks questions in the terminal, so you run it yourself. See [Migrating to Meilisearch Cloud](/resources/migration/migrating_cloud).
 
 ## Explore the commands
 

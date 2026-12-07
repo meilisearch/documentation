@@ -9,6 +9,8 @@ info:
   description: |-
     Manages Meilisearch Cloud organizations, teams and projects. Request and response fields are camelCase.
 
+    **This API is experimental.** It may change in breaking ways without notice.
+
     ## Authentication
 
     Send `Authorization: Bearer <token>` with a Personal Access Token or an OAuth2 access token. OAuth2 tokens need the `read` scope for GET requests and `write` for every other method. See [Authentication](https://www.meilisearch.com/docs/reference/management-api/authentication).
@@ -1148,6 +1150,12 @@ paths:
                     code: project_limit_reached
                     type: invalid_request
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#project_limit_reached
+                organization_not_self_serve:
+                  value:
+                    message: Operation not allowed
+                    code: organization_not_self_serve
+                    type: invalid_request
+                    link: https://www.meilisearch.com/docs/reference/management-api-errors#organization_not_self_serve
               schema:
                 "$ref": "#/components/schemas/Error"
         '422':
@@ -1161,6 +1169,24 @@ paths:
                     code: project_billing_information_missing
                     type: invalid_request
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_information_missing
+                project_payment_method_missing:
+                  value:
+                    message: Missing payment method
+                    code: project_payment_method_missing
+                    type: invalid_request
+                    link: https://www.meilisearch.com/docs/reference/management-api-errors#project_payment_method_missing
+                project_billing_address_missing:
+                  value:
+                    message: Missing billing address
+                    code: project_billing_address_missing
+                    type: invalid_request
+                    link: https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_address_missing
+                user_not_entitled_to_free_trial:
+                  value:
+                    message: Cannot create a free trial project
+                    code: user_not_entitled_to_free_trial
+                    type: invalid_request
+                    link: https://www.meilisearch.com/docs/reference/management-api-errors#user_not_entitled_to_free_trial
                 project_version_invalid:
                   value:
                     message: The version doesn't exist or isn't available.

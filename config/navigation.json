@@ -917,6 +917,7 @@
         },
         {
           "group": "Management API",
+          "tag": "Experimental",
           "pages": [
             "reference/management-api/authentication",
             "reference/management-api/pagination",
@@ -926,6 +927,7 @@
         },
         {
           "group": "Management API Routes",
+          "tag": "Experimental",
           "openapi": {
             "source": "assets/cloud-assets/meilisearch-cloud-openapi-mintlify.json",
             "directory": "reference/management-api"
@@ -1100,6 +1102,7 @@
           "root": "changelog",
           "expanded": false,
           "pages": [
+            "changelog/v1.59",
             "changelog/v1.58",
             "changelog/v1.57",
             "changelog/v1.56",

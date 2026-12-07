@@ -4994,5 +4994,153 @@
   {
     "source": "/docs/changelog",
     "destination": "/changelog"
+  },
+  {
+    "source": "/learn/configuration/dictionary",
+    "destination": "/capabilities/full_text_search/how_to/configure_dictionary"
+  },
+  {
+    "source": "/create/how_to/http2_ssl",
+    "destination": "/resources/self_hosting/security/http2_ssl"
+  },
+  {
+    "source": "/learn/what_is_meilisearch/tokenization",
+    "destination": "/capabilities/indexing/advanced/tokenization"
+  },
+  {
+    "source": "/learn/core_concepts/tokenization",
+    "destination": "/capabilities/indexing/advanced/tokenization"
+  },
+  {
+    "source": "/learn/resources/tokenization",
+    "destination": "/capabilities/indexing/advanced/tokenization"
+  },
+  {
+    "source": "/create/how_to/updating",
+    "destination": "/resources/migration/updating"
+  },
+  {
+    "source": "/reference/api/errors",
+    "destination": "/reference/errors"
+  },
+  {
+    "source": "/learn/filtering_and_sorting/faceting",
+    "destination": "/capabilities/filtering_sorting_faceting/overview"
+  },
+  {
+    "source": "/create/how_to/qovery",
+    "destination": "/resources/self_hosting/deployment/overview"
+  },
+  {
+    "source": "/learn/core_concepts/languages",
+    "destination": "/resources/help/language"
+  },
+  {
+    "source": "/learn/get_started/installation",
+    "destination": "/resources/self_hosting/getting_started/install_locally"
+  },
+  {
+    "source": "/capabilities/indexing/advanced/multilingual",
+    "destination": "/capabilities/indexing/how_to/handle_multilingual_data"
+  },
+  {
+    "source": "/guides/ai/huggingface",
+    "destination": "/capabilities/hybrid_search/providers/huggingface"
+  },
+  {
+    "source": "/learn/experimental/dynamic_search_rules",
+    "destination": "/capabilities/search_rules/overview"
+  },
+  {
+    "source": "/learn/configuration/searchable_attributes",
+    "destination": "/capabilities/full_text_search/how_to/configure_searchable_attributes"
+  },
+  {
+    "source": "/learn/settings/synonyms",
+    "destination": "/capabilities/full_text_search/relevancy/synonyms"
+  },
+  {
+    "source": "/create/how_to/postman_collection",
+    "destination": "/getting_started/integrations/postman"
+  },
+  {
+    "source": "/learn/geo_search/geo_search",
+    "destination": "/capabilities/geo_search/overview"
+  },
+  {
+    "source": "/create/how_to/gcp",
+    "destination": "/resources/self_hosting/deployment/gcp"
+  },
+  {
+    "source": "/capabilities/full_text_search/relevancy/typo_tolerance",
+    "destination": "/capabilities/full_text_search/relevancy/typo_tolerance_settings"
+  },
+  {
+    "source": "/reference/api/indexes/delete-an-index",
+    "destination": "/reference/api/indexes/delete-index"
+  },
+  {
+    "source": "/reference/api/tasks/get-tasks",
+    "destination": "/reference/api/async-task-management/list-tasks"
+  },
+  {
+    "source": "/docs/reference/overview",
+    "destination": "/reference/overview"
+  },
+  {
+    "source": "/docs/changelog/changelog",
+    "destination": "/changelog"
+  },
+  {
+    "source": "/docs/reference/api/settings/update-all-settings",
+    "destination": "/reference/api/settings/update-all-settings"
+  },
+  {
+    "source": "/docs/reference/api/settings/reset-faceting",
+    "destination": "/reference/api/settings/reset-faceting"
+  },
+  {
+    "source": "/docs/reference/api/authorization",
+    "destination": "/reference/api/authorization"
+  },
+  {
+    "source": "/docs/capabilities/filtering_sorting_faceting/overview",
+    "destination": "/capabilities/filtering_sorting_faceting/overview"
+  },
+  {
+    "source": "/docs/capabilities/filtering_sorting_faceting/getting_started",
+    "destination": "/capabilities/filtering_sorting_faceting/getting_started"
+  },
+  {
+    "source": "/docs/capabilities/filtering_sorting_faceting/how_to/filter_with_facets",
+    "destination": "/capabilities/filtering_sorting_faceting/how_to/filter_with_facets"
+  },
+  {
+    "source": "/docs/capabilities/hybrid_search/providers/huggingface",
+    "destination": "/capabilities/hybrid_search/providers/huggingface"
+  },
+  {
+    "source": "/docs/capabilities/full_text_search/relevancy/synonyms",
+    "destination": "/capabilities/full_text_search/relevancy/synonyms"
+  },
+  {
+    "source": "/docs/capabilities/geo_search/getting_started",
+    "destination": "/capabilities/geo_search/getting_started"
+  },
+  {
+    "source": "/docs/resources/self_hosting/data_backup/snapshots",
+    "destination": "/resources/self_hosting/data_backup/snapshots"
+  },
+  {
+    "source": "/docs/resources/self_hosting/data_backup/dumps",
+    "destination": "/resources/self_hosting/data_backup/dumps"
+  },
+  {
+    "source": "/docs/resources/internals/datatypes",
+    "destination": "/resources/internals/datatypes"
+  },
+  {
+    "source": "/docs/resources/migration/algolia_migration",
+    "destination": "/resources/migration/algolia_migration"
   }
 ]

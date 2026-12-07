@@ -5,9 +5,9 @@ description: Authenticate your Management API requests with a personal access to
 
 The Management API lets you manage your Meilisearch Cloud resources programmatically. It is served at `https://api.meilisearch.com`. Request and response fields are in camelCase.
 
-<Note>
-  You cannot create a personal access token or get OAuth2 credentials yourself yet. In both cases, contact [support@meilisearch.com](mailto:support@meilisearch.com).
-</Note>
+<Warning>
+  The Management API is experimental. This first version may change in breaking ways without notice. Do not rely on it for critical workflows yet.
+</Warning>
 
 Every request must send a token in the `Authorization` header:
 
@@ -19,15 +19,48 @@ The token is a personal access token or an OAuth2 access token. A missing token 
 
 ## Personal access token
 
-A personal access token (PAT) authenticates as the user who owns it.
+A personal access token (PAT) authenticates as the user who owns it. It has the same access as this user: every organization, team, and project they can access in the Meilisearch Cloud dashboard.
 
 <Warning>
   A personal access token grants access to your Meilisearch Cloud account. Keep it secret and never expose it in client-side code.
 </Warning>
 
+### Create a personal access token
+
+1. In the [Meilisearch Cloud dashboard](https://cloud.meilisearch.com), click your profile icon in the top right corner, then **Account settings**.
+2. Open the **Developer** tab:
+
+<Frame>
+  <img src="/assets/images/platform/management/pat_developer_tab.png" alt="Developer tab of the account settings, with the Personal access tokens section and the Create token button" />
+</Frame>
+
+3. Click **Create token**. Enter a name to remember where you use the token, and choose when it expires:
+
+<Frame>
+  <img src="/assets/images/platform/management/pat_create.png" alt="Create a personal access token modal with the Name and Expiration fields" />
+</Frame>
+
+4. Click **Create token**, then copy the token. It starts with `mspat_`:
+
+<Frame>
+  <img src="/assets/images/platform/management/pat_created.png" alt="Token created modal showing the new token and a copy button" />
+</Frame>
+
+<Note>
+  Meilisearch Cloud only shows the token once. If you lose it, revoke it and create a new one.
+</Note>
+
+### Revoke a personal access token
+
+The **Developer** tab lists your personal access tokens with their creation and expiration dates. To revoke a token, click the bin icon on its row and confirm. Requests that use a revoked token fail immediately.
+
+<Frame>
+  <img src="/assets/images/platform/management/pat_list.png" alt="List of personal access tokens with the name, creation date, expiration date, and a revoke button" />
+</Frame>
+
 ## OAuth2
 
-Partner applications acting on behalf of a Meilisearch Cloud user use the OAuth2 authorization code flow with PKCE:
+Partner applications acting on behalf of a Meilisearch Cloud user use the OAuth2 authorization code flow with PKCE. To get OAuth2 credentials for your application, contact [support@meilisearch.com](mailto:support@meilisearch.com).
 
 | Endpoint          | URL                                            |
 | :---------------- | :--------------------------------------------- |

@@ -7,7 +7,7 @@
       "name": "Meilisearch support",
       "email": "support@meilisearch.com"
     },
-    "description": "Manages Meilisearch Cloud organizations, teams and projects. Request and response fields are camelCase.\n\n## Authentication\n\nSend `Authorization: Bearer <token>` with a Personal Access Token or an OAuth2 access token. OAuth2 tokens need the `read` scope for GET requests and `write` for every other method. See [Authentication](https://www.meilisearch.com/docs/reference/management-api/authentication).\n\n## Pagination\n\nList endpoints take `offset` and `limit` and return `{ results, offset, limit, total }`.\n\n## Errors\n\nEvery non-2xx response has the `Error` body. Read its `code` field to know the exact error. Each operation documents the statuses it can answer. Every endpoint can also answer:\n\n- `400` `invalid_id`: an id in the path or the query is not an integer.\n- `400` `invalid_body`: the body is not valid JSON.\n- `400` `unknown_field`: the body has a field the endpoint does not accept.\n- `400` `invalid_offset`, `invalid_limit`: invalid pagination parameter on a list endpoint.\n- `401` `missing_authorization_header`, `invalid_token`: no token, or an invalid, expired or revoked one.\n- `403` `forbidden`: the OAuth2 token does not have the scope the method needs.\n- `429` `rate_limited`: over 30 requests per minute per token. Retry after the number of seconds in the `Retry-After` header.\n- `500` `internal`: unexpected error."
+    "description": "Manages Meilisearch Cloud organizations, teams and projects. Request and response fields are camelCase.\n\n**This API is experimental.** It may change in breaking ways without notice.\n\n## Authentication\n\nSend `Authorization: Bearer <token>` with a Personal Access Token or an OAuth2 access token. OAuth2 tokens need the `read` scope for GET requests and `write` for every other method. See [Authentication](https://www.meilisearch.com/docs/reference/management-api/authentication).\n\n## Pagination\n\nList endpoints take `offset` and `limit` and return `{ results, offset, limit, total }`.\n\n## Errors\n\nEvery non-2xx response has the `Error` body. Read its `code` field to know the exact error. Each operation documents the statuses it can answer. Every endpoint can also answer:\n\n- `400` `invalid_id`: an id in the path or the query is not an integer.\n- `400` `invalid_body`: the body is not valid JSON.\n- `400` `unknown_field`: the body has a field the endpoint does not accept.\n- `400` `invalid_offset`, `invalid_limit`: invalid pagination parameter on a list endpoint.\n- `401` `missing_authorization_header`, `invalid_token`: no token, or an invalid, expired or revoked one.\n- `403` `forbidden`: the OAuth2 token does not have the scope the method needs.\n- `429` `rate_limited`: over 30 requests per minute per token. Retry after the number of seconds in the `Retry-After` header.\n- `500` `internal`: unexpected error."
   },
   "tags": [
     {
@@ -1888,6 +1888,14 @@
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_limit_reached"
                     }
+                  },
+                  "organization_not_self_serve": {
+                    "value": {
+                      "message": "Operation not allowed",
+                      "code": "organization_not_self_serve",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#organization_not_self_serve"
+                    }
                   }
                 },
                 "schema": {
@@ -1907,6 +1915,30 @@
                       "code": "project_billing_information_missing",
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_information_missing"
+                    }
+                  },
+                  "project_payment_method_missing": {
+                    "value": {
+                      "message": "Missing payment method",
+                      "code": "project_payment_method_missing",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_payment_method_missing"
+                    }
+                  },
+                  "project_billing_address_missing": {
+                    "value": {
+                      "message": "Missing billing address",
+                      "code": "project_billing_address_missing",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_address_missing"
+                    }
+                  },
+                  "user_not_entitled_to_free_trial": {
+                    "value": {
+                      "message": "Cannot create a free trial project",
+                      "code": "user_not_entitled_to_free_trial",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#user_not_entitled_to_free_trial"
                     }
                   },
                   "project_version_invalid": {
