@@ -183,4 +183,19 @@ describe("createChatAnalytics", () => {
     });
     expect(body).not.toHaveProperty("sessionId");
   });
+
+  it("encodes non-Latin-1 distinctId safely in requestHeaders", () => {
+    const analytics = createChatAnalytics({
+      apiBase: "https://chat.test",
+      identity: () => ({ distinctId: "访客-1", sessionId: "会话-1" }),
+      fetch: eventFetch(),
+    });
+
+    const headers = analytics.requestHeaders();
+    expect(headers).toEqual({
+      "X-POSTHOG-DISTINCT-ID": encodeURIComponent("访客-1"),
+      "X-POSTHOG-SESSION-ID": encodeURIComponent("会话-1"),
+    });
+    expect(() => new Headers(headers)).not.toThrow();
+  });
 });

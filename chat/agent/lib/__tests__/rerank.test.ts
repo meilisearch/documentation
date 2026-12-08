@@ -115,6 +115,31 @@ describe("selectHits", () => {
     expect(seen).toEqual(new Set(["docs/page#anchor", "other#"]));
   });
 
+  it("deduplicates by chunk id when present so distinct chunks on the same page and anchor are both kept", () => {
+    const seen = new Set<string>();
+    const prose: RankedHit<{ id?: string; page: string; anchor: string | null }> = {
+      hit: { id: "chunk-prose", page: "docs/page", anchor: "section" },
+      score: 0.9,
+      originalIndex: 0,
+    };
+    const sample: RankedHit<{ id?: string; page: string; anchor: string | null }> = {
+      hit: { id: "chunk-sample", page: "docs/page", anchor: "section" },
+      score: 0.85,
+      originalIndex: 1,
+    };
+    const duplicate: RankedHit<{ id?: string; page: string; anchor: string | null }> = {
+      hit: { id: "chunk-prose", page: "docs/page", anchor: "section" },
+      score: 0.8,
+      originalIndex: 2,
+    };
+
+    const selected = selectHits([prose, sample, duplicate], seen);
+
+    expect(selected.kept.map((item) => item.hit.id)).toEqual(["chunk-prose", "chunk-sample"]);
+    expect(selected.dupes).toBe(1);
+    expect(seen).toEqual(new Set(["chunk-prose", "chunk-sample"]));
+  });
+
   it("has no cutoff when nothing was ranked", () => {
     expect(selectHits([], new Set())).toEqual({ kept: [], dupes: 0, cutoff: null });
   });

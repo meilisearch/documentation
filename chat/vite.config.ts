@@ -57,11 +57,24 @@ function devServer(): Plugin {
         process.env.NODE_ENV = previousNodeEnv;
       }
       if ("close" in watcher) server.httpServer?.on("close", () => void watcher.close());
+      const firstBuild =
+        "on" in watcher
+          ? new Promise<void>((resolve) => {
+              const settle = (event: { code: string }) => {
+                if (event.code === "BUNDLE_END" || event.code === "ERROR") {
+                  watcher.off("event", settle);
+                  resolve();
+                }
+              };
+              watcher.on("event", settle);
+            })
+          : Promise.resolve();
 
       server.middlewares.use(async (req, res, next) => {
         const url = new URL(req.url ?? "/", "http://localhost");
 
         if (url.pathname === "/chat.js") {
+          await firstBuild;
           const file = path.join(root, "dist/chat.js");
           if (!existsSync(file)) return next();
           res.writeHead(200, {
@@ -124,25 +137,30 @@ function devServer(): Plugin {
   };
 }
 
-export default defineConfig({
-  root,
-  plugins: [react(), tailwindcss(), devServer()],
-  // Lib builds do not replace NODE_ENV; React needs it in the browser.
-  define: {
-    "process.env.NODE_ENV": JSON.stringify("production"),
-    __MEILI_CHAT_ORIGIN__: JSON.stringify(chatOrigin()),
-    __MEILI_CHAT_POSTHOG_TOKEN__: JSON.stringify(process.env.POSTHOG_PROJECT_TOKEN ?? ""),
-  },
-  // Bind IPv4 explicitly. Listening on localhost alone can be IPv6-only, which the browser misses.
-  server: { host: "127.0.0.1", port: 5173, cors: true },
-  build: {
-    outDir: "dist",
-    lib: {
-      entry: path.join(root, "app/main.tsx"),
-      formats: ["iife"],
-      name: "MeiliChat",
-      fileName: () => "chat.js",
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, root, "");
+  const posthogToken = process.env.POSTHOG_PROJECT_TOKEN ?? env.POSTHOG_PROJECT_TOKEN ?? "";
+
+  return {
+    root,
+    plugins: [react(), tailwindcss(), devServer()],
+    // Lib builds do not replace NODE_ENV; React needs it in the browser.
+    define: {
+      "process.env.NODE_ENV": JSON.stringify("production"),
+      __MEILI_CHAT_ORIGIN__: JSON.stringify(chatOrigin()),
+      __MEILI_CHAT_POSTHOG_TOKEN__: JSON.stringify(posthogToken),
     },
-    cssCodeSplit: false,
-  },
+    // Bind IPv4 explicitly. Listening on localhost alone can be IPv6-only, which the browser misses.
+    server: { host: "127.0.0.1", port: 5173, cors: true },
+    build: {
+      outDir: "dist",
+      lib: {
+        entry: path.join(root, "app/main.tsx"),
+        formats: ["iife"],
+        name: "MeiliChat",
+        fileName: () => "chat.js",
+      },
+      cssCodeSplit: false,
+    },
+  };
 });

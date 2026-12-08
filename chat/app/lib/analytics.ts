@@ -59,8 +59,8 @@ export function createChatAnalytics(options: {
     requestHeaders() {
       const id = options.identity();
       if (!id) return {};
-      const headers: Record<string, string> = { "X-POSTHOG-DISTINCT-ID": id.distinctId };
-      if (id.sessionId) headers["X-POSTHOG-SESSION-ID"] = id.sessionId;
+      const headers: Record<string, string> = { "X-POSTHOG-DISTINCT-ID": encodeURIComponent(id.distinctId) };
+      if (id.sessionId) headers["X-POSTHOG-SESSION-ID"] = encodeURIComponent(id.sessionId);
       return headers;
     },
   };

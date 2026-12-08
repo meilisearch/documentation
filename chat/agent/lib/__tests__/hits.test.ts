@@ -118,6 +118,12 @@ describe("toHit", () => {
     expect(hit.content_type).toBe("code_sample");
   });
 
+  it("carries a non-empty chunk id and omits empty or non-string ids", () => {
+    expect(toHit({ id: "chunk-1", title: "Search", page: "reference/search" }, null).id).toBe("chunk-1");
+    expect(toHit({ id: "", title: "Search", page: "reference/search" }, null)).not.toHaveProperty("id");
+    expect(toHit({ id: 42, title: "Search", page: "reference/search" }, null)).not.toHaveProperty("id");
+  });
+
   it("turns null, arrays, and primitives into empty hits", () => {
     for (const value of [null, ["page"], "page", 0, true]) {
       expect(toHit(value, "JS")).toEqual(emptyHit);

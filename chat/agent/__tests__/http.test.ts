@@ -106,6 +106,27 @@ describe("parseTelemetryIdentity", () => {
       regeneratedMessageId: "msg-1",
     });
   });
+
+  it("decodes a percent-encoded non-Latin-1 distinct id header", () => {
+    const raw = "visitor-éàü-🚀";
+    const headers = new Headers({ "X-POSTHOG-DISTINCT-ID": encodeURIComponent(raw) });
+
+    expect(parseTelemetryIdentity(headers, { id: CONVERSATION })).toEqual({
+      distinctId: raw,
+      conversationId: CONVERSATION,
+      trigger: "submit-message",
+    });
+  });
+
+  it("falls back to the raw distinct id header when percent-encoding is malformed", () => {
+    const headers = new Headers({ "X-POSTHOG-DISTINCT-ID": "%E0%A4%A" });
+
+    expect(parseTelemetryIdentity(headers, { id: CONVERSATION })).toEqual({
+      distinctId: "%E0%A4%A",
+      conversationId: CONVERSATION,
+      trigger: "submit-message",
+    });
+  });
 });
 
 describe("json", () => {
@@ -158,5 +179,19 @@ describe("isValidMessages", () => {
   it("accepts a message whose text fits", () => {
     expect(isValidMessages([{ parts: [{ type: "text", text: "What is hybrid search?" }] }])).toBe(true);
     expect(isValidMessages([{ parts: [{ type: "text", text: "x".repeat(4000) }] }])).toBe(true);
+  });
+
+  it("rejects null or non-object parts without throwing", () => {
+    expect(isValidMessages([{ role: "user", parts: [null] }])).toBe(false);
+    expect(isValidMessages([{ role: "user", parts: ["hello"] }])).toBe(false);
+    expect(isValidMessages([{ role: "user", parts: [42] }])).toBe(false);
+  });
+
+  it("applies the 4000-char limit to user messages but allows longer assistant messages", () => {
+    expect(isValidMessages([{ role: "user", parts: [{ type: "text", text: "x".repeat(4001) }] }])).toBe(false);
+    expect(isValidMessages([{ role: "assistant", parts: [{ type: "text", text: "x".repeat(5000) }] }])).toBe(true);
+    expect(isValidMessages([{ role: "assistant", parts: [{ type: "text", text: "x".repeat(50_000) }] }])).toBe(true);
+    expect(isValidMessages([{ role: "assistant", parts: [{ type: "text", text: "x".repeat(50_001) }] }])).toBe(false);
+    expect(isValidMessages([{ role: "assistant", parts: [{ type: "text", text: 123 }] }])).toBe(false);
   });
 });

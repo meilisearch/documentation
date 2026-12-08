@@ -563,4 +563,21 @@ describe("chunkPage", () => {
     expect(chunks[2].content).toContain("Update the key.");
     expect(chunks.map((chunk) => chunk.content).join("\n")).not.toContain("INGEST_SAMPLE");
   });
+
+  it("keeps the label of empty JSX elements and drops empty elements without a readable label", () => {
+    const page = makePage(
+      [
+        '<NoticeTag label="experimental" />',
+        'This feature is <NoticeTag label="beta" /> right now.',
+        "<Spacer />",
+        '<NoticeTag label="   " />',
+      ].join("\n\n"),
+    );
+
+    const chunks = chunkPage(page, { chunking });
+
+    expect(chunks.map(({ content }) => content)).toEqual([
+      "experimental\n\nThis feature is beta right now.",
+    ]);
+  });
 });

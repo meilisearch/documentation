@@ -32,7 +32,8 @@ export function createExpandPageTool(ctx: AgentContext) {
     execute: async ({ page, language }, { toolCallId }) => {
       const resolved = resolvePage(page);
       const spans: MeiliSpan[] = [];
-      const pageIndex = resolved.startsWith("changelog/v") ? ctx.meili.changelog : ctx.meili.docs;
+      const isChangelog = resolved.startsWith("changelog/v");
+      const pageIndex = isChangelog ? ctx.meili.changelog : ctx.meili.docs;
       const { hits, estimatedTotalHits } = await ctx.spans.run(spans, () =>
         pageIndex.search("", {
           filter: `page = "${resolved}"`, // the schema regex rejects quotes and backslashes
@@ -42,6 +43,36 @@ export function createExpandPageTool(ctx: AgentContext) {
           showPerformanceDetails: true,
         }),
       );
+      if (hits.length === 0 && !isChangelog) {
+        const routeResult = await ctx.spans.run(spans, () =>
+          ctx.meili.routes.search("", {
+            filter: `page = "${resolved}"`, // the schema regex rejects quotes and backslashes
+            sort: ["chunk_index:asc"],
+            limit: MAX_PAGE_CHUNKS,
+            attributesToRetrieve: ["title", "tab", "group", "content", "codes"],
+            showPerformanceDetails: true,
+          }),
+        );
+        if (routeResult.hits.length > 0) {
+          const routeHits = routeResult.hits;
+          const codes = routeHits.find((hit) => hit.codes)?.codes as Record<string, string> | undefined;
+          const sample = codes ? renderSample(codes, language ?? ctx.user.codeLanguage) : "";
+          const parts = [...routeHits.map((hit) => String(hit.content ?? "")), sample].filter(Boolean);
+          const markdown = [`# ${routeHits[0].title}`, ...parts].join("\n\n");
+          const { text, truncated } = truncate(markdown, MAX_PAGE_CHARS);
+          const body = {
+            title: routeHits[0].title as string,
+            url: pageHref(resolved),
+            markdown: text,
+            truncated: truncated || (routeResult.estimatedTotalHits ?? routeHits.length) > routeHits.length,
+          };
+          rememberRead(ctx, toolCallId, "expand_page", resolved, body, spans, {
+            tab: routeHits[0].tab,
+            group: routeHits[0].group,
+          });
+          return body;
+        }
+      }
       if (hits.length === 0) {
         const missing = { error: `No page found for "${resolved}". Use the page field of a search result.` };
         rememberRead(ctx, toolCallId, "expand_page", resolved, missing, spans);

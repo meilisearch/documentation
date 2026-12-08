@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
-import type { KeyboardEvent } from "react";
+import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MAX_WIDTH, MIN_WIDTH, clampWidth, loadWidth, usePanelResize } from "../usePanelResize.ts";
 
@@ -119,5 +119,42 @@ describe("usePanelResize", () => {
     act(() => result.current.toggleSize());
     expect(result.current.width).toBe(MIN_WIDTH);
     expect(result.current.maximized).toBe(false);
+  });
+
+  it("stops an active drag when open or desktop becomes false", () => {
+    const pointerDown = () =>
+      ({
+        button: 0,
+        preventDefault: vi.fn(),
+        stopPropagation: vi.fn(),
+      }) as unknown as ReactPointerEvent<HTMLButtonElement>;
+
+    const { result, rerender } = renderHook(({ open, desktop }) => usePanelResize(open, desktop), {
+      initialProps: { open: true, desktop: true },
+    });
+
+    act(() => result.current.onResizePointerDown(pointerDown()));
+    expect(result.current.dragging).toBe(true);
+    expect(document.documentElement.dataset.meiliChatDragging).toBe("");
+
+    rerender({ open: false, desktop: true });
+    expect(result.current.dragging).toBe(false);
+    expect(document.documentElement.dataset.meiliChatDragging).toBeUndefined();
+
+    // Pointer movement after closing must not update width.
+    const widthBeforeMove = result.current.width;
+    act(() => {
+      window.dispatchEvent(new PointerEvent("pointermove", { clientX: 100 }));
+    });
+    expect(result.current.width).toBe(widthBeforeMove);
+
+    // Reopen, start dragging again, then switch to narrow viewport.
+    rerender({ open: true, desktop: true });
+    act(() => result.current.onResizePointerDown(pointerDown()));
+    expect(result.current.dragging).toBe(true);
+
+    rerender({ open: true, desktop: false });
+    expect(result.current.dragging).toBe(false);
+    expect(document.documentElement.dataset.meiliChatDragging).toBeUndefined();
   });
 });

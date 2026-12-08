@@ -155,6 +155,18 @@ describe("sampleLanguageViolations", () => {
     expect(sampleLanguageViolations("```bash\ncurl -X POST\n```", "Python")).toEqual(["sample language bash"]);
   });
 
+  it("rejects mixed fences when a non-requested code sample language is present", () => {
+    const answer = "```python\nclient.index('products')\n```\n\n```javascript\nclient.index('products')\n```";
+
+    expect(sampleLanguageViolations(answer, "Python")).toEqual(["sample language js"]);
+  });
+
+  it("allows data and output fences alongside a matching code sample", () => {
+    const answer = "```python\nclient.index('products').search('botman')\n```\n\n```json\n{\"hits\": []}\n```";
+
+    expect(sampleLanguageViolations(answer, "Python")).toEqual([]);
+  });
+
   it("ignores an answer with no code fence", () => {
     expect(sampleLanguageViolations("Set the primaryKey query parameter.", "Python")).toEqual([]);
   });

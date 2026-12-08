@@ -69,6 +69,27 @@ function batches<T>(items: T[], size: number): T[][] {
   return result;
 }
 
+export function batchByPage(chunks: Chunk[], batchSize: number): Chunk[][] {
+  const byPage = new Map<string, Chunk[]>();
+  for (const chunk of chunks) {
+    const list = byPage.get(chunk.page);
+    if (list) list.push(chunk);
+    else byPage.set(chunk.page, [chunk]);
+  }
+
+  const result: Chunk[][] = [];
+  let current: Chunk[] = [];
+  for (const pageChunks of byPage.values()) {
+    if (current.length > 0 && current.length + pageChunks.length > batchSize) {
+      result.push(current);
+      current = [];
+    }
+    current.push(...pageChunks);
+  }
+  if (current.length > 0) result.push(current);
+  return result;
+}
+
 function assertSucceeded(task: Task): void {
   if (task.status !== "succeeded") {
     throw new Error(`Meilisearch task ${task.uid} ${task.status}: ${task.error?.message ?? "no error message"}`);
@@ -156,7 +177,7 @@ export class MeilisearchSink implements Sink {
       const values = pages.map((page) => `"${page.replace(/[\\"]/g, "\\$&")}"`).join(", ");
       enqueued.push(await index.deleteDocuments({ filter: `page IN [${values}]` }));
     }
-    for (const chunks of batches(op.chunks, this.#batchSize)) {
+    for (const chunks of batchByPage(op.chunks, this.#batchSize)) {
       enqueued.push(await index.addDocuments(chunks, { primaryKey: "id" }));
     }
     const tasks = await this.#client.tasks.waitForTasks(enqueued, { timeout: TASK_TIMEOUT_MS });

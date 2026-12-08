@@ -57,8 +57,13 @@ export function mount(options: MountOptions = {}) {
 
   const syncButton = () => {
     const wide = window.innerWidth >= 1024;
-    button.host.style.display = wide ? "flex" : "none";
-    if (wide) placeButton(button.host);
+    if (wide) {
+      button.host.style.cssText = "display:flex;align-items:center;flex:none;margin-left:8px;";
+      placeButton(button.host);
+    } else {
+      button.host.style.cssText = "position:fixed;bottom:16px;right:16px;z-index:9999;display:flex;align-items:center;";
+      if (button.host.parentElement !== document.body) document.body.appendChild(button.host);
+    }
   };
   syncButton();
 

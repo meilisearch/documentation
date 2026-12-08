@@ -116,4 +116,18 @@ describe("fenceLanguage and filters", () => {
   it("escapes quotes and backslashes in filter values", () => {
     expect(quoteFilter('say "hi" \\ bye')).toBe('"say \\"hi\\" \\\\ bye"');
   });
+
+  it("ignores inherited Object.prototype properties in language and sample lookups", () => {
+    expect(normalizeLanguage("constructor")).toBe("constructor");
+    expect(normalizeLanguage("toString")).toBe("tostring");
+    expect(languageName("constructor")).toBe("Constructor");
+    expect(languageName("toString")).toBe("ToString");
+    expect(fenceLanguage("constructor")).toBe("constructor");
+    expect(fenceLanguage("toString")).toBe("toString");
+    expect(selectSample({ http: "curl search" }, "constructor")).toEqual({
+      language: "http",
+      code: "curl search",
+      note: "No Constructor sample for this route. Showing the cURL request.",
+    });
+  });
 });

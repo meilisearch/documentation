@@ -88,7 +88,7 @@ Write the failing test first. Name the test after the behavior, and put it in `_
 To run the integration tests locally:
 
 ```bash
-docker run --rm -p 7700:7700 -e MEILI_ENV=development -e MEILI_MASTER_KEY=masterKey getmeili/meilisearch:v1.58
+docker run --rm -d -p 7700:7700 -e MEILI_ENV=development -e MEILI_MASTER_KEY=masterKey getmeili/meilisearch:v1.58
 MEILI_TEST_URL=http://localhost:7700 MEILI_TEST_KEY=masterKey npm run ingest:integration
 ```
 

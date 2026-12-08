@@ -12,6 +12,7 @@ type Operation = {
   operationId?: string;
   summary?: string;
   description?: string;
+  tags?: string[];
   parameters?: { name?: string; in?: string; description?: string; required?: boolean; schema?: object }[];
   requestBody?: { content?: Record<string, { schema?: object; example?: unknown }> };
   responses?: Record<string, { description?: string; content?: Record<string, { schema?: object; example?: unknown }> }>;
@@ -23,6 +24,7 @@ type Spec = {
 };
 
 const ROUTE = /^(GET|POST|PUT|PATCH|DELETE) (\/\S+)$/;
+const HTTP_METHODS = new Set(["get", "post", "put", "patch", "delete"]);
 const MAX_ROUTES_PER_SDK_METHOD = 10;
 const CALL = /(?:\.|::|->)\s*([A-Za-z_]\w*)\s*[(<{]/g;
 
@@ -87,14 +89,14 @@ function hashRoute(route: RouteDocument, chunking: ChunkingConfig): string {
     .digest("hex");
 }
 
-function renderLocation(location: RouteLocation, spec: Spec, chunking: ChunkingConfig): RouteDocument | null {
-  const match = ROUTE.exec(location.route);
-  if (!match) return null;
-  const method = match[1];
-  const routePath = match[2];
-  const operation = spec.paths?.[routePath]?.[method.toLowerCase()];
-  if (!operation) return null;
-
+function renderOperation(
+  method: string,
+  routePath: string,
+  operation: Operation,
+  location: Omit<RouteLocation, "route">,
+  spec: Spec,
+  chunking: ChunkingConfig,
+): RouteDocument {
   const summary = operation.summary?.trim() || operation.operationId || `${method} ${routePath}`;
   const description = operation.description?.trim() ?? "";
   const group = location.group || "api";
@@ -131,6 +133,33 @@ function renderLocation(location: RouteLocation, spec: Spec, chunking: ChunkingC
   };
 }
 
+function renderLocation(location: RouteLocation, spec: Spec, chunking: ChunkingConfig): RouteDocument[] {
+  if (location.route) {
+    const match = ROUTE.exec(location.route);
+    if (!match) return [];
+    const method = match[1];
+    const routePath = match[2];
+    const operation = spec.paths?.[routePath]?.[method.toLowerCase()];
+    if (!operation) return [];
+    return [renderOperation(method, routePath, operation, location, spec, chunking)];
+  }
+
+  const routes: RouteDocument[] = [];
+  for (const [routePath, pathItem] of Object.entries(spec.paths ?? {})) {
+    for (const [rawMethod, operation] of Object.entries(pathItem ?? {})) {
+      const methodLower = rawMethod.toLowerCase();
+      if (!HTTP_METHODS.has(methodLower) || !operation) continue;
+      const tag = operation.tags?.find((value) => value.trim())?.trim();
+      const group = tag || location.group;
+      const groupPath = tag ? [location.groupPath, tag].filter(Boolean).join(" > ") : location.groupPath;
+      routes.push(
+        renderOperation(methodLower.toUpperCase(), routePath, operation, { ...location, group, groupPath }, spec, chunking),
+      );
+    }
+  }
+  return routes;
+}
+
 export async function loadApiRoutes(options: {
   rootDir: string;
   navigation: string;
@@ -141,6 +170,7 @@ export async function loadApiRoutes(options: {
   const { only = [] } = options;
   const specs = new Map<string, Spec>();
   const routes: RouteDocument[] = [];
+  const seen = new Set<string>();
 
   for (const location of locations) {
     let spec = specs.get(location.source);
@@ -157,10 +187,12 @@ export async function loadApiRoutes(options: {
       specs.set(location.source, spec);
     }
 
-    const route = renderLocation(location, spec, options.chunking);
-    if (!route) continue;
-    if (only.length > 0 && !only.some((glob) => path.matchesGlob(route.page, glob))) continue;
-    routes.push(route);
+    for (const route of renderLocation(location, spec, options.chunking)) {
+      const key = `${location.source}\0${route.method} ${route.path}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      routes.push(route);
+    }
   }
 
   const usage = countRoutesPerMethod(routes);
@@ -168,5 +200,5 @@ export async function loadApiRoutes(options: {
     route.sdkMethods = route.sdkMethods.filter((name) => (usage.get(name) ?? 0) <= MAX_ROUTES_PER_SDK_METHOD);
     route.pageHash = hashRoute(route, options.chunking);
   }
-  return routes;
+  return only.length > 0 ? routes.filter((route) => only.some((glob) => path.matchesGlob(route.page, glob))) : routes;
 }

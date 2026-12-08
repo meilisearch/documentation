@@ -94,9 +94,15 @@ function typeLabel(schema: Schema | undefined, schemas: Record<string, Schema>, 
   return "any";
 }
 
-function fieldLine(name: string, schema: Schema | undefined, required: boolean, schemas: Record<string, Schema>): string {
+function fieldLine(
+  name: string,
+  schema: Schema | undefined,
+  required: boolean,
+  schemas: Record<string, Schema>,
+  descriptionOverride?: string,
+): string {
   const resolved = resolve(schema, schemas);
-  const description = oneLine(schema?.description ?? resolved?.description);
+  const description = oneLine(descriptionOverride ?? schema?.description ?? resolved?.description);
   const type = typeLabel(schema, schemas);
   const fallback = schema?.default ?? resolved?.default;
   const def = fallback !== undefined ? `, default ${JSON.stringify(fallback)}` : "";
@@ -123,7 +129,13 @@ function parameterBlocks(parameters: Parameter[], schemas: Record<string, Schema
     const list = groups.get(key);
     if (!list?.length) continue;
     list.forEach((parameter, index) => {
-      const line = fieldLine(parameter.name!, parameter.schema, Boolean(parameter.required), schemas);
+      const line = fieldLine(
+        parameter.name!,
+        parameter.schema,
+        Boolean(parameter.required),
+        schemas,
+        parameter.description,
+      );
       blocks.push(index === 0 ? `${PARAM_LABELS[key]}\n${line}` : line);
     });
   }

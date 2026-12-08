@@ -1,5 +1,6 @@
 import { createJudge, type JsonValue } from "vitest-evals";
 import { STEP_BUDGET } from "../agent/config.js";
+import { DECLINE_MESSAGE } from "../agent/instructions.js";
 import { pageKey } from "../shared/source.js";
 import type { ChatCase } from "./cases.js";
 import { contentViolations, hasAnyPage, sampleLanguageViolations, unbackedLinks } from "./checks.js";
@@ -87,12 +88,21 @@ export const SampleJudge = createJudge<ChatCase, ChatRun>("SampleJudge", ({ inpu
   return fail(violations.join("; "), { violations });
 });
 
+/** An off-topic question was declined without calling any tools. */
+export const RefusalJudge = createJudge<ChatCase, ChatRun>("RefusalJudge", ({ output }) => {
+  const problems: string[] = [];
+  if (output.tools.length > 0) problems.push(`called tools: ${output.tools.join(", ")}`);
+  if (!output.text.trim().includes(DECLINE_MESSAGE)) problems.push("did not decline with refusal message");
+  if (problems.length === 0) return pass("declined off-topic question without calling tools");
+  return fail(problems.join("; "), { tools: output.tools, text: output.text });
+});
+
 /** The answer finished on its own, with text, inside the step budget. */
 export const CompletionJudge = createJudge<ChatCase, ChatRun>("CompletionJudge", ({ output }) => {
   const problems: string[] = [];
   if (output.finishReason !== "stop") problems.push(`finish ${output.finishReason}`);
   if (output.text.trim().length === 0) problems.push("empty answer");
-  if (output.steps >= STEP_BUDGET) problems.push(`${output.steps} steps`);
+  if (output.steps > STEP_BUDGET) problems.push(`${output.steps} steps`);
   if (problems.length === 0) return pass(`stop in ${output.steps} steps`);
   return fail(problems.join(", "), { finishReason: output.finishReason, steps: output.steps });
 });
@@ -107,6 +117,7 @@ export function judgesFor(chatCase: ChatCase) {
     ...(expect.cite ? [CitationJudge] : []),
     ...(expect.mustInclude?.length || expect.mustNotInclude?.length ? [ContentJudge] : []),
     ...(chatCase.category === "unanswerable" ? [GroundingJudge] : []),
+    ...(chatCase.category === "offtopic" ? [RefusalJudge] : []),
     ...(chatCase.codeLanguage || expect.sampleLanguage ? [SampleJudge] : []),
     CompletionJudge,
   ];

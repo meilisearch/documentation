@@ -49,7 +49,7 @@ export type RankedHit<T> = { hit: T; score: number; originalIndex: number };
  * MAX_DROP under the top score. Chunks already in `seen` are duplicates.
  * `seen` gains the chunks that are kept.
  */
-export function selectHits<T extends { page?: string; anchor?: string | null }>(
+export function selectHits<T extends { id?: string; page?: string; anchor?: string | null }>(
   ranked: RankedHit<T>[],
   seen: Set<string>,
 ): { kept: Array<RankedHit<T> & { voyageRank: number }>; dupes: number; cutoff: number | null } {
@@ -58,7 +58,7 @@ export function selectHits<T extends { page?: string; anchor?: string | null }>(
   let dupes = 0;
   const kept = ranked.flatMap((item, index) => {
     if (index >= MIN_KEEP && (item.score < MIN_SCORE || item.score < floor)) return [];
-    const key = `${item.hit.page}#${item.hit.anchor ?? ""}`;
+    const key = item.hit.id ?? `${item.hit.page}#${item.hit.anchor ?? ""}`;
     if (seen.has(key)) {
       dupes += 1;
       return [];

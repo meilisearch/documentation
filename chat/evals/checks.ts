@@ -129,22 +129,39 @@ export function contentViolations(
 }
 
 const FENCE_LABEL = /```([^\s`]+)/g;
+const DATA_FENCE_LABELS = new Set([
+  "json",
+  "jsonc",
+  "yaml",
+  "yml",
+  "text",
+  "txt",
+  "plaintext",
+  "output",
+  "diff",
+  "markdown",
+  "md",
+  "toml",
+  "xml",
+  "csv",
+]);
 
 /** Fence languages that are not the reader's language, unless the cURL fallback note is present. */
 export function sampleLanguageViolations(text: string, codeLanguage: string | null | undefined): string[] {
   if (!codeLanguage?.trim()) return [];
   const expected = normalizeLanguage(codeLanguage);
   if (text.includes(`No ${languageName(expected)} sample`)) return [];
-  const labels = [...text.matchAll(FENCE_LABEL)].map((match) => match[1] ?? "");
   const fence = fenceLanguage(expected);
-  if (
-    labels.length === 0 ||
-    labels.some((label) => {
-      const normalized = normalizeLanguage(label);
-      return normalized === expected || normalized === fence;
-    })
-  ) {
-    return [];
+  const mismatched: string[] = [];
+  const seen = new Set<string>();
+  for (const match of text.matchAll(FENCE_LABEL)) {
+    const normalized = normalizeLanguage(match[1] ?? "");
+    if (DATA_FENCE_LABELS.has(normalized)) continue;
+    if (normalized === expected || normalized === fence) continue;
+    if (seen.has(normalized)) continue;
+    seen.add(normalized);
+    mismatched.push(normalized);
   }
-  return [`sample language ${labels.map((label) => normalizeLanguage(label)).join(", ")}`];
+  if (mismatched.length === 0) return [];
+  return [`sample language ${mismatched.join(", ")}`];
 }

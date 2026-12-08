@@ -3,7 +3,7 @@ import { MeilisearchApiError } from "meilisearch";
 import { createSearchTool } from "../search.ts";
 import { fakeContext, missingIndex } from "../../__tests__/fakes.ts";
 
-const fields = ["title", "page", "anchor", "breadcrumb", "content", "content_type", "tab", "group", "version_label", "released_on"];
+const fields = ["id", "title", "page", "anchor", "breadcrumb", "content", "content_type", "tab", "group", "version_label", "released_on"];
 const hybrid = { embedder: "voyage", semanticRatio: 0.5 };
 const jsSample = "```javascript\nclient.search()\n```";
 
@@ -210,6 +210,39 @@ describe("createSearchTool", () => {
       },
     ]);
     expect(ctx.details.byCall.get("call-2")).toMatchObject({ candidates: 2, kept: 1, dupes: 1, docs: 2 });
+  });
+
+  it("keeps distinct chunk ids on the same page and anchor while deduplicating repeated ids", async () => {
+    const ctx = fakeContext({ user: { codeLanguage: "JS" } });
+    const prose = textHit("docs-chunks", "learn/hybrid_search", "usage", {
+      id: "hybrid-prose-1",
+      title: "Hybrid search",
+      content: "Pass the hybrid parameter.",
+    });
+    const sample = federated("docs-chunks", {
+      id: "hybrid-sample-2",
+      title: "Hybrid search",
+      page: "learn/hybrid_search",
+      anchor: "usage",
+      breadcrumb: "Docs",
+      content: "ignored",
+      content_type: "code_sample",
+      codes: { js: "client.search()", http: "curl search" },
+      tab: "Documentation",
+      group: "Learn",
+    });
+    ctx.meili.client.multiSearch
+      .mockResolvedValueOnce({ hits: [prose, sample], processingTimeMs: 1 })
+      .mockResolvedValueOnce({ hits: [prose], processingTimeMs: 1 });
+    const { rerank } = fakeRerank();
+
+    const first = await run(ctx, rerank, "call-1");
+    const second = await run(ctx, rerank, "call-2");
+
+    expect(first.hits.map((hit) => hit.id)).toEqual(["hybrid-prose-1", "hybrid-sample-2"]);
+    expect(ctx.pool.seenChunks).toEqual(new Set(["hybrid-prose-1", "hybrid-sample-2"]));
+    expect(second.hits).toEqual([]);
+    expect(ctx.details.byCall.get("call-2")).toMatchObject({ candidates: 1, kept: 0, dupes: 1 });
   });
 
   it("searches docs and routes when the changelog index is missing", async () => {

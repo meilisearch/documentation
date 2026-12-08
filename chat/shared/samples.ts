@@ -49,11 +49,11 @@ const FENCE: Record<string, string> = {
 export function normalizeLanguage(label: string | null | undefined): string {
   if (!label?.trim()) return "http";
   const key = label.trim().toLowerCase();
-  return LABELS[key] ?? (key.replace(/[^a-z0-9]+/g, "") || "http");
+  return Object.hasOwn(LABELS, key) ? LABELS[key] : key.replace(/[^a-z0-9]+/g, "") || "http";
 }
 
 export function languageName(key: string): string {
-  return DISPLAY[key] ?? key.slice(0, 1).toUpperCase() + key.slice(1);
+  return Object.hasOwn(DISPLAY, key) ? DISPLAY[key] : key.slice(0, 1).toUpperCase() + key.slice(1);
 }
 
 export type SampleSelection = {
@@ -68,8 +68,10 @@ export function selectSample(
 ): SampleSelection {
   const available = codes ?? {};
   const language = normalizeLanguage(preference);
-  if (available[language]) return { language, code: available[language], note: null };
-  const code = available.http ?? "";
+  if (Object.hasOwn(available, language) && available[language]) {
+    return { language, code: available[language], note: null };
+  }
+  const code = Object.hasOwn(available, "http") ? available.http : "";
   if (language === "http") return { language: "http", code, note: null };
   return {
     language: "http",
@@ -79,7 +81,7 @@ export function selectSample(
 }
 
 export function fenceLanguage(language: string): string {
-  return FENCE[language] ?? language;
+  return Object.hasOwn(FENCE, language) ? FENCE[language] : language;
 }
 
 /** Turns a method path, slug, site path, or docs URL into the strings stored on `lookup_keys`. */

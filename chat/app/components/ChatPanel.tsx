@@ -10,6 +10,7 @@ import type { ChatAnalytics } from "../lib/analytics";
 import { loadConversationId, resetConversationId } from "../lib/conversation";
 import { describeChatError } from "../lib/errors";
 import { TOGGLE_EVENT } from "../lib/events";
+import { MAX_MESSAGES, stripUnfinishedToolCalls, trimHistory } from "../lib/history";
 import { currentTurnTraceId, traceRefFor } from "../lib/trace";
 import { ChatComposer } from "./ChatComposer";
 import { ChatHeader } from "./ChatHeader";
@@ -18,6 +19,8 @@ import { MessageActions } from "./MessageActions";
 
 const STORAGE_KEY = "meili-chat:messages";
 const DESKTOP_QUERY = "(min-width: 1024px)";
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const SUGGESTIONS = [
   "How do I set up hybrid search?",
   "How do I filter by multiple values?",
@@ -69,6 +72,15 @@ export function ChatPanel({ apiBase, analytics }: { apiBase: string; analytics: 
         // Read on each send: the widget stays mounted while the reader switches code tabs.
         body: () => ({ user: readChatUser() }),
         headers: () => analytics.requestHeaders(),
+        prepareSendMessagesRequest: ({ id, messages, trigger, messageId, body }) => ({
+          body: {
+            ...body,
+            id,
+            messages: trimHistory(messages, MAX_MESSAGES),
+            trigger,
+            messageId,
+          },
+        }),
       }),
     [analytics, apiBase],
   );
@@ -146,6 +158,7 @@ export function ChatPanel({ apiBase, analytics }: { apiBase: string; analytics: 
       <aside
         ref={asideRef}
         role={narrow ? "dialog" : undefined}
+        aria-modal={narrow && open ? true : undefined}
         aria-label="Ask Meilisearch"
         aria-hidden={!open}
         inert={!open}
@@ -154,6 +167,22 @@ export function ChatPanel({ apiBase, analytics }: { apiBase: string; analytics: 
           if (event.key === "Escape") {
             setOpen(false);
             return;
+          }
+          if (narrow && open && event.key === "Tab") {
+            const focusable = Array.from(asideRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? []);
+            if (focusable.length > 0) {
+              const first = focusable[0]!;
+              const last = focusable[focusable.length - 1]!;
+              const root = asideRef.current?.getRootNode();
+              const active = root instanceof ShadowRoot ? root.activeElement : document.activeElement;
+              if (event.shiftKey && (active === first || !asideRef.current?.contains(active))) {
+                event.preventDefault();
+                last.focus();
+              } else if (!event.shiftKey && (active === last || !asideRef.current?.contains(active))) {
+                event.preventDefault();
+                first.focus();
+              }
+            }
           }
           event.stopPropagation();
         }}
@@ -285,7 +314,9 @@ export function ChatPanel({ apiBase, analytics }: { apiBase: string; analytics: 
           onChange={setInput}
           onKeyDown={onKeyDown}
           onSubmit={onSubmit}
-          onStop={() => void stop()}
+          onStop={() => {
+            void stop().then(() => setMessages((current) => stripUnfinishedToolCalls(current)));
+          }}
         />
       </aside>
     </div>

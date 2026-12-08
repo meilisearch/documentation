@@ -82,6 +82,17 @@ export function traceId(value: unknown): string | undefined {
   return typeof value === "string" && /^[0-9a-f]{32}$/.test(value) ? value : undefined;
 }
 
+const MAX_ASSISTANT_TEXT_LENGTH = 50_000;
+
+function decodeHeader(value: string | null): string | null {
+  if (value === null) return null;
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 export function parseTelemetryIdentity(
   headers: Headers,
   body: { id?: unknown; trigger?: unknown; messageId?: unknown },
@@ -89,8 +100,8 @@ export function parseTelemetryIdentity(
   const conversation = conversationId(body.id);
   const trigger = body.trigger === "regenerate-message" ? "regenerate-message" : "submit-message";
   const identity: TelemetryIdentity = { trigger };
-  const distinct = opaqueId(headers.get("X-POSTHOG-DISTINCT-ID")) ?? conversation;
-  const webSession = opaqueId(headers.get("X-POSTHOG-SESSION-ID"));
+  const distinct = opaqueId(decodeHeader(headers.get("X-POSTHOG-DISTINCT-ID"))) ?? conversation;
+  const webSession = opaqueId(decodeHeader(headers.get("X-POSTHOG-SESSION-ID")));
   if (distinct) identity.distinctId = distinct;
   if (webSession) identity.webSessionId = webSession;
   if (conversation) identity.conversationId = conversation;
@@ -103,14 +114,16 @@ export function parseTelemetryIdentity(
 
 export function isValidMessages(messages: unknown): messages is UIMessage[] {
   if (!Array.isArray(messages) || messages.length === 0 || messages.length > MAX_MESSAGES) return false;
-  return messages.every(
-    (message) =>
-      message &&
-      typeof message === "object" &&
-      Array.isArray(message.parts) &&
-      message.parts.every(
-        (part: { type?: unknown; text?: unknown }) =>
-          part.type !== "text" || (typeof part.text === "string" && part.text.length <= MAX_TEXT_LENGTH),
-      ),
-  );
+  return messages.every((message) => {
+    if (!message || typeof message !== "object" || !Array.isArray(message.parts)) return false;
+    const maxLength = message.role === "assistant" ? MAX_ASSISTANT_TEXT_LENGTH : MAX_TEXT_LENGTH;
+    return message.parts.every(
+      (part: unknown) =>
+        part !== null &&
+        typeof part === "object" &&
+        ((part as { type?: unknown }).type !== "text" ||
+          (typeof (part as { text?: unknown }).text === "string" &&
+            ((part as { text: string }).text.length <= maxLength))),
+    );
+  });
 }

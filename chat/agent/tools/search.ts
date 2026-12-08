@@ -9,7 +9,7 @@ import { isRecord } from "../lib/records.js";
 import { POST_RANKS, PRE_RANKS, rerankHits, scoreCurve, selectHits } from "../lib/rerank.js";
 import type { AgentContext, SearchDetail } from "../state.js";
 
-const HIT_FIELDS = ["title", "page", "anchor", "breadcrumb", "content", "content_type", "tab", "group", "version_label", "released_on"] as const;
+const HIT_FIELDS = ["id", "title", "page", "anchor", "breadcrumb", "content", "content_type", "tab", "group", "version_label", "released_on"] as const;
 
 function rankingScore(hit: unknown): number | undefined {
   if (!isRecord(hit) || typeof hit._rankingScore !== "number") return undefined;

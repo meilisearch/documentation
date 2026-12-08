@@ -26,6 +26,7 @@ export function usePanelResize(open: boolean, desktop: boolean) {
 
   // One variable drives the fixed panel and the docs column margin.
   useEffect(() => {
+    if (!open || !desktop) stopDrag.current?.();
     const root = document.documentElement;
     const push = open && desktop;
     root.style.setProperty("--meili-chat-width", push ? `${width}px` : "0px");

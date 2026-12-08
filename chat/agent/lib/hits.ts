@@ -3,6 +3,7 @@ import { pageHref } from "../../shared/source.js";
 import { isRecord, stringRecord, text, textOrNull } from "./records.js";
 
 export type SearchHit = {
+  id?: string;
   title: string;
   page: string;
   /** Derived from `page` and `anchor`. Not stored on the chunk. */
@@ -29,6 +30,7 @@ export function renderSample(codes: Record<string, string> | undefined, codeLang
 
 export function toHit(value: unknown, codeLanguage: string | null): SearchHit {
   const hit = isRecord(value) ? value : {};
+  const id = textOrNull(hit.id);
   const contentType = text(hit.content_type);
   const content = contentType === "code_sample" ? renderSample(stringRecord(hit.codes), codeLanguage) : text(hit.content);
   const releasedOn = textOrNull(hit.released_on);
@@ -36,6 +38,7 @@ export function toHit(value: unknown, codeLanguage: string | null): SearchHit {
   const page = text(hit.page);
   const anchor = textOrNull(hit.anchor);
   return {
+    ...(id ? { id } : {}),
     title: text(hit.title),
     page,
     url: page ? pageHref(page, anchor) : "",

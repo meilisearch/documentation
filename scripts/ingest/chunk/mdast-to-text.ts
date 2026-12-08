@@ -52,7 +52,12 @@ function unwrapJsx(element: JsxElement, keep: ReadonlySet<string>): RootContent[
   }
 
   const children = cleanChildren(element.children as RootContent[], keep);
-  if (toString({ type: "root", children }).trim() === "") return [];
+  if (toString({ type: "root", children }).trim() === "") {
+    const label = stringAttribute(element, "label")?.trim();
+    if (!label) return [];
+    const text = { type: "text", value: label } as const;
+    return element.type === "mdxJsxFlowElement" ? [{ type: "paragraph", children: [text] }] : [text];
+  }
 
   const headingDepth = minHeadingDepth(children);
   if (headingDepth !== undefined) {

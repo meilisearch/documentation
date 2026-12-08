@@ -126,9 +126,105 @@ describe("createExpandPageTool", () => {
     });
   });
 
+  it("falls back to the routes index when a non-changelog page is not in docs", async () => {
+    const ctx = fakeContext({ user: { codeLanguage: "JS" } });
+    ctx.meili.docs.search.mockResolvedValue(searchResult([]));
+    ctx.meili.routes.search.mockResolvedValue(
+      searchResult([
+        {
+          title: "Search with POST",
+          tab: "API reference",
+          group: "Search",
+          content: "POST /indexes/{index_uid}/search",
+          codes: { js: "client.search()", python: "client.index('movies').search('q')", http: "curl search" },
+        },
+        {
+          title: "Search with POST",
+          tab: "API reference",
+          group: "Search",
+          content: "Body parameters.",
+        },
+      ]),
+    );
+    const tool = createExpandPageTool(ctx);
+
+    const result = await tool.execute({ page: "reference/api/search/search-with-post" }, call());
+
+    expect(ctx.meili.routes.search).toHaveBeenCalledWith("", {
+      filter: 'page = "reference/api/search/search-with-post"',
+      sort: ["chunk_index:asc"],
+      limit: 1000,
+      attributesToRetrieve: ["title", "tab", "group", "content", "codes"],
+      showPerformanceDetails: true,
+    });
+    expect(result).toEqual({
+      title: "Search with POST",
+      url: "/reference/api/search/search-with-post",
+      markdown: `# Search with POST\n\nPOST /indexes/{index_uid}/search\n\nBody parameters.\n\n${jsSample}`,
+      truncated: false,
+    });
+    expect(ctx.pool.cited("See [Search](/reference/api/search/search-with-post).")).toEqual([
+      { title: "Search with POST", href: "/reference/api/search/search-with-post", breadcrumb: "API reference > Search" },
+    ]);
+    expect(ctx.details.opened).toEqual([
+      { tool: "expand_page", arg: "reference/api/search/search-with-post", page: "reference/api/search/search-with-post" },
+    ]);
+  });
+
+  it("renders route pages without codes and respects language overrides", async () => {
+    const ctx = fakeContext({ user: { codeLanguage: "JS" } });
+    ctx.meili.docs.search.mockResolvedValue(searchResult([]));
+    ctx.meili.routes.search
+      .mockResolvedValueOnce(
+        searchResult([
+          {
+            title: "Health",
+            tab: "API reference",
+            group: "Health",
+            content: "GET /health",
+          },
+        ]),
+      )
+      .mockResolvedValueOnce(
+        searchResult([
+          {
+            title: "Search",
+            tab: "API reference",
+            group: "Search",
+            content: "POST /search",
+            codes: { python: "client.search('q')", http: "curl search" },
+          },
+        ]),
+      );
+    const tool = createExpandPageTool(ctx);
+
+    const noCodes = await tool.execute({ page: "reference/api/health" }, call("call-1"));
+    const withOverride = await tool.execute({ page: "reference/api/search", language: "Python" }, call("call-2"));
+
+    expect(noCodes).toMatchObject({ markdown: "# Health\n\nGET /health", truncated: false });
+    expect(withOverride).toMatchObject({
+      markdown: "# Search\n\nPOST /search\n\n```python\nclient.search('q')\n```",
+      truncated: false,
+    });
+  });
+
+  it("does not fall back to routes when a changelog page has no hits", async () => {
+    const ctx = fakeContext();
+    ctx.meili.changelog.search.mockResolvedValue(searchResult([]));
+    const tool = createExpandPageTool(ctx);
+
+    const result = await tool.execute({ page: "v1.99" }, call());
+
+    expect(ctx.meili.routes.search).not.toHaveBeenCalled();
+    expect(result).toEqual({
+      error: 'No page found for "changelog/v1.99". Use the page field of a search result.',
+    });
+  });
+
   it("returns an error and records the read when the page has no hits", async () => {
     const ctx = fakeContext();
     ctx.meili.docs.search.mockResolvedValue(searchResult([]));
+    ctx.meili.routes.search.mockResolvedValue(searchResult([]));
     const tool = createExpandPageTool(ctx);
     const missing = { error: 'No page found for "missing/page". Use the page field of a search result.' };
 

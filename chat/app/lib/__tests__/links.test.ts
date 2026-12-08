@@ -51,6 +51,8 @@ describe("localizeHref", () => {
   it("leaves non-docs links unchanged", () => {
     const page = LOCAL;
     for (const href of [
+      "https://www.meilisearch.com",
+      "https://www.meilisearch.com/",
       "https://www.meilisearch.com/pricing",
       "https://github.com/meilisearch/meilisearch",
       "mailto:hello@meilisearch.com",
@@ -62,6 +64,20 @@ describe("localizeHref", () => {
     ]) {
       expect(localizeHref(href, page)).toBe(href);
     }
+  });
+
+  it("preserves the marketing homepage on /docs pages while keeping /docs and preview root links", () => {
+    expect(localizeHref("https://www.meilisearch.com", PROD)).toBe("https://www.meilisearch.com");
+    expect(localizeHref("https://www.meilisearch.com/", PROD)).toBe("https://www.meilisearch.com/");
+    expect(localizeHref("https://meilisearch.com/", PROD)).toBe("https://meilisearch.com/");
+    expect(localizeHref("/", PROD)).toBe("/");
+    expect(localizeHref("/docs", PROD)).toBe("https://www.meilisearch.com/docs");
+    expect(localizeHref("/docs/", PROD)).toBe("https://www.meilisearch.com/docs");
+    expect(localizeHref("https://www.meilisearch.com/docs", PROD)).toBe("https://www.meilisearch.com/docs");
+    expect(localizeHref("https://www.meilisearch.com/docs/", PREVIEW)).toBe(
+      "https://meilisearch-6b28dec2-chat.mintlify.site",
+    );
+    expect(localizeHref("/", PREVIEW)).toBe("https://meilisearch-6b28dec2-chat.mintlify.site");
   });
 
   it("is idempotent", () => {

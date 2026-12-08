@@ -44,6 +44,7 @@ export function localizeHref(href: string, pageHref: string): string {
     return href;
   }
   if (target.protocol !== "http:" && target.protocol !== "https:") return href;
+  if (target.pathname === "/" && (absolute || docsBasePath(page.pathname) === "/docs")) return href;
 
   const path = docsPagePath(target.pathname);
   if (!path) return href;

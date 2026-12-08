@@ -14,7 +14,8 @@ type NavTab = { tab: string; groups?: NavGroup[]; pages?: NavEntry[] };
 type PageHit = { kind: "page"; page: string; tab: string; group: string };
 type RouteHit = {
   kind: "route";
-  route: string;
+  /** Explicit "METHOD /path", or omitted for an OpenAPI-only group whose operations come from the spec. */
+  route?: string;
   tab: string;
   /** Innermost navigation group. Its slug is the first URL segment under the OpenAPI directory. */
   group: string;
@@ -66,6 +67,17 @@ function* walkEntries(
     const nextOpenapi = entry.openapi?.source && entry.openapi.directory ? entry.openapi : openapi;
     const entryGroups = [...groups, entry.group];
     if (entry.root) yield { kind: "page", page: entry.root, tab, group: entryGroups.join(" > ") };
+    if (entry.openapi?.source && entry.openapi.directory && (!entry.pages || entry.pages.length === 0)) {
+      yield {
+        kind: "route",
+        tab,
+        group: entry.group,
+        groupPath: entryGroups.join(" > "),
+        directory: entry.openapi.directory.replace(/^\/+|\/+$/g, ""),
+        source: entry.openapi.source,
+      };
+      continue;
+    }
     yield* walkEntries(entry.pages ?? [], tab, entryGroups, nextOpenapi);
   }
 }
@@ -86,8 +98,10 @@ export async function loadRouteLocations(options: { rootDir: string; navigation:
   const locations: RouteLocation[] = [];
   const seen = new Set<string>();
   for (const hit of walkNavigation(tabs)) {
-    if (hit.kind !== "route" || seen.has(hit.route)) continue;
-    seen.add(hit.route);
+    if (hit.kind !== "route") continue;
+    const key = hit.route ? `${hit.source}\0${hit.route}` : `${hit.source}\0${hit.directory}\0${hit.groupPath}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
     const { kind: _kind, ...location } = hit;
     locations.push(location);
   }

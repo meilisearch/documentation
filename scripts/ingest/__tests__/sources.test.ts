@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { DEFAULT_CHUNKING } from "../config.ts";
-import { loadPages } from "../sources/mdx.ts";
+import { loadPages, loadRouteLocations } from "../sources/mdx.ts";
 
 const FIXTURE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../__fixtures__/docs");
 
@@ -252,5 +252,71 @@ describe("loadPages", () => {
       codeSamples: false,
     });
     expect(withoutSamples.samples).toEqual([]);
+  });
+});
+
+describe("loadRouteLocations", () => {
+  it("yields group-level locations for OpenAPI-only groups and preserves explicit routes for groups with pages", async () => {
+    const rootDir = await makeDocs(
+      {
+        tabs: [
+          {
+            tab: "Reference",
+            groups: [
+              {
+                group: "Meilisearch API Routes",
+                openapi: { source: "api.json", directory: "reference/api" },
+                pages: [{ group: "Indexes", pages: ["GET /indexes", "POST /indexes"] }],
+              },
+              {
+                group: "Management API Routes",
+                openapi: { source: "cloud.json", directory: "/reference/management-api/" },
+              },
+              {
+                group: "Empty Pages OpenAPI",
+                openapi: { source: "empty.json", directory: "reference/empty" },
+                pages: [],
+              },
+            ],
+          },
+        ],
+      },
+      [],
+    );
+
+    const locations = await loadRouteLocations({ rootDir, navigation: "navigation.json" });
+
+    expect(locations).toEqual([
+      {
+        route: "GET /indexes",
+        tab: "Reference",
+        group: "Indexes",
+        groupPath: "Meilisearch API Routes > Indexes",
+        directory: "reference/api",
+        source: "api.json",
+      },
+      {
+        route: "POST /indexes",
+        tab: "Reference",
+        group: "Indexes",
+        groupPath: "Meilisearch API Routes > Indexes",
+        directory: "reference/api",
+        source: "api.json",
+      },
+      {
+        tab: "Reference",
+        group: "Management API Routes",
+        groupPath: "Management API Routes",
+        directory: "reference/management-api",
+        source: "cloud.json",
+      },
+      {
+        tab: "Reference",
+        group: "Empty Pages OpenAPI",
+        groupPath: "Empty Pages OpenAPI",
+        directory: "reference/empty",
+        source: "empty.json",
+      },
+    ]);
   });
 });
