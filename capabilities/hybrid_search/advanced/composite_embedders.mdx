@@ -112,6 +112,51 @@ curl \
 
 Meilisearch automatically uses the search embedder for the query and the indexing embedder when processing new or updated documents.
 
+## Send different input types for documents and queries
+
+Some embedding APIs take a request field that tells the model whether the input is a document or a search query. The model then returns embeddings optimized for retrieval. The name and values of this field depend on the provider, for example `"input_type": "document"` and `"input_type": "query"`. Check your provider's API reference.
+
+A single REST embedder sends the same request for documents and queries. To send a different value for each, use a composite embedder with the same REST configuration in both sub-embedders. Only the input type field changes:
+
+```json
+{
+  "hybrid": {
+    "source": "composite",
+    "indexingEmbedder": {
+      "source": "rest",
+      "url": "https://your-embedding-api.example.com/embed",
+      "apiKey": "<PROVIDER_API_KEY>",
+      "dimensions": 1024,
+      "documentTemplate": "A movie titled '{{doc.title}}': {{doc.overview}}",
+      "request": {
+        "model": "your-model",
+        "input_type": "document",
+        "input": ["{{text}}", "{{..}}"]
+      },
+      "response": {
+        "data": [{ "embedding": "{{embedding}}" }, "{{..}}"]
+      }
+    },
+    "searchEmbedder": {
+      "source": "rest",
+      "url": "https://your-embedding-api.example.com/embed",
+      "apiKey": "<PROVIDER_API_KEY>",
+      "dimensions": 1024,
+      "request": {
+        "model": "your-model",
+        "input_type": "query",
+        "input": ["{{text}}", "{{..}}"]
+      },
+      "response": {
+        "data": [{ "embedding": "{{embedding}}" }, "{{..}}"]
+      }
+    }
+  }
+}
+```
+
+Send this object as the `embedders` setting, as in [step 2](#step-2-configure-a-composite-embedder). Both sub-embedders use the same model, so their vectors are compatible.
+
 ## Important constraints
 
 **Matching dimensions**: both the search embedder and the indexing embedder must produce vectors with the same number of dimensions. If they differ, Meilisearch returns an error when you try to configure the embedder.
