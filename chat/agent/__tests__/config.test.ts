@@ -26,6 +26,8 @@ describe("readConfig", () => {
       POSTHOG_HOST: "https://eu.i.posthog.com",
       POSTHOG_FEEDBACK_SURVEY_ID: "survey",
       POSTHOG_FEEDBACK_QUESTION_ID: "question",
+      KV_REST_API_URL: "https://redis.test",
+      KV_REST_API_TOKEN: "redis-token",
     });
 
     expect(config).toEqual({
@@ -44,6 +46,8 @@ describe("readConfig", () => {
       posthogHost: "https://eu.i.posthog.com",
       feedbackSurveyId: "survey",
       feedbackQuestionId: "question",
+      redisUrl: "https://redis.test",
+      redisToken: "redis-token",
     });
   });
 

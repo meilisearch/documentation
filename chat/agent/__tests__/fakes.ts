@@ -22,6 +22,8 @@ export const testConfig: ChatConfig = {
   posthogHost: "https://eu.i.posthog.com",
   feedbackSurveyId: "survey-1",
   feedbackQuestionId: "question-1",
+  redisUrl: undefined,
+  redisToken: undefined,
 };
 
 export const testUser: ChatUser = { codeLanguage: "JS" };

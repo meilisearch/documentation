@@ -21,6 +21,8 @@
     "@posthog/ai": "^8.22.1",
     "@shikijs/langs": "^4.6.0",
     "@shikijs/themes": "^4.6.0",
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
     "@vercel/functions": "^3.11.3",
     "ai": "^7.0.181",
     "meilisearch": "^0.60.0",

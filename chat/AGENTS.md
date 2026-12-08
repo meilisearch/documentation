@@ -27,3 +27,7 @@ Put a test in `__tests__/` next to the module. Write the failing test first, and
 ## Observability
 
 PostHog traces one assistant message as `$ai_trace_id` and one conversation as `$ai_session_id`. Clicks go to `/api/events`, falling back to the conversation id when PostHog analytics consent or identity is absent and attaching PostHog ids only when consent allows. Thumbs up and down are sent as `survey sent` responses to the survey in `POSTHOG_FEEDBACK_SURVEY_ID`, so they appear on the trace in AI analytics. The environment variables are `POSTHOG_PROJECT_TOKEN`, `POSTHOG_HOST`, `POSTHOG_FEEDBACK_SURVEY_ID`, and `POSTHOG_FEEDBACK_QUESTION_ID`. Missing configuration never breaks the chat.
+
+## Rate limiting and geo-blocking
+
+`POST /api/chat` enforces per-IP sliding-window limits (10/min burst, 100/day) backed by Upstash Redis provisioned via the Vercel Marketplace (`KV_REST_API_URL`, `KV_REST_API_TOKEN`). Missing Redis config or Redis errors fail open so the chat stays available. Country-level geo-blocking (e.g., India) lives in the Vercel WAF on the `documentation-chat` project, not in the repository.

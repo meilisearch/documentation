@@ -1,14 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OPTIONS, POST } from "../handler.ts";
 
-const { createChatResponse } = vi.hoisted(() => ({
+const { createChatResponse, getLimiterMock, limitKeyMock } = vi.hoisted(() => ({
   createChatResponse: vi.fn(
     async (_ctx: unknown, _messages: unknown, _now: Date, headers: HeadersInit) =>
       new Response("ok", { status: 200, headers }),
   ),
+  getLimiterMock: vi.fn<() => ((key: string) => Promise<{ ok: true } | { ok: false; retryAfter: number }>) | null>(
+    () => null,
+  ),
+  limitKeyMock: vi.fn(() => "203.0.113.1"),
 }));
 
 vi.mock("../agent.js", () => ({ createChatResponse }));
+vi.mock("../ratelimit.js", () => ({ getLimiter: getLimiterMock, limitKey: limitKeyMock }));
 
 const ORIGINAL = { ...process.env };
 const ORIGIN = "https://docs.example.com";
@@ -43,6 +48,8 @@ beforeEach(() => {
   vi.stubGlobal("fetch", fetchMock);
   fetchMock.mockClear();
   createChatResponse.mockClear();
+  getLimiterMock.mockReset().mockReturnValue(null);
+  limitKeyMock.mockClear();
   vi.spyOn(console, "error").mockImplementation(() => {});
 });
 
@@ -133,6 +140,33 @@ describe("POST", () => {
     );
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe("http://meili.test/health");
     expect(fetchMock.mock.calls[1]).toEqual(["https://api.voyageai.com/", { method: "HEAD" }]);
+  });
+
+  it("returns 429 with CORS headers and Retry-After when rate limited", async () => {
+    configure();
+    const limiter = vi.fn(async () => ({ ok: false as const, retryAfter: 42 }));
+    getLimiterMock.mockReturnValueOnce(limiter);
+
+    const response = await POST(request("POST", JSON.stringify({ messages })));
+
+    expect(response.status).toBe(429);
+    expect(response.headers.get("access-control-allow-origin")).toBe(ORIGIN);
+    expect(response.headers.get("retry-after")).toBe("42");
+    await expect(response.json()).resolves.toEqual({ error: "rate_limited" });
+    expect(limiter).toHaveBeenCalledWith("203.0.113.1");
+    expect(createChatResponse).not.toHaveBeenCalled();
+  });
+
+  it("passes through when the limiter allows the request", async () => {
+    configure();
+    const limiter = vi.fn(async () => ({ ok: true as const }));
+    getLimiterMock.mockReturnValueOnce(limiter);
+
+    const response = await POST(request("POST", JSON.stringify({ messages })));
+
+    expect(response.status).toBe(200);
+    expect(limiter).toHaveBeenCalledWith("203.0.113.1");
+    expect(createChatResponse).toHaveBeenCalledTimes(1);
   });
 
   it("returns a 502 with CORS headers when the chat cannot start", async () => {

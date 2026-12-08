@@ -32,6 +32,9 @@ export type ChatConfig = {
   /** PostHog survey whose first question is a thumbs up/down. Feedback is dropped without it. */
   feedbackSurveyId: string | undefined;
   feedbackQuestionId: string | undefined;
+  /** Upstash Redis for per-IP rate limiting. Injected by the Vercel integration. */
+  redisUrl: string | undefined;
+  redisToken: string | undefined;
 };
 
 /** Reads every setting once. Empty strings fall back to the defaults. */
@@ -55,6 +58,8 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): ChatConfig {
     posthogHost: env.POSTHOG_HOST,
     feedbackSurveyId: env.POSTHOG_FEEDBACK_SURVEY_ID,
     feedbackQuestionId: env.POSTHOG_FEEDBACK_QUESTION_ID,
+    redisUrl: env.KV_REST_API_URL,
+    redisToken: env.KV_REST_API_TOKEN,
   };
 }
 

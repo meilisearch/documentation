@@ -8,6 +8,7 @@ import { useStickToBottom } from "../hooks/useStickToBottom";
 import { useDarkMode } from "../hooks/useDarkMode";
 import type { ChatAnalytics } from "../lib/analytics";
 import { loadConversationId, resetConversationId } from "../lib/conversation";
+import { describeChatError } from "../lib/errors";
 import { TOGGLE_EVENT } from "../lib/events";
 import { currentTurnTraceId, traceRefFor } from "../lib/trace";
 import { ChatComposer } from "./ChatComposer";
@@ -251,22 +252,30 @@ export function ChatPanel({ apiBase, analytics }: { apiBase: string; analytics: 
 
           {status === "submitted" && <p className="animate-pulse text-sm text-black/50 dark:text-white/50">Thinking…</p>}
 
-          {error && (
-            <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm">
-              Something went wrong.{" "}
-              <button
-                type="button"
-                onClick={() => {
-                  const traceId = currentTurnTraceId(messages);
-                  analytics.retried(traceId ? { conversationId, traceId } : { conversationId });
-                  void regenerate();
-                }}
-                className="cursor-pointer underline"
-              >
-                Try again
-              </button>
-            </div>
-          )}
+          {error && (() => {
+            const { message, retryable } = describeChatError(error);
+            return (
+              <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm">
+                {message}
+                {retryable && (
+                  <>
+                    {" "}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const traceId = currentTurnTraceId(messages);
+                        analytics.retried(traceId ? { conversationId, traceId } : { conversationId });
+                        void regenerate();
+                      }}
+                      className="cursor-pointer underline"
+                    >
+                      Try again
+                    </button>
+                  </>
+                )}
+              </div>
+            );
+          })()}
         </div>
 
         <ChatComposer

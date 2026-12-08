@@ -1,6 +1,7 @@
 import { createChatResponse } from "./agent.js";
 import { missingSettings, readConfig } from "./config.js";
 import { corsHeaders, isAllowedOrigin, isValidMessages, json, parseChatUser, parseTelemetryIdentity } from "./http.js";
+import { getLimiter, limitKey } from "./ratelimit.js";
 import { createAgentContext } from "./state.js";
 import { startTelemetry } from "./telemetry.js";
 
@@ -21,6 +22,12 @@ export async function POST(request: Request): Promise<Response> {
   if (missing.length > 0) {
     console.error(`[chat] missing environment variables: ${missing.join(", ")}`);
     return json(500, { error: "Chat is not configured" }, headers);
+  }
+
+  const limiter = getLimiter(config);
+  const limited = await limiter?.(limitKey(request));
+  if (limited && !limited.ok) {
+    return json(429, { error: "rate_limited" }, { ...headers, "Retry-After": String(limited.retryAfter) });
   }
 
   startTelemetry(config);
