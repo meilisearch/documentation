@@ -24,9 +24,11 @@ describe("systemInstructions", () => {
     expect(systemInstructions(now, null)).toContain("Preset code language: cURL.");
   });
 
-  it("directs route samples through get_api_route and lets the reader override the preset", () => {
+  it("directs SDK and route samples through the tools and lets the reader override the preset", () => {
     const instructions = systemInstructions(new Date(Date.UTC(2024, 0, 2, 15, 30)), "JS");
 
+    expect(instructions).toContain("official Meilisearch SDK");
+    expect(instructions).toContain("search");
     expect(instructions).toContain("get_api_route");
     expect(instructions).toContain("expand_page");
     expect(instructions).toContain("reader's language");

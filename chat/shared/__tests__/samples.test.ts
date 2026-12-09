@@ -17,8 +17,16 @@ describe("normalizeLanguage", () => {
       ["Meili CLI", "cli"],
       ["CLI", "cli"],
       ["JS", "js"],
+      ["TypeScript", "js"],
+      ["ts", "js"],
+      ["Node.js", "js"],
       ["C#", "csharp"],
+      [".NET", "csharp"],
       ["Python", "python"],
+      ["py", "python"],
+      ["golang", "go"],
+      ["rb", "ruby"],
+      ["rs", "rust"],
     ] as const) {
       expect(normalizeLanguage(label)).toBe(key);
     }

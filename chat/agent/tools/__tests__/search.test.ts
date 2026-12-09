@@ -41,9 +41,15 @@ function textHit(indexUid: string, page: string, anchor: string | null, extra: R
   });
 }
 
-async function run(ctx: ReturnType<typeof fakeContext>, rerank: ReturnType<typeof fakeRerank>["rerank"], toolCallId = "call-1", q = "hybrid") {
+async function run(
+  ctx: ReturnType<typeof fakeContext>,
+  rerank: ReturnType<typeof fakeRerank>["rerank"],
+  toolCallId = "call-1",
+  q = "hybrid",
+  language?: string,
+) {
   const search = createSearchTool(ctx, { rerank });
-  const result = await search.execute({ q }, call(toolCallId));
+  const result = await search.execute(language ? { q, language } : { q }, call(toolCallId));
   if (typeof result !== "object" || result === null || !("hits" in result)) throw new Error("expected hits");
   return result;
 }
@@ -119,6 +125,30 @@ describe("createSearchTool", () => {
         },
       ],
     });
+  });
+
+  it("overrides the preset code language when language is passed", async () => {
+    const ctx = fakeContext({ user: { codeLanguage: "HTTP request" } });
+    ctx.meili.client.multiSearch.mockResolvedValue({
+      hits: [
+        federated("docs-chunks", {
+          title: "Hybrid search",
+          page: "learn/hybrid_search",
+          anchor: "sample",
+          breadcrumb: "Learn",
+          content: "ignored",
+          content_type: "code_sample",
+          codes: { js: "client.search()", http: "curl search" },
+          tab: "Documentation",
+          group: "Learn",
+        }),
+      ],
+      processingTimeMs: 2,
+    });
+
+    const result = await run(ctx, fakeRerank().rerank, "call-1", "hybrid", "JS");
+
+    expect(result.hits[0]?.content).toBe(jsSample);
   });
 
   it("returns no hits and skips rerank when the pool is empty", async () => {
