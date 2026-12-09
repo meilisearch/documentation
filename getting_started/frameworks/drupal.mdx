@@ -1,0 +1,92 @@
+---
+title: Drupal guide
+sidebarTitle: Drupal
+description: Add Meilisearch to a Drupal site with the drupal/meilisearch module, a Search API backend that works with Views and Facets.
+---
+
+This guide shows you how to add Meilisearch to a [Drupal](https://www.drupal.org/) site with [`drupal/meilisearch`](https://www.drupal.org/project/meilisearch), the official Meilisearch backend for [Search API](https://www.drupal.org/project/search_api). You will index your site's content and build a search page with Views.
+
+<Card title="See it live: Meili Kitchen" icon="drupal" href="/resources/demos/drupal_meili_kitchen">
+  A Drupal recipe site built with this module. Try typo-tolerant search, facets, and highlighting before you start.
+</Card>
+
+## Prerequisites
+
+- Drupal 10.3 or 11, with PHP 8.1 or later
+- [Composer](https://getcomposer.org/) and [Drush](https://www.drush.org/)
+- A Meilisearch project in [Meilisearch Cloud](https://cloud.meilisearch.com), or a [self-hosted instance](/resources/self_hosting/getting_started/install_locally) running Meilisearch 1.16 or later
+
+## Install the module
+
+The module is in alpha, so the version constraint needs the `@alpha` flag:
+
+```bash
+composer require 'drupal/meilisearch:^1.0@alpha'
+drush en meilisearch -y
+```
+
+Composer also installs Search API and the [Meilisearch PHP SDK](/getting_started/sdks/php).
+
+## Connect Drupal to Meilisearch
+
+You need the URL of your Meilisearch project and an API key:
+
+- **Meilisearch Cloud**: copy the project URL from the project overview, and the `Default Admin API Key` from **Settings > API Keys**. The `Default Search API Key` does not work: it cannot create indexes or add documents.
+- **Self-hosted**: use the URL of your instance, for example `http://127.0.0.1:7700`, and its [admin API key](/resources/self_hosting/security/basic_security#obtaining-api-keys).
+
+In Drupal, go to **Configuration > Search and metadata > Search API > Add server**:
+
+1. Name the server `Meilisearch` and pick the **Meilisearch** backend.
+2. Enter the URL and the API key.
+3. Save.
+
+The server page shows **Connection: Connected**.
+
+### Keep the API key out of configuration
+
+Configuration exports contain the server settings, including the API key. To avoid this, set the URL and the key in `settings.php` from environment variables:
+
+```php
+$config['search_api.server.meilisearch']['backend_config']['url'] = getenv('MEILISEARCH_URL');
+$config['search_api.server.meilisearch']['backend_config']['api_key'] = getenv('MEILISEARCH_API_KEY');
+```
+
+Replace `meilisearch` with the machine name of your server. Set the URL as well as the key, so the server form cannot send the key to another host.
+
+`settings.php` takes precedence over the stored configuration, but does not delete it. The key you entered in the server form stays in the configuration, and in its exports. Remove it, then check that the stored key is empty:
+
+```bash
+drush config:set search_api.server.meilisearch backend_config.api_key '' -y
+drush config:get search_api.server.meilisearch backend_config.api_key
+```
+
+## Index your content
+
+Go to **Search API > Add index**:
+
+1. Name the index `Content`.
+2. Under **Datasources**, select **Content** and choose the content types to index.
+3. Under **Server**, select **Meilisearch**, then click **Save and add fields**.
+4. Add the fields to search and filter on, for example **Title**, **Body**, and **Content type**. Set the type of the fields to search to **Fulltext**, then click **Save changes**.
+5. On the index page, click **Start indexing now**.
+
+The module indexes new and updated content when you save it.
+
+## Build a search page
+
+Go to **Structure > Views > Add view**:
+
+1. Under **Show**, select **Index Content**.
+2. Select **Create a page**, with the path `search-results`.
+3. Click **Save and edit**.
+4. Add a **Fulltext search** filter, select **Expose this filter to visitors**, and save the view.
+
+Open `/search-results` and search for `drupl`. Meilisearch tolerates typos and matches word prefixes, so the results include your pages about Drupal.
+
+## Next steps
+
+To let visitors narrow results, add facets with the [Facets](https://www.drupal.org/project/facets) module. To show matching words in results, enable the *Meilisearch highlighting* processor on the index. The [module documentation](https://github.com/meilisearch/meilisearch-drupal/tree/main/docs) covers these features, semantic search, and the differences with the Database backend.
+
+<Card title="drupal/meilisearch" icon="github" href="https://github.com/meilisearch/meilisearch-drupal">
+  Source code and documentation of the module
+</Card>

@@ -51,7 +51,8 @@
             "getting_started/frameworks/laravel",
             "getting_started/frameworks/strapi",
             "getting_started/frameworks/rails",
-            "getting_started/frameworks/symfony"
+            "getting_started/frameworks/symfony",
+            "getting_started/frameworks/drupal"
           ]
         },
         {
