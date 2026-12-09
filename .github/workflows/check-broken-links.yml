@@ -1,5 +1,5 @@
 # Runs on every PR targeting main and on workflow_dispatch.
-# Checks for broken internal links in MDX documentation files.
+# Checks for broken internal links and anchors in MDX documentation files.
 # No secrets required — runs entirely from local files.
 name: Check broken links
 
@@ -18,7 +18,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
 
       - name: Install dependencies
@@ -26,3 +26,7 @@ jobs:
 
       - name: Check broken internal links
         run: npm run check-broken-links
+
+      # The script above ignores `#anchors`; Mintlify also checks them.
+      - name: Check broken anchors
+        run: npx mint broken-links --check-anchors
