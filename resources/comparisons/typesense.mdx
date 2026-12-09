@@ -14,6 +14,7 @@ Typesense is an open-source search engine started in 2015 and first publicly rel
 | **Built with** | Rust | C++ |
 | **Data storage** | Disk (memory-mapped) | RAM-only |
 | **Sharding** | Yes (Enterprise Edition) | No |
+| **Replication** | Yes (Enterprise Edition) | Built in (Raft, three nodes to tolerate one failure) |
 | **Language support** | Optimized for CJK, Arabic, Hebrew, Thai | Unicode-based (limited CJK) |
 | **Auto language detection** | Yes | No |
 | **Analytics** | Full dashboard (Cloud) | Query analytics, event tracking |
@@ -35,11 +36,17 @@ Typesense provides the ability to group search results by a specified field, use
 
 By storing indexes entirely in RAM, Typesense achieves excellent search speeds for datasets that fit in memory. For small to medium datasets where memory cost is not a concern, this approach works well.
 
+### Built-in clustering
+
+Typesense includes clustering in its open-source server. It uses the Raft consensus algorithm, and a cluster needs at least three nodes to keep working when one node fails ([Typesense high availability guide](https://typesense.org/docs/guide/high-availability.html), read on December 1, 2026). You provision and operate these nodes yourself, or you pay for a hosted cluster.
+
+In Meilisearch, [replication](/resources/self_hosting/sharding/overview) requires the Enterprise Edition. On Meilisearch Cloud, it is part of the [Enterprise tier](/capabilities/platform/infrastructure/sharding_and_replication), and our team configures it. Replication reduces downtime for search requests. Writes go through a leader instance.
+
 ## When to choose Meilisearch instead
 
 ### Your dataset can grow beyond available RAM
 
-This is one of the most important architectural differences. Meilisearch uses disk-based storage with memory mapping, so your dataset size is not limited by available RAM. Typesense stores indexes entirely in memory. This means a growing dataset on Typesense requires increasingly expensive hardware, and large datasets can become impractical or prohibitively costly.
+This is one of the most important architectural differences. Meilisearch uses disk-based storage with memory mapping, so your dataset size is not limited by available RAM. Typesense stores indexes entirely in memory, and its documentation gives two to three times the size of the searchable fields as the RAM to plan for keyword search, with vector search adding to that ([Typesense system requirements](https://typesense.org/docs/guide/system-requirements.html), read on December 1, 2026). This means a growing dataset on Typesense requires increasingly expensive hardware, and large datasets can become impractical or prohibitively costly.
 
 ### You need to scale horizontally with sharding
 
@@ -77,6 +84,7 @@ Consider Typesense if:
 - Field weighting at query time is critical for your relevancy tuning
 - You need to group search results by field values
 - GPL-3 licensing aligns with your project requirements
+- You want to operate a self-hosted cluster with automatic leader election
 
 ## Migration resources
 
@@ -87,7 +95,7 @@ If you're considering Meilisearch:
 - [AI-powered search](/capabilities/hybrid_search/getting_started) - Hybrid and semantic search capabilities
 - [Agentic search](/capabilities/agentic_search/overview) - AI agents and chat grounded in your data
 - [Language support](/resources/help/language) - Supported languages and tokenization
-- [Sharding](/resources/self_hosting/deployment/overview) - Scale beyond a single node
+- [Replication and sharding](/resources/self_hosting/sharding/overview) - Scale beyond a single node
 
 <Note>
 Typesense is a registered trademark of Typesense, Inc. This comparison is based on publicly available information and our own analysis.
