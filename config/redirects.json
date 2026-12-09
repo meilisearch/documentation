@@ -5142,5 +5142,17 @@
   {
     "source": "/docs/resources/migration/algolia_migration",
     "destination": "/resources/migration/algolia_migration"
+  },
+  {
+    "source": "/guides/deployment/running_meilisearch_in_docker",
+    "destination": "/resources/self_hosting/getting_started/docker"
+  },
+  {
+    "source": "/learn/performance/benchmarks",
+    "destination": "/capabilities/full_text_search/advanced/performance_tuning"
+  },
+  {
+    "source": "/api/rate-limits",
+    "destination": "/reference/management-api/rate-limit"
   }
 ]
