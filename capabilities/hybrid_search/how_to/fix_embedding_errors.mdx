@@ -99,7 +99,9 @@ Click **Fix N embedding errors** on an embedder. The page shows how many documen
 
 Batches do not record which embedder failed. If your index has more than one embedder, the table lists errors for all of them. Use the provider named in the raw error to find the embedder it belongs to.
 
-Most embedding errors come from the provider or from the embedder settings. For example, `invalid_api_key` means the provider rejected the API key. To fix it, select **Embedders**, edit the embedder, enter a valid key, and save.
+Most embedding errors come from the provider or from the embedder settings. For example, `invalid_api_key` means the provider rejected the API key. To fix it, select **Embedders**, edit the embedder, and enter a valid key.
+
+Saving a new API key does not re-embed the documents that already failed. Meilisearch only re-embeds existing documents when the document template changes. To embed the failed documents, update the template in the same form, then save. Meilisearch re-embeds every document in the index with the new key, and your provider bills you for these requests.
 
 ## Self-hosted instances
 
