@@ -1,7 +1,7 @@
 ---
 title: Getting started with AI-powered search
 sidebarTitle: Getting started
-description: Configure an embedding model and perform your first semantic search with Meilisearch. This tutorial uses OpenAI, but Meilisearch supports many providers.
+description: Configure an embedding model and perform your first semantic search with Meilisearch, from the Meilisearch Cloud dashboard or the API. This tutorial uses OpenAI, but Meilisearch supports many providers.
 ---
 
 import CodeSamplesAiSearchGettingStartedEmbedders1 from '/snippets/generated-code-samples/code_samples_ai_search_getting_started_embedders_1.mdx';
@@ -19,11 +19,79 @@ This tutorial requires an [OpenAI API key](https://platform.openai.com/api-keys)
 
 First, create a new Meilisearch project. If this is your first time using Meilisearch, follow the [quick start](/getting_started/first_project) then come back to this tutorial.
 
-Next, create a `kitchenware` index and add [this kitchenware products dataset](/assets/datasets/kitchenware.json) to it. It will take Meilisearch a few moments to process your request, but you can continue to the next step while your data is indexing.
+Next, create a `kitchenware` index and add this <a href="https://www.meilisearch.com/docs/assets/datasets/kitchenware.json" download="kitchenware.json">kitchenware products dataset</a> to it. It will take Meilisearch a few moments to process your request, but you can continue to the next step while your data is indexing.
 
-## Configure an embedder
+## How embedders work
 
-In this step, you will configure an OpenAI embedder. Meilisearch uses **embedders** to convert documents and queries into **embeddings**, numerical vectors that capture their semantic meaning. Once configured, Meilisearch generates and caches all embeddings automatically.
+Meilisearch uses **embedders** to convert documents and queries into **embeddings**, numerical vectors that capture their semantic meaning. Once you configure an embedder, Meilisearch generates and caches all embeddings automatically.
+
+You can configure an embedder in two ways:
+
+- [From the Meilisearch Cloud dashboard](#set-up-from-the-meilisearch-cloud-dashboard), with a form and a live preview
+- [With the API](#set-up-with-the-api), on Meilisearch Cloud or on a self-hosted instance
+
+## Set up from the Meilisearch Cloud dashboard
+
+Open your project in the [Meilisearch Cloud dashboard](https://cloud.meilisearch.com), select the `kitchenware` index, then select the **AI Embedders** tab.
+
+### Choose a provider
+
+The **AI Embedders** tab lists the available providers. Click **Set up OpenAI**.
+
+![AI Embedders tab with the OpenAI, Voyage AI, and Cohere provider cards, and other providers below them](/assets/images/cloud-embedders/ai-embedders-tab.png)
+
+### Configure the embedder
+
+The **Add a new embedder** form opens. Fill in the fields:
+
+| Field | Value for this tutorial |
+|-------|-------------------------|
+| **Embedder name** | `products-openai`. You use this name in search requests. You cannot change it after you save the embedder |
+| **Model** | **Embedding 3 Small** (`text-embedding-3-small`), a cost-effective model for general usage |
+| **API key** | Your [OpenAI API key](https://platform.openai.com/api-keys) |
+| **Document template** | `An object used in a kitchen named '{{doc.name}}'` |
+
+![Add a new embedder form for OpenAI, with the embedder name, the model, a masked API key, and the document template](/assets/images/cloud-embedders/openai-embedder-form.png)
+
+The **document template** tells Meilisearch which fields to include when it generates the embedding for each document. It uses [Liquid](https://shopify.github.io/liquid/basics/introduction/) syntax. To check your template, select the **Preview** tab and choose a document. The preview shows the text Meilisearch sends to OpenAI for this document.
+
+![Document template preview showing the text "An object used in a kitchen named 'Wooden spoon'"](/assets/images/cloud-embedders/document-template-preview.png)
+
+For more about templates, see [design a document template](#design-a-document-template) and [document template best practices](/capabilities/hybrid_search/advanced/document_template_best_practices).
+
+### Save the embedder
+
+Click **Add embedder**. The embedder appears in the list, but Meilisearch does not apply it yet. Click **Save** at the bottom of the page.
+
+![Embedders list with the products-openai embedder, and the Save button at the bottom of the page](/assets/images/cloud-embedders/save-embedder.png)
+
+Meilisearch updates the index settings, then sends your documents to OpenAI in batches to generate their embeddings. A banner shows that the settings update is in progress.
+
+### Check the embedding health
+
+Select **Embedding health** in the **AI Embedders** tab. The page shows how many documents each embedder embedded, and how many failed.
+
+![Embedding health page with one healthy embedder, zero rendering errors, zero embedding errors, and products-openai showing all 5 documents embedded](/assets/images/cloud-embedders/embedding-health-healthy.png)
+
+When all documents are embedded, the `products-openai` bar is fully green. If some documents failed, see [fix embedding errors](/capabilities/hybrid_search/how_to/fix_embedding_errors).
+
+<Note>
+Embedding health requires Meilisearch v1.60 or newer. The first time you open it, Meilisearch Cloud asks you to turn on failure tracking. For what this changes, see [fix embedding errors](/capabilities/hybrid_search/how_to/fix_embedding_errors#before-you-start).
+</Note>
+
+### Perform a hybrid search
+
+Select the **Search Preview** tab. **AI-powered search** is on, with the `products-openai` embedder selected. Type `kitchen utensils made of wood` in the search bar.
+
+![Search preview with the query "kitchen utensils made of wood", AI-powered search at 70% with products-openai, and Wooden spoon and Wooden chopping board as the first results](/assets/images/cloud-embedders/hybrid-search-preview.png)
+
+None of the documents contain the word "utensils", but the wooden spoon and the wooden chopping board come first. Meilisearch matched them by meaning.
+
+The slider sets the semantic ratio: move it toward **Semantic** to give more weight to meaning, or toward **Full-text** to give more weight to exact keywords. To learn how this works, see [custom hybrid ranking](/capabilities/hybrid_search/advanced/custom_hybrid_ranking).
+
+## Set up with the API
+
+Use the API to configure an embedder from your code, on Meilisearch Cloud or on a self-hosted instance.
 
 Open a blank file in your text editor. You will build your embedder configuration one step at a time.
 
@@ -130,7 +198,7 @@ A good template should be short and only include the most relevant information. 
 This template gives general context (`An object used in a kitchen`) and adds the information specific to each document (`doc.name`, with values like `wooden spoon` or `rolling pin`).
 
 <Note>
-The kitchenware sample dataset only contains three fields: `id`, `name`, and `price`. Since `price` is a numeric value with no semantic meaning, this template uses only `name`. In a production dataset with richer fields—descriptions, categories, materials, or tags—include those fields in your template to improve relevancy.
+The kitchenware sample dataset only contains three fields: `id`, `name`, and `price`. Since `price` is a numeric value with no semantic meaning, this template uses only `name`. In a production dataset with richer fields, such as descriptions, categories, materials, or tags, include those fields in your template to improve relevancy.
 </Note>
 
 For more advanced templates, see [document template best practices](/capabilities/hybrid_search/advanced/document_template_best_practices).
@@ -145,7 +213,7 @@ Replace `MEILISEARCH_URL` with the address of your Meilisearch project, and `OPE
 
 Meilisearch will automatically batch your documents and send them to OpenAI for embedding generation. Embeddings are cached, so only new or modified documents are processed on subsequent indexing operations.
 
-## Perform a hybrid search
+### Perform a hybrid search
 
 Hybrid searches are very similar to basic text searches. Query the `/search` endpoint with a request containing both the `q` and the `hybrid` parameters:
 
@@ -175,6 +243,12 @@ Values range from `0.0` (return all results) to `1.0` (return only near-perfect 
   </Card>
   <Card title="Custom hybrid ranking" href="/capabilities/hybrid_search/advanced/custom_hybrid_ranking">
     Tune semanticRatio to balance keyword and semantic results
+  </Card>
+  <Card title="Fix embedding errors" href="/capabilities/hybrid_search/how_to/fix_embedding_errors">
+    Find documents that failed to embed and fix them in Meilisearch Cloud
+  </Card>
+  <Card title="Document template best practices" href="/capabilities/hybrid_search/advanced/document_template_best_practices">
+    Write templates that improve relevancy
   </Card>
 </CardGroup>
 

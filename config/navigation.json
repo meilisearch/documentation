@@ -150,6 +150,7 @@
               "group": "How to",
               "pages": [
                 "capabilities/hybrid_search/how_to/choose_an_embedder",
+                "capabilities/hybrid_search/how_to/fix_embedding_errors",
                 "capabilities/hybrid_search/how_to/search_with_user_provided_embeddings",
                 "capabilities/hybrid_search/how_to/image_search_with_multimodal",
                 "capabilities/hybrid_search/how_to/image_search_with_user_embeddings"
