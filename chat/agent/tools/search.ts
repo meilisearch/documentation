@@ -24,11 +24,17 @@ function federationIndexUid(hit: unknown): string | undefined {
 export function createSearchTool(ctx: AgentContext, deps: { rerank: typeof rerankHits } = { rerank: rerankHits }) {
   return tool({
     description:
-      "Search the Meilisearch documentation and changelog. Pass one short, keyword-rich query of about 12 words. A question with two distinct parts takes two calls in the same turn; a follow-up includes the earlier topic in its query.",
+      "Search Meilisearch docs and changelog. Pass one short, keyword-rich query (~12 words), plus `language` when overriding the preset. Split two-part questions into two calls; include the earlier topic on follow-ups.",
     inputSchema: z.object({
       q: z.string().min(1).max(500).describe("The search query"),
+      language: z
+        .string()
+        .min(1)
+        .max(40)
+        .optional()
+        .describe('Reader language when overriding the preset, e.g. "JS", "Python", or "cURL".'),
     }),
-    execute: async ({ q }, { toolCallId }) => {
+    execute: async ({ q, language }, { toolCallId }) => {
       const spans: MeiliSpan[] = [];
       const docsQuery = {
         indexUid: ctx.config.docsIndex,
@@ -70,7 +76,7 @@ export function createSearchTool(ctx: AgentContext, deps: { rerank: typeof reran
       const docs = rawHits.filter((hit) => federationIndexUid(hit) === ctx.config.docsIndex).length;
       const routeHits = rawHits.filter((hit) => federationIndexUid(hit) === ctx.config.routesIndex).length;
       const changelogHits = rawHits.filter((hit) => federationIndexUid(hit) === ctx.config.changelogIndex).length;
-      const pool = rawHits.map((hit) => toHit(hit, ctx.user.codeLanguage));
+      const pool = rawHits.map((hit) => toHit(hit, language ?? ctx.user.codeLanguage));
       const detail: SearchDetail = {
         q,
         meili: summarizeSpans(spans),
