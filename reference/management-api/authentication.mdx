@@ -67,6 +67,7 @@ Partner applications acting on behalf of a Meilisearch Cloud user use the OAuth2
 | Authorization URL | `https://cloud.meilisearch.com/oauth/authorize` |
 | Token URL         | `https://api.meilisearch.com/oauth/token`       |
 | Refresh URL       | `https://api.meilisearch.com/oauth/token`       |
+| Revocation URL    | `https://api.meilisearch.com/oauth/revoke`      |
 
 Send the user to the authorization URL in their browser. The access token is limited by its scopes:
 
@@ -76,3 +77,5 @@ Send the user to the authorization URL in their browser. The access token is lim
 | **`write`** | Requests with every other HTTP method   |
 
 A request with a method the token's scopes do not allow returns a `403` error with the [`forbidden`](/reference/management-api-errors#forbidden) code.
+
+To revoke a token, for example when a user disconnects your application, send a `POST` request to the revocation URL with the `token`, your `client_id`, and your `client_secret` if your application has one. An application can only revoke its own tokens. Requests that use a revoked token fail with an [`invalid_token`](/reference/management-api-errors#invalid_token) error.
