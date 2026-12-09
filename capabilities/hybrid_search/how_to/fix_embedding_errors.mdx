@@ -26,7 +26,7 @@ Embedding health requires Meilisearch v1.60 or newer. It also relies on the expe
 When `ignoreEmbedderFailure` is on, indexing tasks report success even when some documents fail to embed. If your application checks for failed tasks, it does not see these failures. Check the embedding health page instead.
 </Warning>
 
-Meilisearch only records failures that happen after you turn on the feature. The page fills in from your next document update.
+Meilisearch only records failures that happen after you turn on the feature. Before that, a document that fails to embed makes the whole indexing task fail, and the page does not list it. Read the error in the failed task, fix its cause, then send the settings or documents again.
 
 ## Open the embedding health page
 

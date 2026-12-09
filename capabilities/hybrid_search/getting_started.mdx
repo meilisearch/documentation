@@ -34,7 +34,15 @@ You can configure an embedder in two ways:
 
 Open your project in the [Meilisearch Cloud dashboard](https://cloud.meilisearch.com), select the `kitchenware` index, then select the **AI Embedders** tab.
 
+### Turn on failure tracking
+
+Select **Embedding health**, then click **Start tracking failed documents**. Do this before you add the embedder: Meilisearch only lists documents that fail to embed after tracking is on. For what this changes, see [fix embedding errors](/capabilities/hybrid_search/how_to/fix_embedding_errors#before-you-start).
+
+Embedding health requires Meilisearch v1.60 or newer. If the page does not show this button, tracking is already on for your project.
+
 ### Choose a provider
+
+Select **Embedders** to return to the list of providers.
 
 The **AI Embedders** tab lists the available providers. Click **Set up OpenAI**.
 
@@ -76,7 +84,7 @@ Select **Embedding health** in the **AI Embedders** tab. The page shows how many
 When all documents are embedded, the `products-openai` bar is fully green. If some documents failed, see [fix embedding errors](/capabilities/hybrid_search/how_to/fix_embedding_errors).
 
 <Note>
-Embedding health requires Meilisearch v1.60 or newer. The first time you open it, Meilisearch Cloud asks you to turn on failure tracking. For what this changes, see [fix embedding errors](/capabilities/hybrid_search/how_to/fix_embedding_errors#before-you-start).
+If failure tracking was off when you saved the embedder, the page does not list documents that failed. Instead, a single failed document makes the whole settings update fail. Open the **Batches** tab to read the error, fix its cause, then save the embedder again.
 </Note>
 
 ### Search from the search preview
