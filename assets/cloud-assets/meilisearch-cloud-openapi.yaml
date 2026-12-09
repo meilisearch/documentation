@@ -265,8 +265,10 @@ paths:
       tags:
       - Organizations
       operationId: updateOrganization
-      description: Renames an organization. Only the organization owner can update
-        it.
+      description: |-
+        Renames an organization. Only the organization owner can update it.
+
+        The request is idempotent: sending it again with the same body gives the same result.
       security:
       - personal_access_token: []
       - oauth2:
@@ -573,15 +575,19 @@ paths:
       tags:
       - Projects
       operationId: rotateProjectMasterKey
-      description: Generates a new master key and restarts the instance to apply it.
-        The previous master key and every API key derived from it stop working.
+      description: |-
+        Generates a new master key and restarts the instance to apply it. The previous master key and every API key derived from it stop working.
+
+        Do not retry blindly: every request generates a new master key and restarts the instance again. After an uncertain result, read the current key with `GET /api/v2/projects/{projectId}/master-key`.
       security:
       - personal_access_token: []
       - oauth2:
         - write
       responses:
         '202':
-          description: Master key rotated, instance restarting
+          description: 'Master key rotated, instance restarting. The project `status`
+            stays `running` during the restart: send requests to the instance with
+            the new master key until they succeed'
           content:
             application/json:
               schema:
@@ -652,10 +658,10 @@ paths:
       tags:
       - Projects
       operationId: changeProjectPlan
-      description: 'Moves a project to another resource, which sets its machine size
-        and plan. The change runs in the background: the project `status` is `changing_plan`
-        until it is done. Only the team owner or the organization owner can change
-        the plan.'
+      description: |-
+        Moves a project to another resource, which sets its machine size and plan. The change runs in the background: the project `status` is `changing_plan` until it is done. Only the team owner or the organization owner can change the plan.
+
+        Retrying is safe: a second request is rejected while the change runs (`change_plan_action_in_progress`) or once the project has this resource (`change_plan_resource_invalid`).
       security:
       - personal_access_token: []
       - oauth2:
@@ -663,7 +669,8 @@ paths:
       parameters: []
       responses:
         '202':
-          description: Plan change started
+          description: Plan change started. Poll `GET /api/v2/projects/{projectId}`
+            until `status` is `running`, or `failed` if the change failed
           content:
             application/json:
               schema:
@@ -898,10 +905,10 @@ paths:
       tags:
       - Projects
       operationId: upgradeProjectVersion
-      description: 'Upgrades a project to a newer Meilisearch version. The upgrade
-        runs in the background: the project `status` is `updating` until it is done.
-        Downgrades are not supported: once upgraded, a project cannot go back to an
-        older version. The project must be `running`.'
+      description: |-
+        Upgrades a project to a newer Meilisearch version. The upgrade runs in the background: the project `status` is `updating` until it is done. Downgrades are not supported: once upgraded, a project cannot go back to an older version. The project must be `running`.
+
+        Retrying is safe: a second request is rejected while the upgrade runs (`project_cannot_be_updated`) or once the project runs this version (`project_update_same_version`).
       security:
       - personal_access_token: []
       - oauth2:
@@ -909,7 +916,8 @@ paths:
       parameters: []
       responses:
         '202':
-          description: Version upgrade started
+          description: Version upgrade started. Poll `GET /api/v2/projects/{projectId}`
+            until `status` is `running`, or `update_failed` if the upgrade failed
           content:
             application/json:
               schema:
@@ -1105,9 +1113,10 @@ paths:
       tags:
       - Projects
       operationId: createProject
-      description: 'Creates a Meilisearch project in a team. The response contains
-        the master key. The instance is deployed in the background: its `status` is
-        `creating` until it is `running`.'
+      description: |-
+        Creates a Meilisearch project in a team. The response contains the master key. The instance is deployed in the background: its `status` is `creating` until it is `running`.
+
+        Retrying is safe: project names are unique in a team, so a second request with the same `name` is rejected. After an uncertain result, list the projects to find it.
       security:
       - personal_access_token: []
       - oauth2:
@@ -1326,8 +1335,10 @@ paths:
       tags:
       - Projects
       operationId: updateProject
-      description: Renames a project. To change its plan or its Meilisearch version,
-        use the dedicated routes.
+      description: |-
+        Renames a project. To change its plan or its Meilisearch version, use the dedicated routes.
+
+        The request is idempotent: sending it again with the same body gives the same result.
       security:
       - personal_access_token: []
       - oauth2:
@@ -1698,9 +1709,10 @@ paths:
       tags:
       - Teams
       operationId: inviteTeamMember
-      description: Adds a user to a team by email and notifies them. A user without
-        a Meilisearch Cloud account stays a pending invitation until they sign up.
-        Only the team owner or the organization owner can add members.
+      description: |-
+        Adds a user to a team by email and notifies them. A user without a Meilisearch Cloud account stays a pending invitation until they sign up. Only the team owner or the organization owner can add members.
+
+        Retrying is safe: a second request for the same email is rejected with `team_user_already_invited` or `team_user_is_member_already`.
       security:
       - personal_access_token: []
       - oauth2:
@@ -1971,8 +1983,10 @@ paths:
       tags:
       - Teams
       operationId: createTeam
-      description: Creates a team in an organization, owned by the authenticated user.
-        Only the organization owner can create teams.
+      description: |-
+        Creates a team in an organization, owned by the authenticated user. Only the organization owner can create teams.
+
+        Do not retry blindly: team names are not unique, so a second request creates a second team. After an uncertain result, list the teams to check whether it was created.
       security:
       - personal_access_token: []
       - oauth2:
@@ -2150,8 +2164,10 @@ paths:
       tags:
       - Teams
       operationId: updateTeam
-      description: Renames a team or transfers its ownership to one of its members.
-        Only the team owner or the organization owner can update it.
+      description: |-
+        Renames a team or transfers its ownership to one of its members. Only the team owner or the organization owner can update it.
+
+        The request is idempotent: sending it again with the same body gives the same result.
       security:
       - personal_access_token: []
       - oauth2:
