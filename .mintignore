@@ -1,3 +1,6 @@
 # Agent instruction files are not documentation pages.
 **/AGENTS.md
 chat/
+
+# Linter configuration is not a documentation page.
+.oxlintrc.json
