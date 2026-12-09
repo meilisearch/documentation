@@ -6,6 +6,10 @@ description: Add Meilisearch to a Drupal site with the drupal/meilisearch module
 
 This guide shows you how to add Meilisearch to a [Drupal](https://www.drupal.org/) site with [`drupal/meilisearch`](https://www.drupal.org/project/meilisearch), the official Meilisearch backend for [Search API](https://www.drupal.org/project/search_api). You will index your site's content and build a search page with Views.
 
+<Card title="See it live: Meili Kitchen" icon="drupal" href="/resources/demos/drupal_meili_kitchen">
+  A Drupal recipe site built with this module. Try typo-tolerant search, facets, and highlighting before you start.
+</Card>
+
 ## Prerequisites
 
 - Drupal 10.3 or 11, with PHP 8.1 or later
@@ -76,11 +80,6 @@ Open `/search-results` and search for `drupl`. Meilisearch tolerates typos and m
 
 To let visitors narrow results, add facets with the [Facets](https://www.drupal.org/project/facets) module. To show matching words in results, enable the *Meilisearch highlighting* processor on the index. The [module documentation](https://github.com/meilisearch/meilisearch-drupal/tree/main/docs) covers these features, semantic search, and the differences with the Database backend.
 
-<CardGroup cols={2}>
-  <Card title="Meili Kitchen demo" icon="drupal" href="/resources/demos/drupal_meili_kitchen">
-    A Drupal recipe site with typo tolerance, facets, and highlighting
-  </Card>
-  <Card title="drupal/meilisearch" icon="github" href="https://github.com/meilisearch/meilisearch-drupal">
-    Source code and documentation of the module
-  </Card>
-</CardGroup>
+<Card title="drupal/meilisearch" icon="github" href="https://github.com/meilisearch/meilisearch-drupal">
+  Source code and documentation of the module
+</Card>
