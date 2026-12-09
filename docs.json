@@ -22,6 +22,20 @@
   "seo": {
     "metatags": {
       "canonical": "https://www.meilisearch.com/docs"
+    },
+    "organization": {
+      "id": "https://www.meilisearch.com/#organization",
+      "name": "Meilisearch",
+      "legalName": "Meili",
+      "url": "https://www.meilisearch.com",
+      "logo": "https://www.meilisearch.com/logo.png",
+      "sameAs": [
+        "https://twitter.com/meilisearch",
+        "https://github.com/meilisearch",
+        "https://www.linkedin.com/company/meilisearch",
+        "https://www.youtube.com/@Meilisearch",
+        "https://www.wikidata.org/wiki/Q107089873"
+      ]
     }
   },
   "appearance": {
