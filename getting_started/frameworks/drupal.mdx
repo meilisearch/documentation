@@ -53,6 +53,13 @@ $config['search_api.server.meilisearch']['backend_config']['api_key'] = getenv('
 
 Replace `meilisearch` with the machine name of your server. Set the URL as well as the key, so the server form cannot send the key to another host.
 
+`settings.php` takes precedence over the stored configuration, but does not delete it. The key you entered in the server form stays in the configuration, and in its exports. Remove it, then check that the stored key is empty:
+
+```bash
+drush config:set search_api.server.meilisearch backend_config.api_key '' -y
+drush config:get search_api.server.meilisearch backend_config.api_key
+```
+
 ## Index your content
 
 Go to **Search API > Add index**:
