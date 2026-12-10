@@ -1,0 +1,122 @@
+---
+title: Fix embedding errors
+sidebarTitle: Fix embedding errors
+description: Find the documents your embedders failed to embed, see why, and fix them from the embedding health page in Meilisearch Cloud.
+---
+
+A document that fails to embed has no vector, so semantic search cannot find it. The document still appears in keyword results, so the gap is easy to miss. The **Embedding health** page in Meilisearch Cloud lists these documents for each embedder, shows why they failed, and helps you fix them.
+
+<div style={{ position: 'relative', paddingBottom: '56.25%', height: 0 }}>
+  <iframe
+    src="https://www.loom.com/embed/fd334cb2ba0e4ba488946ca69276aa68"
+    title="Embedding health walkthrough in Meilisearch Cloud"
+    frameBorder="0"
+    allowFullScreen
+    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+  ></iframe>
+</div>
+
+## Before you start
+
+This guide assumes you use Meilisearch Cloud and have an index with at least one embedder. To configure one, see [getting started with AI-powered search](/capabilities/hybrid_search/getting_started).
+
+Embedding health requires Meilisearch v1.60 or newer. It also relies on the experimental `ignoreEmbedderFailure` feature, which makes Meilisearch keep documents that fail to embed instead of failing the whole indexing task. The first time you open the page, click **Start tracking failed documents** to turn the feature on for every index in your project.
+
+<Warning>
+When `ignoreEmbedderFailure` is on, indexing tasks report success even when some documents fail to embed. If your application checks for failed tasks, it does not see these failures. Check the embedding health page instead.
+</Warning>
+
+Meilisearch only records failures that happen after you turn on the feature. Before that, a document that fails to embed makes the whole indexing task fail, and the page does not list it. Read the error in the failed task, fix its cause, then send the settings or documents again.
+
+## Open the embedding health page
+
+Open your project in the [Meilisearch Cloud dashboard](https://cloud.meilisearch.com), select your index, then select the **AI Embedders** tab. Select **Embedding health**.
+
+![Embedding health page with three embedders that need attention, 18 rendering errors, and 20 embedding errors](/assets/images/cloud-embedders/embedding-health-overview.png)
+
+The cards at the top count two kinds of errors:
+
+| Error | What happened | Where the fix usually is |
+|-------|---------------|--------------------------|
+| **Rendering errors** | The document template could not build the text for a document, for example because the template uses a field the document does not have. Meilisearch never sent the document to the embedder | The template or the documents |
+| **Embedding errors** | Meilisearch built the text, but the provider did not return a vector | Your provider account or the embedder settings |
+
+To focus on one embedder, choose it in the **Embedder** list.
+
+### Read the coverage by embedder
+
+**Coverage by embedder** shows one bar per embedder. Green is the share of documents embedded, yellow is rendering errors, and red is embedding errors. Each embedder with errors has a button to fix them.
+
+![Coverage by embedder with three bars: one fully red, one mostly green, and one mostly yellow, each with a fix button](/assets/images/cloud-embedders/embedding-health-coverage.png)
+
+An embedder with no errors shows in green and no fix button.
+
+## Fix rendering errors
+
+Click **Fix rendering errors** on an embedder. The page shows how many documents failed to render, and asks how you want to fix them.
+
+![Rendering errors page with "Fix the template" recommended because most documents failed, and "Fix the documents" as the other option](/assets/images/cloud-embedders/rendering-errors-fix-chooser.png)
+
+Choose a fix:
+
+- **Fix the template** is best when many documents fail for the same reason, such as a field most documents do not have. Meilisearch recommends it when more than 5% of the documents failed.
+- **Fix the documents** is best when a few documents fail for different reasons. Meilisearch recommends it when 5% of the documents or fewer failed.
+
+You can switch between the two at any time.
+
+### Fix the template
+
+Click **Edit template**. Change the template so it only uses fields your documents have, for example with an `{% if %}` condition around an optional field. The preview renders your new template against the failing documents, so you can check the result before you save.
+
+Click **Save and re-embed**. Meilisearch updates the embedder settings and re-embeds **every document** in the index, not only the failing ones. Your embedding provider bills you for these requests.
+
+For patterns that handle missing fields, see [document template best practices](/capabilities/hybrid_search/advanced/document_template_best_practices).
+
+### Fix the documents
+
+Click **Review N documents**. The page lists the failing documents. For each one, **Live preview** shows the error from the saved document.
+
+![Fix documents view with the Shortbread document's JSON on the left, and a live preview on the right showing that the field "doc.description" is not available on this document](/assets/images/cloud-embedders/fix-documents.png)
+
+For each document, do one of the following:
+
+- Edit the document JSON. The preview shows the text Meilisearch sends to the embedder.
+- Click **Skip this document** if it should not be embedded. Skipped documents stay out of semantic search for this embedder.
+
+Use **Next document** to go through the list, then click **Send changes**. Meilisearch re-embeds only the documents you edited, in one indexing task.
+
+<Note>
+**Send changes** updates the documents in your Meilisearch index. Update the same data in your source system too. Otherwise, the next time you send these documents to Meilisearch, they fail again.
+</Note>
+
+## Fix embedding errors
+
+Click **Fix N embedding errors** on an embedder. The page shows how many documents have no embedding, the provider and model, and when the last failure happened.
+
+![Embedding errors page with 20 documents without an embedding, OpenAI text-embedding-3-small as the provider, and an invalid_api_key error in the table of recent batch errors](/assets/images/cloud-embedders/embedding-errors.png)
+
+**Errors from recent batches** groups the last error from each recent batch. Each row shows the error code, a description, the batches it happened in, and when Meilisearch last saw it. Expand **Raw error** to read the provider's full response.
+
+Batches do not record which embedder failed. If your index has more than one embedder, the table lists errors for all of them. Use the provider named in the raw error to find the embedder it belongs to.
+
+Most embedding errors come from the provider or from the embedder settings. For example, `invalid_api_key` means the provider rejected the API key. To fix it, select **Embedders**, edit the embedder, and enter a valid key.
+
+Saving a new API key does not re-embed the documents that already failed. Meilisearch only re-embeds existing documents when the document template changes. To embed the failed documents, update the template in the same form, then save. Meilisearch re-embeds every document in the index with the new key, and your provider bills you for these requests.
+
+## Self-hosted instances
+
+The embedding health page is only available in Meilisearch Cloud. On a self-hosted instance, you can find the same documents with the API:
+
+- Turn on failure tracking with the `ignoreEmbedderFailure` [experimental feature](/resources/help/experimental_features_overview#activating-experimental-features-during-runtime), or with the [`MEILI_EXPERIMENTAL_CONFIG_EMBEDDER_FAILURE_MODES` environment variable](/capabilities/hybrid_search/advanced/document_template_best_practices#handle-embedding-failures).
+- List failed documents with the `_vectors.{embedder_name}.renderingError EXISTS` and `_vectors.{embedder_name}.embeddingError EXISTS` [filters](/capabilities/filtering_sorting_faceting/advanced/filter_expression_syntax).
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Document template best practices" href="/capabilities/hybrid_search/advanced/document_template_best_practices">
+    Write templates that work with every document
+  </Card>
+  <Card title="Choose an embedder" href="/capabilities/hybrid_search/how_to/choose_an_embedder">
+    Compare providers and pick the right one for your use case
+  </Card>
+</CardGroup>
