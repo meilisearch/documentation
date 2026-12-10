@@ -156,7 +156,7 @@ Then try a task, for example:
 
 Some tools change your bill or delete data. These tools run in two steps:
 
-1. The first call changes nothing. It returns a plan, such as the new monthly price or the number of documents to delete, and a confirmation token.
+1. The first call changes nothing. It returns a plan, such as the monthly price before usage, or the number of documents to delete, and a confirmation token.
 2. The agent shows you the plan. If you approve, the agent calls the tool again with the same arguments and the confirmation token. The confirmation token expires after a short time.
 
 This applies to `create_project`, `resize_project`, `upgrade_engine_version`, `delete_project`, `rotate_master_key`, `delete_team`, `remove_team_member`, `delete_index`, and `delete_documents`.
@@ -176,10 +176,10 @@ The agent has the same access as your Meilisearch Cloud account: your roles in e
 | `get_account_overview` | `read` | Counts your organizations, teams, and projects |
 | `list_projects` | `read` | Lists your projects, with an optional filter |
 | `get_project` | `read` | Returns one project, with its estimated cost so far this month |
-| `list_plans_and_regions` | `read` | Lists regions, plans, and machine sizes, with the prices of public plans |
+| `list_plans_and_regions` | `read` | Lists regions, plans, and machine sizes, with the monthly price of public plans (base fee and machine, before usage) |
 | `get_usage_and_cost` | `read` | Returns the daily usage and estimated cost of a project for a date range of up to 93 days |
-| `create_project` | `write` | Creates a project. Plan, then confirm |
-| `resize_project` | `write` | Changes the plan of a project. Plan, then confirm |
+| `create_project` | `write` | Creates a project. The plan shows the region and the monthly price. Plan, then confirm |
+| `resize_project` | `write` | Changes the plan of a project. The plan shows the change in monthly price. Plan, then confirm |
 | `upgrade_engine_version` | `write` | Upgrades the Meilisearch version of a project. Plan, then confirm |
 | `rename_project` | `write` | Renames a project |
 | `delete_project` | `write` | Deletes a project and its data. Plan, then confirm |
@@ -229,6 +229,7 @@ These tools work on the Meilisearch project you name. The server uses the projec
 ## Limitations
 
 - Cost figures are a gross estimate: usage multiplied by the unit prices of the project plan, before free tiers, discounts, and taxes. Your invoice can differ. See [invoices](/capabilities/platform/billing/invoices) for the amounts you pay.
+- Meilisearch Cloud collects usage with a delay, so the usage and cost of the current day can be incomplete.
 - Index, document, settings, and search tools need the owner of the project's team or organization. Other members get a `not_owner` error.
 - `add_documents` and `update_settings` run in one step, without a plan. They can replace existing documents or settings.
 - `add_documents` accepts a limited number of documents per call. For large imports, follow [Add and update documents](/capabilities/indexing/how_to/add_and_update_documents).
