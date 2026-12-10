@@ -4,9 +4,9 @@ sidebarTitle: Cloud MCP
 description: Let AI agents manage your Meilisearch Cloud account, projects, and indexes with the hosted Meilisearch Cloud MCP server.
 ---
 
-The Meilisearch Cloud MCP server is for the people who build and run search, and for the agents that work for them, such as coding agents and AI assistants. It lets these agents manage your Meilisearch Cloud account for you. An agent can create and size projects, check usage and estimated cost, manage teams, and work with the indexes, documents, and settings of every project you can access.
+The Meilisearch Cloud MCP server lets AI agents manage your Meilisearch Cloud account for you. It is for the people who build and run search, and for their agents, such as coding agents and AI assistants. An agent can create and size projects, check usage and estimated cost, manage teams, and work with the indexes, documents, and settings of every project you can access.
 
-Meilisearch hosts the server at `https://mcp.meilisearch.com/mcp`. You log in with your Meilisearch Cloud account, or you use a personal access token. The agent never receives your password, your token, or a master key.
+Meilisearch hosts the server at `https://mcp.meilisearch.com/mcp`. You sign in with your Meilisearch Cloud account, or you use a personal access token. The server keeps your token and the master keys of your projects on its side. Tool results do not contain them, and you never give the agent your password.
 
 <Warning>
   The Meilisearch Cloud MCP server is in beta. Its tools and behavior may change.
@@ -32,19 +32,22 @@ Do not give Cloud MCP access to the end users of your product. It acts with your
 ## Requirements
 
 - A [Meilisearch Cloud account](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=docs&utm_medium=cloud-mcp)
-- An MCP client that supports remote MCP servers over HTTP, such as Claude Code, Cursor, or the MCP Inspector
+- An MCP client that supports remote MCP servers over HTTP, such as Claude, ChatGPT, Claude Code, Cursor, or VS Code
 - To use the index, document, settings, and search tools: you must own the project's team or its organization
 
 ## Connect with your Meilisearch Cloud login (OAuth)
 
-With OAuth, your MCP client opens the Meilisearch Cloud login page the first time it connects. You log in and approve the access the client asks for:
+Most MCP clients connect with your Meilisearch Cloud login. You only add the server URL. You do not create an OAuth app, and you do not copy a secret.
+
+1. Add `https://mcp.meilisearch.com/mcp` to your client, as shown below.
+2. The client opens a Meilisearch page that asks: "Connect _client name_ to Meilisearch Cloud?" It shows what the client will be able to do, and the address you go back to after you sign in. Continue only if you started this connection yourself.
+3. Sign in to Meilisearch Cloud.
+4. You go back to your client, which is now connected. The client keeps and refreshes the access token.
+
+The client asks for one or both of these scopes:
 
 - `read` lets the agent call read tools, such as `list_projects` or `search`
 - `write` lets the agent call tools that change something, such as `create_index` or `resize_project`
-
-The client then keeps and refreshes the access token. You do not copy any secret.
-
-Add the server URL to your client:
 
 <CodeGroup>
 
@@ -62,17 +65,29 @@ claude mcp add --transport http meilisearch-cloud https://mcp.meilisearch.com/mc
 }
 ```
 
+```json VS Code
+{
+  "servers": {
+    "meilisearch-cloud": {
+      "type": "http",
+      "url": "https://mcp.meilisearch.com/mcp"
+    }
+  }
+}
+```
+
 </CodeGroup>
 
-For Cursor, add this configuration to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in your project. In Claude Code, run `/mcp` and pick `meilisearch-cloud` to start the login.
+- **Claude Code:** after you add the server, run `/mcp` and select `meilisearch-cloud` to sign in.
+- **Cursor:** add the configuration to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in your project.
+- **VS Code:** add the configuration to `.vscode/mcp.json` in your project.
+- **Claude and ChatGPT:** add `https://mcp.meilisearch.com/mcp` as a custom connector. Read [custom connectors in Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), or the connector settings of your ChatGPT plan.
 
-<Note>
-  OAuth needs an MCP client that Meilisearch Cloud knows. Meilisearch Cloud does not support self-registration of MCP clients yet, so web clients such as Claude.ai and ChatGPT cannot connect with OAuth for now. Use a [personal access token](#connect-with-a-personal-access-token) in a client that accepts custom headers instead.
-</Note>
+To remove the access of a client, remove the server from the client. If you revoke the access in Meilisearch Cloud, the client stops working within 60 seconds.
 
 ## Connect with a personal access token
 
-A personal access token works in any client that can send a custom header. It suits scripts, CI jobs, and clients that cannot run the OAuth login.
+Use a personal access token when your client cannot sign in with OAuth, or for scripts and CI jobs. The client must be able to send a custom header.
 
 1. [Create a personal access token](/reference/management-api/authentication#create-a-personal-access-token) in the Meilisearch Cloud dashboard, under **Account settings** > **Developer**. The token starts with `mspat_`.
 2. Send it as a bearer token in the `Authorization` header: `Authorization: Bearer mspat_...`
@@ -185,7 +200,7 @@ The agent has the same access as your Meilisearch Cloud account: your roles in e
 
 ### Indexes, documents, and search
 
-These tools work on the Meilisearch project you name. The MCP server reads the project's master key on its side and uses it for these calls. The key never reaches the agent.
+These tools work on the Meilisearch project you name. The server uses the project's master key on its side, so the agent does not need an API key.
 
 | Tool | Scope | Description |
 |------|-------|-------------|
@@ -201,7 +216,7 @@ These tools work on the Meilisearch project you name. The MCP server reads the p
 | `delete_documents` | `write` | Deletes documents by ID or by filter. Plan, then confirm |
 | `create_search_key` | `write` | Creates a search-only API key, limited to the indexes you list, for use in frontend code |
 
-`create_search_key` is the only tool that returns a key. A search-only key can only search the indexes it lists, and it is safe to expose in a frontend. Read more about [API keys](/capabilities/security/how_to/manage_api_keys).
+`create_search_key` is the only tool that returns a key. A search-only key can only search the indexes it lists, so you can put it in frontend code. Anyone who loads the page can read it. Read more about [API keys](/capabilities/security/how_to/manage_api_keys).
 
 ### Documentation and feedback
 
@@ -218,11 +233,10 @@ These tools work on the Meilisearch project you name. The MCP server reads the p
 - `add_documents` and `update_settings` run in one step, without a plan. They can replace existing documents or settings.
 - `add_documents` accepts a limited number of documents per call. For large imports, follow [Add and update documents](/capabilities/indexing/how_to/add_and_update_documents).
 - The server cannot delete an organization, manage project API keys other than search-only keys, or show a master key.
-- Web clients such as Claude.ai and ChatGPT cannot connect with OAuth yet. See [Connect with your Meilisearch Cloud login](#connect-with-your-meilisearch-cloud-login-oauth).
 
 ## Troubleshooting
 
-- **`401` error when the client connects:** the token is missing, expired, or revoked. Log in again, or [create a new personal access token](/reference/management-api/authentication#create-a-personal-access-token).
+- **`401` error when the client connects:** the token is missing, expired, or revoked. Sign in again from your client, or [create a new personal access token](/reference/management-api/authentication#create-a-personal-access-token).
 - **A write tool fails with a scope error:** your OAuth login only granted `read`. Remove the server from your client, add it again, and approve `write`.
 - **`not_owner` error on an index tool:** ask the owner of the team or organization to run the task.
 - **`confirmation_invalid` error:** the confirmation token expired or the arguments changed. Ask the agent to start the action again and approve the new plan.
