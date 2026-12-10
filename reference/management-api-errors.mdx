@@ -90,6 +90,14 @@ These codes are returned by the Management API. Each one is listed with the HTTP
 
 {/* generated:error-codes:start */}
 
+### `addon_not_enabled`
+
+`404` **The add-on is not enabled on this project.**
+
+### `addon_not_found`
+
+`404` **Add-on not found.**
+
 ### `change_plan_action_in_progress`
 
 `422` **Unable to change plan as an action is already in progress**
@@ -140,6 +148,10 @@ Project region can not be modified
 
 `400` **Boolean parameters must be `true` or `false`.**
 
+### `invalid_config`
+
+`400` **`config` must be an object.**
+
 ### `invalid_id`
 
 `400` **Ids must be integers.**
@@ -151,6 +163,10 @@ Project region can not be modified
 ### `invalid_offset`
 
 `400` **`offset` must be a non-negative integer.**
+
+### `invalid_quantity`
+
+`400` **`quantity` must be an integer of at least 1.**
 
 ### `invalid_token`
 
@@ -284,6 +300,10 @@ The project's name should be between 3 and 40 characters
 
 `404` **Project not found.**
 
+### `project_not_running`
+
+`422` **The project must be running.**
+
 ### `project_payment_method_missing`
 
 `422` **Missing payment method**
@@ -339,6 +359,22 @@ The version is missing
 ### `rate_limited`
 
 `429` **Too many requests. Retry after the number of seconds in the `Retry-After` header.**
+
+### `search_rule_invalid`
+
+`422` **Meilisearch refused the search rule.**
+
+### `search_rules_active_limit_reached`
+
+`403` **All the active search rules of the project are used. Deactivate a rule or add `search_rules_extra` packs to activate more.**
+
+### `search_rules_free_limit_reached`
+
+`403` **All the free active search rules of the project are used. Enable the `search_rules` add-on to activate more.**
+
+### `search_rules_version_unsupported`
+
+`422` **Search rules need Meilisearch v1.50 or later. Update the project version first.**
 
 ### `team_create_error`
 
