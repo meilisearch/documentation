@@ -1,12 +1,16 @@
 ---
 title: Model Context Protocol (MCP)
-sidebarTitle: MCP
+sidebarTitle: Search MCP
 description: Search Meilisearch indexes from AI agents and LLM clients using the built-in MCP server.
 ---
 
 The [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) lets AI agents and LLM clients call external tools. Meilisearch ships a native MCP server at the [`POST /mcp`](/reference/api/mcp/model-context-protocol-mcp) route so any MCP-compatible client can search your indexes directly.
 
 The server exposes four read-only, search-focused tools: `listIndexes`, `describeIndex`, `searchInIndexes`, and `facetSearch`.
+
+<Note>
+  This page covers the read-only search MCP inside each Meilisearch project. To let agents manage your Meilisearch Cloud account, projects, indexes, and documents, use the [Meilisearch Cloud MCP](/getting_started/integrations/cloud_mcp).
+</Note>
 
 ## Requirements
 
@@ -87,7 +91,7 @@ To access these tools with an app built with the Vercel AI SDK, see [using Meili
 
 ## Limitations
 
-This MCP server only exposes search-related tools. It cannot create or delete indexes, add or edit documents, change index settings, manage API keys, or check tasks or instance health. Use the Meilisearch API or the Cloud UI for anything beyond search.
+This MCP server only exposes search-related tools. It cannot create or delete indexes, add or edit documents, change index settings, manage API keys, or check tasks or instance health. Use the Meilisearch API, the Cloud UI, or the [Meilisearch Cloud MCP](/getting_started/integrations/cloud_mcp) for anything beyond search.
 
 ## Troubleshooting
 

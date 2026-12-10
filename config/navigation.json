@@ -59,6 +59,7 @@
           "group": "Integrations",
           "pages": [
             "getting_started/integrations/mcp",
+            "getting_started/integrations/cloud_mcp",
             "getting_started/integrations/ai_sdk",
             "getting_started/integrations/langchain",
             "getting_started/integrations/firebase",
