@@ -1772,7 +1772,7 @@
                   "resourceId": {
                     "type": "integer",
                     "example": 12,
-                    "description": "Id of the new resource, as listed by `GET /resources`."
+                    "description": "Id of the new resource, as listed by `GET /resources`.\n\nXS resources are for staging and development: they are only monitored during working hours. Use S or larger for production."
                   }
                 }
               }
@@ -2976,7 +2976,7 @@
                   "resourceId": {
                     "type": "integer",
                     "example": 7,
-                    "description": "Id of a resource, as listed by `GET /resources`. Sets the region, machine size, and plan."
+                    "description": "Id of a resource, as listed by `GET /resources`. Sets the region, machine size, and plan.\n\nXS resources are for staging and development: they are only monitored during working hours. Use S or larger for production."
                   },
                   "msVersion": {
                     "type": "string",
@@ -3524,7 +3524,7 @@
           "Resources"
         ],
         "operationId": "listResources",
-        "description": "Lists the machine sizes and plans you can create a project with or move a project to, with the pricing of public plans.",
+        "description": "Lists the machine sizes and plans you can create a project with or move a project to, with the pricing of public plans.\n\nFor S resources and larger, our team is alerted automatically, 24/7, if the service becomes unavailable. XS resources are for staging and development: they are only monitored during working hours.",
         "security": [
           {
             "personal_access_token": []
@@ -5248,6 +5248,11 @@
             "description": "Number of vCPUs of the machine.",
             "example": 0.5
           },
+          "productionReady": {
+            "type": "boolean",
+            "example": false,
+            "description": "`false` when the resource is for staging and development: it is only monitored during working hours. Our team is alerted automatically, 24/7, if a production-ready resource becomes unavailable."
+          },
           "fullPlan": {
             "type": "object",
             "nullable": true,
@@ -5288,7 +5293,8 @@
           "id",
           "name",
           "plan",
-          "regionId"
+          "regionId",
+          "productionReady"
         ]
       },
       "Region": {
