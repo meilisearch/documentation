@@ -8,8 +8,10 @@ The [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) lets AI age
 
 The server exposes four read-only, search-focused tools: `listIndexes`, `describeIndex`, `searchInIndexes`, and `facetSearch`.
 
+This search MCP is made for the end users of the search you build. Connect it to the AI assistant or agent in your product, so your users can search your data in a conversation. It only reads, with an API key limited to the indexes you choose.
+
 <Note>
-  This page covers the read-only search MCP inside each Meilisearch project. To let agents manage your Meilisearch Cloud account, projects, indexes, and documents, use the [Meilisearch Cloud MCP](/getting_started/integrations/cloud_mcp).
+  To let your own coding agent or AI assistant build and manage your search (create projects, configure indexes, import documents), use the [Meilisearch Cloud MCP](/getting_started/integrations/cloud_mcp) instead.
 </Note>
 
 ## Requirements

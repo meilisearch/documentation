@@ -4,7 +4,7 @@ sidebarTitle: Cloud MCP
 description: Let AI agents manage your Meilisearch Cloud account, projects, and indexes with the hosted Meilisearch Cloud MCP server.
 ---
 
-The Meilisearch Cloud MCP server lets AI agents and LLM clients manage your Meilisearch Cloud account for you. An agent can create and size projects, check usage and cost, manage teams, and work with the indexes, documents, and settings of every project you can access.
+The Meilisearch Cloud MCP server is for the people who build and run search, and for the agents that work for them, such as coding agents and AI assistants. It lets these agents manage your Meilisearch Cloud account for you. An agent can create and size projects, check usage and estimated cost, manage teams, and work with the indexes, documents, and settings of every project you can access.
 
 Meilisearch hosts the server at `https://mcp.meilisearch.com/mcp`. You log in with your Meilisearch Cloud account, or you use a personal access token. The agent never receives your password, your token, or a master key.
 
@@ -14,22 +14,26 @@ Meilisearch hosts the server at `https://mcp.meilisearch.com/mcp`. You log in wi
 
 ## Cloud MCP or search MCP
 
-Meilisearch offers two MCP servers. Pick the one that matches what the agent must do:
+Meilisearch offers two MCP servers for two different audiences:
+
+- The [search MCP](/getting_started/integrations/mcp) is for the **end users of the search you build**. You connect it to the AI assistant or agent in your product, so your users can search your data in a conversation.
+- The Cloud MCP is for **you and the agents that build and manage your search**. A coding agent or an AI assistant uses it to create projects, configure indexes, import documents, and check usage, the same work you do in the Meilisearch Cloud dashboard.
 
 | | [Search MCP](/getting_started/integrations/mcp) | Cloud MCP (this page) |
 |---|---|---|
+| Audience | The end users of your search, through your product's agent | You and your team, through your coding agent or AI assistant |
 | Scope | One Meilisearch project | Your whole Meilisearch Cloud account and all its projects |
 | What agents can do | Search only (read-only) | Manage projects, teams, indexes, documents, and settings, and search |
 | Where it runs | Inside your Meilisearch project, at `https://your-host/mcp` | Hosted by Meilisearch, at `https://mcp.meilisearch.com/mcp` |
 | Credential | A project API key | A Meilisearch Cloud login (OAuth) or a personal access token |
 
-Use the search MCP when an agent only needs to search the data of one project. Use the Cloud MCP when an agent must create, configure, or audit projects and indexes for you.
+Do not give Cloud MCP access to the end users of your product. It acts with your Meilisearch Cloud account. When your product's agent only needs to search your data, use the search MCP with a key limited to the indexes it needs.
 
 ## Requirements
 
 - A [Meilisearch Cloud account](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=docs&utm_medium=cloud-mcp)
 - An MCP client that supports remote MCP servers over HTTP, such as Claude Code, Cursor, or the MCP Inspector
-- To use the index, document, settings, and search tools: the owner role on the team of the project
+- To use the index, document, settings, and search tools: you must own the project's team or its organization
 
 ## Connect with your Meilisearch Cloud login (OAuth)
 
@@ -129,7 +133,7 @@ Ask your agent: "List my Meilisearch projects." The agent calls `get_account_ove
 
 Then try a task, for example:
 
-- "How much did my `products` project cost this month?"
+- "What is the estimated cost of my `products` project this month?"
 - "Create a `movies` index in my staging project and make `genres` filterable."
 - "Create a search-only key for the `products` index that I can use in my frontend."
 
@@ -156,9 +160,9 @@ The agent has the same access as your Meilisearch Cloud account: your roles in e
 |------|-------|-------------|
 | `get_account_overview` | `read` | Counts your organizations, teams, and projects |
 | `list_projects` | `read` | Lists your projects, with an optional filter |
-| `get_project` | `read` | Returns one project, with its cost so far this month |
-| `list_plans_and_regions` | `read` | Lists regions, plans, and machine sizes, with prices |
-| `get_usage_and_cost` | `read` | Returns the usage and cost of a project for a date range of up to 93 days |
+| `get_project` | `read` | Returns one project, with its estimated cost so far this month |
+| `list_plans_and_regions` | `read` | Lists regions, plans, and machine sizes, with the prices of public plans |
+| `get_usage_and_cost` | `read` | Returns the daily usage and estimated cost of a project for a date range of up to 93 days |
 | `create_project` | `write` | Creates a project. Plan, then confirm |
 | `resize_project` | `write` | Changes the plan of a project. Plan, then confirm |
 | `upgrade_engine_version` | `write` | Upgrades the Meilisearch version of a project. Plan, then confirm |
@@ -176,7 +180,7 @@ The agent has the same access as your Meilisearch Cloud account: your roles in e
 | `update_team` | `write` | Renames a team |
 | `delete_team` | `write` | Deletes a team. Plan, then confirm |
 | `list_team_members` | `read` | Lists the members of a team |
-| `add_team_member` | `write` | Adds a person to a team by email |
+| `add_team_member` | `write` | Invites a person to a team by email |
 | `remove_team_member` | `write` | Removes a person from a team. Plan, then confirm |
 
 ### Indexes, documents, and search
@@ -209,7 +213,8 @@ These tools work on the Meilisearch project you name. The MCP server reads the p
 
 ## Limitations
 
-- Index, document, settings, and search tools need the owner role on the project's team. Other roles get a `not_owner` error.
+- Cost figures are a gross estimate: usage multiplied by the unit prices of the project plan, before free tiers, discounts, and taxes. Your invoice can differ. See [invoices](/capabilities/platform/billing/invoices) for the amounts you pay.
+- Index, document, settings, and search tools need the owner of the project's team or organization. Other members get a `not_owner` error.
 - `add_documents` and `update_settings` run in one step, without a plan. They can replace existing documents or settings.
 - `add_documents` accepts a limited number of documents per call. For large imports, follow [Add and update documents](/capabilities/indexing/how_to/add_and_update_documents).
 - The server cannot delete an organization, manage project API keys other than search-only keys, or show a master key.
@@ -219,6 +224,6 @@ These tools work on the Meilisearch project you name. The MCP server reads the p
 
 - **`401` error when the client connects:** the token is missing, expired, or revoked. Log in again, or [create a new personal access token](/reference/management-api/authentication#create-a-personal-access-token).
 - **A write tool fails with a scope error:** your OAuth login only granted `read`. Remove the server from your client, add it again, and approve `write`.
-- **`not_owner` error on an index tool:** ask a team owner to run the task, or to give you the owner role.
+- **`not_owner` error on an index tool:** ask the owner of the team or organization to run the task.
 - **`confirmation_invalid` error:** the confirmation token expired or the arguments changed. Ask the agent to start the action again and approve the new plan.
 - **The tool you need does not exist:** ask the agent to send a request with `give_feedback`. It goes to the Meilisearch product team.
