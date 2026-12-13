@@ -11,7 +11,7 @@
       "name": "MIT",
       "identifier": "MIT"
     },
-    "version": "1.60.0"
+    "version": "1.60.1"
   },
   "servers": [
     {
@@ -953,7 +953,7 @@
           "Chats"
         ],
         "summary": "Update settings of a chat workspace",
-        "description": "Partially update the settings of a chat workspace, such as the LLM source, the base prompts, and the search parameters. Fields set to `null` are reset to their default value, and missing fields are left unchanged.\n\nThis route requires the `chatCompletions` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).",
+        "description": "Partially update the settings of a chat workspace, such as the LLM source, the base prompts, and the search parameters. Fields set to `null` are reset to their default value, and missing fields are left unchanged.\n\nThis route requires the `chatCompletions` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).\n\nRetrying with the same body gives the same result.",
         "operationId": "patch_settings",
         "parameters": [
           {
@@ -1045,7 +1045,7 @@
           "Backups"
         ],
         "summary": "Create dump",
-        "description": "Trigger a dump creation process. When complete, a dump file is written to the [dump directory](https://www.meilisearch.com/docs/learn/self_hosted/configure_meilisearch_at_launch#dump-directory). The directory is created if it does not exist.",
+        "description": "Trigger a dump creation process. When complete, a dump file is written to the [dump directory](https://www.meilisearch.com/docs/learn/self_hosted/configure_meilisearch_at_launch#dump-directory). The directory is created if it does not exist.\n\nEvery request enqueues a new dump creation, so a retry writes a second dump file.",
         "operationId": "create_dump",
         "responses": {
           "202": {
@@ -1404,7 +1404,7 @@
           "Search rules"
         ],
         "summary": "Create or update a search rule",
-        "description": "Partially update a search rule by replacing the provided fields. If the rule doesn't exist, it will be created.\n\nThis route requires the `dynamicSearchRules` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).",
+        "description": "Partially update a search rule by replacing the provided fields. If the rule doesn't exist, it will be created.\n\nThis route requires the `dynamicSearchRules` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).\n\nRetrying with the same body enqueues another task that gives the same result.",
         "operationId": "update_or_create_rule",
         "parameters": [
           {
@@ -1647,7 +1647,7 @@
           "Experimental features"
         ],
         "summary": "Configure experimental features",
-        "description": "Enable or disable experimental features at runtime.",
+        "description": "Enable or disable experimental features at runtime.\n\nRetrying with the same body gives the same result.",
         "operationId": "patch_features",
         "requestBody": {
           "content": {
@@ -1722,7 +1722,7 @@
           "Export"
         ],
         "summary": "Export to a remote Meilisearch",
-        "description": "Trigger an export that sends documents and settings from this instance to a remote Meilisearch server. Configure the remote URL and optional API key in the request body.",
+        "description": "Trigger an export that sends documents and settings from this instance to a remote Meilisearch server. Configure the remote URL and optional API key in the request body.\n\nEvery request enqueues a new export, so a retry sends the documents and settings again.",
         "operationId": "export",
         "requestBody": {
           "content": {
@@ -1906,7 +1906,7 @@
           "Indexes"
         ],
         "summary": "Create index",
-        "description": "Create a new index with an optional [primary key](https://www.meilisearch.com/docs/learn/getting_started/primary_key).\n\nIf no primary key is provided, Meilisearch will [infer one](https://www.meilisearch.com/docs/learn/getting_started/primary_key#meilisearch-guesses-your-primary-key) from the first batch of documents.",
+        "description": "Create a new index with an optional [primary key](https://www.meilisearch.com/docs/learn/getting_started/primary_key).\n\nIf no primary key is provided, Meilisearch will [infer one](https://www.meilisearch.com/docs/learn/getting_started/primary_key#meilisearch-guesses-your-primary-key) from the first batch of documents.\n\nRetrying is safe: if the index already exists, the task of the second request fails with `index_already_exists`.",
         "operationId": "create_index",
         "requestBody": {
           "content": {
@@ -2129,7 +2129,7 @@
           "Indexes"
         ],
         "summary": "Update index",
-        "description": "Update the [primary key](https://www.meilisearch.com/docs/learn/getting_started/primary_key) or uid of an index.\n\nReturns an error if the index does not exist or if it already contains documents ([primary key](https://www.meilisearch.com/docs/learn/getting_started/primary_key) cannot be changed in that case).\n\nReturns an error if the API Key doesn't have access to the new provided uid.",
+        "description": "Update the [primary key](https://www.meilisearch.com/docs/learn/getting_started/primary_key) or uid of an index.\n\nReturns an error if the index does not exist or if it already contains documents ([primary key](https://www.meilisearch.com/docs/learn/getting_started/primary_key) cannot be changed in that case).\n\nReturns an error if the API Key doesn't have access to the new provided uid.\n\nRetrying with the same primary key gives the same result. After a rename, the task of a second request fails because the index no longer exists under its previous uid.",
         "operationId": "update_index",
         "parameters": [
           {
@@ -2221,7 +2221,7 @@
           "Indexes"
         ],
         "summary": "Compact index",
-        "description": "Trigger a compaction process on the specified index.\n\nCompaction reorganizes the index database to reclaim space and improve read performance.",
+        "description": "Trigger a compaction process on the specified index.\n\nCompaction reorganizes the index database to reclaim space and improve read performance.\n\nRetrying enqueues another compaction of the index, with the same result.",
         "operationId": "compact",
         "parameters": [
           {
@@ -2480,7 +2480,7 @@
           "Documents"
         ],
         "summary": "Add or update documents",
-        "description": "Add a list of documents or update them if they already exist.\n\nIf you send an already existing document (same id) the old document will be only partially updated according to the fields of the new document. Thus, any fields not present in the new document are kept and remained unchanged.\n\n**Important:** Partial updates apply only to top-level fields. Updating an object attribute replaces the entire object, removing any subfields not present in the update. Dot notation in an update request creates a new flat attribute rather than updating an existing nested field.\n\nIf the provided index does not exist, it will be created.\n\n**Accepted content types:** `application/json`, `application/x-ndjson`, `text/csv`.\n\n**Note:** Use the reserved `_geo` object to add geo coordinates: `{\"lat\": 48.8566, \"lng\": 2.3522}`.\n\nTo completely overwrite a document, see [add or replace documents route](/docs/reference/api/documents/add-or-replace-documents).",
+        "description": "Add a list of documents or update them if they already exist.\n\nIf you send an already existing document (same id) the old document will be only partially updated according to the fields of the new document. Thus, any fields not present in the new document are kept and remained unchanged.\n\n**Important:** Partial updates apply only to top-level fields. Updating an object attribute replaces the entire object, removing any subfields not present in the update. Dot notation in an update request creates a new flat attribute rather than updating an existing nested field.\n\nIf the provided index does not exist, it will be created.\n\n**Accepted content types:** `application/json`, `application/x-ndjson`, `text/csv`.\n\n**Note:** Use the reserved `_geo` object to add geo coordinates: `{\"lat\": 48.8566, \"lng\": 2.3522}`.\n\nTo completely overwrite a document, see [add or replace documents route](/docs/reference/api/documents/add-or-replace-documents).\n\nRetrying with the same payload enqueues another task that leaves the documents in the same state. To check whether a first request was enqueued, set `customMetadata` and look for it in the tasks returned by `GET /tasks`.",
         "operationId": "update_documents",
         "parameters": [
           {
@@ -2609,7 +2609,7 @@
           "Documents"
         ],
         "summary": "Add or replace documents",
-        "description": "Add a list of documents or replace them if they already exist.\n\nIf you send an already existing document (same id) the whole existing document will be overwritten by the new document. Fields previously in the document not present in the new document are removed.\n\nIf the provided index does not exist, it will be created.\n\n**Accepted content types:** `application/json`, `application/x-ndjson`, `text/csv`.\n\n**Note:** Use the reserved `_geo` object to add geo coordinates: `{\"lat\": 48.8566, \"lng\": 2.3522}`.\n\nFor a partial update see [add or update documents route](/docs/reference/api/documents/add-or-update-documents).",
+        "description": "Add a list of documents or replace them if they already exist.\n\nIf you send an already existing document (same id) the whole existing document will be overwritten by the new document. Fields previously in the document not present in the new document are removed.\n\nIf the provided index does not exist, it will be created.\n\n**Accepted content types:** `application/json`, `application/x-ndjson`, `text/csv`.\n\n**Note:** Use the reserved `_geo` object to add geo coordinates: `{\"lat\": 48.8566, \"lng\": 2.3522}`.\n\nFor a partial update see [add or update documents route](/docs/reference/api/documents/add-or-update-documents).\n\nRetrying with the same payload enqueues another task that leaves the documents in the same state. To check whether a first request was enqueued, set `customMetadata` and look for it in the tasks returned by `GET /tasks`.",
         "operationId": "replace_documents",
         "parameters": [
           {
@@ -2830,7 +2830,7 @@
           "Documents"
         ],
         "summary": "Delete documents by filter",
-        "description": "Delete all documents in the index that match the given filter expression.",
+        "description": "Delete all documents in the index that match the given filter expression.\n\nRetrying with the same body enqueues another task that gives the same result.",
         "operationId": "delete_documents_by_filter",
         "parameters": [
           {
@@ -2932,7 +2932,7 @@
           "Documents"
         ],
         "summary": "Delete documents by batch",
-        "description": "Delete multiple documents in one request by providing an array of [primary key](https://www.meilisearch.com/docs/learn/getting_started/primary_key) values.",
+        "description": "Delete multiple documents in one request by providing an array of [primary key](https://www.meilisearch.com/docs/learn/getting_started/primary_key) values.\n\nRetrying with the same body enqueues another task that gives the same result.",
         "operationId": "delete_documents_batch",
         "parameters": [
           {
@@ -3035,7 +3035,7 @@
           "Documents"
         ],
         "summary": "Edit documents by function",
-        "description": "Use a [RHAI function](https://rhai.rs/book/engine/hello-world.html) to edit one or more documents directly in Meilisearch. The function receives each document and returns the modified document.\n\nThis route requires the `editDocumentsByFunction` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).",
+        "description": "Use a [RHAI function](https://rhai.rs/book/engine/hello-world.html) to edit one or more documents directly in Meilisearch. The function receives each document and returns the modified document.\n\nThis route requires the `editDocumentsByFunction` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).\n\nDo not retry blindly: a second request applies the function again to the documents it edited. After an uncertain result, check the task with `GET /tasks` first.",
         "operationId": "edit_documents_by_function",
         "parameters": [
           {
@@ -11131,7 +11131,7 @@
           "Keys"
         ],
         "summary": "Create API key",
-        "description": "Create a new API key with the specified name, description, actions, and index scopes.",
+        "description": "Create a new API key with the specified name, description, actions, and index scopes.\n\nWithout `uid`, Meilisearch generates one, so retrying after an uncertain result creates a second key. Set `uid` to make retries safe: a second request with the same `uid` fails with `api_key_already_exists`.",
         "operationId": "create_api_key",
         "requestBody": {
           "content": {
@@ -11359,7 +11359,7 @@
           "Keys"
         ],
         "summary": "Update API key",
-        "description": "Update the name and description of an API key.\n\nUpdates are partial: only the fields you send are changed, and any fields not present in the payload remain unchanged.\n\n**Note:** Only `name` and `description` can be updated. The fields `actions`, `indexes`, `expiresAt`, and `uid` cannot be modified after key creation.",
+        "description": "Update the name and description of an API key.\n\nUpdates are partial: only the fields you send are changed, and any fields not present in the payload remain unchanged.\n\n**Note:** Only `name` and `description` can be updated. The fields `actions`, `indexes`, `expiresAt`, and `uid` cannot be modified after key creation.\n\nRetrying with the same body gives the same result.",
         "operationId": "patch_api_key",
         "parameters": [
           {
@@ -11460,7 +11460,7 @@
           "Logs"
         ],
         "summary": "Update target of the console logs",
-        "description": "Configure at runtime the level of the console logs written to stderr (e.g. debug, info, warn, error).\n\nThis route requires the `logsRoute` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).",
+        "description": "Configure at runtime the level of the console logs written to stderr (e.g. debug, info, warn, error).\n\nThis route requires the `logsRoute` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).\n\nRetrying with the same body gives the same result.",
         "operationId": "update_stderr_target",
         "requestBody": {
           "content": {
@@ -11888,7 +11888,7 @@
           "Experimental features"
         ],
         "summary": "Configure network topology",
-        "description": "Add or remove remote nodes from the network. Changes apply to the current instance’s view of the cluster.\n\nThis route requires the `network` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).",
+        "description": "Add or remove remote nodes from the network. Changes apply to the current instance’s view of the cluster.\n\nThis route requires the `network` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).\n\nWithout a leader, retrying with the same body gives the same result. With a leader, the request enqueues a network topology change, and a second request fails with `unprocessed_network_task` while that task is enqueued or processing.",
         "operationId": "patch_network",
         "requestBody": {
           "content": {
@@ -11964,7 +11964,7 @@
           "Experimental features"
         ],
         "summary": "Network control",
-        "description": "Send messages to control the progress of a network topology change task.\n\nThe route is mostly used internally when sending a PATCH to the network, but is accessible for manual control as well.\n\nThis route requires the `network` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).",
+        "description": "Send messages to control the progress of a network topology change task.\n\nThe route is mostly used internally when sending a PATCH to the network, but is accessible for manual control as well.\n\nThis route requires the `network` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).\n\nSending the same message again does not change the network task further.",
         "operationId": "post_network_change",
         "requestBody": {
           "content": {
@@ -12106,7 +12106,7 @@
           "Backups"
         ],
         "summary": "Create snapshot",
-        "description": "Trigger a snapshot creation process. When complete, a snapshot file is written to the snapshot directory. The directory is created if it does not exist.",
+        "description": "Trigger a snapshot creation process. When complete, a snapshot file is written to the snapshot directory. The directory is created if it does not exist.\n\nRetrying is safe: the snapshot file always has the same name, so a new snapshot replaces the previous one. The same applies to snapshots sent to S3.",
         "operationId": "create_snapshot",
         "responses": {
           "202": {
@@ -12249,7 +12249,7 @@
           "Indexes"
         ],
         "summary": "Swap indexes",
-        "description": "Swap the documents, primary key, settings, and task history of two or more indexes.\n\nIndexes are swapped in pairs; a single request can include multiple pairs.\n\nThe operation is atomic: either all swaps succeed or none do. In the task history, every mention of one index uid is replaced by the other and vice versa. Enqueued tasks are left unmodified.",
+        "description": "Swap the documents, primary key, settings, and task history of two or more indexes.\n\nIndexes are swapped in pairs; a single request can include multiple pairs.\n\nThe operation is atomic: either all swaps succeed or none do. In the task history, every mention of one index uid is replaced by the other and vice versa. Enqueued tasks are left unmodified.\n\nDo not retry blindly: a second request swaps the indexes back. After an uncertain result, check the task with `GET /tasks` first. With `rename: true`, the task of a second request fails because the first index no longer exists.",
         "operationId": "swap_indexes",
         "requestBody": {
           "content": {
@@ -12834,7 +12834,7 @@
           "Async task management"
         ],
         "summary": "Cancel tasks",
-        "description": "Cancel enqueued and/or processing [tasks](https://www.meilisearch.com/docs/learn/async/asynchronous_operations). You must provide at least one filter (e.g. `uids`, `indexUids`, `statuses`) to specify which tasks to cancel.\n\n**Notes:**\n\n- Task cancellation is atomic: either all matched tasks are canceled or none are.\n- Each filter parameter accepts `*` to match all values (e.g., `statuses=*`).\n\n**Tip:** You can cancel `taskCancelation` type tasks as long as they are `enqueued` or `processing`, because cancellation tasks are processed in reverse order of enqueueing.",
+        "description": "Cancel enqueued and/or processing [tasks](https://www.meilisearch.com/docs/learn/async/asynchronous_operations). You must provide at least one filter (e.g. `uids`, `indexUids`, `statuses`) to specify which tasks to cancel.\n\n**Notes:**\n\n- Task cancellation is atomic: either all matched tasks are canceled or none are.\n- Each filter parameter accepts `*` to match all values (e.g., `statuses=*`).\n\n**Tip:** You can cancel `taskCancelation` type tasks as long as they are `enqueued` or `processing`, because cancellation tasks are processed in reverse order of enqueueing.\n\nRetrying enqueues another cancellation task, and its filters are evaluated again: it can also cancel tasks enqueued since the first request. To cancel exactly the same tasks, filter by `uids`.",
         "operationId": "cancel_tasks",
         "parameters": [
           {
@@ -13069,7 +13069,7 @@
           "Async task management"
         ],
         "summary": "Compact task queue",
-        "description": "Trigger a compaction process on the task queue database and return its size before and after compaction. A successful compaction requires restarting the instance before it can safely resume normal writes.\n\nThis route requires the `taskQueueCompactionRoute` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).",
+        "description": "Trigger a compaction process on the task queue database and return its size before and after compaction. A successful compaction requires restarting the instance before it can safely resume normal writes.\n\nThis route requires the `taskQueueCompactionRoute` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).\n\nDo not retry: after a successful compaction, the task queue stays locked until the instance restarts, so a second request does not complete. `GET /health` answers `mustRestart` in that state.",
         "operationId": "compact_task_queue",
         "responses": {
           "200": {
@@ -13475,7 +13475,7 @@
           "Webhooks"
         ],
         "summary": "Create webhook",
-        "description": "Register a new webhook to receive task completion notifications. You can optionally set custom headers (e.g. for authentication) and configure the callback URL.",
+        "description": "Register a new webhook to receive task completion notifications. You can optionally set custom headers (e.g. for authentication) and configure the callback URL.\n\nDo not retry blindly: every request creates a webhook with a new `uuid`, so a second request registers the callback URL twice. After an uncertain result, list webhooks with `GET /webhooks`.",
         "operationId": "post_webhook",
         "requestBody": {
           "content": {
@@ -13704,7 +13704,7 @@
           "Webhooks"
         ],
         "summary": "Update webhook",
-        "description": "Update the URL or headers of an existing webhook identified by its UUID.",
+        "description": "Update the URL or headers of an existing webhook identified by its UUID.\n\nRetrying with the same body gives the same result.",
         "operationId": "patch_webhook",
         "parameters": [
           {
@@ -23358,7 +23358,7 @@
     },
     {
       "name": "Async task management",
-      "description": "Routes for listing and managing batches and tasks (asynchronous operations)."
+      "description": "Routes for listing and managing batches and tasks (asynchronous operations).\n\nRequests that answer `202` enqueue a task and return its `taskUid`. Retrying such a request enqueues another task, so after an uncertain result, check `GET /tasks` before retrying."
     },
     {
       "name": "Chats",
@@ -23386,7 +23386,7 @@
     },
     {
       "name": "Settings",
-      "description": "Configure the search and indexing behavior of an index."
+      "description": "Configure the search and indexing behavior of an index.\n\nRetrying a settings update or reset with the same body enqueues another task that leaves the settings in the same state."
     },
     {
       "name": "Search",
