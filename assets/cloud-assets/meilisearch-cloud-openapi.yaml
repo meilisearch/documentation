@@ -1829,6 +1829,12 @@ paths:
                     code: project_billing_address_missing
                     type: invalid_request
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_address_missing
+                user_not_verified:
+                  value:
+                    message: User email not verified
+                    code: user_not_verified
+                    type: invalid_request
+                    link: https://www.meilisearch.com/docs/reference/management-api-errors#user_not_verified
                 user_not_entitled_to_free_trial:
                   value:
                     message: Cannot create a free trial project
