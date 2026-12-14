@@ -191,8 +191,8 @@ Then use the `Default Search API Key` to perform search operations in the index 
 
 Meilisearch provides two admin API keys for managing your instance:
 
-- The `Default Admin API Key` grants full access to all Meilisearch operations except API key management. Use it to configure index settings, add documents, and perform other administrative tasks.
-- The `Default Read-Only Admin API Key` allows read-only access to the whole database. Use it when you need to retrieve information from your Meilisearch instance without being able to modify it.
+- The `Default Admin API Key` grants full access to all Meilisearch operations including API key management. Use it to configure index settings, add documents, and perform other administrative tasks.
+- The `Default Read-Only Admin API Key` allows read-only access to the whole database. Use it to avoid accidentally modifying the database when you need to retrieve information from your Meilisearch instance. **Do not** use the Read-Only Admin key to restrict permissions of an untrusted actor.
 
 <Warning>
 Do not expose admin API keys on a public frontend.
