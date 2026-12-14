@@ -65,14 +65,14 @@ When you launch Meilisearch with a master key, four default API keys are automat
 | Key | Purpose | Permissions |
 |-----|---------|-------------|
 | Default Search API Key | Frontend search queries | Search only, all indexes |
-| Default Admin API Key | Backend operations | Full access except key management |
-| Default Read-Only Admin API Key | Read-only access | Read-only access to all indexes, documents, and settings |
+| Default Admin API Key | Backend operations | Full access |
+| Default Read-Only Admin API Key | Read-only access | Read-only access to all indexes, documents, keys, and settings |
 | Default Chat API Key | Frontend conversational search | Search and chat completions, all indexes |
 
 In most cases, these default keys are sufficient:
 - Use the **Default Search API Key** for client-side search
 - Use the **Default Admin API Key** for server-side operations (do not expose on a public frontend)
-- Use the **Default Read-Only Admin API Key** for read-only access to all indexes, documents, and settings (do not expose on a public frontend)
+- Use the **Default Read-Only Admin API Key** for read-only access to all indexes, documents, keys, and settings (do not expose on a public frontend)
 - Use the **Default Chat API Key** for the [Chats API](/capabilities/agentic_search/advanced/chats_api#find-your-chat-api-key) (can be safely used from the frontend)
 
 ### Creating custom API keys
@@ -94,10 +94,12 @@ curl -X POST "${MEILISEARCH_URL}/keys" \
 ## Best practices
 
 1. **Never expose the master key** in client-side code or public repositories
-2. **Use API keys** for all regular operations
-3. **Limit API key permissions** to only what's needed
-4. **Set expiration dates** on API keys when appropriate
-5. **Rotate keys regularly** in production environments
+2. **Likewise, never expose the Admin or Read-Only Admin keys** in client-side code or public repositories
+3. **The Read-Only Admin key** is meant for human convenience, it does not protect from willingly elevating to full administrator or reading the full database
+4. **Use API keys** for all regular operations
+5. **Limit API key permissions** to only what's needed
+6. **Set expiration dates** on API keys when appropriate
+7. **Rotate keys regularly** in production environments
 
 ## Related resources
 
