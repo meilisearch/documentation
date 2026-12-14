@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --displayed-attributes title,overview,genres,release_date
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/movies/settings/displayed-attributes' \
@@ -11,13 +18,6 @@ curl \
       "genres",
       "release_date"
     ]'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies \
-  --displayed-attributes title,overview,genres,release_date
 ```
 
 ```javascript JS

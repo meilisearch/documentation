@@ -1,5 +1,17 @@
 <CodeGroup>
 
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  \
+  --federation '{}' \
+  --queries '[
+    { "indexUid": "chats", "q": "natasha" },
+    { "indexUid": "profiles", "q": "natasha" },
+    { "indexUid": "tickets", "q": "natasha" }
+  ]'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/multi-search' \
@@ -22,17 +34,5 @@ curl \
       }
     ]
   }'
-```
-
-```bash CLI
-meili multi-search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  \
-  --federation '{}' \
-  --queries '[
-    { "indexUid": "chats", "q": "natasha" },
-    { "indexUid": "profiles", "q": "natasha" },
-    { "indexUid": "tickets", "q": "natasha" }
-  ]'
 ```
 </CodeGroup>

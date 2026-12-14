@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili document delete \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --ids 23488,153738,437035,363869 --yes
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/documents/delete-batch' \
@@ -11,13 +18,6 @@ curl \
     437035,
     363869
   ]'
-```
-
-```bash CLI
-meili document delete \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies \
-  --ids 23488,153738,437035,363869 --yes
 ```
 
 ```javascript JS

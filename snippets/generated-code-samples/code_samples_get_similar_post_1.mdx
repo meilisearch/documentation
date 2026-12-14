@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili similar \
+  --project-url MEILISEARCH_URL --project-api-key DEFAULT_SEARCH_API_KEY \
+  --index INDEX_NAME \
+  --id TARGET_DOCUMENT_ID --embedder EMBEDDER_NAME
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/INDEX_NAME/similar' \
@@ -9,13 +16,6 @@ curl \
     "id": TARGET_DOCUMENT_ID,
     "embedder": "EMBEDDER_NAME"
   }'
-```
-
-```bash CLI
-meili similar \
-  --project-url MEILISEARCH_URL --project-api-key DEFAULT_SEARCH_API_KEY \
-  --index INDEX_NAME \
-  --id TARGET_DOCUMENT_ID --embedder EMBEDDER_NAME
 ```
 
 ```javascript JS

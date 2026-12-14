@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movie_ratings \
+  --q Avengers --filter 'release_date > 795484800'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movie_ratings/search' \
@@ -9,13 +16,6 @@ curl \
     "q": "Avengers",
     "filter": "release_date > 795484800"
   }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movie_ratings \
-  --q Avengers --filter 'release_date > 795484800'
 ```
 
 ```javascript JS

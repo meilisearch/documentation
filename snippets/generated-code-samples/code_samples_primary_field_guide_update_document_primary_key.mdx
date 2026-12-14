@@ -1,17 +1,17 @@
 <CodeGroup>
 
+```bash CLI
+meili index update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --id books --primary-key title
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/books' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-Type: application/json' \
   --data-binary '{ "primaryKey": "title" }'
-```
-
-```bash CLI
-meili index update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --id books --primary-key title
 ```
 
 ```javascript JS

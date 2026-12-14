@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili key add \
+  --project-url MEILISEARCH_URL --project-api-key MASTER_KEY \
+  \
+  --description 'Add documents: Products API key' --actions documents.add \
+  --indexes products --expires-at 2042-04-02T00:42:42Z
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/keys' \
@@ -11,14 +19,6 @@ curl \
     "indexes": ["products"],
     "expiresAt": "2042-04-02T00:42:42Z"
   }'
-```
-
-```bash CLI
-meili key add \
-  --project-url MEILISEARCH_URL --project-api-key MASTER_KEY \
-  \
-  --description 'Add documents: Products API key' --actions documents.add \
-  --indexes products --expires-at 2042-04-02T00:42:42Z
 ```
 
 ```javascript JS

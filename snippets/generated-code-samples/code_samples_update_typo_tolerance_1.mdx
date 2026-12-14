@@ -1,5 +1,15 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --typo-tolerance '{
+    "minWordSizeForTypos": { "oneTypo": 4, "twoTypos": 10 },
+    "disableOnAttributes": ["title"]
+  }'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/books/settings/typo-tolerance' \
@@ -10,16 +20,6 @@ curl \
       "oneTypo": 4,
       "twoTypos": 10
     },
-    "disableOnAttributes": ["title"]
-  }'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --typo-tolerance '{
-    "minWordSizeForTypos": { "oneTypo": 4, "twoTypos": 10 },
     "disableOnAttributes": ["title"]
   }'
 ```

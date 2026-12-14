@@ -1,15 +1,15 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X GET 'MEILISEARCH_URL/tasks/1' \
-  -H 'Authorization: Bearer API_KEY'
-```
-
 ```bash CLI
 meili task view \
   --project-url MEILISEARCH_URL --project-api-key API_KEY \
   --id 1
+```
+
+```bash cURL
+curl \
+  -X GET 'MEILISEARCH_URL/tasks/1' \
+  -H 'Authorization: Bearer API_KEY'
 ```
 
 ```javascript JS

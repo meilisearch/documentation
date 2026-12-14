@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index games \
+  --q '' \
+  --filter 'release_timestamp >= 1514761200 AND release_timestamp < 1672527600'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/games/search' \
@@ -9,14 +17,6 @@ curl \
     "q": "",
     "filter": "release_timestamp >= 1514761200 AND release_timestamp < 1672527600"
   }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index games \
-  --q '' \
-  --filter 'release_timestamp >= 1514761200 AND release_timestamp < 1672527600'
 ```
 
 ```javascript JS

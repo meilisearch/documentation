@@ -1,18 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_UID \
+  --facet-search false
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/INDEX_UID/settings/facet-search' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-Type: application/json' \
   --data-binary 'false'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index INDEX_UID \
-  --facet-search false
 ```
 
 ```javascript JS

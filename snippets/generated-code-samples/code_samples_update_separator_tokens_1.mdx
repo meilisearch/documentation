@@ -1,18 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index articles \
+  --separator-tokens '|,&hellip;'
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/articles/settings/separator-tokens' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-Type: application/json'  \
   --data-binary '["|", "&hellip;"]'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index articles \
-  --separator-tokens '|,&hellip;'
 ```
 
 ```javascript JS

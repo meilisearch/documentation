@@ -1,11 +1,10 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/kitchenware/settings/embedders' \
-  -H 'Authorization: Bearer API_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index kitchenware \
+  --embedders '{
     "products-openai": {
       "source": "openAi",
       "apiKey": "OPEN_AI_API_KEY",
@@ -15,11 +14,12 @@ curl \
   }'
 ```
 
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index kitchenware \
-  --embedders '{
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/kitchenware/settings/embedders' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
     "products-openai": {
       "source": "openAi",
       "apiKey": "OPEN_AI_API_KEY",

@@ -1,18 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index restaurants \
+  --filter '_geoRadius(45.472735, 9.184019, 2000) AND type = pizza'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-type:application/json' \
   --data-binary '{ "filter": "_geoRadius(45.472735, 9.184019, 2000) AND type = pizza" }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index restaurants \
-  --filter '_geoRadius(45.472735, 9.184019, 2000) AND type = pizza'
 ```
 
 ```javascript JS

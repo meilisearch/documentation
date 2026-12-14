@@ -1,17 +1,17 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key aSampleMasterKey \
+  --index movies --q botman
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/search' \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer aSampleMasterKey' \
   --data-binary '{ "q": "botman" }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key aSampleMasterKey \
-  --index movies --q botman
 ```
 
 ```javascript JS

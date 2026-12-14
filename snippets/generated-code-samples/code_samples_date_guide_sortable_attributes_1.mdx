@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index games \
+  --sortable-attributes release_timestamp
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/games/settings/sortable-attributes' \
@@ -8,13 +15,6 @@ curl \
   --data-binary '[
     "release_timestamp"
   ]'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index games \
-  --sortable-attributes release_timestamp
 ```
 
 ```javascript JS

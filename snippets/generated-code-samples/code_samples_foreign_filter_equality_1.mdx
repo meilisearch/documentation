@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index deals \
+  --q contract --filter '_foreign(company, id = "company_42")'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/deals/search' \
@@ -9,12 +16,5 @@ curl \
     "q": "contract",
     "filter": "_foreign(company, id = \"company_42\")"
   }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index deals \
-  --q contract --filter '_foreign(company, id = "company_42")'
 ```
 </CodeGroup>

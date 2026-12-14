@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --pagination '{"maxTotalHits":100}'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/books/settings/pagination' \
@@ -8,13 +15,6 @@ curl \
   --data-binary '{
     "maxTotalHits": 100
   }'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --pagination '{"maxTotalHits":100}'
 ```
 
 ```javascript JS
