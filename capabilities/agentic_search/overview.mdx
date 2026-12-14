@@ -4,15 +4,15 @@ sidebarTitle: Overview
 description: Agentic search lets LLMs query your data using natural language to build AI agents and conversational interfaces that generate answers grounded in your indexed content.
 ---
 
-<Warning>
-**Agentic search is still an early, fast-moving space, and the agents built on top of it can hallucinate.** LLMs may occasionally produce inaccurate or misleading answers even when the retrieved source documents are correct. Monitor responses closely in production, follow the [hallucination reduction guide](/capabilities/agentic_search/advanced/reduce_hallucination), and configure [guardrails](/capabilities/agentic_search/how_to/configure_guardrails) to minimize this risk.
-</Warning>
-
 Agentic search covers any natural-language search experience where a Large Language Model (LLM) decides when and how to query your data, then uses the results to answer a question. Meilisearch acts as the retrieval layer when implementing Retrieval Augmented Generation (RAG): a fast, relevant search that an agent can call as a tool.
 
 With proper configuration, such as [system prompt engineering](/capabilities/agentic_search/advanced/reduce_hallucination#system-prompt-engineering) and [guardrails](/capabilities/agentic_search/how_to/configure_guardrails), you can help keep responses based on your indexed data rather than the LLM's general knowledge.
 
 This is similar to how [Perplexity](https://www.perplexity.ai/) works: every answer comes with source documents so users can verify the information. Meilisearch brings the same pattern to your own data and your own agents.
+
+<Warning>
+**Agentic search is still an early, fast-moving space, and the agents built on top of it can hallucinate.** LLMs may occasionally produce inaccurate or misleading answers even when the retrieved source documents are correct. Monitor responses closely in production, follow the [hallucination reduction guide](/capabilities/agentic_search/advanced/reduce_hallucination), and configure [guardrails](/capabilities/agentic_search/how_to/configure_guardrails) to minimize this risk.
+</Warning>
 
 ## Use cases
 
@@ -88,3 +88,8 @@ See the [Chats API guide](/capabilities/agentic_search/advanced/chats_api) for s
 | You can configure an MCP server in your agent but cannot edit the agent's code | [MCP](/getting_started/integrations/mcp) |
 
 Apps built with the Vercel AI SDK can also connect to tools provided by MCP. So you can start with MCP and switch to `@meilisearch/ai-sdk` tools when you need more control.
+
+## Learn more
+
+- [Agentic search: build AI agent search tools with Meilisearch](https://www.meilisearch.com/blog/agentic-search), an introduction on the Meilisearch blog
+- [What is agentic RAG?](https://www.meilisearch.com/blog/agentic-rag), how agents plan, retrieve, and validate steps in a retrieval augmented generation (RAG) pipeline
