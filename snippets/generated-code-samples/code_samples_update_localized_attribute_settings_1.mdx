@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_NAME \
+  --localized-attributes '[{"locales":["jpn"],"attributePatterns":["*_ja"]}]'
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/INDEX_NAME/settings/localized-attributes' \
@@ -8,13 +15,6 @@ curl \
   --data-binary '[
     {"locales": ["jpn"], "attributePatterns": ["*_ja"]}
   ]'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index INDEX_NAME \
-  --localized-attributes '[{"locales":["jpn"],"attributePatterns":["*_ja"]}]'
 ```
 
 ```javascript JS

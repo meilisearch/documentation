@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --typo-tolerance '{"minWordSizeForTypos":{"oneTypo":4,"twoTypos":10}}'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/movies/settings/typo-tolerance' \
@@ -11,13 +18,6 @@ curl \
       "twoTypos": 10
     }
   }'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies \
-  --typo-tolerance '{"minWordSizeForTypos":{"oneTypo":4,"twoTypos":10}}'
 ```
 
 ```javascript JS

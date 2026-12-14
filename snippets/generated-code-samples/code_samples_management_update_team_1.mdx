@@ -1,5 +1,9 @@
 <CodeGroup>
 
+```bash CLI
+meili team update --id 12 --name 'Search team'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'https://api.meilisearch.com/api/v2/teams/12' \
@@ -8,9 +12,5 @@ curl \
   --data-binary '{
     "name": "Search team"
   }'
-```
-
-```bash CLI
-meili team update --id 12 --name 'Search team'
 ```
 </CodeGroup>

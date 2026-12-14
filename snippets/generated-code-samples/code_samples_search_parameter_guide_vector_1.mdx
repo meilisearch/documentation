@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_NAME \
+  --vector 0,1,2 --hybrid '{"embedder":"EMBEDDER_NAME"}'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/INDEX_NAME/search' \
@@ -11,13 +18,6 @@ curl \
       "embedder": "EMBEDDER_NAME"
     }
   }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index INDEX_NAME \
-  --vector 0,1,2 --hybrid '{"embedder":"EMBEDDER_NAME"}'
 ```
 
 ```python Python

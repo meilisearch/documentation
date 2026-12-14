@@ -1,5 +1,16 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --synonyms '{
+    "wolverine": ["xmen", "logan"],
+    "logan": ["wolverine", "xmen"],
+    "wow": ["world of warcraft"]
+  }'
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/movies/settings/synonyms' \
@@ -14,17 +25,6 @@ curl \
       "wolverine",
       "xmen"
     ],
-    "wow": ["world of warcraft"]
-  }'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies \
-  --synonyms '{
-    "wolverine": ["xmen", "logan"],
-    "logan": ["wolverine", "xmen"],
     "wow": ["world of warcraft"]
   }'
 ```

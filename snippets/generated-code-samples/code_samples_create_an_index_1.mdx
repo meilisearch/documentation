@@ -1,5 +1,11 @@
 <CodeGroup>
 
+```bash CLI
+meili index add \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --id movies --primary-key id
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes' \
@@ -9,12 +15,6 @@ curl \
     "uid": "movies",
     "primaryKey": "id"
   }'
-```
-
-```bash CLI
-meili index add \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --id movies --primary-key id
 ```
 
 ```javascript JS

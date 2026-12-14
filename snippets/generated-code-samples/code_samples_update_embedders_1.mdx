@@ -1,5 +1,19 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_NAME \
+  --embedders '{
+    "default": {
+      "source": "openAi",
+      "apiKey": "OPEN_AI_API_KEY",
+      "model": "text-embedding-3-small",
+      "documentTemplate": "A document titled '\''{{doc.title}}'\'' whose description starts with {{doc.overview|truncatewords: 20}}"
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings/embedders' \
@@ -11,20 +25,6 @@ curl \
       "apiKey": "OPEN_AI_API_KEY",
       "model": "text-embedding-3-small",
       "documentTemplate": "A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}"
-    }
-  }'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index INDEX_NAME \
-  --embedders '{
-    "default": {
-      "source": "openAi",
-      "apiKey": "OPEN_AI_API_KEY",
-      "model": "text-embedding-3-small",
-      "documentTemplate": "A document titled '\''{{doc.title}}'\'' whose description starts with {{doc.overview|truncatewords: 20}}"
     }
   }'
 ```

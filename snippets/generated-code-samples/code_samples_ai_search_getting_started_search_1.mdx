@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index kitchenware \
+  --q 'kitchen utensils made of wood' \
+  --hybrid '{"embedder":"products-openai"}'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/kitchenware/search' \
@@ -11,13 +19,5 @@ curl \
       "embedder": "products-openai"
     }
   }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index kitchenware \
-  --q 'kitchen utensils made of wood' \
-  --hybrid '{"embedder":"products-openai"}'
 ```
 </CodeGroup>

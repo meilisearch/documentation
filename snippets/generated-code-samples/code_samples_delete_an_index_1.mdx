@@ -1,15 +1,15 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X DELETE 'MEILISEARCH_URL/indexes/movies' \
-  -H 'Authorization: Bearer API_KEY'
-```
-
 ```bash CLI
 meili index delete \
   --project-url MEILISEARCH_URL --project-api-key API_KEY \
   --id movies --yes
+```
+
+```bash cURL
+curl \
+  -X DELETE 'MEILISEARCH_URL/indexes/movies' \
+  -H 'Authorization: Bearer API_KEY'
 ```
 
 ```javascript JS

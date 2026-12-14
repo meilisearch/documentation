@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --ranking-rules words,sort,typo,proximity,attributeRank,wordPosition,exactness
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/books/settings/ranking-rules' \
@@ -14,13 +21,6 @@ curl \
     "wordPosition",
     "exactness"
   ]'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --ranking-rules words,sort,typo,proximity,attributeRank,wordPosition,exactness
 ```
 
 ```javascript JS

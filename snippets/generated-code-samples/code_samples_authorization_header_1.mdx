@@ -1,14 +1,14 @@
 <CodeGroup>
 
+```bash CLI
+meili key list \
+  --project-url MEILISEARCH_URL --project-api-key MASTER_KEY
+```
+
 ```bash cURL
 curl \
   -X GET 'MEILISEARCH_URL/keys' \
   -H 'Authorization: Bearer MASTER_KEY'
-```
-
-```bash CLI
-meili key list \
-  --project-url MEILISEARCH_URL --project-api-key MASTER_KEY
 ```
 
 ```javascript JS

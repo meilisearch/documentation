@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --faceting '{"maxValuesPerFacet":20}'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/books/settings/faceting' \
@@ -8,12 +15,5 @@ curl \
   --data-binary '{
     "maxValuesPerFacet": 20
   }'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --faceting '{"maxValuesPerFacet":20}'
 ```
 </CodeGroup>

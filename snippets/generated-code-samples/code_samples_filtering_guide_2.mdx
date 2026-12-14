@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movie_ratings \
+  --q Batman \
+  --filter 'release_date > 795484800 AND (director = "Tim Burton" OR director = "Christopher Nolan")'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movie_ratings/search' \
@@ -9,14 +17,6 @@ curl \
     "q": "Batman",
     "filter": "release_date > 795484800 AND (director = \"Tim Burton\" OR director = \"Christopher Nolan\")"
   }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movie_ratings \
-  --q Batman \
-  --filter 'release_date > 795484800 AND (director = "Tim Burton" OR director = "Christopher Nolan")'
 ```
 
 ```javascript JS

@@ -1,5 +1,14 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index restaurants \
+  --data '{
+    "sort": ["_geoPoint(48.8561446,2.2978204):asc", "rating:desc"]
+  }'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
@@ -10,15 +19,6 @@ curl \
       "_geoPoint(48.8561446,2.2978204):asc",
       "rating:desc"
     ]
-  }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index restaurants \
-  --data '{
-    "sort": ["_geoPoint(48.8561446,2.2978204):asc", "rating:desc"]
   }'
 ```
 

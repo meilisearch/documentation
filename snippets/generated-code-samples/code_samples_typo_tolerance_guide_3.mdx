@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --typo-tolerance '{"disableOnWords":["shrek"]}'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/movies/settings/typo-tolerance' \
@@ -10,13 +17,6 @@ curl \
       "shrek"
     ]
   }'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies \
-  --typo-tolerance '{"disableOnWords":["shrek"]}'
 ```
 
 ```javascript JS
