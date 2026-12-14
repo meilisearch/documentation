@@ -5154,5 +5154,209 @@
   {
     "source": "/api/rate-limits",
     "destination": "/reference/management-api/rate-limit"
+  },
+  {
+    "source": "/%E3%80%82Meilisearch",
+    "destination": "/getting_started/overview"
+  },
+  {
+    "source": "/_sites/meilisearch-6b28dec2/guides/deployment/aws",
+    "destination": "/resources/self_hosting/deployment/aws"
+  },
+  {
+    "source": "/_sites/meilisearch-6b28dec2/guides/front_end/pagination",
+    "destination": "/capabilities/full_text_search/how_to/paginate_search_results"
+  },
+  {
+    "source": "/_sites/meilisearch-6b28dec2/guides/front_end/search_bar_for_docs",
+    "destination": "/getting_started/instant_meilisearch/docsearch"
+  },
+  {
+    "source": "/_sites/meilisearch-6b28dec2/learn/async/asynchronous_operations",
+    "destination": "/capabilities/indexing/tasks_and_batches/async_operations"
+  },
+  {
+    "source": "/_sites/meilisearch-6b28dec2/learn/getting_started/documents",
+    "destination": "/resources/internals/documents"
+  },
+  {
+    "source": "/_sites/meilisearch-6b28dec2/learn/relevancy/synonyms",
+    "destination": "/capabilities/full_text_search/relevancy/synonyms"
+  },
+  {
+    "source": "/_sites/meilisearch-6b28dec2/learn/resources/comparison_to_alternatives",
+    "destination": "/resources/comparisons/alternatives"
+  },
+  {
+    "source": "/_sites/meilisearch-6b28dec2/learn/resources/contributing_docs",
+    "destination": "/resources/help/contributing_docs"
+  },
+  {
+    "source": "/_sites/meilisearch-6b28dec2/learn/self_hosted/getting_started_with_self_hosted_meilisearch",
+    "destination": "/resources/self_hosting/getting_started/quick_start"
+  },
+  {
+    "source": "/_sites/meilisearch-6b28dec2/learn/update_and_migration/algolia_migration",
+    "destination": "/resources/migration/algolia_migration"
+  },
+  {
+    "source": "/_sites/meilisearch-6b28dec2/reference/api/keys",
+    "destination": "/capabilities/security/how_to/manage_api_keys"
+  },
+  {
+    "source": "/_sites/meilisearch-6b28dec2/reference/api/multi_search",
+    "destination": "/capabilities/multi_search/getting_started/multi_search"
+  },
+  {
+    "source": "/_sites/meilisearch-6b28dec2/reference/api/search",
+    "destination": "/reference/api/search/search-with-post"
+  },
+  {
+    "source": "/_sites/meilisearch-6b28dec2/reference/api/settings",
+    "destination": "/reference/api/settings/list-all-settings"
+  },
+  {
+    "source": "/api/export",
+    "destination": "/reference/api/export/export-to-a-remote-meilisearch"
+  },
+  {
+    "source": "/capabilities/filtering_sor",
+    "destination": "/capabilities/filtering_sorting_faceting/getting_started"
+  },
+  {
+    "source": "/changelog/changelog/rss.xml",
+    "destination": "/changelog"
+  },
+  {
+    "source": "/create/how_to/digitalocean_droplet",
+    "destination": "/resources/self_hosting/deployment/digitalocean"
+  },
+  {
+    "source": "/create/how_to/running_production",
+    "destination": "/resources/self_hosting/deployment/running_production"
+  },
+  {
+    "source": "/create/how_to/search_bar_for_docs",
+    "destination": "/getting_started/instant_meilisearch/docsearch"
+  },
+  {
+    "source": "/docs/learn/filtering_and_sorting/filter_search_results",
+    "destination": "/capabilities/filtering_sorting_faceting/getting_started"
+  },
+  {
+    "source": "/getting-started",
+    "destination": "/getting_started/overview"
+  },
+  {
+    "source": "/guides/advanced_guides/binary",
+    "destination": "/capabilities/hybrid_search/advanced/binary_quantization"
+  },
+  {
+    "source": "/guides/advanced_guides/ranking",
+    "destination": "/capabilities/full_text_search/relevancy/ranking_rules"
+  },
+  {
+    "source": "/guides/advanced_guides/stop_words",
+    "destination": "/capabilities/full_text_search/how_to/configure_stop_words"
+  },
+  {
+    "source": "/guides/ai/voyage",
+    "destination": "/capabilities/hybrid_search/providers/voyage"
+  },
+  {
+    "source": "/guides/front_end/react_instantsearch",
+    "destination": "/getting_started/instant_meilisearch/react"
+  },
+  {
+    "source": "/guides/introduction",
+    "destination": "/getting_started/overview"
+  },
+  {
+    "source": "/guides/performance/indexing_best_practices",
+    "destination": "/capabilities/indexing/advanced/indexing_best_practices"
+  },
+  {
+    "source": "/learn/advanced/monitoring",
+    "destination": "/capabilities/platform/monitoring/overview"
+  },
+  {
+    "source": "/learn/analytics/deactivate_analytics_monitoring",
+    "destination": "/capabilities/analytics/getting_started"
+  },
+  {
+    "source": "/learn/configuration/ranking-rules",
+    "destination": "/capabilities/full_text_search/relevancy/ranking_rules"
+  },
+  {
+    "source": "/learn/cookbooks/large_documents",
+    "destination": "/capabilities/indexing/advanced/indexing_best_practices"
+  },
+  {
+    "source": "/learn/cookbooks/railway",
+    "destination": "/resources/self_hosting/deployment/overview"
+  },
+  {
+    "source": "/learn/core_concepts/indexes.html",
+    "destination": "/resources/internals/indexes"
+  },
+  {
+    "source": "/learn/deployment/replication",
+    "destination": "/resources/self_hosting/sharding/configure_replication"
+  },
+  {
+    "source": "/learn/filtering/geolocation",
+    "destination": "/capabilities/geo_search/getting_started"
+  },
+  {
+    "source": "/learn/getting_started/w",
+    "destination": "/getting_started/overview"
+  },
+  {
+    "source": "/learn/self_hosted/install_meilisearch_with_docker",
+    "destination": "/resources/self_hosting/getting_started/docker"
+  },
+  {
+    "source": "/learn/self_hosted/snapshots",
+    "destination": "/resources/self_hosting/data_backup/snapshots"
+  },
+  {
+    "source": "/learn/self_hosting",
+    "destination": "/resources/self_hosting/overview"
+  },
+  {
+    "source": "/learn/self_hosting/docker",
+    "destination": "/resources/self_hosting/getting_started/docker"
+  },
+  {
+    "source": "/learn/self_hosting/kubernetes",
+    "destination": "/resources/self_hosting/deployment/overview"
+  },
+  {
+    "source": "/learn/what_is_meilisearch/sdks.html",
+    "destination": "/getting_started/overview"
+  },
+  {
+    "source": "/reference/api/mcp-connection/model-context-protocol-mcp",
+    "destination": "/reference/api/mcp/model-context-protocol-mcp"
+  },
+  {
+    "source": "/reference/api/mcp-connection/model-context-protocol-mcp.md",
+    "destination": "/reference/api/mcp/model-context-protocol-mcp"
+  },
+  {
+    "source": "/reference/api/search/se",
+    "destination": "/reference/api/search/search-with-post"
+  },
+  {
+    "source": "/reference/api/settings/l",
+    "destination": "/reference/api/settings/list-all-settings"
+  },
+  {
+    "source": "/reference/features/filtering_and_faceted_search.html",
+    "destination": "/capabilities/filtering_sorting_faceting/getting_started"
+  },
+  {
+    "source": "/references/ranking_rules",
+    "destination": "/capabilities/full_text_search/relevancy/ranking_rules"
   }
 ]
