@@ -49,6 +49,19 @@ function declineResponse(headers: HeadersInit, meta: { messageId: string; traceI
   return createUIMessageStreamResponse({ headers, stream });
 }
 
+function latestUserMessage(messages: UIMessage[]): string | undefined {
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const message = messages[i];
+    if (message.role !== "user") continue;
+    const text = message.parts
+      .flatMap((part) => (part.type === "text" ? [part.text] : []))
+      .join("\n")
+      .trim();
+    if (text) return text;
+  }
+  return undefined;
+}
+
 /**
  * The router runs first. A conversation it declines gets the refusal. Any other conversation
  * streams an answer. A router failure rejects, so an unchecked question is never answered.
@@ -61,20 +74,20 @@ export async function createChatResponse(
   models: ChatModels = openAIModels(ctx),
   telemetry: ChatTelemetry = otelTelemetry,
 ): Promise<Response> {
-  const turn = telemetry.startTurn();
   const messageId = generateId();
   const runtimeContext = runtimeContextFor(ctx.identity, ctx.user, messageId);
+  const turn = telemetry.startTurn({ runtimeContext, userMessage: latestUserMessage(messages) });
   let handled: boolean;
   try {
     ({ handled } = await turn.run(() =>
       routeQuestion(models.router, messages, { runtimeContext, telemetry: telemetrySettings("docs-chat-router") }),
     ));
   } catch (error) {
-    turn.end(error);
+    turn.end({ error });
     throw error;
   }
   if (!handled) {
-    turn.end();
+    turn.end({ handled: false, output: DECLINE_MESSAGE });
     return declineResponse(headers, { messageId, traceId: turn.traceId });
   }
 
@@ -101,9 +114,9 @@ export async function createChatResponse(
         onStepError: (event) => {
           console.error("[chat] step error", event.error);
         },
-        onEnd: () => turn.end(),
-        onAbort: () => turn.end(),
-        onError: ({ error }) => turn.end(error),
+        onEnd: (event) => turn.end({ handled: true, output: ctx.answer.text || event.text || undefined }),
+        onAbort: () => turn.end({ handled: true, output: ctx.answer.text || undefined }),
+        onError: ({ error }) => turn.end({ handled: true, error }),
       }),
     );
 
@@ -121,7 +134,7 @@ export async function createChatResponse(
       },
     });
   } catch (error) {
-    turn.end(error);
+    turn.end({ error });
     throw error;
   }
 }
