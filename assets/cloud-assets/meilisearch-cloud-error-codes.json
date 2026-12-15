@@ -352,11 +352,6 @@
     "title": "The version doesn't exist or isn't available.",
     "apiV2": true
   },
-  "project_version_missing": {
-    "statusCode": 422,
-    "title": "Missing version for project",
-    "description": "The version is missing"
-  },
   "promo_code_invalid": {
     "statusCode": 422,
     "title": "Promo code is invalid",
