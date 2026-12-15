@@ -452,6 +452,30 @@ A few provider-specific rules:
 The `apiKey` field is write-only. Meilisearch stores it for outbound LLM calls but redacts it in every response from the workspace settings endpoint. To rotate the key, `PATCH` the workspace with the new value.
 </Warning>
 
+#### Use an OpenAI-compatible provider
+
+Providers that implement the OpenAI chat completions API work with `source: openAi`. Set `baseUrl` to the provider's API root, the same URL you would pass to the OpenAI SDK as `baseURL`, then send the provider's model name as `model` in your chat completion requests.
+
+For example, [Nodecode](https://nodecode.ai/eu-llm-api) serves an OpenAI-compatible API from the EU with memory-only zero data retention:
+
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/chats/WORKSPACE_NAME/settings' \
+  -H 'Authorization: Bearer MEILISEARCH_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "source": "openAi",
+    "apiKey": "NODECODE_API_KEY",
+    "baseUrl": "https://api.nodecode.ai/v1"
+  }'
+```
+
+</CodeGroup>
+
+Then send `"model": "nodecode-cyber-v1"` in your chat completion requests.
+
 Set baseline agent instructions with `prompts.system`. The `prompts` object also accepts tool-facing fields (`searchDescription`, `searchQParam`, `searchFilterParam`, `searchIndexUidParam`) that help the LLM decide when and how to search. See [optimize chat prompts](/capabilities/agentic_search/how_to/optimize_chat_prompts) for how to tune them.
 
 Retrieve the current settings at any time:
