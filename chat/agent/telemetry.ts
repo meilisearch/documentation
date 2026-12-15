@@ -23,7 +23,7 @@ function scalar(value: unknown): string | number | boolean | undefined {
   return undefined;
 }
 
-function enrichSpan({ runtimeContext }: { runtimeContext: Record<string, unknown> | undefined }) {
+export function enrichSpan({ runtimeContext }: { runtimeContext: Record<string, unknown> | undefined }) {
   const attributes: Record<string, string | number | boolean> = {};
   const distinctId = scalar(runtimeContext?.distinctId);
   const sessionId = scalar(runtimeContext?.sessionId);
@@ -42,31 +42,49 @@ function enrichSpan({ runtimeContext }: { runtimeContext: Record<string, unknown
 }
 
 /** Starts PostHog tracing once per process. Missing configuration never throws. */
-export function startTelemetry(config: ChatConfig): void {
+export function startTelemetry(config: ChatConfig, customProcessor?: PostHogSpanProcessor): void {
   const slots = globalThis as Record<symbol, TelemetryState | undefined>;
   if (slots[KEY]) return;
   slots[KEY] = {};
   if (warnMissingPostHog(config)) return;
-  const processor = new PostHogSpanProcessor({ projectToken: config.posthogToken ?? "", host: config.posthogHost });
+  const processor =
+    customProcessor ?? new PostHogSpanProcessor({ projectToken: config.posthogToken ?? "", host: config.posthogHost });
   slots[KEY] = { processor };
   new NodeSDK({
     resource: resourceFromAttributes({ "service.name": "meilisearch-docs-chat" }),
     spanProcessors: [processor],
   }).start();
-  registerTelemetry(new OpenTelemetry({ enrichSpan }));
+  registerTelemetry(new OpenTelemetry({ agentSpanName: "functionId", enrichSpan }));
 }
+
+export type TurnStart = {
+  runtimeContext: Record<string, unknown>;
+  userMessage?: string;
+};
+
+export type TurnEnd = {
+  output?: string;
+  handled?: boolean;
+  error?: unknown;
+};
 
 export type Turn = {
   traceId: string;
   run<T>(fn: () => T): T;
-  end(error?: unknown): void;
+  end(result?: TurnEnd): void;
 };
 
-export type ChatTelemetry = { startTurn(): Turn };
+export type ChatTelemetry = { startTurn(input: TurnStart): Turn };
 
 export const otelTelemetry: ChatTelemetry = {
-  startTurn() {
-    const span = trace.getTracer("docs-chat").startSpan("docs-chat");
+  startTurn({ runtimeContext, userMessage }) {
+    const span = trace.getTracer("docs-chat").startSpan("docs-chat", {
+      attributes: {
+        "gen_ai.agent.name": "docs-chat",
+        ...enrichSpan({ runtimeContext }),
+        ...(userMessage ? { $ai_input_state: JSON.stringify([{ role: "user", content: userMessage }]) } : {}),
+      },
+    });
     const ctx = trace.setSpan(context.active(), span);
     const spanContext = span.spanContext();
     const traceId = isSpanContextValid(spanContext) ? spanContext.traceId : crypto.randomUUID().replaceAll("-", "");
@@ -76,22 +94,23 @@ export const otelTelemetry: ChatTelemetry = {
       run<T>(fn: () => T): T {
         return context.with(ctx, fn);
       },
-      end(error?: unknown) {
+      end({ output, handled, error }: TurnEnd = {}) {
         if (ended) return;
         ended = true;
+        if (handled !== undefined) span.setAttribute("router_handled", handled);
+        if (output) span.setAttribute("$ai_output_state", JSON.stringify([{ role: "assistant", content: output }]));
         if (error !== undefined) {
           span.recordException(error instanceof Error ? error : String(error));
           span.setStatus({ code: SpanStatusCode.ERROR });
         }
-        span.end();
-        const processor = telemetryState()?.processor;
-        if (processor) {
-          waitUntil(
-            Promise.resolve()
-              .then(() => processor.forceFlush())
-              .catch(() => {}),
-          );
-        }
+        waitUntil(
+          new Promise<void>((resolve) => setTimeout(resolve, 0))
+            .then(() => {
+              span.end();
+              return telemetryState()?.processor?.forceFlush();
+            })
+            .catch(() => {}),
+        );
       },
     };
   },

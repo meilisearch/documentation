@@ -1,8 +1,9 @@
 import { simulateReadableStream, type UIMessage } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createChatResponse } from "../agent.ts";
 import { DECLINE_MESSAGE } from "../instructions.ts";
+import type { ChatTelemetry, TurnEnd, TurnStart } from "../telemetry.ts";
 import { fakeContext } from "./fakes.ts";
 
 const usage = {
@@ -42,7 +43,27 @@ const question: UIMessage = { id: "1", role: "user", parts: [{ type: "text", tex
 const headers = { "Access-Control-Allow-Origin": "https://docs.example.com" };
 const now = new Date(Date.UTC(2024, 0, 2));
 const TRACE = "4bf92f3577b34da6a3ce929d0e0e4736";
-const telemetry = { startTurn: () => ({ traceId: TRACE, run: <T,>(fn: () => T) => fn(), end: () => {} }) };
+const telemetry: ChatTelemetry = {
+  startTurn: () => ({ traceId: TRACE, run: <T,>(fn: () => T) => fn(), end: () => {} }),
+};
+
+function spyTelemetry() {
+  const started: TurnStart[] = [];
+  const ended: Array<TurnEnd | undefined> = [];
+  const spy: ChatTelemetry = {
+    startTurn(input) {
+      started.push(input);
+      return {
+        traceId: TRACE,
+        run: <T,>(fn: () => T) => fn(),
+        end(result) {
+          ended.push(result);
+        },
+      };
+    },
+  };
+  return { spy, started, ended };
+}
 
 type StreamChunk = { type: string; messageId?: string; messageMetadata?: { traceId?: string } };
 
@@ -164,13 +185,13 @@ describe("createChatResponse", () => {
   });
 
   it("ends the turn when the messages cannot be sent to the model", async () => {
-    const ended: unknown[] = [];
-    const failing = {
+    const ended: Array<TurnEnd | undefined> = [];
+    const failing: ChatTelemetry = {
       startTurn: () => ({
         traceId: TRACE,
         run: <T,>(fn: () => T) => fn(),
-        end: (error?: unknown) => {
-          ended.push(error);
+        end: (result) => {
+          ended.push(result);
         },
       }),
     };
@@ -187,6 +208,64 @@ describe("createChatResponse", () => {
       createChatResponse(fakeContext(), [broken], now, headers, { main: answering("unused"), router: router({ handled: true }) }, failing),
     ).rejects.toThrow();
     expect(ended).toHaveLength(1);
-    expect(ended[0]).toBeInstanceOf(Error);
+    expect(ended[0]?.error).toBeInstanceOf(Error);
+  });
+
+  it("passes the latest user message and final output to telemetry", async () => {
+    const { spy, started, ended } = spyTelemetry();
+    const followUp: UIMessage[] = [
+      question,
+      { id: "a1", role: "assistant", parts: [{ type: "text", text: "Use the filter parameter." }] },
+      { id: "u2", role: "user", parts: [{ type: "text", text: "What about sorting?" }] },
+    ];
+
+    const response = await createChatResponse(
+      fakeContext(),
+      followUp,
+      now,
+      headers,
+      { main: answering("Use the sort parameter."), router: router({ handled: true }) },
+      spy,
+    );
+    await response.text();
+    await vi.waitFor(() => {
+      expect(ended).toHaveLength(1);
+    });
+
+    expect(started).toHaveLength(1);
+    expect(started[0]?.userMessage).toBe("What about sorting?");
+    expect(ended[0]).toEqual({ handled: true, output: "Use the sort parameter." });
+  });
+
+  it("records router decline output and handled=false on the turn", async () => {
+    const { spy, started, ended } = spyTelemetry();
+
+    const response = await createChatResponse(
+      fakeContext(),
+      [question],
+      now,
+      headers,
+      { main: answering("unused"), router: router({ handled: false }) },
+      spy,
+    );
+    await response.text();
+
+    expect(started[0]?.userMessage).toBe("How do I filter by price?");
+    expect(ended).toEqual([{ handled: false, output: DECLINE_MESSAGE }]);
+  });
+
+  it("records router failure error on the turn", async () => {
+    const { spy, ended } = spyTelemetry();
+    const broken = new MockLanguageModelV4({
+      doGenerate: async () => {
+        throw new Error("router down");
+      },
+    });
+
+    await expect(
+      createChatResponse(fakeContext(), [question], now, headers, { main: answering("unused"), router: broken }, spy),
+    ).rejects.toThrow("router down");
+    expect(ended).toHaveLength(1);
+    expect(ended[0]?.error).toBeInstanceOf(Error);
   });
 });
