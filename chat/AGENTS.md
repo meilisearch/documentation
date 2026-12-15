@@ -31,3 +31,7 @@ PostHog traces one assistant message as `$ai_trace_id` and one conversation as `
 ## Rate limiting and geo-blocking
 
 `POST /api/chat` enforces per-IP sliding-window limits (10/min burst, 100/day) backed by Upstash Redis provisioned via the Vercel Marketplace (`KV_REST_API_URL`, `KV_REST_API_TOKEN`). Missing Redis config or Redis errors fail open so the chat stays available. Country-level geo-blocking (e.g., India) lives in the Vercel WAF on the `documentation-chat` project, not in the repository.
+
+## Indexes and previews
+
+[`.github/workflows/ingest-chat-indexes.yml`](../.github/workflows/ingest-chat-indexes.yml) updates the assistant indexes only on pushes to `main` (and `workflow_dispatch`), not on PRs. Mintlify previews load the matching Vercel branch deployment via [`chat-loader.js`](../chat-loader.js), which searches the same `main` indexes configured in Vercel ([`agent/config.ts`](agent/config.ts)) rather than per-PR indexes.
