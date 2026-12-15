@@ -1,0 +1,244 @@
+---
+title: Meilisearch Cloud MCP
+sidebarTitle: Cloud MCP
+description: Let AI agents manage your Meilisearch Cloud account, projects, and indexes with the hosted Meilisearch Cloud MCP server.
+---
+
+The Meilisearch Cloud MCP server lets AI agents manage your Meilisearch Cloud account for you. It is for the people who build and run search, and for their agents, such as coding agents and AI assistants. An agent can create and size projects, check usage and estimated cost, manage teams, and work with the indexes, documents, and settings of every project you can access.
+
+Meilisearch hosts the server at `https://mcp.meilisearch.com/mcp`. You sign in with your Meilisearch Cloud account, or you use a personal access token. The server keeps your token and the master keys of your projects on its side. Tool results do not contain them, and you never give the agent your password.
+
+<Warning>
+  The Meilisearch Cloud MCP server is in beta. Its tools and behavior may change.
+</Warning>
+
+## Cloud MCP or search MCP
+
+Meilisearch offers two MCP servers for two different audiences:
+
+- The [search MCP](/getting_started/integrations/mcp) is for the **end users of the search you build**. You connect it to the AI assistant or agent in your product, so your users can search your data in a conversation.
+- The Cloud MCP is for **you and the agents that build and manage your search**. A coding agent or an AI assistant uses it to create projects, configure indexes, import documents, and check usage, the same work you do in the Meilisearch Cloud dashboard.
+
+| | [Search MCP](/getting_started/integrations/mcp) | Cloud MCP (this page) |
+|---|---|---|
+| Audience | The end users of your search, through your product's agent | You and your team, through your coding agent or AI assistant |
+| Scope | One Meilisearch project | Your whole Meilisearch Cloud account and all its projects |
+| What agents can do | Search only (read-only) | Manage projects, teams, indexes, documents, and settings, and search |
+| Where it runs | Inside your Meilisearch project, at `https://your-host/mcp` | Hosted by Meilisearch, at `https://mcp.meilisearch.com/mcp` |
+| Credential | A project API key | A Meilisearch Cloud login (OAuth) or a personal access token |
+
+Do not give Cloud MCP access to the end users of your product. It acts with your Meilisearch Cloud account. When your product's agent only needs to search your data, use the search MCP with a key limited to the indexes it needs.
+
+## Requirements
+
+- A [Meilisearch Cloud account](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=docs&utm_medium=cloud-mcp)
+- An MCP client that supports remote MCP servers over HTTP, such as Claude, ChatGPT, Claude Code, Cursor, or VS Code
+- To use the index, document, settings, and search tools: you must own the project's team or its organization
+
+## Connect with your Meilisearch Cloud login (OAuth)
+
+Most MCP clients connect with your Meilisearch Cloud login. You only add the server URL. You do not create an OAuth app, and you do not copy a secret.
+
+1. Add `https://mcp.meilisearch.com/mcp` to your client, as shown below.
+2. The client opens a Meilisearch page that asks: "Connect _client name_ to Meilisearch Cloud?" It shows what the client will be able to do, and the address you go back to after you sign in. Continue only if you started this connection yourself.
+3. Sign in to Meilisearch Cloud.
+4. You go back to your client, which is now connected. The client keeps and refreshes the access token.
+
+The client asks for one or both of these scopes:
+
+- `read` lets the agent call read tools, such as `list_projects` or `search`
+- `write` lets the agent call tools that change something, such as `create_index` or `resize_project`
+
+<CodeGroup>
+
+```bash Claude Code
+claude mcp add --transport http meilisearch-cloud https://mcp.meilisearch.com/mcp
+```
+
+```json Cursor
+{
+  "mcpServers": {
+    "meilisearch-cloud": {
+      "url": "https://mcp.meilisearch.com/mcp"
+    }
+  }
+}
+```
+
+```json VS Code
+{
+  "servers": {
+    "meilisearch-cloud": {
+      "type": "http",
+      "url": "https://mcp.meilisearch.com/mcp"
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+- **Claude Code:** after you add the server, run `/mcp` and select `meilisearch-cloud` to sign in.
+- **Cursor:** add the configuration to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in your project.
+- **VS Code:** add the configuration to `.vscode/mcp.json` in your project.
+- **Claude and ChatGPT:** add `https://mcp.meilisearch.com/mcp` as a custom connector. Read [custom connectors in Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), or the connector settings of your ChatGPT plan.
+
+To remove the access of a client, remove the server from the client. If you revoke the access in Meilisearch Cloud, the client stops working within 60 seconds.
+
+## Connect with a personal access token
+
+Use a personal access token when your client cannot sign in with OAuth, or for scripts and CI jobs. The client must be able to send a custom header.
+
+1. [Create a personal access token](/reference/management-api/authentication#create-a-personal-access-token) in the Meilisearch Cloud dashboard, under **Account settings** > **Developer**. The token starts with `mspat_`.
+2. Send it as a bearer token in the `Authorization` header: `Authorization: Bearer mspat_...`
+
+<Warning>
+  A personal access token has the same access as your Meilisearch Cloud account, with read and write access to every project you can access. Keep it secret, give it a short expiration date, and revoke it when you no longer need it.
+</Warning>
+
+<CodeGroup>
+
+```bash Claude Code
+claude mcp add --transport http meilisearch-cloud https://mcp.meilisearch.com/mcp \
+  --header "Authorization: Bearer YOUR_PERSONAL_ACCESS_TOKEN"
+```
+
+```json Cursor
+{
+  "mcpServers": {
+    "meilisearch-cloud": {
+      "url": "https://mcp.meilisearch.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_PERSONAL_ACCESS_TOKEN"
+      }
+    }
+  }
+}
+```
+
+```json Claude Desktop
+{
+  "mcpServers": {
+    "meilisearch-cloud": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.meilisearch.com/mcp",
+        "--header",
+        "Authorization: Bearer ${MEILISEARCH_TOKEN}"
+      ],
+      "env": {
+        "MEILISEARCH_TOKEN": "YOUR_PERSONAL_ACCESS_TOKEN"
+      }
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+For Claude Desktop, add this configuration to `claude_desktop_config.json`, then restart the app. It uses the [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) bridge, which needs Node.js on your computer.
+
+To test the server before you use it in an agent, run the [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) with `npx @modelcontextprotocol/inspector`. Choose the **Streamable HTTP** transport, enter `https://mcp.meilisearch.com/mcp`, and add the `Authorization` header with your token. Click **Connect**, then **List Tools**.
+
+## Check the connection
+
+Ask your agent: "List my Meilisearch projects." The agent calls `get_account_overview` or `list_projects` and returns the projects you can access.
+
+Then try a task, for example:
+
+- "What is the estimated cost of my `products` project this month?"
+- "Create a `movies` index in my staging project and make `genres` filterable."
+- "Create a search-only key for the `products` index that I can use in my frontend."
+
+## Confirm costly and destructive actions
+
+Some tools change your bill or delete data. These tools run in two steps:
+
+1. The first call changes nothing. It returns a plan, such as the monthly price before usage, or the number of documents to delete, and a confirmation token.
+2. The agent shows you the plan. If you approve, the agent calls the tool again with the same arguments and the confirmation token. The confirmation token expires after a short time.
+
+This applies to `create_project`, `resize_project`, `upgrade_engine_version`, `delete_project`, `rotate_master_key`, `delete_team`, `remove_team_member`, `delete_index`, and `delete_documents`.
+
+<Note>
+  Most clients also ask you to approve each tool call. Read the plan before you approve the second call.
+</Note>
+
+## Available tools
+
+The agent has the same access as your Meilisearch Cloud account: your roles in each team apply. Tools marked `write` need the `write` scope.
+
+### Account, projects, and billing
+
+| Tool | Scope | Description |
+|------|-------|-------------|
+| `get_account_overview` | `read` | Counts your organizations, teams, and projects |
+| `list_projects` | `read` | Lists your projects, with an optional filter |
+| `get_project` | `read` | Returns one project, with its estimated cost so far this month |
+| `list_plans_and_regions` | `read` | Lists regions, plans, and machine sizes, with the monthly price of public plans (base fee and machine, before usage) |
+| `get_usage_and_cost` | `read` | Returns the daily usage and estimated cost of a project for a date range of up to 93 days |
+| `create_project` | `write` | Creates a project. The plan shows the region and the monthly price. Plan, then confirm |
+| `resize_project` | `write` | Changes the plan of a project. The plan shows the change in monthly price. Plan, then confirm |
+| `upgrade_engine_version` | `write` | Upgrades the Meilisearch version of a project. Plan, then confirm |
+| `rename_project` | `write` | Renames a project |
+| `delete_project` | `write` | Deletes a project and its data. Plan, then confirm |
+| `rotate_master_key` | `write` | Rotates the master key of a project. The new key is never shown. Plan, then confirm |
+| `update_organization` | `write` | Renames an organization |
+
+### Teams and members
+
+| Tool | Scope | Description |
+|------|-------|-------------|
+| `list_teams` | `read` | Lists the teams you can access |
+| `create_team` | `write` | Creates a team |
+| `update_team` | `write` | Renames a team |
+| `delete_team` | `write` | Deletes a team. Plan, then confirm |
+| `list_team_members` | `read` | Lists the members of a team |
+| `add_team_member` | `write` | Invites a person to a team by email |
+| `remove_team_member` | `write` | Removes a person from a team. Plan, then confirm |
+
+### Indexes, documents, and search
+
+These tools work on the Meilisearch project you name. The server uses the project's master key on its side, so the agent does not need an API key.
+
+| Tool | Scope | Description |
+|------|-------|-------------|
+| `list_indexes` | `read` | Lists the indexes of a project, with document counts |
+| `describe_index` | `read` | Summarizes the settings of an index |
+| `search` | `read` | Searches an index and returns the hits |
+| `get_documents` | `read` | Returns documents by ID or by filter |
+| `get_task` | `read` | Returns the status of a task |
+| `create_index` | `write` | Creates an index |
+| `add_documents` | `write` | Adds or replaces documents in an index |
+| `update_settings` | `write` | Updates the settings of an index |
+| `delete_index` | `write` | Deletes an index. Plan, then confirm |
+| `delete_documents` | `write` | Deletes documents by ID or by filter. Plan, then confirm |
+| `create_search_key` | `write` | Creates a search-only API key, limited to the indexes you list, for use in frontend code |
+
+`create_search_key` is the only tool that returns a key. A search-only key can only search the indexes it lists, so you can put it in frontend code. Anyone who loads the page can read it. Read more about [API keys](/capabilities/security/how_to/manage_api_keys).
+
+### Documentation and feedback
+
+| Tool | Scope | Description |
+|------|-------|-------------|
+| `search_docs` | `read` | Searches the Meilisearch documentation |
+| `read_docs_page` | `read` | Returns one documentation page as text |
+| `give_feedback` | `read` | Sends a feature request or a missing capability to the Meilisearch team |
+
+## Limitations
+
+- Cost figures are a gross estimate: usage multiplied by the unit prices of the project plan, before free tiers, discounts, and taxes. Your invoice can differ. See [invoices](/capabilities/platform/billing/invoices) for the amounts you pay.
+- Meilisearch Cloud collects usage with a delay, so the usage and cost of the current day can be incomplete.
+- Index, document, settings, and search tools need the owner of the project's team or organization. Other members get a `not_owner` error.
+- `add_documents` and `update_settings` run in one step, without a plan. They can replace existing documents or settings.
+- `add_documents` accepts a limited number of documents per call. For large imports, follow [Add and update documents](/capabilities/indexing/how_to/add_and_update_documents).
+- The server cannot delete an organization, manage project API keys other than search-only keys, or show a master key.
+
+## Troubleshooting
+
+- **`401` error when the client connects:** the token is missing, expired, or revoked. Sign in again from your client, or [create a new personal access token](/reference/management-api/authentication#create-a-personal-access-token).
+- **A write tool fails with a scope error:** your OAuth login only granted `read`. Remove the server from your client, add it again, and approve `write`.
+- **`not_owner` error on an index tool:** ask the owner of the team or organization to run the task.
+- **`confirmation_invalid` error:** the confirmation token expired or the arguments changed. Ask the agent to start the action again and approve the new plan.
+- **The tool you need does not exist:** ask the agent to send a request with `give_feedback`. It goes to the Meilisearch product team.

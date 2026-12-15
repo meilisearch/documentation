@@ -72,9 +72,27 @@ function cleanDescription(description) {
   return cleaned;
 }
 
+// The engine error codes file links to docs pages that have moved since it was
+// written. Rewrite these links so the anchor check passes, until the engine
+// source text is updated.
+const MEILISEARCH_LINK_FIXES = {
+  "/capabilities/full_text_search/how_to/configure_displayed_attributes#the-searchableattributes-list":
+    "/capabilities/full_text_search/how_to/configure_searchable_attributes",
+  "/capabilities/full_text_search/how_to/configure_displayed_attributes#displayed-fields":
+    "/capabilities/full_text_search/how_to/configure_displayed_attributes",
+};
+
+function fixLinks(description) {
+  let fixed = description;
+  for (const [from, to] of Object.entries(MEILISEARCH_LINK_FIXES)) {
+    fixed = fixed.split(`(${from})`).join(`(${to})`);
+  }
+  return fixed;
+}
+
 function formatMeilisearchCodes(errorCodes) {
   return Object.entries(errorCodes)
-    .map(([name, description]) => `### \`${name}\`\n\n${description}\n`)
+    .map(([name, description]) => `### \`${name}\`\n\n${fixLinks(description)}\n`)
     .join("\n");
 }
 

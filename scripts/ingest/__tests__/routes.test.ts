@@ -111,7 +111,7 @@ describe("API route chunks", () => {
       only: ["reference/management-api/**"],
     });
 
-    expect(routes).toHaveLength(27);
+    expect(routes).toHaveLength(34);
     const getMe = routes.find((route) => route.method === "GET" && route.path === "/api/v2/me");
     expect(getMe).toMatchObject({
       page: "reference/management-api/authentication/get-current-user",
