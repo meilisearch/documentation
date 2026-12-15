@@ -1,5 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --foreign-keys '[
+    { "foreignIndexUid": "authors", "fieldName": "author" },
+    {
+      "foreignIndexUid": "authors",
+      "fieldName": "related_authors"
+    }
+  ]'
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/books/settings/foreign-keys' \
@@ -10,19 +23,6 @@ curl \
       "foreignIndexUid": "authors",
       "fieldName": "author"
     },
-    {
-      "foreignIndexUid": "authors",
-      "fieldName": "related_authors"
-    }
-  ]'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --foreign-keys '[
-    { "foreignIndexUid": "authors", "fieldName": "author" },
     {
       "foreignIndexUid": "authors",
       "fieldName": "related_authors"

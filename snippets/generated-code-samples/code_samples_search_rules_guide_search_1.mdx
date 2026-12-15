@@ -1,16 +1,16 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index support --q 'invoice settings'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/support/search' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-Type: application/json' \
   --data-binary '{ "q": "invoice settings" }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index support --q 'invoice settings'
 ```
 </CodeGroup>

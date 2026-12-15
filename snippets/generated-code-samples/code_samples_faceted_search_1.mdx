@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --q classic --facets genres,rating,language
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/books/search' \
@@ -11,13 +18,6 @@ curl \
     "genres", "rating", "language"
   ]
 }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --q classic --facets genres,rating,language
 ```
 
 ```javascript JS

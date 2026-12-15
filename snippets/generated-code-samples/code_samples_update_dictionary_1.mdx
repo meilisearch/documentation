@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --dictionary 'J. R. R.,W. E. B.'
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/books/settings/dictionary' \
@@ -9,13 +16,6 @@ curl \
     "J. R. R.",
     "W. E. B."
   ]'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --dictionary 'J. R. R.,W. E. B.'
 ```
 
 ```javascript JS

@@ -1,22 +1,22 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X PUT 'MEILISEARCH_URL/indexes/INDEX_NAME/settings/localized-attributes' \
-  -H 'Authorization: Bearer API_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '[
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_NAME \
+  --localized-attributes '[
     { "attributePatterns": ["*_en"], "locales": ["eng"] },
     { "attributePatterns": ["*_de"], "locales": ["deu"] },
     { "attributePatterns": ["*_fr"], "locales": ["fra"] }
   ]'
 ```
 
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index INDEX_NAME \
-  --localized-attributes '[
+```bash cURL
+curl \
+  -X PUT 'MEILISEARCH_URL/indexes/INDEX_NAME/settings/localized-attributes' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '[
     { "attributePatterns": ["*_en"], "locales": ["eng"] },
     { "attributePatterns": ["*_de"], "locales": ["deu"] },
     { "attributePatterns": ["*_fr"], "locales": ["fra"] }

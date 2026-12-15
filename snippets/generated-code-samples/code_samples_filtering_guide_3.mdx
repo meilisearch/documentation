@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movie_ratings \
+  --q 'Planet of the Apes' \
+  --filter 'release_date > 1577884550 AND (NOT director = "Tim Burton")'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movie_ratings/search' \
@@ -9,14 +17,6 @@ curl \
     "q": "Planet of the Apes",
     "filter": "release_date > 1577884550 AND (NOT director = \"Tim Burton\")"
   }' \
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movie_ratings \
-  --q 'Planet of the Apes' \
-  --filter 'release_date > 1577884550 AND (NOT director = "Tim Burton")'
 ```
 
 ```javascript JS

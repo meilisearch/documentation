@@ -1,5 +1,17 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_NAME \
+  --embedders '{
+    "EMBEDDER_NAME": {
+      "source": "userProvided",
+      "dimensions": MODEL_DIMENSIONS
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
@@ -11,18 +23,6 @@ curl \
         "source": "userProvided",
         "dimensions": MODEL_DIMENSIONS
       }
-    }
-  }'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index INDEX_NAME \
-  --embedders '{
-    "EMBEDDER_NAME": {
-      "source": "userProvided",
-      "dimensions": MODEL_DIMENSIONS
     }
   }'
 ```

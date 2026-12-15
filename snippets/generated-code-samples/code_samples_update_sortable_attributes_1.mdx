@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --sortable-attributes price,author
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/books/settings/sortable-attributes' \
@@ -9,13 +16,6 @@ curl \
     "price",
     "author"
   ]'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --sortable-attributes price,author
 ```
 
 ```javascript JS

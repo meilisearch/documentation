@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili key add \
+  --project-url MEILISEARCH_URL --project-api-key MEILISEARCH_KEY \
+  \
+  --name 'Chat API Key' --description 'API key for chat completions' \
+  --actions search,chatCompletions --indexes '*' --expires-at null
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/keys' \
@@ -12,13 +20,5 @@ curl \
     "indexes": ["*"],
     "expiresAt": null
   }'
-```
-
-```bash CLI
-meili key add \
-  --project-url MEILISEARCH_URL --project-api-key MEILISEARCH_KEY \
-  \
-  --name 'Chat API Key' --description 'API key for chat completions' \
-  --actions search,chatCompletions --indexes '*' --expires-at null
 ```
 </CodeGroup>

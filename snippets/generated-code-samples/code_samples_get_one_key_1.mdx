@@ -1,15 +1,15 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X GET 'MEILISEARCH_URL/keys/6062abda-a5aa-4414-ac91-ecd7944c0f8d' \
-  -H 'Authorization: Bearer MASTER_KEY'
-```
-
 ```bash CLI
 meili key view \
   --project-url MEILISEARCH_URL --project-api-key MASTER_KEY \
   --id 6062abda-a5aa-4414-ac91-ecd7944c0f8d
+```
+
+```bash cURL
+curl \
+  -X GET 'MEILISEARCH_URL/keys/6062abda-a5aa-4414-ac91-ecd7944c0f8d' \
+  -H 'Authorization: Bearer MASTER_KEY'
 ```
 
 ```javascript JS

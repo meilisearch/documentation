@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --synonyms '{"great":["fantastic"],"fantastic":["great"]}'
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/movies/settings/synonyms' \
@@ -8,13 +15,6 @@ curl \
   --data-binary '{
     "great": ["fantastic"], "fantastic": ["great"]
   }'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies \
-  --synonyms '{"great":["fantastic"],"fantastic":["great"]}'
 ```
 
 ```javascript JS

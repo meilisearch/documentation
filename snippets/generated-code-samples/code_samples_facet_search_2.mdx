@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --faceting '{"sortFacetValuesBy":{"genres":"count"}}'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/books/settings/faceting' \
@@ -10,13 +17,6 @@ curl \
       "genres": "count"
   }
 }'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --faceting '{"sortFacetValuesBy":{"genres":"count"}}'
 ```
 
 ```javascript JS

@@ -1,11 +1,10 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/books/settings/faceting' \
-  -H 'Authorization: Bearer API_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --faceting '{
     "maxValuesPerFacet": 2,
     "sortFacetValuesBy": {
       "*": "alpha",
@@ -15,11 +14,12 @@ curl \
   }'
 ```
 
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --faceting '{
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/books/settings/faceting' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
     "maxValuesPerFacet": 2,
     "sortFacetValuesBy": {
       "*": "alpha",

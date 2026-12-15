@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --q 'white shirt' --distinct sku
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/products/search' \
@@ -9,13 +16,6 @@ curl \
     "q": "white shirt",
     "distinct": "sku"
   }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index products \
-  --q 'white shirt' --distinct sku
 ```
 
 ```javascript JS
