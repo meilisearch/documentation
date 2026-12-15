@@ -14,7 +14,7 @@ Typesense is an open-source search engine started in 2015 and first publicly rel
 | **Built with** | Rust | C++ |
 | **Data storage** | Disk (memory-mapped) | RAM-only |
 | **Sharding** | Yes (Enterprise Edition) | No |
-| **Replication** | Yes (Enterprise Edition) | Built in (Raft, three nodes to tolerate one failure) |
+| **Replication** | Yes (Enterprise Edition), per shard, on disk | Yes, three nodes minimum, full dataset in RAM on each node |
 | **Language support** | Optimized for CJK, Arabic, Hebrew, Thai | Unicode-based (limited CJK) |
 | **Auto language detection** | Yes | No |
 | **Analytics** | Full dashboard (Cloud) | Query analytics, event tracking |
@@ -36,13 +36,22 @@ Typesense provides the ability to group search results by a specified field, use
 
 By storing indexes entirely in RAM, Typesense achieves excellent search speeds for datasets that fit in memory. For small to medium datasets where memory cost is not a concern, this approach works well.
 
-### Built-in clustering
+### Automatic leader election in the open-source server
 
-Typesense includes clustering in its open-source server. It uses the Raft consensus algorithm, and a cluster needs at least three nodes to keep working when one node fails ([Typesense high availability guide](https://typesense.org/docs/guide/high-availability.html), read on December 1, 2026). You provision and operate these nodes yourself, or you pay for a hosted cluster.
-
-In Meilisearch, [replication](/resources/self_hosting/sharding/overview) requires the Enterprise Edition. On Meilisearch Cloud, it is part of the [Enterprise tier](/capabilities/platform/infrastructure/sharding_and_replication), and our team configures it. Replication reduces downtime for search requests. Writes go through a leader instance.
+Typesense includes clustering in its open-source server. A cluster of three nodes elects a new leader on its own, so reads and writes continue when one node fails ([Typesense high availability guide](https://typesense.org/docs/guide/high-availability.html), read on December 15, 2026).
 
 ## When to choose Meilisearch instead
+
+### You run search in production at scale
+
+Meilisearch is built to run in production on large datasets:
+
+- **Storage on disk.** An index is not limited by available RAM, and a single index holds up to about 4.3 billion documents (see [known limitations](/resources/help/faq)).
+- **Sharding.** Spread one index across several instances when it outgrows a single machine.
+- **Replication.** Keep search available when an instance goes down.
+- **Meilisearch Cloud.** Meilisearch Cloud runs the Enterprise Edition for you, with disk autoscaling, automatic backups, and an uptime SLA of up to 99.999% on an Enterprise agreement.
+
+The next three sections compare each point with Typesense.
 
 ### Your dataset can grow beyond available RAM
 
@@ -50,7 +59,21 @@ This is one of the most important architectural differences. Meilisearch uses di
 
 ### You need to scale horizontally with sharding
 
-Meilisearch Enterprise Edition supports sharding, allowing you to distribute large indexes across multiple nodes. This is essential for production workloads that outgrow a single machine. Typesense does not support sharding. While it offers replication for high availability, every node must hold the entire dataset in RAM, which limits your ability to scale beyond what a single machine's memory can handle.
+Meilisearch Enterprise Edition supports sharding, allowing you to distribute large indexes across multiple nodes. This is essential for production workloads that outgrow a single machine. Typesense does not split a dataset across nodes. Every node of a cluster holds the entire dataset, so adding nodes adds search capacity but no room for more data ([Typesense Cloud high availability](https://cloud-help.typesense.org/article/high-availability), read on December 15, 2026). The memory of a single machine limits how far you can scale.
+
+### You need high availability without a full copy of your data in RAM on every node
+
+Meilisearch [replication](/resources/self_hosting/sharding/configure_replication) works per shard and stores data on disk:
+
+- **Two instances are enough.** A shard assigned to two instances stays searchable when one of them goes down, as long as search requests reach an instance that is up.
+- **No quorum for search.** The instances that remain keep answering searches for the shards they hold. If no instance holds a shard, results from that shard are missing from the response.
+- **Replicas do not need a full copy.** With sharding, each instance stores only part of the index.
+
+A Typesense cluster needs at least three nodes to tolerate the failure of one, and it replicates the entire dataset to all of them ([Typesense high availability guide](https://typesense.org/docs/guide/high-availability.html), read on December 15, 2026). Because Typesense stores indexes in RAM, a highly available cluster needs at least three times the RAM of a single node.
+
+If a Typesense cluster loses its quorum, for example two nodes out of three, it stops accepting reads and writes until an operator recovers it manually ([recovering a cluster that has lost quorum](https://typesense.org/docs/guide/high-availability.html#recovering-a-cluster-that-has-lost-quorum), read on December 15, 2026).
+
+Replication reduces downtime for search requests. Writes go through a leader instance. If the leader goes down, writes wait until another instance is promoted. On Meilisearch Cloud, replication is part of the [Enterprise tier](/capabilities/platform/infrastructure/sharding_and_replication), and our team configures it.
 
 ### You need robust multilingual support
 
@@ -84,7 +107,7 @@ Consider Typesense if:
 - Field weighting at query time is critical for your relevancy tuning
 - You need to group search results by field values
 - GPL-3 licensing aligns with your project requirements
-- You want to operate a self-hosted cluster with automatic leader election
+- You need automatic leader election in a self-hosted cluster, and three nodes that each hold the full dataset in RAM fit your budget
 
 ## Migration resources
 
