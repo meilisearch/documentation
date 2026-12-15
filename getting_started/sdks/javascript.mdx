@@ -1,18 +1,17 @@
 ---
 title: JavaScript quick start
 sidebarTitle: JavaScript
-description: Set up the Meilisearch JavaScript and TypeScript SDK (meilisearch), index documents, wait for tasks, and run searches.
+description: Get started with Meilisearch using the JavaScript and TypeScript SDK.
 ---
 
-This guide covers setting up the official `meilisearch` JavaScript and TypeScript SDK. It includes built-in TypeScript types and works identically against [Meilisearch Cloud](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=docs&utm_medium=javascript-quick-start) and self-hosted Meilisearch v1.x instances.
+This guide walks you through setting up Meilisearch with the official `meilisearch` JavaScript and TypeScript SDK.
 
 ## Prerequisites
 
-- **Runtime**: Node.js `20.19` or later (on the 20 line), or `22.12` or later. Browser ESM, Deno, and React Native are also supported (see [Other runtimes and imports](#other-runtimes-and-imports)).
-- **Meilisearch instance**: A host URL and API key from a [Meilisearch Cloud project](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=docs&utm_medium=javascript-quick-start) (free trial, no credit card required – see the [pricing page](https://www.meilisearch.com/pricing) or [First Project](/getting_started/first_project)). From your terminal, `meili trial start` creates an account and trial project in one command – see the [CLI quick start](/getting_started/cli#2-connect-to-meilisearch). You can also [run Meilisearch locally](/resources/self_hosting/getting_started/quick_start).
-- **API key permissions**: Adding documents and updating index settings require an Admin key or a key with write actions. Never expose write keys in browser code – use a Search key or a [tenant token](/capabilities/security/getting_started) on the client ([manage API keys](/capabilities/security/how_to/manage_api_keys)).
+- Node.js 20.19 or above (see [Other runtimes](#other-runtimes) for browser, Deno, and React Native)
+- A Meilisearch instance. The fastest way to get one is a [Meilisearch Cloud project](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=docs&utm_medium=javascript-quick-start): free trial, no credit card required. From your terminal, `meili trial start` creates your account and a trial project in one command, see the [CLI quick start](/getting_started/cli#2-connect-to-meilisearch). You can also [run Meilisearch locally](/resources/self_hosting/getting_started/quick_start) for development
 
-## 1. Install the SDK
+## Install the SDK
 
 <CodeGroup>
 
@@ -30,16 +29,12 @@ yarn add meilisearch
 
 </CodeGroup>
 
-## 2. Set credentials and connect
-
-Export your Meilisearch URL and API key in your shell:
+## Connect to Meilisearch
 
 ```bash
-export MEILISEARCH_URL="https://your-instance.meilisearch.io"  # Cloud project URL, or http://localhost:7700 locally
+export MEILISEARCH_URL="https://your-instance.meilisearch.io"  # or http://localhost:7700 locally
 export MEILISEARCH_KEY="your_api_key"
 ```
-
-Create a `Meilisearch` client (lowercase `s`) using those environment variables:
 
 ```javascript
 import { Meilisearch } from 'meilisearch'
@@ -50,9 +45,9 @@ const client = new Meilisearch({
 })
 ```
 
-## 3. Add documents and wait
+## Add documents
 
-Write operations in Meilisearch are [asynchronous](/capabilities/indexing/tasks_and_batches/async_operations). Methods such as `addDocuments` return an `EnqueuedTaskPromise`. Chain `.waitTask()` to wait until indexing completes before searching, or call `await client.tasks.waitForTask(taskUid)` if you already have a task UID.
+Write operations are [asynchronous](/capabilities/indexing/tasks_and_batches/async_operations). Chain `.waitTask()` to wait for completion, or call `client.tasks.waitForTask(taskUid)`.
 
 ```javascript
 const movies = [
@@ -61,11 +56,11 @@ const movies = [
   { id: 3, title: 'Interstellar', genres: ['Drama', 'Sci-Fi'], year: 2014 }
 ]
 
-// Meilisearch creates the 'movies' index if it does not exist
+// Add documents to the 'movies' index and wait for indexing to complete
 await client.index('movies').addDocuments(movies).waitTask()
 ```
 
-## 4. Search
+## Search
 
 ```javascript
 const results = await client.index('movies').search('matrix')
@@ -74,11 +69,10 @@ console.log(results.hits)
 // [{ id: 1, title: 'The Matrix', genres: ['Action', 'Sci-Fi'], year: 1999 }]
 ```
 
-## 5. Search with filters
-
-Update `filterableAttributes` and wait for the settings task before querying with `filter`, otherwise Meilisearch rejects the filter:
+## Search with filters
 
 ```javascript
+// Configure filterable attributes and wait for the settings update
 await client.index('movies').updateFilterableAttributes(['genres', 'year']).waitTask()
 
 const results = await client.index('movies').search('', {
@@ -89,9 +83,7 @@ console.log(results.hits)
 // [{ id: 3, title: 'Interstellar', genres: ['Drama', 'Sci-Fi'], year: 2014 }]
 ```
 
-## 6. Complete example
-
-Save this script as `index.mjs` (or `index.js` in a project with `"type": "module"` in `package.json`):
+## Full example
 
 ```javascript index.mjs
 import { Meilisearch } from 'meilisearch'
@@ -117,30 +109,13 @@ async function main() {
 main()
 ```
 
-Run the script with your environment variables set:
+Run with `node index.mjs`.
 
-```bash
-node index.mjs
-```
+## Other runtimes
 
-Expected output:
+<CodeGroup>
 
-```json
-[
-  {
-    "id": 3,
-    "title": "Interstellar",
-    "genres": ["Drama", "Sci-Fi"],
-    "year": 2014
-  }
-]
-```
-
-## Other runtimes and imports
-
-### CommonJS
-
-```javascript
+```javascript CommonJS
 const { Meilisearch } = require('meilisearch')
 
 const client = new Meilisearch({
@@ -149,18 +124,11 @@ const client = new Meilisearch({
 })
 ```
 
-### TypeScript and `meilisearch/token`
-
-The `meilisearch` package ships its own TypeScript declarations. If you import `meilisearch/token` to generate tenant tokens, configure `tsconfig.json` with TypeScript `4.7` or later and a `moduleResolution` setting that reads `package.json` `exports` (such as `nodenext` or `bundler`).
-
-### Browser CDN
-
-Use a search-only API key when initializing the client in browser code:
-
-```html
+```html Browser CDN
 <script type="module">
   import { Meilisearch } from 'https://www.unpkg.com/meilisearch'
 
+  // Use a search-only API key in browser code
   const client = new Meilisearch({
     host: 'https://your-instance.meilisearch.io',
     apiKey: 'your_search_api_key'
@@ -168,9 +136,7 @@ Use a search-only API key when initializing the client in browser code:
 </script>
 ```
 
-### Deno
-
-```javascript
+```javascript Deno
 import { Meilisearch } from 'npm:meilisearch'
 
 const client = new Meilisearch({
@@ -179,13 +145,21 @@ const client = new Meilisearch({
 })
 ```
 
-### React Native
-
-Install `react-native-url-polyfill` alongside `meilisearch` and import it at your app's entry point:
-
-```bash
-npm install meilisearch react-native-url-polyfill
+```javascript React Native
+// npm install meilisearch react-native-url-polyfill
+import 'react-native-url-polyfill/auto'
+import { Meilisearch } from 'meilisearch'
 ```
+
+</CodeGroup>
+
+For TypeScript projects, use TypeScript `5.0+` with a `moduleResolution` that supports `package.json` `exports` (such as `nodenext` or `bundler`).
+
+## Resources
+
+- [meilisearch-js on GitHub](https://github.com/meilisearch/meilisearch-js)
+- [SDK API reference (TypeDoc)](https://meilisearch.github.io/meilisearch-js/)
+- [instant-meilisearch](https://github.com/meilisearch/meilisearch-js-plugins/tree/main/packages/instant-meilisearch) – InstantSearch adapter
 
 ## Next steps
 
@@ -203,9 +177,3 @@ npm install meilisearch react-native-url-polyfill
     Explore all search parameters
   </Card>
 </CardGroup>
-
-## Resources
-
-- [meilisearch-js on GitHub](https://github.com/meilisearch/meilisearch-js)
-- [SDK API reference (TypeDoc)](https://meilisearch.github.io/meilisearch-js/)
-- [instant-meilisearch](https://github.com/meilisearch/meilisearch-js-plugins/tree/main/packages/instant-meilisearch) – InstantSearch adapter
