@@ -1215,6 +1215,57 @@ management_list_resources_1: |-
   curl \
     -X GET 'https://api.meilisearch.com/api/v2/resources?regionId=1' \
     -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'
+# get_api_v2_projects_projectId_addons
+management_list_project_addons_1: |-
+  curl \
+    -X GET 'https://api.meilisearch.com/api/v2/projects/343/addons' \
+    -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'
+# get_api_v2_projects_projectId_addons_key
+management_get_project_addon_1: |-
+  curl \
+    -X GET 'https://api.meilisearch.com/api/v2/projects/343/addons/search_rules' \
+    -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'
+# patch_api_v2_projects_projectId_addons_key
+management_update_project_addon_1: |-
+  curl \
+    -X PATCH 'https://api.meilisearch.com/api/v2/projects/343/addons/search_rules' \
+    -H 'Authorization: Bearer MANAGEMENT_API_TOKEN' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "quantity": 2
+    }'
+# delete_api_v2_projects_projectId_addons_key
+management_remove_project_addon_1: |-
+  curl \
+    -X DELETE 'https://api.meilisearch.com/api/v2/projects/343/addons/search_rules' \
+    -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'
+# patch_api_v2_projects_projectId_search_rules_uid
+management_update_search_rule_1: |-
+  curl \
+    -X PATCH 'https://api.meilisearch.com/api/v2/projects/343/search-rules/black-friday' \
+    -H 'Authorization: Bearer MANAGEMENT_API_TOKEN' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "description": "Black Friday deals",
+      "active": true,
+      "conditions": {
+        "query": { "isEmpty": true }
+      },
+      "actions": {
+        "pin": [{ "indexUid": "products", "id": "42", "position": 0 }],
+        "scale": []
+      }
+    }'
+# delete_api_v2_projects_projectId_search_rules_uid
+management_delete_search_rule_1: |-
+  curl \
+    -X DELETE 'https://api.meilisearch.com/api/v2/projects/343/search-rules/black-friday' \
+    -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'
+# get_api_v2_projects_projectId_search_rules_quota
+management_get_search_rules_quota_1: |-
+  curl \
+    -X GET 'https://api.meilisearch.com/api/v2/projects/343/search-rules/quota' \
+    -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'
 ## END /reference/management-api
 distinct_attribute_guide_1: |-
   curl \

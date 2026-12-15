@@ -804,7 +804,14 @@
               }
             }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "HTTP request",
+            "source": "curl \\\n  -X GET 'https://api.meilisearch.com/api/v2/projects/343/addons' \\\n  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'"
+          }
+        ]
       }
     },
     "/api/v2/projects/{projectId}/addons/{key}": {
@@ -905,7 +912,14 @@
               }
             }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "HTTP request",
+            "source": "curl \\\n  -X GET 'https://api.meilisearch.com/api/v2/projects/343/addons/search_rules' \\\n  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'"
+          }
+        ]
       },
       "patch": {
         "summary": "Update project addon",
@@ -1096,7 +1110,14 @@
               }
             }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "HTTP request",
+            "source": "curl \\\n  -X PATCH 'https://api.meilisearch.com/api/v2/projects/343/addons/search_rules' \\\n  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN' \\\n  -H 'Content-Type: application/json' \\\n  --data-binary '{\n    \"quantity\": 2\n  }'"
+          }
+        ]
       },
       "delete": {
         "summary": "Remove project addon",
@@ -1194,7 +1215,14 @@
               }
             }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "HTTP request",
+            "source": "curl \\\n  -X DELETE 'https://api.meilisearch.com/api/v2/projects/343/addons/search_rules' \\\n  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'"
+          }
+        ]
       }
     },
     "/api/v2/projects/{projectId}/cost": {
@@ -2036,7 +2064,14 @@
             }
           },
           "required": true
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "HTTP request",
+            "source": "curl \\\n  -X PATCH 'https://api.meilisearch.com/api/v2/projects/343/search-rules/black-friday' \\\n  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN' \\\n  -H 'Content-Type: application/json' \\\n  --data-binary '{\n    \"description\": \"Black Friday deals\",\n    \"active\": true,\n    \"conditions\": {\n      \"query\": { \"isEmpty\": true }\n    },\n    \"actions\": {\n      \"pin\": [{ \"indexUid\": \"products\", \"id\": \"42\", \"position\": 0 }],\n      \"scale\": []\n    }\n  }'"
+          }
+        ]
       },
       "delete": {
         "summary": "Delete search rule",
@@ -2126,7 +2161,14 @@
               }
             }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "HTTP request",
+            "source": "curl \\\n  -X DELETE 'https://api.meilisearch.com/api/v2/projects/343/search-rules/black-friday' \\\n  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'"
+          }
+        ]
       }
     },
     "/api/v2/projects/{projectId}/search-rules/quota": {
@@ -2230,7 +2272,14 @@
               }
             }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "HTTP request",
+            "source": "curl \\\n  -X GET 'https://api.meilisearch.com/api/v2/projects/343/search-rules/quota' \\\n  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'"
+          }
+        ]
       }
     },
     "/api/v2/projects/{projectId}/usage": {
