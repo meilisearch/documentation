@@ -104,6 +104,16 @@ describe("API route chunks", () => {
   });
 
   it("loads all operations from OpenAPI-only navigation groups like Management API Routes", async () => {
+    const specPath = path.join(PROJECT_ROOT, "assets/cloud-assets/meilisearch-cloud-openapi-mintlify.json");
+    const spec = JSON.parse(await fs.readFile(specPath, "utf8")) as {
+      paths?: Record<string, Record<string, unknown>>;
+    };
+    const httpMethods = new Set(["get", "post", "put", "patch", "delete"]);
+    const expectedCount = Object.values(spec.paths ?? {}).reduce(
+      (sum, item) => sum + Object.keys(item ?? {}).filter((key) => httpMethods.has(key.toLowerCase())).length,
+      0,
+    );
+
     const routes = await loadApiRoutes({
       rootDir: PROJECT_ROOT,
       navigation: "config/navigation.json",
@@ -111,7 +121,8 @@ describe("API route chunks", () => {
       only: ["reference/management-api/**"],
     });
 
-    expect(routes).toHaveLength(27);
+    expect(expectedCount).toBeGreaterThanOrEqual(27);
+    expect(routes).toHaveLength(expectedCount);
     const getMe = routes.find((route) => route.method === "GET" && route.path === "/api/v2/me");
     expect(getMe).toMatchObject({
       page: "reference/management-api/authentication/get-current-user",
