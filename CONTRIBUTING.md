@@ -69,6 +69,10 @@ OPENAI_API_KEY=your-openai-key
 npm run rebuild-search-staging
 ```
 
+### Docs assistant indexes
+
+The [ingest workflow](.github/workflows/ingest-chat-indexes.yml) updates the Ask AI assistant indexes only on pushes to `main` (and manual `workflow_dispatch`), not on PRs. Mintlify previews route the widget to the matching Vercel branch deployment via [`chat-loader.js`](chat-loader.js), which searches the same `main` indexes configured in Vercel ([`chat/agent/config.ts`](chat/agent/config.ts)) rather than per-PR indexes.
+
 ## Tests
 
 `chat/agent/`, `chat/shared/`, and `scripts/ingest/` run in Node. `chat/app/` runs in jsdom. Integration tests talk to a real Meilisearch and are not part of `npm test`.
