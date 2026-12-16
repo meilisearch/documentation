@@ -5,7 +5,7 @@
     "description": "Too many failed login attempts. Please try again in 30 minutes."
   },
   "addon_not_enabled": {
-    "statusCode": 404,
+    "statusCode": 422,
     "title": "The add-on is not enabled on this project.",
     "apiV2": true
   },
@@ -226,8 +226,8 @@
   },
   "organization_not_self_serve": {
     "statusCode": 403,
-    "title": "Operation not allowed",
-    "description": "This operation is not available for your organization. Please contact support."
+    "title": "Only self-serve organizations can perform this action.",
+    "apiV2": true
   },
   "password_login_sso_enforced": {
     "statusCode": 422,
@@ -239,13 +239,13 @@
   },
   "project_billing_address_missing": {
     "statusCode": 422,
-    "title": "Missing billing address",
-    "description": "The customer billing address is missing"
+    "title": "The organization has no billing address. Add one in the dashboard first.",
+    "apiV2": true
   },
   "project_billing_information_missing": {
     "statusCode": 422,
-    "title": "Missing billing information",
-    "description": "The billing information are missing"
+    "title": "The organization has no billing information. Add a payment method and a billing address in the dashboard first.",
+    "apiV2": true
   },
   "project_cannot_be_updated": {
     "statusCode": 423,
@@ -303,14 +303,14 @@
     "apiV2": true
   },
   "project_not_running": {
-    "statusCode": 422,
+    "statusCode": 423,
     "title": "The project must be running.",
     "apiV2": true
   },
   "project_payment_method_missing": {
     "statusCode": 422,
-    "title": "Missing payment method",
-    "description": "The payment method is missing"
+    "title": "The organization has no payment method. Add one in the dashboard first.",
+    "apiV2": true
   },
   "project_resource_invalid": {
     "statusCode": 422,
@@ -351,11 +351,6 @@
     "statusCode": 422,
     "title": "The version doesn't exist or isn't available.",
     "apiV2": true
-  },
-  "project_version_missing": {
-    "statusCode": 422,
-    "title": "Missing version for project",
-    "description": "The version is missing"
   },
   "promo_code_invalid": {
     "statusCode": 422,

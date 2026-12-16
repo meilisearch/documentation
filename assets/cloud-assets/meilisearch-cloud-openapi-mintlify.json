@@ -1027,7 +1027,7 @@
                   },
                   "organization_not_self_serve": {
                     "value": {
-                      "message": "Operation not allowed",
+                      "message": "Only self-serve organizations can perform this action.",
                       "code": "organization_not_self_serve",
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#organization_not_self_serve"
@@ -1075,7 +1075,7 @@
                 "examples": {
                   "project_billing_information_missing": {
                     "value": {
-                      "message": "Missing billing information",
+                      "message": "The organization has no billing information. Add a payment method and a billing address in the dashboard first.",
                       "code": "project_billing_information_missing",
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_information_missing"
@@ -1137,15 +1137,8 @@
           }
         ],
         "responses": {
-          "202": {
-            "description": "Add-on removed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Addon"
-                }
-              }
-            }
+          "204": {
+            "description": "Add-on removed"
           },
           "401": {
             "description": "Unauthorized",
@@ -1199,7 +1192,19 @@
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_not_found"
                     }
-                  },
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "examples": {
                   "addon_not_enabled": {
                     "value": {
                       "message": "The add-on is not enabled on this project.",
@@ -1673,7 +1678,7 @@
                   },
                   "organization_not_self_serve": {
                     "value": {
-                      "message": "Operation not allowed",
+                      "message": "Only self-serve organizations can perform this action.",
                       "code": "organization_not_self_serve",
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#organization_not_self_serve"
@@ -1758,7 +1763,7 @@
                   },
                   "project_billing_information_missing": {
                     "value": {
-                      "message": "Missing billing information",
+                      "message": "The organization has no billing information. Add a payment method and a billing address in the dashboard first.",
                       "code": "project_billing_information_missing",
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_information_missing"
@@ -1976,20 +1981,32 @@
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#search_rule_invalid"
                     }
                   },
-                  "project_not_running": {
-                    "value": {
-                      "message": "The project must be running.",
-                      "code": "project_not_running",
-                      "type": "invalid_request",
-                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_not_running"
-                    }
-                  },
                   "search_rules_version_unsupported": {
                     "value": {
                       "message": "Search rules need Meilisearch v1.50 or later. Update the project version first.",
                       "code": "search_rules_version_unsupported",
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#search_rules_version_unsupported"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Locked",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "project_not_running": {
+                    "value": {
+                      "message": "The project must be running.",
+                      "code": "project_not_running",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_not_running"
                     }
                   }
                 },
@@ -2141,8 +2158,8 @@
               }
             }
           },
-          "422": {
-            "description": "Unprocessable Content",
+          "423": {
+            "description": "Locked",
             "content": {
               "application/json": {
                 "examples": {
@@ -2252,8 +2269,8 @@
               }
             }
           },
-          "422": {
-            "description": "Unprocessable Content",
+          "423": {
+            "description": "Locked",
             "content": {
               "application/json": {
                 "examples": {
@@ -2893,7 +2910,7 @@
                   },
                   "organization_not_self_serve": {
                     "value": {
-                      "message": "Operation not allowed",
+                      "message": "Only self-serve organizations can perform this action.",
                       "code": "organization_not_self_serve",
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#organization_not_self_serve"
@@ -2913,7 +2930,7 @@
                 "examples": {
                   "project_billing_information_missing": {
                     "value": {
-                      "message": "Missing billing information",
+                      "message": "The organization has no billing information. Add a payment method and a billing address in the dashboard first.",
                       "code": "project_billing_information_missing",
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_information_missing"
@@ -2921,7 +2938,7 @@
                   },
                   "project_payment_method_missing": {
                     "value": {
-                      "message": "Missing payment method",
+                      "message": "The organization has no payment method. Add one in the dashboard first.",
                       "code": "project_payment_method_missing",
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_payment_method_missing"
@@ -2929,7 +2946,7 @@
                   },
                   "project_billing_address_missing": {
                     "value": {
-                      "message": "Missing billing address",
+                      "message": "The organization has no billing address. Add one in the dashboard first.",
                       "code": "project_billing_address_missing",
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_address_missing"
@@ -3373,7 +3390,7 @@
                   },
                   "organization_not_self_serve": {
                     "value": {
-                      "message": "Operation not allowed",
+                      "message": "Only self-serve organizations can perform this action.",
                       "code": "organization_not_self_serve",
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#organization_not_self_serve"
