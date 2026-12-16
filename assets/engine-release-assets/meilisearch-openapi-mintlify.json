@@ -991,6 +991,10 @@
             "lang": "cURL",
             "label": "HTTP request",
             "source": "curl \\\n  -X GET 'MEILISEARCH_URL/chats/WORKSPACE_NAME/settings' \\\n  -H \"Authorization: Bearer MEILISEARCH_KEY\""
+          },
+          {
+            "lang": "PHP",
+            "source": "$client->chatWorkspace('WORKSPACE_NAME')->getSettings();"
           }
         ]
       },
@@ -1175,6 +1179,10 @@
             "lang": "cURL",
             "label": "HTTP request",
             "source": "curl \\\n  -X PATCH 'MEILISEARCH_URL/chats/WORKSPACE_NAME/settings' \\\n  -H \"Authorization: Bearer MEILISEARCH_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  --data-binary '{ \"apiKey\": \"your-valid-api-key\" }'"
+          },
+          {
+            "lang": "PHP",
+            "source": "$client->chatWorkspace('WORKSPACE_NAME')->updateSettings([\n  'apiKey' => 'your-valid-api-key'\n]);"
           }
         ]
       }
@@ -3245,7 +3253,7 @@
           },
           {
             "lang": "PHP",
-            "source": "$client->index('movies')->getDocuments((new DocumentsQuery())->setFilter('genres = action')->setLimit(2));"
+            "source": "$client->index('movies')->getDocuments((new DocumentsQuery())->setFilter(['genres = action'])->setLimit(2));"
           },
           {
             "lang": "Python",
@@ -3903,7 +3911,7 @@
           },
           {
             "lang": "PHP",
-            "source": "$client->index('movies')->deleteDocuments(['filter' => 'genres = action OR genres = adventure']);"
+            "source": "$client->index('movies')->deleteDocumentsByFilter('genres = action OR genres = adventure');"
           },
           {
             "lang": "Python",
@@ -4054,7 +4062,7 @@
           },
           {
             "lang": "PHP",
-            "source": "$client->index('movies')->deleteDocuments([23488, 153738, 437035, 363869]);"
+            "source": "$client->index('movies')->deleteDocumentsByIds([23488, 153738, 437035, 363869]);"
           },
           {
             "lang": "Python",
@@ -4322,7 +4330,7 @@
           },
           {
             "lang": "PHP",
-            "source": "$client->index('books')->getDocuments(\n  (new DocumentsQuery())\n    ->setFilter('(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English')\n    ->setLimit(3)\n    ->setFields(['title', 'genres', 'rating', 'language'])\n);"
+            "source": "$client->index('books')->getDocuments(\n  (new DocumentsQuery())\n    ->setFilter(['(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English'])\n    ->setLimit(3)\n    ->setFields(['title', 'genres', 'rating', 'language'])\n);"
           },
           {
             "lang": "Python",
@@ -6357,6 +6365,10 @@
             "lang": "cURL",
             "label": "Meili CLI",
             "source": "meili settings update \\\n  --project-url MEILISEARCH_URL --project-api-key API_KEY \\\n  --index INDEX_NAME \\\n  --chat '{\n    \"description\": \"An index of movies.\",\n    \"documentTemplate\": \"A movie titled '\\''{{doc.title}}'\\'' released in {{ doc.release_date }}\",\n    \"documentTemplateMaxBytes\": 400\n  }'"
+          },
+          {
+            "lang": "PHP",
+            "source": "$client->index('INDEX_NAME')->updateChat([\n  'description' => 'An index of movies.',\n  'documentTemplate' => 'A movie titled \\'{{doc.title}}\\' released in {{ doc.release_date }}',\n  'documentTemplateMaxBytes' => 400\n]);"
           }
         ]
       }
@@ -7912,7 +7924,7 @@
           },
           {
             "lang": "PHP",
-            "source": "$client->updateEmbedders([\n  'default' => [\n    'source' => 'openAi',\n    'apiKey' => 'OPEN_AI_API_KEY',\n    'model' => 'text-embedding-3-small',\n    'documentTemplate' => 'A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}'\n  ]\n]);"
+            "source": "$client->index('INDEX_NAME')->updateEmbedders([\n  'default' => [\n    'source' => 'openAi',\n    'apiKey' => 'OPEN_AI_API_KEY',\n    'model' => 'text-embedding-3-small',\n    'documentTemplate' => 'A document titled \\'{{doc.title}}\\' whose description starts with {{doc.overview|truncatewords: 20}}'\n  ]\n]);"
           },
           {
             "lang": "Python",
@@ -9702,7 +9714,7 @@
           },
           {
             "lang": "PHP",
-            "source": "$client->index('INDEX_NAME')->updateLocalizedAttributes([\n  'locales' => ['jpn'],\n  'attributePatterns' => ['*_ja']\n]);"
+            "source": "$client->index('INDEX_NAME')->updateLocalizedAttributes([\n  ['locales' => ['jpn'], 'attributePatterns' => ['*_ja']]\n]);"
           },
           {
             "lang": "Python",
@@ -15787,7 +15799,7 @@
           },
           {
             "lang": "PHP",
-            "source": "$client->createKey([\n  'description' => 'Add documents: Products API key',\n  'actions' => ['documents.add'],\n  'indexes' => ['products'],\n  'expiresAt' => '2042-04-02T00:42:42Z',\n]);"
+            "source": "$client->createKey(new CreateKeyQuery(\n  actions: [KeyAction::DocumentsAdd],\n  indexes: ['products'],\n  description: 'Add documents: Products API key',\n  expiresAt: new DateTimeImmutable('2042-04-02T00:42:42Z')\n));"
           },
           {
             "lang": "Python",
@@ -16200,7 +16212,7 @@
           },
           {
             "lang": "PHP",
-            "source": "$client->updateKey('6062abda-a5aa-4414-ac91-ecd7944c0f8d',\n  [\n    'name' => 'Products/Reviews API key',\n    'description' => 'Manage documents: Products/Reviews API key'\n  ]);"
+            "source": "$client->updateKey(\n  (new UpdateKeyQuery('6062abda-a5aa-4414-ac91-ecd7944c0f8d'))\n    ->setName('Products/Reviews API key')\n    ->setDescription('Manage documents: Products/Reviews API key')\n);"
           },
           {
             "lang": "Python",
@@ -16651,7 +16663,7 @@
           },
           {
             "lang": "PHP",
-            "source": "$client->multiSearch([\n    (new SearchQuery())\n        ->setIndexUid('movies')\n        ->setQuery('pooh')\n        ->setLimit(5),\n    (new SearchQuery())\n        ->setIndexUid('movies')\n        ->setQuery('nemo')\n        ->setLimit(5),\n    (new SearchQuery())\n        ->setIndexUid('movie_ratings')\n        ->setQuery('us')\n  ]);"
+            "source": "$client->multiSearch([\n    (new MultiSearchQuery())\n        ->setIndexUid('movies')\n        ->setQuery('pooh')\n        ->setLimit(5),\n    (new MultiSearchQuery())\n        ->setIndexUid('movies')\n        ->setQuery('nemo')\n        ->setLimit(5),\n    (new MultiSearchQuery())\n        ->setIndexUid('movie_ratings')\n        ->setQuery('us')\n  ]);"
           },
           {
             "lang": "Python",
@@ -19318,7 +19330,7 @@
           {
             "lang": "cURL",
             "label": "HTTP request",
-            "source": "curl \\\n  -X PATCH 'MEILISEARCH_URL/webhooks/WEBHOOK_UUID' \\\n  -H 'Authorization: Bearer API_KEY' \\\n  -H 'Content-Type: application/json' \\\n  --data-binary '{\n    \"header\": {\n      \"referer\": null\n    }\n  }'"
+            "source": "curl \\\n  -X PATCH 'MEILISEARCH_URL/webhooks/WEBHOOK_UUID' \\\n  -H 'Authorization: Bearer API_KEY' \\\n  -H 'Content-Type: application/json' \\\n  --data-binary '{\n    \"headers\": {\n      \"referer\": null\n    }\n  }'"
           },
           {
             "lang": "JS",
