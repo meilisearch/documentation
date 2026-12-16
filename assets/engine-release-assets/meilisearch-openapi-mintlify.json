@@ -993,8 +993,20 @@
             "source": "curl \\\n  -X GET 'MEILISEARCH_URL/chats/WORKSPACE_NAME/settings' \\\n  -H \"Authorization: Bearer MEILISEARCH_KEY\""
           },
           {
+            "lang": "JS",
+            "source": "client.chat('WORKSPACE_NAME').get()"
+          },
+          {
             "lang": "PHP",
             "source": "$client->chatWorkspace('WORKSPACE_NAME')->getSettings();"
+          },
+          {
+            "lang": "Python",
+            "source": "client.get_chat_workspace_settings('WORKSPACE_NAME')"
+          },
+          {
+            "lang": "Rust",
+            "source": "let settings: ChatWorkspaceSettings = client\n  .get_chat_workspace_settings(\"WORKSPACE_NAME\")\n  .await\n  .unwrap();"
           }
         ]
       },
@@ -1181,8 +1193,20 @@
             "source": "curl \\\n  -X PATCH 'MEILISEARCH_URL/chats/WORKSPACE_NAME/settings' \\\n  -H \"Authorization: Bearer MEILISEARCH_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  --data-binary '{ \"apiKey\": \"your-valid-api-key\" }'"
           },
           {
+            "lang": "JS",
+            "source": "client.chat('WORKSPACE_NAME').update({ apiKey: 'your-valid-api-key' })"
+          },
+          {
             "lang": "PHP",
             "source": "$client->chatWorkspace('WORKSPACE_NAME')->updateSettings([\n  'apiKey' => 'your-valid-api-key'\n]);"
+          },
+          {
+            "lang": "Python",
+            "source": "client.update_chat_workspace_settings('WORKSPACE_NAME', {\n  'apiKey': 'your-valid-api-key'\n})"
+          },
+          {
+            "lang": "Rust",
+            "source": "let mut settings = ChatWorkspaceSettings::new();\nsettings.set_api_key(\"your-valid-api-key\");\n\nlet updated: ChatWorkspaceSettings = client\n  .update_chat_workspace_settings(\"WORKSPACE_NAME\", &settings)\n  .await\n  .unwrap();"
           }
         ]
       }
@@ -1795,7 +1819,7 @@
           },
           {
             "lang": "Java",
-            "source": "Map<String, Object> conditions = Map.of(\n    \"query\", Map.of(\"isEmpty\", true),\n    \"time\", Map.of(\"start\", \"2025-11-28T00:00:00Z\", \"end\", \"2025-11-28T23:59:59Z\"));\n\nList<Map<String, Object>> actions = List.of(\n    Map.of(\n        \"selector\", Map.of(\"indexUid\", \"products\", \"id\", \"123\"),\n        \"action\", Map.of(\"type\", \"pin\", \"position\", 1)));\n\nDynamicSearchRule rule = new DynamicSearchRule(\n    \"black-friday\", \"Black Friday 2025 rules\", 10, true, conditions, actions);\n\nTaskInfo task = client.updateDynamicSearchRule(\"black-friday\", rule);"
+            "source": "Map<String, Object> conditions = Map.of(\n    \"query\", Map.of(\"isEmpty\", true),\n    \"time\", Map.of(\"start\", \"2025-11-28T00:00:00Z\", \"end\", \"2025-11-28T23:59:59Z\"));\n\nMap<String, Object> actions = Map.of(\n    \"pin\", List.of(Map.of(\"indexUid\", \"products\", \"id\", \"123\", \"position\", 1)));\n\nDynamicSearchRule rule = new DynamicSearchRule(\n    \"black-friday\", \"Black Friday 2025 rules\", 10, true, conditions, actions);\n\nTaskInfo task = client.updateDynamicSearchRule(\"black-friday\", rule);"
           },
           {
             "lang": "Go",
@@ -1803,7 +1827,7 @@
           },
           {
             "lang": "C#",
-            "source": "var patchQuery = new PatchDynamicSearchRule\n{\n  Description = \"Promote billing help for invoice searches\",\n  Precedence = 1,\n  Active = true,\n  Conditions = new DynamicSearchRuleConditions\n  {\n    Query = new QueryCondition { Words = \"invoice\" }\n  },\n  Actions = new DSRActions\n  {\n    Pin = new[]\n    {\n      new DSRPin { Id = \"299537\", Position = 0, IndexUid = \"movies\" }\n    }\n  }\n};\nawait client.CreateOrUpdateDynamicSearchRuleAsync(\"RULE_UID\", patchQuery);"
+            "source": "var patchQuery = new PatchDynamicSearchRule\n{\n  Description = \"Black Friday 2025 rules\",\n  Precedence = 10,\n  Active = true,\n  Conditions = new DynamicSearchRuleConditions\n  {\n    Query = new QueryCondition { IsEmpty = true },\n    Time = new TimeCondition\n    {\n      Start = DateTimeOffset.Parse(\"2025-11-28T00:00:00Z\"),\n      End = DateTimeOffset.Parse(\"2025-11-28T23:59:59Z\")\n    }\n  },\n  Actions = new DSRActions\n  {\n    Pin = new[]\n    {\n      new DSRPin { IndexUid = \"products\", Id = \"123\", Position = 1 }\n    }\n  }\n};\nawait client.CreateOrUpdateDynamicSearchRuleAsync(\"black-friday\", patchQuery);"
           }
         ]
       }
@@ -2002,7 +2026,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let client = Client::new(\"MEILISEARCH_URL\", Some(\"apiKey\"));\nlet features = ExperimentalFeatures::new(&client);\nlet res = features\n  .get()\n  .await\n  .unwrap();"
+            "source": "let client = Client::new(\"MEILISEARCH_URL\", Some(\"apiKey\")).unwrap();\nlet features = ExperimentalFeatures::new(&client);\nlet res = features\n  .get()\n  .await\n  .unwrap();"
           }
         ]
       },
@@ -2085,8 +2109,16 @@
             "source": "curl \\\n  -X PATCH 'MEILISEARCH_URL/experimental-features/' \\\n  -H 'Authorization: Bearer API_KEY' \\\n  -H 'Content-Type: application/json'  \\\n  --data-binary '{\n    \"metrics\": true\n  }'"
           },
           {
+            "lang": "JS",
+            "source": "client.updateExperimentalFeatures({\n  metrics: true\n})"
+          },
+          {
             "lang": "Python",
             "source": "client.update_experimental_features({\"metrics\": True})"
+          },
+          {
+            "lang": "Java",
+            "source": "client.experimentalFeatures(Map.of(\"metrics\", true));"
           },
           {
             "lang": "Ruby",
@@ -2098,7 +2130,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let client = Client::new(\"MEILISEARCH_URL\", Some(\"apiKey\"));\nlet features = ExperimentalFeatures::new(&client);\nfeatures.set_metrics(true)\nlet res = features\n  .update()\n  .await\n  .unwrap();"
+            "source": "let client = Client::new(\"MEILISEARCH_URL\", Some(\"apiKey\")).unwrap();\nlet mut features = ExperimentalFeatures::new(&client);\nfeatures.set_metrics(true);\nlet res = features\n  .update()\n  .await\n  .unwrap();"
           }
         ]
       }
@@ -2767,7 +2799,7 @@
           },
           {
             "lang": "Python",
-            "source": "client.delete_index('movies')\n// OR\nclient.index('movies').delete()"
+            "source": "client.delete_index('movies')\n# OR\nclient.index('movies').delete()"
           },
           {
             "lang": "Java",
@@ -2929,7 +2961,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let task = IndexUpdater::new(\"movies\", &client)\n  .with_primary_key(\"movie_review_id\")\n  .execute()\n  .await\n  .unwrap();"
+            "source": "let task = IndexUpdater::new(\"movies\", &client)\n  .with_primary_key(\"id\")\n  .execute()\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -3277,7 +3309,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let index = client.index(\"movies\");\nlet documents: DocumentsResults = DocumentsQuery::new(&index)\n  .with_filter(\"genres = action\")\n  .with_limit(2)\n  .execute::<Movies>()\n  .await\n  .unwrap();"
+            "source": "let index = client.index(\"movies\");\nlet documents: DocumentsResults<Movie> = DocumentsQuery::new(&index)\n  .with_filter(\"genres = action\")\n  .with_limit(2)\n  .execute()\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -3442,7 +3474,7 @@
           },
           {
             "lang": "Java",
-            "source": "client.index(\"movies\").updateDocuments(\"[{\n  + \"\\\"id\\\": 287947,\"\n  + \"\\\"title\\\": \\\"Shazam ⚡️\\\",\"\n  + \"\\\"genres\\\": \\\"comedy\\\"\"\n  + \"}]\"\n);"
+            "source": "client.index(\"movies\").updateDocuments(\"[{\"\n  + \"\\\"id\\\": 287947,\"\n  + \"\\\"title\\\": \\\"Shazam ⚡️\\\",\"\n  + \"\\\"genres\\\": \\\"comedy\\\"\"\n  + \"}]\"\n);"
           },
           {
             "lang": "Ruby",
@@ -3454,7 +3486,7 @@
           },
           {
             "lang": "C#",
-            "source": "var movie = new[]\n{\n    new Movie { Id = \"287947\", Title = \"Shazam ⚡️\", Genres = \"comedy\" }\n};\nawait index.UpdateDocumentsAsync(movie);"
+            "source": "var movie = new[]\n{\n    new { id = 287947, title = \"Shazam ⚡️\", genres = \"comedy\" }\n};\nawait client.Index(\"movies\").UpdateDocumentsAsync(movie);"
           },
           {
             "lang": "Rust",
@@ -3635,7 +3667,7 @@
           },
           {
             "lang": "C#",
-            "source": "var movie = new[]\n{\n    new Movie\n    {\n          Id = \"287947\",\n          Title = \"Shazam\",\n          Poster = \"https://image.tmdb.org/t/p/w1280/xnopI5Xtky18MPhK40cZAGAOVeV.jpg\",\n          Overview = \"A boy is given the ability to become an adult superhero in times of need with a single magic word.\",\n          ReleaseDate = \"2019-03-23\"\n    }\n};\nawait index.AddDocumentsAsync(movie);"
+            "source": "var movie = new[]\n{\n    new\n    {\n        id = 287947,\n        title = \"Shazam\",\n        poster = \"https://image.tmdb.org/t/p/w1280/xnopI5Xtky18MPhK40cZAGAOVeV.jpg\",\n        overview = \"A boy is given the ability to become an adult superhero in times of need with a single magic word.\",\n        release_date = \"2019-03-23\"\n    }\n};\nawait client.Index(\"movies\").AddDocumentsAsync(movie);"
           },
           {
             "lang": "Rust",
@@ -3935,7 +3967,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let index = client.index(\"movies\");\nlet task = DocumentDeletionQuery::new(&index)\n  .with_filter(\"genres = action OR genres = adventure\")\n  .execute()\n  .await\n  .unwrap();"
+            "source": "let index = client.index(\"movies\");\nlet task: TaskInfo = index\n  .delete_documents_with(\n    DocumentDeletionQuery::new(&index)\n      .with_filter(\"genres = action OR genres = adventure\"),\n  )\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -4082,7 +4114,7 @@
           },
           {
             "lang": "C#",
-            "source": "await client.Index(\"movies\").DeleteDocumentsAsync(new[] { \"23488\", \"153738\", \"437035\", \"363869\" });"
+            "source": "await client.Index(\"movies\").DeleteDocumentsAsync(new[] { 23488, 153738, 437035, 363869 });"
           },
           {
             "lang": "Rust",
@@ -4350,11 +4382,11 @@
           },
           {
             "lang": "C#",
-            "source": "await client.Index(\"movies\").GetDocumentsAsync<Movie>(new DocumentsQuery() {\n    Limit = 3,\n    Fields = new List<string> { \"title\", \"genres\", \"rating\", \"language\"},\n    Filter = \"(rating > 3 AND (genres=Adventure OR genres=Fiction)) AND language=English\"\n});"
+            "source": "await client.Index(\"books\").GetDocumentsAsync<Book>(new DocumentsQuery() {\n    Limit = 3,\n    Fields = new List<string> { \"title\", \"genres\", \"rating\", \"language\" },\n    Filter = \"(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English\"\n});"
           },
           {
             "lang": "Rust",
-            "source": "let index = client.index(\"books\");\nlet documents: DocumentsResults = DocumentsQuery::new(&index)\n  .with_filter(\"(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English\")\n  .with_fields([\"title\", \"genres\", \"rating\", \"language\"])\n  .with_limit(2)\n  .execute::<Movies>()\n  .await\n  .unwrap();"
+            "source": "let index = client.index(\"books\");\nlet documents: DocumentsResults<Book> = DocumentsQuery::new(&index)\n  .with_filter(\"(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English\")\n  .with_fields([\"title\", \"genres\", \"rating\", \"language\"])\n  .with_limit(3)\n  .execute()\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -4507,7 +4539,7 @@
           },
           {
             "lang": "Java",
-            "source": "DocumentQuery query = new DocumentQuery().setFields(new String[] {\"id\", \"title\", \"poster\", \"release_date\"});\nclient.index(\"movies\").getDocument(\"25684\", query);"
+            "source": "DocumentQuery query = new DocumentQuery();\nquery.setFields(new String[] {\"id\", \"title\", \"poster\", \"release_date\"});\nclient.index(\"movies\").getDocument(\"25684\", query, TargetClassName.class);"
           },
           {
             "lang": "Ruby",
@@ -4797,7 +4829,7 @@
           },
           {
             "lang": "JS",
-            "source": "client.index('books').searchForFacetValues({\n  facetQuery: 'fiction',\n  facetName: 'genres'\n  filter: 'rating > 3'\n})"
+            "source": "client.index('books').searchForFacetValues({\n  facetQuery: 'fiction',\n  facetName: 'genres',\n  filter: 'rating > 3'\n})"
           },
           {
             "lang": "PHP",
@@ -4821,7 +4853,7 @@
           },
           {
             "lang": "C#",
-            "source": "var query = new SearchFacetsQuery()\n{\n  FacetQuery = \"fiction\",\n  Filter = \"rating > 3\"\n};\nawait client.Index(\"books\").FacetSearchAsync(\"genres\", query);"
+            "source": "var query = new FacetSearchQuery()\n{\n  FacetQuery = \"fiction\",\n  Filter = \"rating > 3\"\n};\nawait client.Index(\"books\").FacetSearchAsync(\"genres\", query);"
           },
           {
             "lang": "Rust",
@@ -6058,7 +6090,7 @@
           },
           {
             "lang": "Ruby",
-            "source": "client.index('movies').update_settings({\n  ranking_rules: [\n    'words',\n    'typo',\n    'proximity',\n    'attribute',\n    'sort',\n    'exactness',\n    'release_date:desc',\n    'rank:desc'\n  ],\n  distinct_attribute: 'movie_id',\n  searchable_attributes: [\n    'title',\n    'overview',\n    'genres'\n  ],\n  displayed_attributes: [\n    'title',\n    'overview',\n    'genres',\n    'release_date'\n  ],\n  stop_words: [\n    'the',\n    'a',\n    'an'\n  ],\n  sortable_attributes: [\n    'title',\n    'release_date'\n  ],\n  synonyms: {\n    wolverine: ['xmen', 'logan'],\n    logan: ['wolverine']\n  },\n  pagination: {\n    max_total_hits: 5000\n  },\n  faceting: {\n    max_values_per_facet: 200\n  },\n  search_cutoff_ms: 150\n})"
+            "source": "client.index('movies').update_settings({\n  ranking_rules: [\n    'words',\n    'typo',\n    'proximity',\n    'attributeRank',\n    'sort',\n    'wordPosition',\n    'exactness',\n    'release_date:desc',\n    'rank:desc'\n  ],\n  distinct_attribute: 'movie_id',\n  searchable_attributes: [\n    'title',\n    'overview',\n    'genres'\n  ],\n  displayed_attributes: [\n    'title',\n    'overview',\n    'genres',\n    'release_date'\n  ],\n  stop_words: [\n    'the',\n    'a',\n    'an'\n  ],\n  sortable_attributes: [\n    'title',\n    'release_date'\n  ],\n  synonyms: {\n    wolverine: ['xmen', 'logan'],\n    logan: ['wolverine']\n  },\n  typo_tolerance: {\n    minWordSizeForTypos: {\n      oneTypo: 8,\n      twoTypos: 10\n    },\n    disableOnAttributes: ['title']\n  },\n  pagination: {\n    maxTotalHits: 5000\n  },\n  faceting: {\n    maxValuesPerFacet: 200\n  },\n  search_cutoff_ms: 150\n})"
           },
           {
             "lang": "Go",
@@ -6066,11 +6098,11 @@
           },
           {
             "lang": "C#",
-            "source": "Settings newSettings = new Settings\n{\n  RankingRules = new string[]\n  {\n    \"words\",\n    \"typo\",\n    \"proximity\",\n    \"attribute\",\n    \"sort\",\n    \"exactness\",\n    \"release_date:desc\",\n    \"rank:desc\"\n  },\n  DistinctAttribute = \"movie_id\",\n  SearchableAttributes = new string[] { \"title\", \"overview\", \"genres\" },\n  DisplayedAttributes = new string[] { \"title\", \"overview\", \"genres\", \"release_date\" },\n  SortableAttributes = new string[] { \"title\", \"release_date\" },\n  StopWords = new string[] { \"the\", \"a\", \"an\" },\n  Synonyms = new Dictionary<string, IEnumerable<string>>\n  {\n      { \"wolverine\", new string[] { \"xmen\", \"logan\" } },\n      { \"logan\", new string[] { \"wolverine\" } },\n  },\n  FilterableAttributes = new FilterableAttribute[] { },\n  TypoTolerance = new TypoTolerance\n  {\n      DisableOnAttributes = new string[] { \"title\" },\n      MinWordSizeForTypos = new TypoTolerance.TypoSize\n      {\n          OneTypo = 8,\n          TwoTypos = 10\n      }\n  },\n  SearchCutoffMs = 150\n};\nTaskInfo task = await client.Index(\"movies\").UpdateSettingsAsync(newFilters);"
+            "source": "Settings newSettings = new Settings\n{\n  RankingRules = new string[]\n  {\n    \"words\",\n    \"typo\",\n    \"proximity\",\n    \"attributeRank\",\n    \"sort\",\n    \"wordPosition\",\n    \"exactness\",\n    \"release_date:desc\",\n    \"rank:desc\"\n  },\n  DistinctAttribute = \"movie_id\",\n  SearchableAttributes = new string[] { \"title\", \"overview\", \"genres\" },\n  DisplayedAttributes = new string[] { \"title\", \"overview\", \"genres\", \"release_date\" },\n  SortableAttributes = new string[] { \"title\", \"release_date\" },\n  StopWords = new string[] { \"the\", \"a\", \"an\" },\n  Synonyms = new Dictionary<string, IEnumerable<string>>\n  {\n      { \"wolverine\", new string[] { \"xmen\", \"logan\" } },\n      { \"logan\", new string[] { \"wolverine\" } },\n  },\n  TypoTolerance = new TypoTolerance\n  {\n      DisableOnAttributes = new string[] { \"title\" },\n      MinWordSizeForTypos = new TypoTolerance.TypoSize\n      {\n          OneTypo = 8,\n          TwoTypos = 10\n      }\n  },\n  Pagination = new Pagination { MaxTotalHits = 5000 },\n  Faceting = new Faceting { MaxValuesPerFacet = 200 },\n  SearchCutoffMs = 150\n};\nTaskInfo task = await client.Index(\"movies\").UpdateSettingsAsync(newSettings);"
           },
           {
             "lang": "Rust",
-            "source": "let mut synonyms = std::collections::HashMap::new();\nsynonyms.insert(String::from(\"wolverine\"), vec![\"xmen\", \"logan\"]);\nsynonyms.insert(String::from(\"logan\"), vec![\"wolverine\"]);\n\nlet min_word_size_for_typos = MinWordSizeForTypos {\n  one_typo: Some(4),\n  two_typos; Some(12)\n}\nlet typo_tolerance = TypoToleranceSettings {\n  enabled: Some(true),\n  disable_on_attributes: Some(vec![\"title\".to_string()]),\n  disable_on_words: Some(vec![])\n  min_word_size_for_typos: Some(min_word_size_for_typos),\n};\n\nlet settings = Settings::new()\n  .with_ranking_rules([\n    \"words\",\n    \"typo\",\n    \"proximity\",\n    \"attribute\",\n    \"sort\",\n    \"exactness\",\n    \"release_date:desc\",\n    \"rank:desc\"\n  ])\n  .with_distinct_attribute(Some(\"movie_id\"))\n  .with_searchable_attributes([\n    \"title\",\n    \"overview\",\n    \"genres\"\n  ])\n  .with_displayed_attributes([\n    \"title\",\n    \"overview\",\n    \"genres\",\n    \"release_date\"\n  ])\n  .with_stop_words([\n    \"the\",\n    \"a\",\n    \"an\"\n  ])\n  .with_sortable_attributes([\n    \"title\",\n    \"release_date\"\n  ])\n  .with_synonyms(synonyms)\n  .with_typo_tolerance(typo_tolerance)\n  .with_search_cutoff(150);\n\nlet task: TaskInfo = client\n  .index(\"movies\")\n  .set_settings(&settings)\n  .await\n  .unwrap();"
+            "source": "let mut synonyms = std::collections::HashMap::new();\nsynonyms.insert(String::from(\"wolverine\"), vec![\"xmen\", \"logan\"]);\nsynonyms.insert(String::from(\"logan\"), vec![\"wolverine\"]);\n\nlet typo_tolerance = TypoToleranceSettings {\n  min_word_size_for_typos: Some(MinWordSizeForTypos {\n    one_typo: Some(8),\n    two_typos: Some(10),\n  }),\n  disable_on_attributes: Some(vec![\"title\".to_string()]),\n  ..TypoToleranceSettings::default()\n};\n\nlet settings = Settings::new()\n  .with_ranking_rules([\n    \"words\",\n    \"typo\",\n    \"proximity\",\n    \"attributeRank\",\n    \"sort\",\n    \"wordPosition\",\n    \"exactness\",\n    \"release_date:desc\",\n    \"rank:desc\"\n  ])\n  .with_distinct_attribute(Some(\"movie_id\"))\n  .with_searchable_attributes([\n    \"title\",\n    \"overview\",\n    \"genres\"\n  ])\n  .with_displayed_attributes([\n    \"title\",\n    \"overview\",\n    \"genres\",\n    \"release_date\"\n  ])\n  .with_stop_words([\n    \"the\",\n    \"a\",\n    \"an\"\n  ])\n  .with_sortable_attributes([\n    \"title\",\n    \"release_date\"\n  ])\n  .with_synonyms(synonyms)\n  .with_typo_tolerance(typo_tolerance)\n  .with_pagination(PaginationSetting { max_total_hits: 5000 })\n  .with_max_values_per_facet(200)\n  .with_search_cutoff(150);\n\nlet task: TaskInfo = client\n  .index(\"movies\")\n  .set_settings(&settings)\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -6367,8 +6399,16 @@
             "source": "meili settings update \\\n  --project-url MEILISEARCH_URL --project-api-key API_KEY \\\n  --index INDEX_NAME \\\n  --chat '{\n    \"description\": \"An index of movies.\",\n    \"documentTemplate\": \"A movie titled '\\''{{doc.title}}'\\'' released in {{ doc.release_date }}\",\n    \"documentTemplateMaxBytes\": 400\n  }'"
           },
           {
+            "lang": "JS",
+            "source": "client.index('INDEX_NAME').updateChat({\n  description: 'An index of movies.',\n  documentTemplate: \"A movie titled '{{doc.title}}' released in {{ doc.release_date }}\",\n  documentTemplateMaxBytes: 400\n})"
+          },
+          {
             "lang": "PHP",
             "source": "$client->index('INDEX_NAME')->updateChat([\n  'description' => 'An index of movies.',\n  'documentTemplate' => 'A movie titled \\'{{doc.title}}\\' released in {{ doc.release_date }}',\n  'documentTemplateMaxBytes' => 400\n]);"
+          },
+          {
+            "lang": "Python",
+            "source": "client.index('INDEX_NAME').update_settings({\n  'chat': {\n    'description': 'An index of movies.',\n    'documentTemplate': \"A movie titled '{{doc.title}}' released in {{ doc.release_date }}\",\n    'documentTemplateMaxBytes': 400\n  }\n})"
           }
         ]
       }
@@ -6487,7 +6527,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let task: TaskInfo = client\n  .index('books')\n  .get_dictionary()\n  .await\n  .unwrap();"
+            "source": "let dictionary: Vec<String> = client\n  .index(\"books\")\n  .get_dictionary()\n  .await\n  .unwrap();"
           },
           {
             "lang": "Swift",
@@ -6638,7 +6678,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let task: TaskInfo = client\n  .index('books')\n  .set_dictionary(['J. R. R.', 'W. E. B.'])\n  .await\n  .unwrap();"
+            "source": "let task: TaskInfo = client\n  .index(\"books\")\n  .set_dictionary([\"J. R. R.\", \"W. E. B.\"])\n  .await\n  .unwrap();"
           },
           {
             "lang": "Swift",
@@ -6766,7 +6806,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let task: TaskInfo = client\n  .index('books')\n  .reset_dictionary()\n  .await\n  .unwrap();"
+            "source": "let task: TaskInfo = client\n  .index(\"books\")\n  .reset_dictionary()\n  .await\n  .unwrap();"
           },
           {
             "lang": "Swift",
@@ -7911,7 +7951,7 @@
           {
             "lang": "cURL",
             "label": "HTTP request",
-            "source": "curl \\\n  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings/embedders' \\\n  -H 'Authorization: Bearer API_KEY' \\\n  -H 'Content-Type: application/json' \\\n  --data-binary '{\n    \"default\": {\n      \"source\":  \"openAi\",\n      \"apiKey\": \"OPEN_AI_API_KEY\",\n      \"model\": \"text-embedding-3-small\",\n      \"documentTemplate\": \"A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}\"\n    }\n  }'"
+            "source": "curl \\\n  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings/embedders' \\\n  -H 'Authorization: Bearer API_KEY' \\\n  -H 'Content-Type: application/json' \\\n  --data-binary '{\n    \"default\": {\n      \"source\":  \"openAi\",\n      \"apiKey\": \"OPEN_AI_API_KEY\",\n      \"model\": \"text-embedding-3-small\",\n      \"documentTemplate\": \"A document titled '\\''{{doc.title}}'\\'' whose description starts with {{doc.overview|truncatewords: 20}}\"\n    }\n  }'"
           },
           {
             "lang": "cURL",
@@ -7920,7 +7960,7 @@
           },
           {
             "lang": "JS",
-            "source": "client.index('INDEX_NAME').updateEmbedders({\n  default: {\n    source: 'openAi',\n    apiKey: 'OPEN_AI_API_KEY',\n    model: 'text-embedding-3-small',\n    documentTemplate: 'A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}'\n  }\n});"
+            "source": "client.index('INDEX_NAME').updateEmbedders({\n  default: {\n    source: 'openAi',\n    apiKey: 'OPEN_AI_API_KEY',\n    model: 'text-embedding-3-small',\n    documentTemplate: \"A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}\"\n  }\n});"
           },
           {
             "lang": "PHP",
@@ -7931,8 +7971,16 @@
             "source": "client.index('INDEX_NAME').update_embedders({\n  \"default\": {\n    \"source\": \"openAi\",\n    \"apiKey\": \"OPEN_AI_API_KEY\",\n    \"model\": \"text-embedding-3-small\",\n    \"documentTemplate\": \"A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}\"\n  }\n})"
           },
           {
+            "lang": "Java",
+            "source": "Map<String, Embedder> embedders = new HashMap<>();\nembedders.put(\"default\", Embedder.builder()\n  .source(EmbedderSource.OPEN_AI)\n  .apiKey(\"OPEN_AI_API_KEY\")\n  .model(\"text-embedding-3-small\")\n  .documentTemplate(\"A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}\")\n  .build());\nclient.index(\"INDEX_NAME\").updateEmbeddersSettings(embedders);"
+          },
+          {
             "lang": "Ruby",
-            "source": "client.index('INDEX_NAME').update_embedders(\n  default: {\n    source:  'openAi',\n    api_key: 'OPEN_AI_API_KEY',\n    model: 'text-embedding-3-small',\n    document_template: \"A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}\"\n  }\n)"
+            "source": "client.index('INDEX_NAME').update_embedders(\n  default: {\n    source: 'openAi',\n    api_key: 'OPEN_AI_API_KEY',\n    model: 'text-embedding-3-small',\n    document_template: \"A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}\"\n  }\n)"
+          },
+          {
+            "lang": "C#",
+            "source": "var embedders = new Dictionary<string, Embedder>\n{\n    {\n        \"default\", new Embedder\n        {\n            Source = EmbedderSource.OpenAi,\n            ApiKey = \"OPEN_AI_API_KEY\",\n            Model = \"text-embedding-3-small\",\n            DocumentTemplate = \"A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}\"\n        }\n    }\n};\nawait client.Index(\"INDEX_NAME\").UpdateEmbeddersAsync(embedders);"
           },
           {
             "lang": "Rust",
@@ -8531,7 +8579,7 @@
           },
           {
             "lang": "Ruby",
-            "source": "index('books').reset_faceting"
+            "source": "client.index('books').reset_faceting"
           },
           {
             "lang": "Go",
@@ -8990,11 +9038,11 @@
           },
           {
             "lang": "C#",
-            "source": "var attributes = new FilterableAttribute[]\n{\n    \"director\",\n    new FilterableAttribute\n    {\n        AttributePatterns = new[] { \"genres\" },\n        Features = new FilterableAttributeFeatures\n        {\n            FacetSearch = true,\n            Filter = new FilterableAttributeFilterFeatures\n            {\n                Equality = true,\n                Comparison = true,\n            },\n        },\n    },\n};\nTaskInfo result = await client.Index(\"movies\").UpdateFilterableAttributesAsync(attributes);"
+            "source": "var attributes = new FilterableAttribute[]\n{\n    \"genres\",\n    \"director\",\n    new FilterableAttribute\n    {\n        AttributePatterns = new[] { \"*_ratings\" },\n        Features = new FilterableAttributeFeatures\n        {\n            FacetSearch = false,\n            Filter = new FilterableAttributeFilterFeatures\n            {\n                Equality = true,\n                Comparison = false,\n            },\n        },\n    },\n};\nTaskInfo result = await client.Index(\"movies\").UpdateFilterableAttributesAsync(attributes);"
           },
           {
             "lang": "Rust",
-            "source": "use meilisearch_sdk::settings::{\n  FilterableAttribute,\n  FilterableAttributesSettings,\n  FilterFeatures,\n  FilterFeatureModes,\n};\n\n// Mixed legacy + new syntax\nlet filterable_attributes: Vec<FilterableAttribute> = vec![\n  // legacy: plain attribute name\n  \"author\".into(),\n  // new syntax: settings object\n  FilterableAttribute::Settings(FilterableAttributesSettings {\n    attribute_patterns: vec![\"genre\".to_string()],\n    features: FilterFeatures {\n      facet_search: true,\n      filter: FilterFeatureModes { equality: true, comparison: false },\n    },\n  }),\n];\n\nlet task: TaskInfo = client\n  .index(\"movies\")\n  .set_filterable_attributes_advanced(filterable_attributes)\n  .await\n  .unwrap();"
+            "source": "use meilisearch_sdk::settings::{\n  FilterableAttribute,\n  FilterableAttributesSettings,\n  FilterFeatures,\n  FilterFeatureModes,\n};\n\nlet filterable_attributes: Vec<FilterableAttribute> = vec![\n  \"genres\".into(),\n  \"director\".into(),\n  FilterableAttribute::Settings(FilterableAttributesSettings {\n    attribute_patterns: vec![\"*_ratings\".to_string()],\n    features: FilterFeatures {\n      facet_search: false,\n      filter: FilterFeatureModes { equality: true, comparison: false },\n    },\n  }),\n];\n\nlet task: TaskInfo = client\n  .index(\"movies\")\n  .set_filterable_attributes_advanced(filterable_attributes)\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -9580,7 +9628,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let localized_attributes: Option<Vec<LocalizedAttributes>> = client\n  .index(\"books\")\n  .get_localized_attributes()\n  .await\n  .unwrap();"
+            "source": "let localized_attributes: Option<Vec<LocalizedAttributes>> = client\n  .index(\"INDEX_NAME\")\n  .get_localized_attributes()\n  .await\n  .unwrap();"
           }
         ]
       },
@@ -9718,11 +9766,11 @@
           },
           {
             "lang": "Python",
-            "source": "client.index('INDEX_NAME').update_localized_attributes([\n  {'attribute_patterns': ['*_ja'], 'locales': ['jpn']}\n])"
+            "source": "client.index('INDEX_NAME').update_localized_attributes([\n  {'attributePatterns': ['*_ja'], 'locales': ['jpn']}\n])"
           },
           {
             "lang": "Java",
-            "source": "LocalizedAttribute attribute = new LocalizedAttribute();\nattribute.setAttributePatterns(new String[] {\"jpn\"});\nattribute.setLocales(new String[] {\"*_ja\"});\n\nclient.index(\"INDEX_NAME\").updateLocalizedAttributesSettings(\n  new LocalizedAttributes[] {attribute}\n);"
+            "source": "LocalizedAttribute attribute = new LocalizedAttribute();\nattribute.setAttributePatterns(new String[] {\"*_ja\"});\nattribute.setLocales(new String[] {\"jpn\"});\n\nclient.index(\"INDEX_NAME\").updateLocalizedAttributesSettings(\n  new LocalizedAttribute[] {attribute}\n);"
           },
           {
             "lang": "Ruby",
@@ -9734,7 +9782,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let localized_attributes = vec![LocalizedAttributes {\n    locales: vec![\"jpn\".to_string()],\n    attribute_patterns: vec![\"*_ja\".to_string()],\n}];\nlet task: TaskInfo = client\n  .index(\"books\")\n  .set_localized_attributes(&localizced_attributes)\n  .await\n  .unwrap();"
+            "source": "let localized_attributes = vec![LocalizedAttributes {\n  locales: vec![\"jpn\".to_string()],\n  attribute_patterns: vec![\"*_ja\".to_string()],\n}];\n\nlet task: TaskInfo = client\n  .index(\"INDEX_NAME\")\n  .set_localized_attributes(&localized_attributes)\n  .await\n  .unwrap();"
           }
         ]
       },
@@ -9854,7 +9902,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let task: TaskInfo = client\n  .index(\"books\")\n  .reset_localized_attributes()\n  .await\n  .unwrap();"
+            "source": "let task: TaskInfo = client\n  .index(\"INDEX_NAME\")\n  .reset_localized_attributes()\n  .await\n  .unwrap();"
           }
         ]
       }
@@ -9973,7 +10021,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let task: TaskInfo = client\n  .index('articles')\n  .get_non_separator_tokens()\n  .await\n  .unwrap();"
+            "source": "let non_separator_tokens: Vec<String> = client\n  .index(\"articles\")\n  .get_non_separator_tokens()\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -10128,7 +10176,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let task: TaskInfo = client\n  .index('articles')\n  .set_non_separator_tokens(&vec!['@'.to_string(), '#'.to_string()])\n  .await\n  .unwrap();"
+            "source": "let task: TaskInfo = client\n  .index(\"articles\")\n  .set_non_separator_tokens(&vec![\"@\".to_string(), \"#\".to_string()])\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -10260,7 +10308,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let task: TaskInfo = client\n  .index('articles')\n  .reset_non_separator_tokens()\n  .await\n  .unwrap();"
+            "source": "let task: TaskInfo = client\n  .index(\"articles\")\n  .reset_non_separator_tokens()\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -10371,7 +10419,7 @@
           },
           {
             "lang": "Ruby",
-            "source": "index('books').pagination"
+            "source": "client.index('books').pagination"
           },
           {
             "lang": "Go",
@@ -10499,7 +10547,7 @@
           },
           {
             "lang": "Ruby",
-            "source": "index('books').reset_pagination"
+            "source": "client.index('books').reset_pagination"
           },
           {
             "lang": "Go",
@@ -10644,7 +10692,7 @@
           },
           {
             "lang": "Ruby",
-            "source": "index('books').update_pagination({ max_total_hits: 100 })"
+            "source": "client.index('books').update_pagination({ max_total_hits: 100 })"
           },
           {
             "lang": "Go",
@@ -10652,7 +10700,7 @@
           },
           {
             "lang": "C#",
-            "source": "var pagination = new Pagination {\n  MaxTotalHits = 20\n};\nawait client.Index(\"movies\").UpdatePaginationAsync(pagination);"
+            "source": "var pagination = new Pagination {\n  MaxTotalHits = 100\n};\nawait client.Index(\"books\").UpdatePaginationAsync(pagination);"
           },
           {
             "lang": "Rust",
@@ -11688,11 +11736,11 @@
           },
           {
             "lang": "C#",
-            "source": "await client.Index(\"movies\").UpdateRankingRulesAsync(new[]\n{\n    \"words\",\n    \"typo\",\n    \"proximity\",\n    \"attribute\",\n    \"sort\",\n    \"exactness\",\n    \"release_date:asc\",\n    \"rank:desc\"\n});"
+            "source": "await client.Index(\"movies\").UpdateRankingRulesAsync(new[]\n{\n    \"words\",\n    \"typo\",\n    \"proximity\",\n    \"attributeRank\",\n    \"sort\",\n    \"wordPosition\",\n    \"exactness\",\n    \"release_date:asc\",\n    \"rank:desc\"\n});"
           },
           {
             "lang": "Rust",
-            "source": "let ranking_rules = [\n  \"words\",\n  \"typo\",\n  \"proximity\",\n  \"attribute\",\n  \"sort\",\n  \"exactness\",\n  \"release_date:asc\",\n  \"rank:desc\",\n];\n\nlet task: TaskInfo = client\n  .index(\"movies\")\n  .set_ranking_rules(&ranking_rules)\n  .await\n  .unwrap();"
+            "source": "let ranking_rules = [\n  \"words\",\n  \"typo\",\n  \"proximity\",\n  \"attributeRank\",\n  \"sort\",\n  \"wordPosition\",\n  \"exactness\",\n  \"release_date:asc\",\n  \"rank:desc\",\n];\n\nlet task: TaskInfo = client\n  .index(\"movies\")\n  .set_ranking_rules(&ranking_rules)\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -11949,7 +11997,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let search_cutoff_ms: String = client\n  .index(\"movies\")\n  .get_search_cutoff_ms()\n  .await\n  .unwrap();"
+            "source": "let search_cutoff_ms: Option<u64> = client\n  .index(\"movies\")\n  .get_search_cutoff_ms()\n  .await\n  .unwrap();"
           },
           {
             "lang": "Swift",
@@ -12757,7 +12805,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let task: TaskInfo = client\n  .index('articles')\n  .get_separator_tokens()\n  .await\n  .unwrap();"
+            "source": "let separator_tokens: Vec<String> = client\n  .index(\"articles\")\n  .get_separator_tokens()\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -12912,7 +12960,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let task: TaskInfo = client\n  .index('articles')\n  .set_separator_tokens(&vec!['|'.to_string(), '&hellip;'.to_string()])\n  .await\n  .unwrap();"
+            "source": "let task: TaskInfo = client\n  .index(\"articles\")\n  .set_separator_tokens(&vec![\"|\".to_string(), \"&hellip;\".to_string()])\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -13044,7 +13092,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let task: TaskInfo = client\n  .index('articles')\n  .reset_separator_tokens()\n  .await\n  .unwrap();"
+            "source": "let task: TaskInfo = client\n  .index(\"articles\")\n  .reset_separator_tokens()\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -14419,7 +14467,7 @@
           },
           {
             "lang": "Ruby",
-            "source": "index('books').typo_tolerance"
+            "source": "client.index('books').typo_tolerance"
           },
           {
             "lang": "Go",
@@ -14547,7 +14595,7 @@
           },
           {
             "lang": "Ruby",
-            "source": "index('books').reset_typo_tolerance"
+            "source": "client.index('books').reset_typo_tolerance"
           },
           {
             "lang": "Go",
@@ -14712,7 +14760,7 @@
           },
           {
             "lang": "Ruby",
-            "source": "index('books').update_typo_tolerance({\n  min_word_size_for_typos: {\n    one_typo: 4,\n    two_typos: 10\n  },\n  disable_on_attributes: ['title']\n})"
+            "source": "client.index('books').update_typo_tolerance({\n  min_word_size_for_typos: {\n    oneTypo: 4,\n    twoTypos: 10\n  },\n  disable_on_attributes: ['title']\n})"
           },
           {
             "lang": "Go",
@@ -14720,11 +14768,11 @@
           },
           {
             "lang": "C#",
-            "source": "var typoTolerance = new TypoTolerance {\n  DisableOnAttributes = new string[] { \"title\" },\n  MinWordSizeTypos = new TypoTolerance.TypoSize {\n      OneTypo = 4,\n      TwoTypos = 10\n  }\n};\n\nawait client.Index(\"books\").UpdateTypoToleranceAsync(typoTolerance);"
+            "source": "var typoTolerance = new TypoTolerance {\n  DisableOnAttributes = new string[] { \"title\" },\n  MinWordSizeForTypos = new TypoTolerance.TypoSize {\n      OneTypo = 4,\n      TwoTypos = 10\n  }\n};\n\nawait client.Index(\"books\").UpdateTypoToleranceAsync(typoTolerance);"
           },
           {
             "lang": "Rust",
-            "source": "let typo_tolerance = TypoToleranceSettings {\n  enabled: Some(false),\n  disable_on_attributes: None,\n  disable_on_words: None,\n  min_word_size_for_typos: None,\n};\n\nlet task: TaskInfo = client\n  .index(\"books\")\n  .set_typo_tolerance(&typo_tolerance)\n  .await\n  .unwrap();"
+            "source": "let typo_tolerance = TypoToleranceSettings {\n  min_word_size_for_typos: Some(MinWordSizeForTypos {\n    one_typo: Some(4),\n    two_typos: Some(10),\n  }),\n  disable_on_attributes: Some(vec![\"title\".to_string()]),\n  ..TypoToleranceSettings::default()\n};\n\nlet task: TaskInfo = client\n  .index(\"books\")\n  .set_typo_tolerance(&typo_tolerance)\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -15391,7 +15439,7 @@
           },
           {
             "lang": "Java",
-            "source": "SimilarDocumentRequest query = new SimilarDocumentRequest() .setId(\"143\") .setEmbedder(\"manual\"); client.index(\"movies\").searchSimilarDocuments(query)"
+            "source": "SimilarDocumentRequest query = new SimilarDocumentRequest()\n  .setId(\"143\")\n  .setEmbedder(\"manual\");\nclient.index(\"movies\").searchSimilarDocuments(query);"
           },
           {
             "lang": "Ruby",
@@ -15403,7 +15451,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let results = index\n  .similar_search(\"TARGET_DOCUMENT_ID\", \"EMBEDDER_NAME\")\n  .execute()\n  .await\n  .unwrap();"
+            "source": "let results: SimilarResults<serde_json::Value> = index\n  .similar_search(\"TARGET_DOCUMENT_ID\", \"EMBEDDER_NAME\")\n  .execute()\n  .await\n  .unwrap();"
           }
         ]
       }
@@ -15697,7 +15745,7 @@
           },
           {
             "lang": "C#",
-            "source": "ResourceResults<Key> keyResult = await client.GetKeysAsync(new KeysQuery { Limit = 3 });"
+            "source": "ResourceResults<IEnumerable<Key>> keyResult = await client.GetKeysAsync(new KeysQuery { Limit = 3 });"
           },
           {
             "lang": "Rust",
@@ -15795,7 +15843,7 @@
           },
           {
             "lang": "JS",
-            "source": "client.createKey({\n  description: 'Add documents: Products API key',\n  actions: ['documents.add'],\n  indexes: ['products'],\n  expiresAt: '2021-11-13T00:00:00Z'\n})"
+            "source": "client.createKey({\n  description: 'Add documents: Products API key',\n  actions: ['documents.add'],\n  indexes: ['products'],\n  expiresAt: new Date('2042-04-02T00:42:42Z')\n})"
           },
           {
             "lang": "PHP",
@@ -15819,11 +15867,11 @@
           },
           {
             "lang": "C#",
-            "source": "Key keyOptions = new Key\n{\n    Description = \"Add documents: Products API key\",\n    Actions = new KeyAction[] { KeyAction.DocumentsAdd },\n    Indexes = new string[] { \"products\" },\n    ExpiresAt = DateTime.Parse(\"2042-04-02T00:42:42Z\")\n};\nKey createdKey = await this.client.CreateKeyAsync(keyOptions);"
+            "source": "Key keyOptions = new Key\n{\n    Description = \"Add documents: Products API key\",\n    Actions = new KeyAction[] { KeyAction.DocumentsAdd },\n    Indexes = new string[] { \"products\" },\n    ExpiresAt = DateTime.Parse(\"2042-04-02T00:42:42Z\")\n};\nKey createdKey = await client.CreateKeyAsync(keyOptions);"
           },
           {
             "lang": "Rust",
-            "source": "let mut key_options = KeyBuilder::new();\nkey_options\n  .with_name(\"Add documents: Products API key\")\n  .with_action(Action::DocumentsAdd)\n  .with_expires_at(time::macros::datetime!(2042 - 04 - 02 00:42:42 UTC))\n  .with_index(\"products\");\nlet new_key = client\n  .create_key(key_options)\n  .await\n  .unwrap();"
+            "source": "let mut key_options = KeyBuilder::new();\nkey_options\n  .with_description(\"Add documents: Products API key\")\n  .with_action(Action::DocumentsAdd)\n  .with_expires_at(time::macros::datetime!(2042 - 04 - 02 00:42:42 UTC))\n  .with_index(\"products\");\nlet new_key = client\n  .create_key(key_options)\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -15962,7 +16010,7 @@
           },
           {
             "lang": "C#",
-            "source": "Key key = await client.GetKeyAsync(\"d0552b41536279a0ad88bd595327b96f01176a60c2243e906c52ac02375f9bc4\");"
+            "source": "Key key = await client.GetKeyAsync(\"6062abda-a5aa-4414-ac91-ecd7944c0f8d\");"
           },
           {
             "lang": "Rust",
@@ -16069,7 +16117,7 @@
           },
           {
             "lang": "Java",
-            "source": "client.deleteKey(\"6062abda-a5aa-4414-ac91-ecd7944c0f8d\")"
+            "source": "client.deleteKey(\"6062abda-a5aa-4414-ac91-ecd7944c0f8d\");"
           },
           {
             "lang": "Ruby",
@@ -16081,11 +16129,11 @@
           },
           {
             "lang": "C#",
-            "source": "client.DeleteKeyAsync(\"6062abda-a5aa-4414-ac91-ecd7944c0f8d\")"
+            "source": "await client.DeleteKeyAsync(\"6062abda-a5aa-4414-ac91-ecd7944c0f8d\");"
           },
           {
             "lang": "Rust",
-            "source": "let key = client\n  .get_key(\"6062abda-a5aa-4414-ac91-ecd7944c0f8d\")\n  .await\n  .unwrap();\nclient\n  .delete_key(&key)\n  .await?;"
+            "source": "let key = client\n  .get_key(\"6062abda-a5aa-4414-ac91-ecd7944c0f8d\")\n  .await\n  .unwrap();\nclient\n  .delete_key(&key)\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -16232,7 +16280,7 @@
           },
           {
             "lang": "C#",
-            "source": "await client.UpdateKeyAsync(\n  \"6062abda-a5aa-4414-ac91-ecd7944c0f8d\",\n  description: \"Manage documents: Products/Reviews API key\",\n  name: \"Products/Reviews API key\"\n)"
+            "source": "await client.UpdateKeyAsync(\n  \"6062abda-a5aa-4414-ac91-ecd7944c0f8d\",\n  description: \"Manage documents: Products/Reviews API key\",\n  name: \"Products/Reviews API key\"\n);"
           },
           {
             "lang": "Rust",
@@ -16427,7 +16475,7 @@
           {
             "lang": "cURL",
             "label": "HTTP request",
-            "source": "curl \\\n  -X DELETE MEILISEARCH_URL/logs/stream \\\n  -H 'Authorization: Bearer API_KEY'\n}'"
+            "source": "curl \\\n  -X DELETE 'MEILISEARCH_URL/logs/stream' \\\n  -H 'Authorization: Bearer API_KEY'"
           }
         ]
       }
@@ -16671,11 +16719,11 @@
           },
           {
             "lang": "Java",
-            "source": "MultiSearchRequest multiSearchRequest = new MultiSearchRequest();\nmultiIndexSearch.addQuery(new IndexSearchRequest(\"movies\").setQuery(\"pooh\").setLimit(5));\nmultiIndexSearch.addQuery(new IndexSearchRequest(\"movies\").setQuery(\"nemo\").setLimit(5));\nmultiIndexSearch.addQuery(new IndexSearchRequest(\"movie_ratings\").setQuery(\"us\"));\n\nclient.multiSearch(multiSearchRequest);"
+            "source": "MultiSearchRequest multiSearchRequest = new MultiSearchRequest();\nmultiSearchRequest.addQuery(new IndexSearchRequest(\"movies\").setQuery(\"pooh\").setLimit(5));\nmultiSearchRequest.addQuery(new IndexSearchRequest(\"movies\").setQuery(\"nemo\").setLimit(5));\nmultiSearchRequest.addQuery(new IndexSearchRequest(\"movie_ratings\").setQuery(\"us\"));\n\nclient.multiSearch(multiSearchRequest);"
           },
           {
             "lang": "Ruby",
-            "source": "client.multi_search([\n  { index_uid: 'books', q: 'prince' },\n  { index_uid: 'movies', q: 'pooh', limit: 5 }\n  { index_uid: 'movies', q: 'nemo', limit: 5 }\n  { index_uid: 'movie_ratings', q: 'us' }\n])"
+            "source": "client.multi_search(\n  queries: [\n    { index_uid: 'movies', q: 'pooh', limit: 5 },\n    { index_uid: 'movies', q: 'nemo', limit: 5 },\n    { index_uid: 'movie_ratings', q: 'us' }\n  ]\n)"
           },
           {
             "lang": "Go",
@@ -16683,7 +16731,7 @@
           },
           {
             "lang": "C#",
-            "source": "await client.MultiSearchAsync(new MultiSearchQuery()\n{\n    Queries = new System.Collections.Generic.List<SearchQuery>()\n    {\n        new SearchQuery() {\n          IndexUid = \"movies\",\n          Q = \"booh\",\n          Limit = 5\n        },\n        new SearchQuery() {\n          IndexUid = \"movies\",\n          Q = \"nemo\",\n          Limit = 5\n        },\n        new SearchQuery() {\n          IndexUid = \"movie_ratings\",\n          Q = \"us\",\n        },\n    }\n});"
+            "source": "await client.MultiSearchAsync(new MultiSearchQuery()\n{\n    Queries = new System.Collections.Generic.List<SearchQuery>()\n    {\n        new SearchQuery() {\n          IndexUid = \"movies\",\n          Q = \"pooh\",\n          Limit = 5\n        },\n        new SearchQuery() {\n          IndexUid = \"movies\",\n          Q = \"nemo\",\n          Limit = 5\n        },\n        new SearchQuery() {\n          IndexUid = \"movie_ratings\",\n          Q = \"us\",\n        },\n    }\n});"
           },
           {
             "lang": "Rust",
@@ -16869,7 +16917,7 @@
           },
           {
             "lang": "JS",
-            "source": "client.initializeNetwork({\n  self: 'https://instance1.meilisearch.com',\n  remotes: {\n    instance2: {\n      url: 'https://instance2.meilisearch.com',\n      searchApiKey: 'SEARCH_API_KEY',\n      writeApiKey: 'WRITE_API_KEY'\n    }\n  }\n})"
+            "source": "client.updateNetwork({\n  self: 'ms-00',\n  remotes: {\n    'ms-00': {\n      url: 'http://INSTANCE_URL',\n      searchApiKey: 'INSTANCE_API_KEY'\n    },\n    'ms-01': {\n      url: 'http://ANOTHER_INSTANCE_URL',\n      searchApiKey: 'ANOTHER_INSTANCE_API_KEY'\n    }\n  }\n})"
           },
           {
             "lang": "PHP",
@@ -16877,7 +16925,7 @@
           },
           {
             "lang": "Python",
-            "source": "client.add_or_update_networks({\n    \"remotes\": {\n        \"MEILISEARCH_URL\": {\n            \"searchApiKey\": \"masterKey\"\n        }\n    },\n    \"leader\": None\n})"
+            "source": "client.add_or_update_networks({\n  'self': 'ms-00',\n  'remotes': {\n    'ms-00': {\n      'url': 'http://INSTANCE_URL',\n      'searchApiKey': 'INSTANCE_API_KEY'\n    },\n    'ms-01': {\n      'url': 'http://ANOTHER_INSTANCE_URL',\n      'searchApiKey': 'ANOTHER_INSTANCE_API_KEY'\n    }\n  }\n})"
           },
           {
             "lang": "Go",
@@ -16885,7 +16933,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let mut remotes = std::collections::HashMap::new();\nremotes.insert(String::from(\"ms-01\"), Some(meilisearch_sdk::network::RemoteConfig {\n  url: \"https://ms-01.enterprise.meilisearch.com\".to_string(),\n  search_api_key: \"SEARCH_API_KEY\".to_string(),\n  write_api_key: Some(\"WRITE_API_KEY\".to_string()),\n}));\n// Remove ms-00 from the topology\nremotes.insert(String::from(\"ms-00\"), None);\n\nlet update = meilisearch_sdk::network::NetworkUpdate {\n  leader: Some(\"ms-01\".to_string()),\n  remotes: Some(remotes),\n  ..meilisearch_sdk::network::NetworkUpdate::default()\n};\n\nlet task: TaskInfo = client\n  .update_network_state(&update)\n  .await\n  .unwrap();"
+            "source": "let mut remotes = std::collections::HashMap::new();\nremotes.insert(String::from(\"ms-00\"), Some(meilisearch_sdk::network::RemoteConfig {\n  url: \"http://INSTANCE_URL\".to_string(),\n  search_api_key: \"INSTANCE_API_KEY\".to_string(),\n  write_api_key: None,\n}));\nremotes.insert(String::from(\"ms-01\"), Some(meilisearch_sdk::network::RemoteConfig {\n  url: \"http://ANOTHER_INSTANCE_URL\".to_string(),\n  search_api_key: \"ANOTHER_INSTANCE_API_KEY\".to_string(),\n  write_api_key: None,\n}));\n\nlet update = meilisearch_sdk::network::NetworkUpdate {\n  self_name: Some(\"ms-00\".to_string()),\n  remotes: Some(remotes),\n  ..meilisearch_sdk::network::NetworkUpdate::default()\n};\n\nlet task: TaskInfo = client\n  .update_network_state(&update)\n  .await\n  .unwrap();"
           }
         ]
       }
@@ -17049,11 +17097,11 @@
           },
           {
             "lang": "Python",
-            "source": "client.update_experimental_features({\"renderRoute\": True})\n\nclient.render_template(\n  template={\n    'kind': 'inlineDocumentTemplate',\n    'inline': 'An inline document template rendered on {{doc.id}}'\n  },\n  input={\n    'kind': 'inlineDocument',\n    'inline': {'id': 'this document'}\n  }\n)"
+            "source": "client.render_template(\n  template={\n    'kind': 'inlineDocumentTemplate',\n    'inline': 'An inline document template rendered on {{doc.id}}'\n  },\n  input={\n    'kind': 'inlineDocument',\n    'inline': {'id': 'this document'}\n  }\n)"
           },
           {
             "lang": "Java",
-            "source": "Map<String, Boolean> features = new HashMap<>();\nfeatures.put(\"renderRoute\", true);\nclient.experimentalFeatures(features);\n\nMap<String, Object> template = new HashMap<>();\ntemplate.put(\"kind\", \"inlineDocumentTemplate\");\ntemplate.put(\"inline\", \"Product {{doc.name}} is a {{doc.color}} {{doc.category}}.\");\n\nMap<String, Object> product = new HashMap<>();\nproduct.put(\"name\", \"Nike Air Max\");\nproduct.put(\"color\", \"Black\");\nproduct.put(\"category\", \"Shoes\");\n\nMap<String, Object> input = new HashMap<>();\ninput.put(\"kind\", \"inlineDocument\");\ninput.put(\"inline\", product);\n\nRenderTemplateRequest request = new RenderTemplateRequest()\n    .setTemplate(template)\n    .setInput(input);\n\nclient.renderTemplate(request);"
+            "source": "RenderTemplateRequest request = new RenderTemplateRequest()\n  .setTemplate(Map.of(\n    \"kind\", \"inlineDocumentTemplate\",\n    \"inline\", \"An inline document template rendered on {{doc.id}}\"))\n  .setInput(Map.of(\n    \"kind\", \"inlineDocument\",\n    \"inline\", Map.of(\"id\", \"this document\")));\nclient.renderTemplate(request);"
           },
           {
             "lang": "Go",
@@ -17372,7 +17420,7 @@
           },
           {
             "lang": "JS",
-            "source": "client.swapIndexes([\n  { 'indexes': ['indexA', 'indexB'] },\n  { 'indexes': ['indexX', 'indexY'] }\n])"
+            "source": "client.swapIndexes([\n  { indexes: ['indexA', 'indexB'] },\n  { indexes: ['indexX', 'indexY'] }\n])"
           },
           {
             "lang": "PHP",
@@ -17396,11 +17444,11 @@
           },
           {
             "lang": "C#",
-            "source": "await client.SwapIndexesAsync(new List<IndexSwap> { new IndexSwap(\"indexA\", \"indexB\"), new IndexSwap(\"indexX\", \"indexY\") } });"
+            "source": "await client.SwapIndexesAsync(new List<IndexSwap> { new IndexSwap(\"indexA\", \"indexB\"), new IndexSwap(\"indexX\", \"indexY\") });"
           },
           {
             "lang": "Rust",
-            "source": "client.swap_indexes([\n  &SwapIndexes {\n    indexes: (\n        \"indexA\".to_string(),\n        \"indexB\".to_string(),\n    ),\n  }, &SwapIndexes {\n    indexes: (\n        \"indexX\".to_string(),\n        \"indexY\".to_string(),\n    ),\n}])"
+            "source": "let task: TaskInfo = client\n  .swap_indexes([\n    &SwapIndexes {\n      indexes: (\"indexA\".to_string(), \"indexB\".to_string()),\n      rename: None,\n    },\n    &SwapIndexes {\n      indexes: (\"indexX\".to_string(), \"indexY\".to_string()),\n      rename: None,\n    },\n  ])\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -17718,7 +17766,7 @@
           },
           {
             "lang": "C#",
-            "source": "ResourceResults<Task> taskResult = await client.GetTasksAsync();"
+            "source": "var taskResult = await client.GetTasksAsync();"
           },
           {
             "lang": "Rust",
@@ -18007,7 +18055,7 @@
           },
           {
             "lang": "Java",
-            "source": "DeleteTasksQuery query = new DeleteTasksQuery().setUids(new int[] {1, 2})\nclient.deleteTasks(query);"
+            "source": "DeleteTasksQuery query = new DeleteTasksQuery().setUids(new int[] {1, 2});\nclient.deleteTasks(query);"
           },
           {
             "lang": "Ruby",
@@ -18023,7 +18071,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let mut query = tasks::TasksDeleteQuery::new(&client);\nquery.with_uids([1, 2]);\n\nlet res = client.delete_tasks_with(&query).await.unwrap();"
+            "source": "let mut query = tasks::TasksDeleteQuery::new(&client);\nquery.with_uids(&[1, 2]);\n\nlet res = client.delete_tasks_with(&query).await.unwrap();"
           },
           {
             "lang": "Dart",
@@ -18294,7 +18342,7 @@
           },
           {
             "lang": "Java",
-            "source": "CancelTasksQuery query = new CancelTasksQuery().setUids(new int[] {1, 2})\nclient.cancelTasks(query);"
+            "source": "CancelTasksQuery query = new CancelTasksQuery().setUids(new int[] {1, 2});\nclient.cancelTasks(query);"
           },
           {
             "lang": "Ruby",
@@ -18310,7 +18358,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let mut query = tasks::TasksCancelQuery::new(&client);\nquery.with_uids([1, 2]);\n\nlet res = client.cancel_task_with(&query).await.unwrap();"
+            "source": "let mut query = tasks::TasksCancelQuery::new(&client);\nquery.with_uids(&[1, 2]);\n\nlet res = client.cancel_tasks_with(&query).await.unwrap();"
           },
           {
             "lang": "Dart",
@@ -18589,11 +18637,11 @@
           },
           {
             "lang": "C#",
-            "source": "TaskInfo task = await client.GetTaskAsync(1);"
+            "source": "TaskResource task = await client.GetTaskAsync(1);"
           },
           {
             "lang": "Rust",
-            "source": "let task: Task = client\n  .get_task(1)\n  .await\n  .unwrap();"
+            "source": "let tasks: TasksResults = TasksSearchQuery::new(&client)\n  .with_uids(&[1])\n  .execute()\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -18996,7 +19044,7 @@
           },
           {
             "lang": "Java",
-            "source": "HashMap<String, Object> headers = new HashMap<>();\nheaders.put(\"authorization\", \"MASTER_KEY\");\nheaders.put(\"referer\", \"http://example.com\");\nCreateUpdateWebhookRequest webhookReq1 = new CreateUpdateWebhookRequest(\"http://webiste.com\", headers);\n\nWebhook webhook = client.createWebhook();"
+            "source": "HashMap<String, Object> headers = new HashMap<>();\nheaders.put(\"authorization\", \"SECURITY_KEY\");\nheaders.put(\"referer\", \"https://example.com\");\nCreateUpdateWebhookRequest webhookReq = new CreateUpdateWebhookRequest(\"WEBHOOK_TARGET_URL\", headers);\n\nclient.createWebhook(webhookReq);"
           },
           {
             "lang": "Go",
@@ -19111,7 +19159,7 @@
           },
           {
             "lang": "Java",
-            "source": "client.getWebhook();"
+            "source": "client.getWebhook(UUID.fromString(\"WEBHOOK_UUID\"));"
           },
           {
             "lang": "Go",
@@ -19208,7 +19256,7 @@
           },
           {
             "lang": "Java",
-            "source": "this.client.deleteWebhook(\"WEBHOOK_UUID\");"
+            "source": "client.deleteWebhook(UUID.fromString(\"WEBHOOK_UUID\"));"
           },
           {
             "lang": "Go",
@@ -19346,7 +19394,7 @@
           },
           {
             "lang": "Java",
-            "source": "Webhook webhook = this.client.createWebhook(webhookReq1);\nHashMap<String, Object> headers = new HashMap<>();\nheaders.put(\"referer\", null);\nCreateUpdateWebhookRequest webhookReq2 = new CreateUpdateWebhookRequest(webhook.getUrl(), headers);\n\nWebhook updated_webhook = this.client.updateWebhook(webhook.getUuid(), webhookReq2);"
+            "source": "HashMap<String, Object> headers = new HashMap<>();\nheaders.put(\"referer\", null);\nCreateUpdateWebhookRequest webhookReq = new CreateUpdateWebhookRequest(\"WEBHOOK_TARGET_URL\", headers);\n\nclient.updateWebhook(UUID.fromString(\"WEBHOOK_UUID\"), webhookReq);"
           },
           {
             "lang": "Go",
