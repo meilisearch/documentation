@@ -9,4 +9,8 @@ curl \
     "function": "doc.full_name = `${doc.first_name} ${doc.last_name}`"
   }'
 ```
+
+```php PHP
+$client->index('contacts')->updateDocumentsByFunction('doc.full_name = `${doc.first_name} ${doc.last_name}`');
+```
 </CodeGroup>

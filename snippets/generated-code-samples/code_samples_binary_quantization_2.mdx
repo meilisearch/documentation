@@ -1,5 +1,19 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --embedders '{
+    "default": {
+      "source": "openAi",
+      "apiKey": "OPEN_AI_API_KEY",
+      "model": "text-embedding-3-large",
+      "binaryQuantized": true
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/products/settings/embedders' \
@@ -13,5 +27,16 @@ curl \
       "binaryQuantized": true
     }
   }'
+```
+
+```php PHP
+$client->index('products')->updateEmbedders([
+  'default' => [
+    'source' => 'openAi',
+    'apiKey' => 'OPEN_AI_API_KEY',
+    'model' => 'text-embedding-3-large',
+    'binaryQuantized' => true
+  ]
+]);
 ```
 </CodeGroup>

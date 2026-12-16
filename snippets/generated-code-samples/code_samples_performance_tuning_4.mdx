@@ -1,10 +1,20 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products --search-cutoff-ms 500
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/products/settings/search-cutoff-ms' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-Type: application/json' \
   --data-binary '500'
+```
+
+```php PHP
+$client->index('products')->updateSearchCutoffMs(500);
 ```
 </CodeGroup>

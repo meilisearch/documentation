@@ -1,5 +1,26 @@
 <CodeGroup>
 
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --queries '[
+    {
+      "indexUid": "products",
+      "q": "keyboard",
+      "filter": "category = electronics AND in_stock = true",
+      "sort": ["price:asc"],
+      "limit": 5
+    },
+    {
+      "indexUid": "articles",
+      "q": "keyboard",
+      "filter": "published_at > 1704067200",
+      "limit": 3
+    },
+    { "indexUid": "users", "q": "keyboard", "limit": 3 }
+  ]'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/multi-search' \
@@ -27,5 +48,25 @@ curl \
       }
     ]
   }'
+```
+
+```php PHP
+$client->multiSearch([
+  (new MultiSearchQuery())
+    ->setIndexUid('products')
+    ->setQuery('keyboard')
+    ->setFilter('category = electronics AND in_stock = true')
+    ->setSort(['price:asc'])
+    ->setLimit(5),
+  (new MultiSearchQuery())
+    ->setIndexUid('articles')
+    ->setQuery('keyboard')
+    ->setFilter('published_at > 1704067200')
+    ->setLimit(3),
+  (new MultiSearchQuery())
+    ->setIndexUid('users')
+    ->setQuery('keyboard')
+    ->setLimit(3)
+]);
 ```
 </CodeGroup>

@@ -25,4 +25,27 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->updateDynamicSearchRule(
+  (new UpdateDynamicSearchRuleQuery('summer-sale'))
+    ->setDescription('Boost the products on sale during the summer sale')
+    ->setActive(true)
+    ->setConditions([
+      'time' => [
+        'start' => '2026-06-01T00:00:00Z',
+        'end' => '2026-06-30T23:59:59Z'
+      ]
+    ])
+    ->setActions([
+      'scale' => [
+        [
+          'indexUid' => 'products',
+          'filter' => 'on_sale = true',
+          'weight' => 1.5
+        ]
+      ]
+    ])
+);
+```
 </CodeGroup>

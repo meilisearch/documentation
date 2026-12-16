@@ -1,5 +1,23 @@
 <CodeGroup>
 
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --federation '{}' \
+  --queries '[
+    {
+      "indexUid": "products",
+      "q": "wireless headphones",
+      "federationOptions": { "weight": 1.5 }
+    },
+    {
+      "indexUid": "blog_posts",
+      "q": "wireless headphones",
+      "federationOptions": { "weight": 0.8 }
+    }
+  ]'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/multi-search' \
@@ -20,5 +38,20 @@ curl \
       }
     ]
   }'
+```
+
+```php PHP
+$client->multiSearch([
+    (new MultiSearchQuery())
+      ->setIndexUid('products')
+      ->setQuery('wireless headphones')
+      ->setFederationOptions((new FederationOptions())->setWeight(1.5)),
+    (new MultiSearchQuery())
+      ->setIndexUid('blog_posts')
+      ->setQuery('wireless headphones')
+      ->setFederationOptions((new FederationOptions())->setWeight(0.8))
+  ],
+  new MultiSearchFederation()
+);
 ```
 </CodeGroup>

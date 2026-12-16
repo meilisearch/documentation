@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index articles \
+  --filterable-attributes published_at,topic
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/articles/settings' \
@@ -8,5 +15,11 @@ curl \
   --data-binary '{
     "filterableAttributes": ["published_at", "topic"]
   }'
+```
+
+```php PHP
+$client->index('articles')->updateSettings([
+  'filterableAttributes' => ['published_at', 'topic']
+]);
 ```
 </CodeGroup>

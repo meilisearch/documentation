@@ -28,4 +28,15 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->index('kitchenware')->updateEmbedders([
+  'products-openai' => [
+    'source' => 'openAi',
+    'apiKey' => 'OPEN_AI_API_KEY',
+    'model' => 'text-embedding-3-small',
+    'documentTemplate' => 'An object used in a kitchen named \'{{doc.name}}\''
+  ]
+]);
+```
 </CodeGroup>

@@ -1,5 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_NAME \
+  --embedders '{
+    "my-hf": {
+      "source": "huggingFace",
+      "model": "BAAI/bge-base-en-v1.5",
+      "documentTemplate": "A product named '\''{{doc.name}}'\'' described as '\''{{doc.description}}'\''"
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
@@ -14,5 +27,15 @@ curl \
       }
     }
   }'
+```
+
+```php PHP
+$client->index('INDEX_NAME')->updateEmbedders([
+  'my-hf' => [
+    'source' => 'huggingFace',
+    'model' => 'BAAI/bge-base-en-v1.5',
+    'documentTemplate' => 'A product named \'{{doc.name}}\' described as \'{{doc.description}}\''
+  ]
+]);
 ```
 </CodeGroup>

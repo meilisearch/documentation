@@ -67,15 +67,15 @@ client.multi_search(
 
 ```php PHP
 $client->multiSearch([
-    (new SearchQuery())
+    (new MultiSearchQuery())
         ->setIndexUid('movies')
         ->setQuery('pooh')
         ->setLimit(5),
-    (new SearchQuery())
+    (new MultiSearchQuery())
         ->setIndexUid('movies')
         ->setQuery('nemo')
         ->setLimit(5),
-    (new SearchQuery())
+    (new MultiSearchQuery())
         ->setIndexUid('movie_ratings')
         ->setQuery('us')
   ]);

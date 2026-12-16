@@ -1,5 +1,16 @@
 <CodeGroup>
 
+```bash CLI
+meili document add \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index actors \
+  --data '[
+    { "id": 1, "name": "Tom Hanks", "born": 1956 },
+    { "id": 2, "name": "Robin Wright", "born": 1966 },
+    { "id": 3, "name": "Gary Sinise", "born": 1955 }
+  ]'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/actors/documents' \
@@ -10,5 +21,13 @@ curl \
     { "id": 2, "name": "Robin Wright", "born": 1966 },
     { "id": 3, "name": "Gary Sinise", "born": 1955 }
   ]'
+```
+
+```php PHP
+$client->index('actors')->addDocuments([
+  ['id' => 1, 'name' => 'Tom Hanks', 'born' => 1956],
+  ['id' => 2, 'name' => 'Robin Wright', 'born' => 1966],
+  ['id' => 3, 'name' => 'Gary Sinise', 'born' => 1955]
+]);
 ```
 </CodeGroup>

@@ -28,4 +28,11 @@ curl \
     { "id": 1, "_vectors": { "EMBEDDER_NAME": [1, -0.2, 0]}, "text": "baking dish" }
   ]'
 ```
+
+```php PHP
+$client->index('INDEX_NAME')->addDocuments([
+  ['id' => 0, '_vectors' => ['EMBEDDER_NAME' => [0, 0.8, -0.2]], 'text' => 'frying pan'],
+  ['id' => 1, '_vectors' => ['EMBEDDER_NAME' => [1, -0.2, 0]], 'text' => 'baking dish']
+]);
+```
 </CodeGroup>

@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --embedders '{"default":{"binaryQuantized":true}}'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/products/settings/embedders' \
@@ -10,5 +17,13 @@ curl \
       "binaryQuantized": true
     }
   }'
+```
+
+```php PHP
+$client->index('products')->updateEmbedders([
+  'default' => [
+    'binaryQuantized' => true
+  ]
+]);
 ```
 </CodeGroup>

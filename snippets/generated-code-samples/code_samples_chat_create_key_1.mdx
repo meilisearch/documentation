@@ -21,4 +21,13 @@ curl \
     "expiresAt": null
   }'
 ```
+
+```php PHP
+$client->createKey(new CreateKeyQuery(
+  actions: [KeyAction::Search, KeyAction::ChatCompletions],
+  indexes: ['*'],
+  name: 'Chat API Key',
+  description: 'API key for chat completions'
+));
+```
 </CodeGroup>

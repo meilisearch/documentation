@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --hybrid '{"embedder":"image","semanticRatio":1.0}' \
+  --data '{"media":{"image":"https://example.com/shoe.jpg"}}'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/products/search' \
@@ -14,5 +22,17 @@ curl \
       "semanticRatio": 1.0
     }
   }'
+```
+
+```php PHP
+$client->index('products')->search(null, [
+  'media' => [
+    'image' => 'https://example.com/shoe.jpg'
+  ],
+  'hybrid' => [
+    'embedder' => 'image',
+    'semanticRatio' => 1.0
+  ]
+]);
 ```
 </CodeGroup>

@@ -1,5 +1,17 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_NAME \
+  --hybrid '{"embedder":"MULTIMODAL_EMBEDDER_NAME"}' \
+  --data '{
+    "media": {
+      "image": { "mime": "image/jpeg", "data": "<BASE64_ENCODED_IMAGE>" }
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/INDEX_NAME/search' \
@@ -16,5 +28,19 @@ curl \
       "embedder": "MULTIMODAL_EMBEDDER_NAME"
     }
   }'
+```
+
+```php PHP
+$client->index('INDEX_NAME')->search(null, [
+  'media' => [
+    'image' => [
+      'mime' => 'image/jpeg',
+      'data' => '<BASE64_ENCODED_IMAGE>'
+    ]
+  ],
+  'hybrid' => [
+    'embedder' => 'MULTIMODAL_EMBEDDER_NAME'
+  ]
+]);
 ```
 </CodeGroup>

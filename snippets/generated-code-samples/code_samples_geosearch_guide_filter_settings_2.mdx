@@ -14,4 +14,8 @@ curl \
   -H 'Content-type:application/json' \
   --data-binary '["_geojson"]'
 ```
+
+```php PHP
+$client->index('neighborhoods')->updateFilterableAttributes(['_geojson']);
+```
 </CodeGroup>

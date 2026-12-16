@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --typo-tolerance '{"minWordSizeForTypos":{"oneTypo":6,"twoTypos":12}}'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/products/settings/typo-tolerance' \
@@ -11,5 +18,14 @@ curl \
       "twoTypos": 12
     }
   }'
+```
+
+```php PHP
+$client->index('products')->updateTypoTolerance([
+  'minWordSizeForTypos' => [
+    'oneTypo' => 6,
+    'twoTypos' => 12
+  ]
+]);
 ```
 </CodeGroup>

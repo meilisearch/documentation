@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili key add \
+  --project-url MEILISEARCH_URL --project-api-key MASTER_KEY \
+  --description 'Rotating search key - Q1 2030' \
+  --actions search --indexes '*' \
+  --expires-at 2030-04-01T00:00:00Z
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/keys' \
@@ -11,5 +19,14 @@ curl \
     "indexes": ["*"],
     "expiresAt": "2030-04-01T00:00:00Z"
   }'
+```
+
+```php PHP
+$client->createKey(new CreateKeyQuery(
+  actions: [KeyAction::Search],
+  indexes: ['*'],
+  description: 'Rotating search key - Q1 2030',
+  expiresAt: new DateTimeImmutable('2030-04-01T00:00:00Z')
+));
 ```
 </CodeGroup>

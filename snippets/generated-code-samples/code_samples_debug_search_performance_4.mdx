@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili similar \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies --id 143 --embedder EMBEDDER_NAME \
+  --show-performance-details
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/similar' \
@@ -7,7 +14,14 @@ curl \
   -H 'Content-Type: application/json' \
   --data-binary '{
     "id": "143",
+    "embedder": "EMBEDDER_NAME",
     "showPerformanceDetails": true
   }'
+```
+
+```php PHP
+$client->index('movies')->searchSimilarDocuments(
+  (new SimilarDocumentsQuery('143', 'EMBEDDER_NAME'))->setShowPerformanceDetails(true)
+);
 ```
 </CodeGroup>

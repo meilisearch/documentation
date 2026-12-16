@@ -40,12 +40,12 @@ client.create_key(options={
 ```
 
 ```php PHP
-$client->createKey([
-  'description' => 'Add documents: Products API key',
-  'actions' => ['documents.add'],
-  'indexes' => ['products'],
-  'expiresAt' => '2042-04-02T00:42:42Z',
-]);
+$client->createKey(new CreateKeyQuery(
+  actions: [KeyAction::DocumentsAdd],
+  indexes: ['products'],
+  description: 'Add documents: Products API key',
+  expiresAt: new DateTimeImmutable('2042-04-02T00:42:42Z')
+));
 ```
 
 ```java Java

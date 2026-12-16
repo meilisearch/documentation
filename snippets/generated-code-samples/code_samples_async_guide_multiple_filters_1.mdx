@@ -36,7 +36,7 @@ client.get_tasks(
 $client->getTasks(
   (new TasksQuery())
     ->setStatuses(['processing'])
-    ->setUids(['movies'])
+    ->setIndexUids(['movies'])
     ->setTypes(['documentAdditionOrUpdate', 'documentDeletion'])
 );
 ```

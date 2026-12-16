@@ -1,5 +1,15 @@
 <CodeGroup>
 
+```bash CLI
+meili document add \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies --skip-creation \
+  --data '[
+    { "id": 1, "title": "Updated Title" },
+    { "id": 99999, "title": "This document does not exist" }
+  ]'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/documents?skipCreation=true' \
@@ -9,5 +19,12 @@ curl \
     { "id": 1, "title": "Updated Title" },
     { "id": 99999, "title": "This document does not exist" }
   ]'
+```
+
+```php PHP
+$client->index('movies')->addDocuments([
+  ['id' => 1, 'title' => 'Updated Title'],
+  ['id' => 99999, 'title' => 'This document does not exist']
+], skipCreation: true);
 ```
 </CodeGroup>

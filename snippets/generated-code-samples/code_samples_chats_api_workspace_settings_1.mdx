@@ -13,4 +13,14 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->chatWorkspace('WORKSPACE_NAME')->updateSettings([
+  'source' => 'openAi',
+  'apiKey' => 'PROVIDER_API_KEY',
+  'prompts' => [
+    'system' => 'You are a helpful assistant. Answer questions based only on the provided context.'
+  ]
+]);
+```
 </CodeGroup>

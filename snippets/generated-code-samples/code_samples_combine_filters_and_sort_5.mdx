@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --q '' --filter 'genres = Action' \
+  --sort rating:desc,release_date:desc
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/search' \
@@ -10,5 +18,12 @@ curl \
     "filter": "genres = Action",
     "sort": ["rating:desc", "release_date:desc"]
   }'
+```
+
+```php PHP
+$client->index('movies')->search('', [
+  'filter' => 'genres = Action',
+  'sort' => ['rating:desc', 'release_date:desc']
+]);
 ```
 </CodeGroup>

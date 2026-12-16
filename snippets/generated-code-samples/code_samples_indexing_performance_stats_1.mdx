@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili stats \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --show-internal-database-sizes --size-format human
+```
+
 ```bash cURL
 curl \
   -X GET 'MEILISEARCH_URL/indexes/movies/stats?showInternalDatabaseSizes=true&sizeFormat=human' \

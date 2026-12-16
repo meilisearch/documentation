@@ -41,7 +41,7 @@ client.index('books').get_documents({
 ```php PHP
 $client->index('books')->getDocuments(
   (new DocumentsQuery())
-    ->setFilter('(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English')
+    ->setFilter(['(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English'])
     ->setLimit(3)
     ->setFields(['title', 'genres', 'rating', 'language'])
 );

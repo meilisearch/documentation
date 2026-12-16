@@ -40,4 +40,21 @@ curl \
     ]
   }'
 ```
+
+```php PHP
+$client->multiSearch([
+    (new MultiSearchQuery())
+      ->setIndexUid('chats')
+      ->setQuery('rotondo'),
+    (new MultiSearchQuery())
+      ->setIndexUid('profiles')
+      ->setQuery('rotondo')
+      ->setFederationOptions((new FederationOptions())->setWeight(1.2)),
+    (new MultiSearchQuery())
+      ->setIndexUid('tickets')
+      ->setQuery('rotondo')
+  ],
+  new MultiSearchFederation()
+);
+```
 </CodeGroup>

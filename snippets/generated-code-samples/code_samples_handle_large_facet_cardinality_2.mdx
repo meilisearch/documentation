@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili facet-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --facet-name brand --facet-query ni
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/products/facet-search' \
@@ -9,5 +16,13 @@ curl \
     "facetName": "brand",
     "facetQuery": "ni"
   }'
+```
+
+```php PHP
+$client->index('products')->facetSearch(
+  (new FacetSearchQuery())
+    ->setFacetName('brand')
+    ->setFacetQuery('ni')
+);
 ```
 </CodeGroup>

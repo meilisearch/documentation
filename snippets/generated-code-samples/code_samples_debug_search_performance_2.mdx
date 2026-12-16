@@ -1,5 +1,14 @@
 <CodeGroup>
 
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --queries '[
+    { "indexUid": "movies", "q": "glass", "showPerformanceDetails": true },
+    { "indexUid": "actors", "q": "samuel", "showPerformanceDetails": true }
+  ]'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/multi-search' \
@@ -19,5 +28,18 @@ curl \
       }
     ]
   }'
+```
+
+```php PHP
+$client->multiSearch([
+  (new MultiSearchQuery())
+    ->setIndexUid('movies')
+    ->setQuery('glass')
+    ->setShowPerformanceDetails(true),
+  (new MultiSearchQuery())
+    ->setIndexUid('actors')
+    ->setQuery('samuel')
+    ->setShowPerformanceDetails(true)
+]);
 ```
 </CodeGroup>

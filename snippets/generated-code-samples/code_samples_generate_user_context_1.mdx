@@ -1,5 +1,17 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --q 'running shoes' \
+  --data '{
+    "personalize": {
+      "userContext": "Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week."
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/products/search' \
@@ -11,5 +23,13 @@ curl \
       "userContext": "Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week."
     }
   }'
+```
+
+```php PHP
+$client->index('products')->search('running shoes', [
+  'personalize' => [
+    'userContext' => 'Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week.'
+  ]
+]);
 ```
 </CodeGroup>

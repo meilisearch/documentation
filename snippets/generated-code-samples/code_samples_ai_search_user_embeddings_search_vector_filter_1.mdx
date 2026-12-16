@@ -22,4 +22,15 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->index('INDEX_NAME')->search(null, [
+  'vector' => [0, 1, 2],
+  'filter' => 'price < 10',
+  'sort' => ['price:asc'],
+  'hybrid' => [
+    'embedder' => 'EMBEDDER_NAME'
+  ]
+]);
+```
 </CodeGroup>

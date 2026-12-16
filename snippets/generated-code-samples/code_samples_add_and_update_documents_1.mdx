@@ -1,5 +1,16 @@
 <CodeGroup>
 
+```bash CLI
+meili document add \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --data '[
+    { "id": 1, "title": "Movie One" },
+    { "id": 2, "title": "Movie Two" },
+    { "id": 3, "title": "Movie Three" }
+  ]'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/documents' \
@@ -10,5 +21,13 @@ curl \
     { "id": 2, "title": "Movie Two" },
     { "id": 3, "title": "Movie Three" }
   ]'
+```
+
+```php PHP
+$client->index('movies')->addDocuments([
+  ['id' => 1, 'title' => 'Movie One'],
+  ['id' => 2, 'title' => 'Movie Two'],
+  ['id' => 3, 'title' => 'Movie Three']
+]);
 ```
 </CodeGroup>

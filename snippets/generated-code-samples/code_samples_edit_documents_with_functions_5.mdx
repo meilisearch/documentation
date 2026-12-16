@@ -9,4 +9,8 @@ curl \
     "function": "doc.remove(\"temporary_field\")"
   }'
 ```
+
+```php PHP
+$client->index('users')->updateDocumentsByFunction('doc.remove("temporary_field")');
+```
 </CodeGroup>

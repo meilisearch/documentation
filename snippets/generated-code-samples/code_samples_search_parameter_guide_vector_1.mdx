@@ -29,6 +29,15 @@ client.index('books').search('',{
 })
 ```
 
+```php PHP
+$client->index('INDEX_NAME')->search(null, [
+  'vector' => [0, 1, 2],
+  'hybrid' => [
+    'embedder' => 'EMBEDDER_NAME'
+  ]
+]);
+```
+
 ```rust Rust
 let results = index
   .search()

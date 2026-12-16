@@ -5,4 +5,9 @@ curl \
   -X POST 'http://<your-domain-name>/dumps' \
   -H 'Authorization: Bearer API_KEY'
 ```
+
+```php PHP
+$client = new Client('http://<your-domain-name>', 'API_KEY');
+$client->createDump();
+```
 </CodeGroup>

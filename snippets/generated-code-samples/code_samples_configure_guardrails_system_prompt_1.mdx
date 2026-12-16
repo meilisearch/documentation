@@ -11,4 +11,12 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->chatWorkspace('WORKSPACE_NAME')->updateSettings([
+  'prompts' => [
+    'system' => 'Your system prompt goes here.'
+  ]
+]);
+```
 </CodeGroup>

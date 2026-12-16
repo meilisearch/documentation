@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --q battle --attributes-to-crop overview --crop-length 20
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/search' \
@@ -10,5 +17,12 @@ curl \
     "attributesToCrop": ["overview"],
     "cropLength": 20
   }'
+```
+
+```php PHP
+$client->index('movies')->search('battle', [
+  'attributesToCrop' => ['overview'],
+  'cropLength' => 20
+]);
 ```
 </CodeGroup>

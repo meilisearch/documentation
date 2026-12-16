@@ -35,4 +35,20 @@ curl \
     ]
   }'
 ```
+
+```php PHP
+$client->multiSearch([
+    (new MultiSearchQuery())
+      ->setIndexUid('chats')
+      ->setQuery('natasha'),
+    (new MultiSearchQuery())
+      ->setIndexUid('profiles')
+      ->setQuery('natasha'),
+    (new MultiSearchQuery())
+      ->setIndexUid('tickets')
+      ->setQuery('natasha')
+  ],
+  new MultiSearchFederation()
+);
+```
 </CodeGroup>

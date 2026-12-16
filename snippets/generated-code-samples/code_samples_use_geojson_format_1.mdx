@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index neighborhoods \
+  --filter '_geoRadius(45.4700, 9.1880, 1000)'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/neighborhoods/search' \
@@ -9,5 +16,11 @@ curl \
   --data-binary '{
     "filter": "_geoRadius(45.4700, 9.1880, 1000)"
   }'
+```
+
+```php PHP
+$client->index('neighborhoods')->search('', [
+  'filter' => '_geoRadius(45.4700, 9.1880, 1000)'
+]);
 ```
 </CodeGroup>

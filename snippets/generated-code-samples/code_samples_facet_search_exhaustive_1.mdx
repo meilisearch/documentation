@@ -18,4 +18,13 @@ curl \
     "exhaustiveFacetCount": true
   }'
 ```
+
+```php PHP
+$client->index('books')->facetSearch(
+  (new FacetSearchQuery())
+    ->setFacetName('genres')
+    ->setFacetQuery('c')
+    ->setExhaustiveFacetsCount(true)
+);
+```
 </CodeGroup>

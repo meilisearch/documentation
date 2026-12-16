@@ -35,11 +35,11 @@ client.update_key(key_or_uid='6062abda-a5aa-4414-ac91-ecd7944c0f8d',
 ```
 
 ```php PHP
-$client->updateKey('6062abda-a5aa-4414-ac91-ecd7944c0f8d',
-  [
-    'name' => 'Products/Reviews API key',
-    'description' => 'Manage documents: Products/Reviews API key'
-  ]);
+$client->updateKey(
+  (new UpdateKeyQuery('6062abda-a5aa-4414-ac91-ecd7944c0f8d'))
+    ->setName('Products/Reviews API key')
+    ->setDescription('Manage documents: Products/Reviews API key')
+);
 ```
 
 ```java Java

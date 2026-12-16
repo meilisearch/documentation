@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --q 'the dark knight rises' --matching-strategy frequency
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/search' \
@@ -9,5 +16,11 @@ curl \
     "q": "the dark knight rises",
     "matchingStrategy": "frequency"
   }'
+```
+
+```php PHP
+$client->index('movies')->search('the dark knight rises', [
+  'matchingStrategy' => 'frequency'
+]);
 ```
 </CodeGroup>

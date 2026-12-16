@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --q adventure --attributes-to-search-on title
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/search' \
@@ -9,5 +16,11 @@ curl \
     "q": "adventure",
     "attributesToSearchOn": ["title"]
   }'
+```
+
+```php PHP
+$client->index('movies')->search('adventure', [
+  'attributesToSearchOn' => ['title']
+]);
 ```
 </CodeGroup>

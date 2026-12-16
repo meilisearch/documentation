@@ -1,5 +1,11 @@
 <CodeGroup>
 
+```bash CLI
+meili document list \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies --ids id1,id2,id3
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/documents/fetch' \
@@ -8,5 +14,11 @@ curl \
   --data-binary '{
     "ids": ["id1", "id2", "id3"]
   }'
+```
+
+```php PHP
+$client->index('movies')->getDocuments(
+  (new DocumentsQuery())->setIds(['id1', 'id2', 'id3'])
+);
 ```
 </CodeGroup>

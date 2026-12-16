@@ -17,6 +17,11 @@ curl \
   }'
 ```
 
+```php PHP
+$client = new Client('MEILISEARCH_URL', 'DEFAULT_ADMIN_API_KEY');
+$client->createIndex('medical_records', ['primaryKey' => 'id']);
+```
+
 ```rust Rust
 let client = Client::new("MEILISEARCH_URL", Some("DEFAULT_ADMIN_API_KEY"));
 let task = client

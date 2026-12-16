@@ -1,5 +1,11 @@
 <CodeGroup>
 
+```bash CLI
+meili similar \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies --id 192 --embedder movies-text
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/similar' \
@@ -9,5 +15,9 @@ curl \
     "id": 192,
     "embedder": "movies-text"
   }'
+```
+
+```php PHP
+$client->index('movies')->searchSimilarDocuments(new SimilarDocumentsQuery(192, 'movies-text'));
 ```
 </CodeGroup>

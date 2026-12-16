@@ -16,4 +16,10 @@ curl \
     "filter": "genres = Action AND rating > 8"
   }'
 ```
+
+```php PHP
+$client->index('movies')->getDocuments(
+  (new DocumentsQuery())->setFilter(['genres = Action AND rating > 8'])
+);
+```
 </CodeGroup>

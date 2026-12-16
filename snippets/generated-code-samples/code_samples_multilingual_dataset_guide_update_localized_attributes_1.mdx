@@ -22,4 +22,12 @@ curl \
     { "attributePatterns": ["*_fr"], "locales": ["fra"] }
   ]'
 ```
+
+```php PHP
+$client->index('INDEX_NAME')->updateLocalizedAttributes([
+  ['attributePatterns' => ['*_en'], 'locales' => ['eng']],
+  ['attributePatterns' => ['*_de'], 'locales' => ['deu']],
+  ['attributePatterns' => ['*_fr'], 'locales' => ['fra']]
+]);
+```
 </CodeGroup>

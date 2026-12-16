@@ -1,5 +1,14 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --searchable-attributes title,overview \
+  --filterable-attributes genre,release_year \
+  --sortable-attributes release_year,rating
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/movies/settings' \
@@ -10,5 +19,13 @@ curl \
     "filterableAttributes": ["genre", "release_year"],
     "sortableAttributes": ["release_year", "rating"]
   }'
+```
+
+```php PHP
+$client->index('movies')->updateSettings([
+  'searchableAttributes' => ['title', 'overview'],
+  'filterableAttributes' => ['genre', 'release_year'],
+  'sortableAttributes' => ['release_year', 'rating']
+]);
 ```
 </CodeGroup>

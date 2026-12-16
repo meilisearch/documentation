@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --faceting '{"sortFacetValuesBy":{"brand":"count"}}'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/products/settings/faceting' \
@@ -10,5 +17,11 @@ curl \
       "brand": "count"
     }
   }'
+```
+
+```php PHP
+$client->index('products')->updateFaceting([
+  'sortFacetValuesBy' => ['brand' => 'count']
+]);
 ```
 </CodeGroup>

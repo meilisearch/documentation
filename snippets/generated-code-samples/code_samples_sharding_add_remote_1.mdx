@@ -18,4 +18,13 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->addRemote('ms-03', [
+  'url' => 'http://ms-03.example.com:7703',
+  'searchApiKey' => 'SEARCH_KEY_03',
+  'writeApiKey' => 'WRITE_KEY_03'
+]);
+$client->addRemotesToShard('shard-a', ['ms-03']);
+```
 </CodeGroup>

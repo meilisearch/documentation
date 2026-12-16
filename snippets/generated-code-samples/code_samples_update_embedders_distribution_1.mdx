@@ -31,4 +31,17 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->index('INDEX_NAME')->updateEmbedders([
+  'default' => [
+    'source' => 'openAi',
+    'model' => 'text-embedding-3-small',
+    'distribution' => [
+      'mean' => 0.7,
+      'sigma' => 0.3
+    ]
+  ]
+]);
+```
 </CodeGroup>

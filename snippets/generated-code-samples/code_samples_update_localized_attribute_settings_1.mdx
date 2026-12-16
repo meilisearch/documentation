@@ -31,8 +31,7 @@ client.index('INDEX_NAME').update_localized_attributes([
 
 ```php PHP
 $client->index('INDEX_NAME')->updateLocalizedAttributes([
-  'locales' => ['jpn'],
-  'attributePatterns' => ['*_ja']
+  ['locales' => ['jpn'], 'attributePatterns' => ['*_ja']]
 ]);
 ```
 

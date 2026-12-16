@@ -16,4 +16,8 @@ curl \
     "maxValuesPerFacet": 20
   }'
 ```
+
+```php PHP
+$client->index('books')->updateFaceting(['maxValuesPerFacet' => 20]);
+```
 </CodeGroup>

@@ -1,5 +1,30 @@
 <CodeGroup>
 
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --queries '[
+    {
+      "indexUid": "products",
+      "q": "running shoes",
+      "limit": 4,
+      "attributesToRetrieve": ["id", "name", "price", "image_url"]
+    },
+    {
+      "indexUid": "articles",
+      "q": "running shoes",
+      "limit": 3,
+      "attributesToRetrieve": ["id", "title", "excerpt"]
+    },
+    {
+      "indexUid": "users",
+      "q": "running shoes",
+      "limit": 2,
+      "attributesToRetrieve": ["id", "username", "avatar_url"]
+    }
+  ]'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/multi-search' \
@@ -27,5 +52,25 @@ curl \
       }
     ]
   }'
+```
+
+```php PHP
+$client->multiSearch([
+  (new MultiSearchQuery())
+    ->setIndexUid('products')
+    ->setQuery('running shoes')
+    ->setLimit(4)
+    ->setAttributesToRetrieve(['id', 'name', 'price', 'image_url']),
+  (new MultiSearchQuery())
+    ->setIndexUid('articles')
+    ->setQuery('running shoes')
+    ->setLimit(3)
+    ->setAttributesToRetrieve(['id', 'title', 'excerpt']),
+  (new MultiSearchQuery())
+    ->setIndexUid('users')
+    ->setQuery('running shoes')
+    ->setLimit(2)
+    ->setAttributesToRetrieve(['id', 'username', 'avatar_url'])
+]);
 ```
 </CodeGroup>

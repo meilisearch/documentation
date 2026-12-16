@@ -29,4 +29,31 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->updateDynamicSearchRule(
+  (new UpdateDynamicSearchRuleQuery('coffee-top-picks'))
+    ->setDescription('Show our two coffee picks first for coffee searches')
+    ->setActive(true)
+    ->setConditions([
+      'query' => [
+        'words' => 'coffee'
+      ]
+    ])
+    ->setActions([
+      'pin' => [
+        [
+          'indexUid' => 'products',
+          'id' => '5',
+          'position' => 0
+        ],
+        [
+          'indexUid' => 'products',
+          'id' => '3',
+          'position' => 1
+        ]
+      ]
+    ])
+);
+```
 </CodeGroup>

@@ -11,4 +11,12 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->chatWorkspace('WORKSPACE_NAME')->updateSettings([
+  'prompts' => [
+    'system' => 'You are a search assistant. When the user asks a question, provide a single concise answer based only on the search results. Keep your response to 2-3 sentences maximum. Do not ask follow-up questions. Do not use your general knowledge. If the search results do not contain enough information, say so briefly.'
+  ]
+]);
+```
 </CodeGroup>

@@ -10,4 +10,8 @@ curl \
     "q": "action hero"
   }'
 ```
+
+```php PHP
+$client->index('movies')->search('action hero', includeMetadata: true);
+```
 </CodeGroup>

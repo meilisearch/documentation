@@ -9,4 +9,10 @@ curl \
     "active": false
   }'
 ```
+
+```php PHP
+$client->updateDynamicSearchRule(
+  (new UpdateDynamicSearchRuleQuery('summer-sale'))->setActive(false)
+);
+```
 </CodeGroup>

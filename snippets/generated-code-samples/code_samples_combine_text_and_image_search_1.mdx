@@ -1,5 +1,50 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --embedders '{
+    "text": {
+      "source": "openAi",
+      "apiKey": "OPEN_AI_API_KEY",
+      "model": "text-embedding-3-small",
+      "documentTemplate": "A product called {{doc.name}}: {{doc.description}}"
+    },
+    "image": {
+      "source": "rest",
+      "url": "https://api.voyageai.com/v1/multimodalembeddings",
+      "apiKey": "VOYAGE_API_KEY",
+      "dimensions": 1024,
+      "indexingFragments": {
+        "image": {
+          "value": {
+            "content": [
+              { "type": "image_url", "image_url": "{{doc.image_url}}" }
+            ]
+          }
+        }
+      },
+      "searchFragments": {
+        "image": {
+          "value": {
+            "content": [
+              { "type": "image_url", "image_url": "{{media.image}}" }
+            ]
+          }
+        }
+      },
+      "request": {
+        "inputs": ["{{fragment}}", "{{..}}"],
+        "model": "voyage-multimodal-3"
+      },
+      "response": {
+        "data": [{ "embedding": "{{embedding}}" }, "{{..}}"]
+      }
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/products/settings' \
@@ -46,5 +91,47 @@ curl \
       }
     }
   }'
+```
+
+```php PHP
+$client->index('products')->updateEmbedders([
+  'text' => [
+    'source' => 'openAi',
+    'apiKey' => 'OPEN_AI_API_KEY',
+    'model' => 'text-embedding-3-small',
+    'documentTemplate' => 'A product called {{doc.name}}: {{doc.description}}'
+  ],
+  'image' => [
+    'source' => 'rest',
+    'url' => 'https://api.voyageai.com/v1/multimodalembeddings',
+    'apiKey' => 'VOYAGE_API_KEY',
+    'dimensions' => 1024,
+    'indexingFragments' => [
+      'image' => [
+        'value' => [
+          'content' => [
+            ['type' => 'image_url', 'image_url' => '{{doc.image_url}}']
+          ]
+        ]
+      ]
+    ],
+    'searchFragments' => [
+      'image' => [
+        'value' => [
+          'content' => [
+            ['type' => 'image_url', 'image_url' => '{{media.image}}']
+          ]
+        ]
+      ]
+    ],
+    'request' => [
+      'inputs' => ['{{fragment}}', '{{..}}'],
+      'model' => 'voyage-multimodal-3'
+    ],
+    'response' => [
+      'data' => [['embedding' => '{{embedding}}'], '{{..}}']
+    ]
+  ]
+]);
 ```
 </CodeGroup>

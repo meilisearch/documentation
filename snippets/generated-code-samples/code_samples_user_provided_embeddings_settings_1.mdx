@@ -26,4 +26,13 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->index('INDEX_NAME')->updateEmbedders([
+  'EMBEDDER_NAME' => [
+    'source' => 'userProvided',
+    'dimensions' => MODEL_DIMENSIONS
+  ]
+]);
+```
 </CodeGroup>

@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili key add \
+  --project-url MEILISEARCH_URL --project-api-key MASTER_KEY \
+  --description 'Documents admin for products and reviews' \
+  --actions documents.add,documents.get,documents.delete \
+  --indexes products,reviews --expires-at null
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/keys' \
@@ -11,5 +19,13 @@ curl \
     "indexes": ["products", "reviews"],
     "expiresAt": null
   }'
+```
+
+```php PHP
+$client->createKey(new CreateKeyQuery(
+  actions: [KeyAction::DocumentsAdd, KeyAction::DocumentsGet, KeyAction::DocumentsDelete],
+  indexes: ['products', 'reviews'],
+  description: 'Documents admin for products and reviews'
+));
 ```
 </CodeGroup>

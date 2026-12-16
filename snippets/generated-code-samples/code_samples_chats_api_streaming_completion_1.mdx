@@ -16,4 +16,17 @@ curl -N \
     ]
   }'
 ```
+
+```php PHP
+$stream = $client->chatWorkspace('WORKSPACE_NAME')->streamCompletion([
+  'model' => 'PROVIDER_MODEL_UID',
+  'stream' => true,
+  'messages' => [
+    [
+      'role' => 'user',
+      'content' => 'What movies are about artificial intelligence?'
+    ]
+  ]
+]);
+```
 </CodeGroup>

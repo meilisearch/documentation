@@ -1,5 +1,11 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies --q '"star wars" "empire strikes"'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/search' \
@@ -12,5 +18,9 @@ curl \
 
 ```python Python
 client.index('movies').search('"african american" horror')
+```
+
+```php PHP
+$client->index('movies')->search('"star wars" "empire strikes"');
 ```
 </CodeGroup>

@@ -1,5 +1,22 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_NAME \
+  --embedders '{
+    "cloudflare": {
+      "source": "rest",
+      "apiKey": "<CLOUDFLARE_API_KEY>",
+      "dimensions": 384,
+      "documentTemplate": "A product named '\''{{doc.name}}'\'': {{doc.description}}",
+      "url": "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/run/@cf/baai/bge-small-en-v1.5",
+      "request": { "text": ["{{text}}", "{{..}}"] },
+      "response": { "result": { "data": ["{{embedding}}", "{{..}}"] } }
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
@@ -24,5 +41,25 @@ curl \
       }
     }
   }'
+```
+
+```php PHP
+$client->index('INDEX_NAME')->updateEmbedders([
+  'cloudflare' => [
+    'source' => 'rest',
+    'apiKey' => '<CLOUDFLARE_API_KEY>',
+    'dimensions' => 384,
+    'documentTemplate' => 'A product named \'{{doc.name}}\': {{doc.description}}',
+    'url' => 'https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/run/@cf/baai/bge-small-en-v1.5',
+    'request' => [
+      'text' => ['{{text}}', '{{..}}']
+    ],
+    'response' => [
+      'result' => [
+        'data' => ['{{embedding}}', '{{..}}']
+      ]
+    ]
+  ]
+]);
 ```
 </CodeGroup>

@@ -20,4 +20,12 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->index('kitchenware')->search('kitchen utensils made of wood', [
+  'hybrid' => [
+    'embedder' => 'products-openai'
+  ]
+]);
+```
 </CodeGroup>

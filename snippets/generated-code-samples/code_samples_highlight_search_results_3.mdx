@@ -1,5 +1,14 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --q knight --attributes-to-highlight title \
+  --highlight-pre-tag '<strong class="highlight">' \
+  --highlight-post-tag '</strong>'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/search' \
@@ -11,5 +20,13 @@ curl \
     "highlightPreTag": "<strong class=\"highlight\">",
     "highlightPostTag": "</strong>"
   }'
+```
+
+```php PHP
+$client->index('movies')->search('knight', [
+  'attributesToHighlight' => ['title'],
+  'highlightPreTag' => '<strong class="highlight">',
+  'highlightPostTag' => '</strong>'
+]);
 ```
 </CodeGroup>

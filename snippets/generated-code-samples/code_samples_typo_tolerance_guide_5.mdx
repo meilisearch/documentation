@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --typo-tolerance '{"disableOnNumbers":true}'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/products/settings/typo-tolerance' \
@@ -8,5 +15,11 @@ curl \
   --data-binary '{
     "disableOnNumbers": true
   }'
+```
+
+```php PHP
+$client->index('products')->updateTypoTolerance([
+  'disableOnNumbers' => true
+]);
 ```
 </CodeGroup>

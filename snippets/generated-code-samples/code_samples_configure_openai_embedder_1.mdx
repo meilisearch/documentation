@@ -1,5 +1,19 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_NAME \
+  --embedders '{
+    "my-openai": {
+      "source": "openAi",
+      "model": "text-embedding-3-small",
+      "apiKey": "OPEN_AI_API_KEY",
+      "documentTemplate": "A product named '\''{{doc.name}}'\'' described as '\''{{doc.description}}'\''"
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
@@ -15,5 +29,16 @@ curl \
       }
     }
   }'
+```
+
+```php PHP
+$client->index('INDEX_NAME')->updateEmbedders([
+  'my-openai' => [
+    'source' => 'openAi',
+    'model' => 'text-embedding-3-small',
+    'apiKey' => 'OPEN_AI_API_KEY',
+    'documentTemplate' => 'A product named \'{{doc.name}}\' described as \'{{doc.description}}\''
+  ]
+]);
 ```
 </CodeGroup>

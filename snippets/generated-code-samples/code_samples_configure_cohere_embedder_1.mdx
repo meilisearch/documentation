@@ -1,5 +1,26 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_NAME \
+  --embedders '{
+    "my-cohere": {
+      "source": "rest",
+      "url": "https://api.cohere.com/v1/embed",
+      "apiKey": "COHERE_API_KEY",
+      "dimensions": 1024,
+      "documentTemplate": "A product named '\''{{doc.name}}'\'' described as '\''{{doc.description}}'\''",
+      "request": {
+        "model": "embed-english-v3.0",
+        "texts": ["{{text}}", "{{..}}"],
+        "input_type": "search_document"
+      },
+      "response": { "embeddings": ["{{embedding}}", "{{..}}"] }
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
@@ -24,5 +45,25 @@ curl \
       }
     }
   }'
+```
+
+```php PHP
+$client->index('INDEX_NAME')->updateEmbedders([
+  'my-cohere' => [
+    'source' => 'rest',
+    'url' => 'https://api.cohere.com/v1/embed',
+    'apiKey' => 'COHERE_API_KEY',
+    'dimensions' => 1024,
+    'documentTemplate' => 'A product named \'{{doc.name}}\' described as \'{{doc.description}}\'',
+    'request' => [
+      'model' => 'embed-english-v3.0',
+      'texts' => ['{{text}}', '{{..}}'],
+      'input_type' => 'search_document'
+    ],
+    'response' => [
+      'embeddings' => ['{{embedding}}', '{{..}}']
+    ]
+  ]
+]);
 ```
 </CodeGroup>

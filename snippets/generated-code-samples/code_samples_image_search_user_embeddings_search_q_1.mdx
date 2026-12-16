@@ -18,4 +18,11 @@ curl \
     "q": "QUERY"
   }'
 ```
+
+```php PHP
+$client->index('INDEX_NAME')->search('QUERY', [
+  'vector' => VECTORIZED_QUERY,
+  'hybrid' => ['embedder' => 'EMBEDDER_NAME']
+]);
+```
 </CodeGroup>

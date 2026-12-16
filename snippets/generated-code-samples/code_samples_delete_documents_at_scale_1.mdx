@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index listings \
+  --filterable-attributes status,expires_at
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/listings/settings' \
@@ -8,5 +15,11 @@ curl \
   --data-binary '{
     "filterableAttributes": ["status", "expires_at"]
   }'
+```
+
+```php PHP
+$client->index('listings')->updateSettings([
+  'filterableAttributes' => ['status', 'expires_at']
+]);
 ```
 </CodeGroup>

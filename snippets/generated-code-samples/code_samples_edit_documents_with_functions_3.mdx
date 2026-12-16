@@ -13,4 +13,16 @@ curl \
     "filter": "category = \"electronics\""
   }'
 ```
+
+```php PHP
+$client->index('products')->updateDocumentsByFunction(
+  'if context.discounted_ids.contains(doc.id) { doc.price = doc.price * 0.8 }',
+  [
+    'context' => [
+      'discounted_ids' => [1, 42, 99, 120]
+    ],
+    'filter' => 'category = "electronics"'
+  ]
+);
+```
 </CodeGroup>

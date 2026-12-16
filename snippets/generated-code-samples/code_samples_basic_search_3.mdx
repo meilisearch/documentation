@@ -1,5 +1,11 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies --q 'dark knight'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/search' \
@@ -8,5 +14,9 @@ curl \
   --data-binary '{
     "q": "dark knight"
   }'
+```
+
+```php PHP
+$client->index('movies')->search('dark knight');
 ```
 </CodeGroup>

@@ -1,5 +1,17 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --q headphones \
+  --data '{
+    "personalize": {
+      "userContext": "Frequently buys electronics. Prefers Samsung, Sony. Budget-conscious shopper. Recently searched for wireless earbuds, portable speakers."
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/products/search' \
@@ -11,5 +23,13 @@ curl \
       "userContext": "Frequently buys electronics. Prefers Samsung, Sony. Budget-conscious shopper. Recently searched for wireless earbuds, portable speakers."
     }
   }'
+```
+
+```php PHP
+$client->index('products')->search('headphones', [
+  'personalize' => [
+    'userContext' => 'Frequently buys electronics. Prefers Samsung, Sony. Budget-conscious shopper. Recently searched for wireless earbuds, portable speakers.'
+  ]
+]);
 ```
 </CodeGroup>

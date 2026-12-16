@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --typo-tolerance '{"disableOnAttributes":["sku","product_code"]}'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/products/settings/typo-tolerance' \
@@ -8,5 +15,11 @@ curl \
   --data-binary '{
     "disableOnAttributes": ["sku", "product_code"]
   }'
+```
+
+```php PHP
+$client->index('products')->updateTypoTolerance([
+  'disableOnAttributes' => ['sku', 'product_code']
+]);
 ```
 </CodeGroup>

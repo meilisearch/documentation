@@ -19,4 +19,21 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->updateDynamicSearchRule(
+  (new UpdateDynamicSearchRuleQuery('out-of-stock-last'))
+    ->setDescription('Show the out-of-stock products after the others')
+    ->setActive(true)
+    ->setActions([
+      'scale' => [
+        [
+          'indexUid' => 'products',
+          'filter' => 'stock = 0',
+          'weight' => 0.5
+        ]
+      ]
+    ])
+);
+```
 </CodeGroup>

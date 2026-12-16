@@ -1,5 +1,23 @@
 <CodeGroup>
 
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --federation '{}' \
+  --queries '[
+    {
+      "indexUid": "products",
+      "q": "comfortable running shoes",
+      "hybrid": { "embedder": "text", "semanticRatio": 0.8 }
+    },
+    {
+      "indexUid": "products",
+      "media": { "image": "https://example.com/red-sneaker.jpg" },
+      "hybrid": { "embedder": "image", "semanticRatio": 1.0 }
+    }
+  ]'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/multi-search' \
@@ -28,5 +46,20 @@ curl \
       }
     ]
   }'
+```
+
+```php PHP
+$client->multiSearch([
+    (new MultiSearchQuery())
+      ->setIndexUid('products')
+      ->setQuery('comfortable running shoes')
+      ->setHybrid((new HybridSearchOptions())->setEmbedder('text')->setSemanticRatio(0.8)),
+    (new MultiSearchQuery())
+      ->setIndexUid('products')
+      ->setMedia(['image' => 'https://example.com/red-sneaker.jpg'])
+      ->setHybrid((new HybridSearchOptions())->setEmbedder('image')->setSemanticRatio(1.0))
+  ],
+  new MultiSearchFederation()
+);
 ```
 </CodeGroup>

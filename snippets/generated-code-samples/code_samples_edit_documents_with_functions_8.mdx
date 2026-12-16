@@ -13,4 +13,13 @@ curl \
     "filter": "category = \"blog\""
   }'
 ```
+
+```php PHP
+$client->index('articles')->updateDocumentsByFunction('doc.tags = context.tags', [
+  'context' => [
+    'tags' => ['featured', '2026']
+  ],
+  'filter' => 'category = "blog"'
+]);
+```
 </CodeGroup>

@@ -1,5 +1,31 @@
 <CodeGroup>
 
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --federation '{}' \
+  --queries '[
+    {
+      "indexUid": "products",
+      "q": "running shoes",
+      "hybrid": { "embedder": "text", "semanticRatio": 0.0 },
+      "federationOptions": { "weight": 1.0 }
+    },
+    {
+      "indexUid": "products",
+      "q": "running shoes",
+      "hybrid": { "embedder": "text", "semanticRatio": 1.0 },
+      "federationOptions": { "weight": 0.8 }
+    },
+    {
+      "indexUid": "products",
+      "media": { "image": "https://example.com/shoe.jpg" },
+      "hybrid": { "embedder": "image", "semanticRatio": 1.0 },
+      "federationOptions": { "weight": 0.5 }
+    }
+  ]'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/multi-search' \
@@ -39,5 +65,27 @@ curl \
       }
     ]
   }'
+```
+
+```php PHP
+$client->multiSearch([
+    (new MultiSearchQuery())
+      ->setIndexUid('products')
+      ->setQuery('running shoes')
+      ->setHybrid((new HybridSearchOptions())->setEmbedder('text')->setSemanticRatio(0.0))
+      ->setFederationOptions((new FederationOptions())->setWeight(1.0)),
+    (new MultiSearchQuery())
+      ->setIndexUid('products')
+      ->setQuery('running shoes')
+      ->setHybrid((new HybridSearchOptions())->setEmbedder('text')->setSemanticRatio(1.0))
+      ->setFederationOptions((new FederationOptions())->setWeight(0.8)),
+    (new MultiSearchQuery())
+      ->setIndexUid('products')
+      ->setMedia(['image' => 'https://example.com/shoe.jpg'])
+      ->setHybrid((new HybridSearchOptions())->setEmbedder('image')->setSemanticRatio(1.0))
+      ->setFederationOptions((new FederationOptions())->setWeight(0.5))
+  ],
+  new MultiSearchFederation()
+);
 ```
 </CodeGroup>

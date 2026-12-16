@@ -9,4 +9,8 @@ curl \
     "function": "doc.title = doc.title.to_upper()"
   }'
 ```
+
+```php PHP
+$client->index('movies')->updateDocumentsByFunction('doc.title = doc.title.to_upper()');
+```
 </CodeGroup>

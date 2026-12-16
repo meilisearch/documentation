@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index restaurants \
+  --q pizza --filter '_geoRadius(45.472735, 9.184019, 2000)' \
+  --sort rating:desc
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
@@ -10,5 +18,12 @@ curl \
     "filter": "_geoRadius(45.472735, 9.184019, 2000)",
     "sort": ["rating:desc"]
   }'
+```
+
+```php PHP
+$client->index('restaurants')->search('pizza', [
+  'filter' => '_geoRadius(45.472735, 9.184019, 2000)',
+  'sort' => ['rating:desc']
+]);
 ```
 </CodeGroup>

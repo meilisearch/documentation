@@ -20,4 +20,12 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->index('INDEX_NAME')->search('a mountain sunset with snow', [
+  'hybrid' => [
+    'embedder' => 'MULTIMODAL_EMBEDDER_NAME'
+  ]
+]);
+```
 </CodeGroup>

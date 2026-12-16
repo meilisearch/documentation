@@ -14,4 +14,13 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->getDynamicSearchRules(
+  (new DynamicSearchRulesQuery())
+    ->setOffset(0)
+    ->setLimit(20)
+    ->setFilter((new DynamicSearchRulesFilter())->setQuery('summer')->setActive(true))
+);
+```
 </CodeGroup>

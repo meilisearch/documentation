@@ -1,5 +1,25 @@
 <CodeGroup>
 
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --federation '{}' \
+  --queries '[
+    {
+      "indexUid": "products",
+      "q": "summer dress",
+      "hybrid": { "embedder": "text", "semanticRatio": 0.7 },
+      "federationOptions": { "weight": 1.0 }
+    },
+    {
+      "indexUid": "inspiration",
+      "media": { "image": "https://example.com/summer-outfit.jpg" },
+      "hybrid": { "embedder": "image", "semanticRatio": 1.0 },
+      "federationOptions": { "weight": 0.6 }
+    }
+  ]'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/multi-search' \
@@ -30,5 +50,22 @@ curl \
       }
     ]
   }'
+```
+
+```php PHP
+$client->multiSearch([
+    (new MultiSearchQuery())
+      ->setIndexUid('products')
+      ->setQuery('summer dress')
+      ->setHybrid((new HybridSearchOptions())->setEmbedder('text')->setSemanticRatio(0.7))
+      ->setFederationOptions((new FederationOptions())->setWeight(1.0)),
+    (new MultiSearchQuery())
+      ->setIndexUid('inspiration')
+      ->setMedia(['image' => 'https://example.com/summer-outfit.jpg'])
+      ->setHybrid((new HybridSearchOptions())->setEmbedder('image')->setSemanticRatio(1.0))
+      ->setFederationOptions((new FederationOptions())->setWeight(0.6))
+  ],
+  new MultiSearchFederation()
+);
 ```
 </CodeGroup>

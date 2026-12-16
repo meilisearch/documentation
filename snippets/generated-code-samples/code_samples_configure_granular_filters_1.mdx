@@ -1,5 +1,29 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --data '{
+    "filterableAttributes": [
+      {
+        "attributePatterns": ["genre", "artist"],
+        "features": {
+          "facetSearch": true,
+          "filter": { "equality": true, "comparison": false }
+        }
+      },
+      {
+        "attributePatterns": ["price", "rating"],
+        "features": {
+          "facetSearch": false,
+          "filter": { "equality": true, "comparison": true }
+        }
+      }
+    ]
+  }'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/products/settings' \
@@ -29,5 +53,32 @@ curl \
       }
     ]
   }'
+```
+
+```php PHP
+$client->index('products')->updateSettings([
+  'filterableAttributes' => [
+    [
+      'attributePatterns' => ['genre', 'artist'],
+      'features' => [
+        'facetSearch' => true,
+        'filter' => [
+          'equality' => true,
+          'comparison' => false
+        ]
+      ]
+    ],
+    [
+      'attributePatterns' => ['price', 'rating'],
+      'features' => [
+        'facetSearch' => false,
+        'filter' => [
+          'equality' => true,
+          'comparison' => true
+        ]
+      ]
+    ]
+  ]
+]);
 ```
 </CodeGroup>

@@ -1,5 +1,16 @@
 <CodeGroup>
 
+```bash CLI
+meili document add \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --custom-metadata batch-2026-03-daily-update \
+  --data '[
+    { "id": 1, "title": "Movie One" },
+    { "id": 2, "title": "Movie Two" }
+  ]'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/documents?customMetadata=batch-2026-03-daily-update' \
@@ -9,5 +20,12 @@ curl \
     { "id": 1, "title": "Movie One" },
     { "id": 2, "title": "Movie Two" }
   ]'
+```
+
+```php PHP
+$client->index('movies')->addDocuments([
+  ['id' => 1, 'title' => 'Movie One'],
+  ['id' => 2, 'title' => 'Movie Two']
+], customMetadata: 'batch-2026-03-daily-update');
 ```
 </CodeGroup>

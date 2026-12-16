@@ -1,5 +1,20 @@
 <CodeGroup>
 
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --federation '{
+    "limit": 20,
+    "personalize": {
+      "userContext": "Enjoys hiking and camping, recently bought a two-person tent"
+    }
+  }' \
+  --queries '[
+    { "indexUid": "products", "q": "sleeping bag" },
+    { "indexUid": "guides", "q": "sleeping bag" }
+  ]'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/multi-search' \

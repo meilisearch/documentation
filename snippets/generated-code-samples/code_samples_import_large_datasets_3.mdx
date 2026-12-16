@@ -1,8 +1,22 @@
 <CodeGroup>
 
+```bash CLI
+meili task list \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index-ids products --statuses enqueued,processing
+```
+
 ```bash cURL
 curl \
   -X GET 'MEILISEARCH_URL/tasks?indexUids=products&statuses=enqueued,processing' \
   -H 'Authorization: Bearer API_KEY'
+```
+
+```php PHP
+$client->getTasks(
+  (new TasksQuery())
+    ->setIndexUids(['products'])
+    ->setStatuses(['enqueued', 'processing'])
+);
 ```
 </CodeGroup>

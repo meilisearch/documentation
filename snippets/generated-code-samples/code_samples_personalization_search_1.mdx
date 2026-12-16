@@ -1,5 +1,17 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_NAME \
+  --q 'wireless keyboard' \
+  --data '{
+    "personalize": {
+      "userContext": "The user prefers compact mechanical keyboards from Keychron or Logitech, with a mid-range budget and quiet keys for remote work."
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/INDEX_NAME/search' \
@@ -11,5 +23,13 @@ curl \
       "userContext": "The user prefers compact mechanical keyboards from Keychron or Logitech, with a mid-range budget and quiet keys for remote work."
     }
   }'
+```
+
+```php PHP
+$client->index('INDEX_NAME')->search('wireless keyboard', [
+  'personalize' => [
+    'userContext' => 'The user prefers compact mechanical keyboards from Keychron or Logitech, with a mid-range budget and quiet keys for remote work.'
+  ]
+]);
 ```
 </CodeGroup>

@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili export \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --url https://destination-instance.example.com \
+  --api-key destination-api-key
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/export' \
@@ -9,5 +16,12 @@ curl \
     "url": "https://destination-instance.example.com",
     "apiKey": "destination-api-key"
   }'
+```
+
+```php PHP
+$client->export(
+  (new ExportQuery('https://destination-instance.example.com'))
+    ->setApiKey('destination-api-key')
+);
 ```
 </CodeGroup>

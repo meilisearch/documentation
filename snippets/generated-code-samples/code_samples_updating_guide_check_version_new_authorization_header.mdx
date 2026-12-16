@@ -10,4 +10,9 @@ curl \
   -X GET 'http://<your-domain-name>/version' \
   -H 'Authorization: Bearer API_KEY'
 ```
+
+```php PHP
+$client = new Client('http://<your-domain-name>', 'API_KEY');
+$client->version();
+```
 </CodeGroup>

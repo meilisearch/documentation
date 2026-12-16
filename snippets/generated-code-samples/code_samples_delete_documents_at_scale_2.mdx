@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili document delete \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --filter "status = 'archived'" --yes
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/products/documents/delete' \
@@ -8,5 +15,9 @@ curl \
   --data-binary '{
     "filter": "status = '\''archived'\''"
   }'
+```
+
+```php PHP
+$client->index('products')->deleteDocumentsByFilter('status = \'archived\'');
 ```
 </CodeGroup>

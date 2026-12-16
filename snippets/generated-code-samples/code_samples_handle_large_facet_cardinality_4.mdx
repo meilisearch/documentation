@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili facet-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --facet-name brand --facet-query ni --q 'running shoes' \
+  --filter 'price < 200'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/products/facet-search' \
@@ -11,5 +19,15 @@ curl \
     "q": "running shoes",
     "filter": "price < 200"
   }'
+```
+
+```php PHP
+$client->index('products')->facetSearch(
+  (new FacetSearchQuery())
+    ->setFacetName('brand')
+    ->setFacetQuery('ni')
+    ->setQuery('running shoes')
+    ->setFilter(['price < 200'])
+);
 ```
 </CodeGroup>

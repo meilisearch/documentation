@@ -19,4 +19,21 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->updateDynamicSearchRule(
+  (new UpdateDynamicSearchRuleQuery('hide-discontinued'))
+    ->setDescription('Keep the discontinued products out of the results')
+    ->setActive(true)
+    ->setActions([
+      'scale' => [
+        [
+          'indexUid' => 'products',
+          'filter' => 'status = Discontinued',
+          'weight' => 0
+        ]
+      ]
+    ])
+);
+```
 </CodeGroup>

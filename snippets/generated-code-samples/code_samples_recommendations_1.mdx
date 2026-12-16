@@ -1,5 +1,19 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --embedders '{
+    "movies-text": {
+      "source": "openAi",
+      "apiKey": "OPENAI_API_KEY",
+      "model": "text-embedding-3-small",
+      "documentTemplate": "A movie titled {{doc.title}} whose plot is: {{doc.overview}}"
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/movies/settings/embedders' \
@@ -13,5 +27,16 @@ curl \
       "documentTemplate": "A movie titled {{doc.title}} whose plot is: {{doc.overview}}"
     }
   }'
+```
+
+```php PHP
+$client->index('movies')->updateEmbedders([
+  'movies-text' => [
+    'source' => 'openAi',
+    'apiKey' => 'OPENAI_API_KEY',
+    'model' => 'text-embedding-3-small',
+    'documentTemplate' => 'A movie titled {{doc.title}} whose plot is: {{doc.overview}}'
+  ]
+]);
 ```
 </CodeGroup>

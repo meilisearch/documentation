@@ -1,5 +1,14 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --searchable-attributes title,description \
+  --filterable-attributes category,price \
+  --sortable-attributes price,created_at
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/products/settings' \
@@ -10,5 +19,13 @@ curl \
     "filterableAttributes": ["category", "price"],
     "sortableAttributes": ["price", "created_at"]
   }'
+```
+
+```php PHP
+$client->index('products')->updateSettings([
+  'searchableAttributes' => ['title', 'description'],
+  'filterableAttributes' => ['category', 'price'],
+  'sortableAttributes' => ['price', 'created_at']
+]);
 ```
 </CodeGroup>

@@ -17,4 +17,11 @@ curl \
     "hybrid": { "embedder": "EMBEDDER_NAME" }
   }'
 ```
+
+```php PHP
+$client->index('INDEX_NAME')->search(null, [
+  'vector' => VECTORIZED_QUERY,
+  'hybrid' => ['embedder' => 'EMBEDDER_NAME']
+]);
+```
 </CodeGroup>

@@ -9,4 +9,10 @@ curl \
     "function": "if doc.stock == 0 { doc.availability = \"out_of_stock\" } else { doc.availability = \"in_stock\" }"
   }'
 ```
+
+```php PHP
+$client->index('products')->updateDocumentsByFunction(
+  'if doc.stock == 0 { doc.availability = "out_of_stock" } else { doc.availability = "in_stock" }'
+);
+```
 </CodeGroup>

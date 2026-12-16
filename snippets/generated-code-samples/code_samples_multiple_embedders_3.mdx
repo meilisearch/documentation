@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --q 'comfortable running shoes' \
+  --hybrid '{"embedder":"text","semanticRatio":0.5}'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/products/search' \
@@ -12,5 +20,14 @@ curl \
       "semanticRatio": 0.5
     }
   }'
+```
+
+```php PHP
+$client->index('products')->search('comfortable running shoes', [
+  'hybrid' => [
+    'embedder' => 'text',
+    'semanticRatio' => 0.5
+  ]
+]);
 ```
 </CodeGroup>

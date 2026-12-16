@@ -25,4 +25,27 @@ curl \
     }
   }'
 ```
+
+```php PHP
+$client->updateDynamicSearchRule(
+  (new UpdateDynamicSearchRuleQuery('invoice-help'))
+    ->setDescription('Promote billing help for invoice searches')
+    ->setPrecedence(0)
+    ->setActive(true)
+    ->setConditions([
+      'query' => [
+        'words' => 'invoice'
+      ]
+    ])
+    ->setActions([
+      'pin' => [
+        [
+          'indexUid' => 'support',
+          'id' => 'billing-workspace-overview',
+          'position' => 0
+        ]
+      ]
+    ])
+);
+```
 </CodeGroup>

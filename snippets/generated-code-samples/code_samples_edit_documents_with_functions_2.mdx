@@ -10,4 +10,10 @@ curl \
     "filter": "release_date < \"2000-01-01\""
   }'
 ```
+
+```php PHP
+$client->index('movies')->updateDocumentsByFunction('doc.status = "archived"', [
+  'filter' => 'release_date < "2000-01-01"'
+]);
+```
 </CodeGroup>

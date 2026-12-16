@@ -12,6 +12,10 @@ curl \
   -H 'Authorization: Bearer API_KEY'
 ```
 
+```php PHP
+$client->getTasks((new TasksQuery())->setStatuses(['failed', 'canceled']));
+```
+
 ```rust Rust
 let mut query = TasksQuery::new(&client);
 let tasks = query
