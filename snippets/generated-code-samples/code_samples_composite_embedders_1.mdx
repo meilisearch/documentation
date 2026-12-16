@@ -1,0 +1,33 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/movies/settings/embedders' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "hybrid": {
+      "source": "composite",
+      "searchEmbedder": {
+        "source": "huggingFace",
+        "model": "BAAI/bge-base-en-v1.5"
+      },
+      "indexingEmbedder": {
+        "source": "rest",
+        "url": "https://your-embedding-api.example.com/embed",
+        "request": {
+          "input": "{{text}}"
+        },
+        "response": {
+          "data": [
+            {
+              "embedding": "{{embedding}}"
+            }
+          ]
+        },
+        "dimensions": 768
+      }
+    }
+  }'
+```
+</CodeGroup>

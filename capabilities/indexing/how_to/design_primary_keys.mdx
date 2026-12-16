@@ -3,6 +3,10 @@ title: Design primary keys
 description: Choose the right primary key for your documents to ensure correct indexing, efficient updates, and reliable deduplication.
 ---
 
+import CodeSamplesPrimaryFieldGuideAddDocumentPrimaryKey from '/snippets/generated-code-samples/code_samples_primary_field_guide_add_document_primary_key.mdx';
+import CodeSamplesCreateAnIndex1 from '/snippets/generated-code-samples/code_samples_create_an_index_1.mdx';
+import CodeSamplesDeleteAnIndex1 from '/snippets/generated-code-samples/code_samples_delete_an_index_1.mdx';
+
 Every document in a Meilisearch index must have a unique identifier called the [primary key](/resources/internals/primary_key). The primary key determines how Meilisearch identifies, updates, and deduplicates documents. Choosing the right primary key affects how you manage your data over time.
 
 ## How Meilisearch selects the primary key
@@ -11,35 +15,11 @@ When you add documents to a new index, Meilisearch tries to detect the primary k
 
 You can also set the primary key explicitly when creating the index or when adding documents:
 
-<CodeGroup>
-
-```bash
-# Set when creating the index
-curl \
-  -X POST 'MEILISEARCH_URL/indexes' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "uid": "products",
-    "primaryKey": "product_id"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesCreateAnIndex1 />
 
 Or using the `primaryKey` query parameter when adding documents:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/products/documents?primaryKey=product_id' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary @products.json
-```
-
-</CodeGroup>
+<CodeSamplesPrimaryFieldGuideAddDocumentPrimaryKey />
 
 <Warning>
 Once set, the primary key cannot be changed without deleting and recreating the index. Choose carefully before your first import.
@@ -140,26 +120,11 @@ The primary key cannot be modified once set. If you need to change it:
 3. Create a new index with the correct primary key
 4. Re-import your data
 
-<CodeGroup>
+<CodeSamplesDeleteAnIndex1 />
 
-```bash
-# Delete the index
-curl \
-  -X DELETE 'MEILISEARCH_URL/indexes/products' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY'
+Then recreate the index with the correct primary key:
 
-# Recreate with the correct primary key
-curl \
-  -X POST 'MEILISEARCH_URL/indexes' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "uid": "products",
-    "primaryKey": "sku"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesCreateAnIndex1 />
 
 ## Next steps
 

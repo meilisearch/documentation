@@ -1,0 +1,14 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  -H 'Content-type:application/json' \
+  --data-binary '{
+    "filter": "_geoRadius(45.472735, 9.184019, 5000)",
+    "sort": ["_geoPoint(45.472735, 9.184019):asc"]
+  }'
+```
+</CodeGroup>

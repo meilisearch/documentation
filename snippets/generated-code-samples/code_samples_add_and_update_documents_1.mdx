@@ -1,0 +1,14 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/movies/documents' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '[
+    { "id": 1, "title": "Movie One" },
+    { "id": 2, "title": "Movie Two" },
+    { "id": 3, "title": "Movie Three" }
+  ]'
+```
+</CodeGroup>

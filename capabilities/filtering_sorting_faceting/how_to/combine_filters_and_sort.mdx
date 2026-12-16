@@ -4,6 +4,12 @@ sidebarTitle: Combine filters and sort
 description: Use filtering and sorting together to narrow and order search results for a refined user experience.
 ---
 
+import CodeSamplesCombineFiltersAndSort1 from '/snippets/generated-code-samples/code_samples_combine_filters_and_sort_1.mdx';
+import CodeSamplesCombineFiltersAndSort2 from '/snippets/generated-code-samples/code_samples_combine_filters_and_sort_2.mdx';
+import CodeSamplesCombineFiltersAndSort3 from '/snippets/generated-code-samples/code_samples_combine_filters_and_sort_3.mdx';
+import CodeSamplesCombineFiltersAndSort4 from '/snippets/generated-code-samples/code_samples_combine_filters_and_sort_4.mdx';
+import CodeSamplesCombineFiltersAndSort5 from '/snippets/generated-code-samples/code_samples_combine_filters_and_sort_5.mdx';
+
 
 Combining filters and sorting lets you narrow results to a relevant subset and then control the order in which they appear. For example, you can filter movies by genre and then sort them by rating.
 
@@ -29,19 +35,7 @@ Suppose you have a `movies` index with documents like this:
 
 Configure the index so that `genres` is filterable and `rating` is sortable:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/movies/settings' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "filterableAttributes": ["genres", "release_date"],
-    "sortableAttributes": ["rating", "release_date"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesCombineFiltersAndSort1 />
 
 Wait for the settings task to complete before searching.
 
@@ -49,20 +43,7 @@ Wait for the settings task to complete before searching.
 
 Once your settings are configured, pass both `filter` and `sort` in the same search request:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "",
-    "filter": "genres = Action",
-    "sort": ["rating:desc"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesCombineFiltersAndSort2 />
 
 This request returns only action movies, sorted by rating from highest to lowest. The `q` parameter is set to an empty string, making this a placeholder search that returns all matching documents.
 
@@ -89,20 +70,7 @@ The response looks like this:
 
 You can use `AND`, `OR`, and `NOT` operators to build complex [filter expressions](/capabilities/filtering_sorting_faceting/advanced/filter_expression_syntax):
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "hero",
-    "filter": "genres = Action AND rating > 7.0",
-    "sort": ["release_date:desc"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesCombineFiltersAndSort3 />
 
 This request searches for "hero" in action movies with a rating above 7.0, sorted by most recent first.
 
@@ -110,20 +78,7 @@ This request searches for "hero" in action movies with a rating above 7.0, sorte
 
 If your documents have `_geo` data, you can combine [geo search](/capabilities/geo_search/overview) filtering with text search and sorting. For example, find restaurants near a specific location and sort them by rating:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "pizza",
-    "filter": "_geoRadius(45.472735, 9.184019, 2000)",
-    "sort": ["rating:desc"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesCombineFiltersAndSort4 />
 
 This returns pizza restaurants within 2 km of the specified coordinates, sorted by their rating. Make sure `_geo` is in `filterableAttributes` and `rating` is in `sortableAttributes`.
 
@@ -131,20 +86,7 @@ This returns pizza restaurants within 2 km of the specified coordinates, sorted 
 
 You can sort by more than one attribute. Meilisearch uses the second sort criterion as a tiebreaker when documents have the same value for the first:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "",
-    "filter": "genres = Action",
-    "sort": ["rating:desc", "release_date:desc"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesCombineFiltersAndSort5 />
 
 This sorts action movies by rating first, then by release date for movies with the same rating.
 

@@ -1,0 +1,15 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/products/facet-search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "facetName": "brand",
+    "facetQuery": "ni",
+    "q": "running shoes",
+    "filter": "price < 200"
+  }'
+```
+</CodeGroup>

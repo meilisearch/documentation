@@ -3,6 +3,9 @@ title: Export data to another instance
 description: Use the export endpoint to migrate data from one Meilisearch instance to another without creating dump files.
 ---
 
+import CodeSamplesExportData1 from '/snippets/generated-code-samples/code_samples_export_data_1.mdx';
+import CodeSamplesGetTask1 from '/snippets/generated-code-samples/code_samples_get_task_1.mdx';
+
 The export endpoint transfers data directly from one Meilisearch instance to another over the network. Unlike [dumps](/capabilities/indexing/tasks_and_batches/manage_task_database), which create a file on disk that you must manually move, exports push data straight to a remote instance in a single operation.
 
 ## When to use exports
@@ -19,20 +22,7 @@ Moving to Meilisearch Cloud? [`meili teleport`](/resources/migration/migrating_c
 
 Send a `POST` request to `/export` on the source instance, specifying the destination URL and (optionally) an API key:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/export' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "url": "https://destination-instance.example.com",
-    "apiKey": "destination-api-key"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesExportData1 />
 
 Meilisearch returns a summarized task object:
 
@@ -54,15 +44,7 @@ Meilisearch returns a summarized task object:
 
 The export runs [asynchronously](/capabilities/indexing/tasks_and_batches/async_operations). Use the task UID to check its progress:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X GET 'MEILISEARCH_URL/tasks/42' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY'
-```
-
-</CodeGroup>
+<CodeSamplesGetTask1 />
 
 When the task status changes to `succeeded`, all data has been transferred to the destination instance.
 

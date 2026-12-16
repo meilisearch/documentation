@@ -5,6 +5,7 @@ description: Sort search results by distance from a geographic reference point t
 
 import CodeSamplesGeosearchGuideSortUsage1 from '/snippets/generated-code-samples/code_samples_geosearch_guide_sort_usage_1.mdx';
 import CodeSamplesGeosearchGuideSortUsage2 from '/snippets/generated-code-samples/code_samples_geosearch_guide_sort_usage_2.mdx';
+import CodeSamplesSortByGeoPoint1 from '/snippets/generated-code-samples/code_samples_sort_by_geo_point_1.mdx';
 
 The `_geoPoint` sort rule orders results by their distance from a specified latitude and longitude. Use this to show users the nearest matching results first, or to push nearby results to the end of the list.
 
@@ -144,19 +145,7 @@ When you use `_geoPoint` for sorting, Meilisearch automatically includes a `_geo
 
 You can use `_geoPoint` sorting together with geo filters to both limit results to a geographic area and order them by proximity. For example, find restaurants within 5 km of central Milan, sorted by distance:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
-  -H 'Content-type:application/json' \
-  --data-binary '{
-    "filter": "_geoRadius(45.472735, 9.184019, 5000)",
-    "sort": ["_geoPoint(45.472735, 9.184019):asc"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesSortByGeoPoint1 />
 
 This is useful when you want to both restrict results to a specific area and present them in order from nearest to farthest.
 

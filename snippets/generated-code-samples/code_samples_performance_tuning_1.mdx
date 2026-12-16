@@ -1,0 +1,27 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/products/settings' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "filterableAttributes": [
+      {
+        "attributePatterns": ["category", "brand"],
+        "features": {
+          "facetSearch": false,
+          "filter": { "equality": true, "comparison": false }
+        }
+      },
+      {
+        "attributePatterns": ["price"],
+        "features": {
+          "facetSearch": false,
+          "filter": { "equality": false, "comparison": true }
+        }
+      }
+    ]
+  }'
+```
+</CodeGroup>

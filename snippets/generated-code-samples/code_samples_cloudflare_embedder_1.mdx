@@ -1,0 +1,28 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "embedders": {
+      "cloudflare": {
+        "source": "rest",
+        "apiKey": "<CLOUDFLARE_API_KEY>",
+        "dimensions": 384,
+        "documentTemplate": "A product named '\''{{doc.name}}'\'': {{doc.description}}",
+        "url": "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/run/@cf/baai/bge-small-en-v1.5",
+        "request": {
+          "text": ["{{text}}", "{{..}}"]
+        },
+        "response": {
+          "result": {
+            "data": ["{{embedding}}", "{{..}}"]
+          }
+        }
+      }
+    }
+  }'
+```
+</CodeGroup>

@@ -3,6 +3,9 @@ title: Compact an index
 description: Reclaim disk space by compacting an index's internal data structures after heavy document updates or deletions.
 ---
 
+import CodeSamplesCompactIndex1 from '/snippets/generated-code-samples/code_samples_compact_index_1.mdx';
+import CodeSamplesGetTask1 from '/snippets/generated-code-samples/code_samples_get_task_1.mdx';
+
 When you add, update, or delete documents, Meilisearch's internal data structures may retain unused space from previous versions of the data. Compaction reclaims this space by reorganizing the index on disk.
 
 <Note>
@@ -37,15 +40,7 @@ Tune this cadence based on your own indexing patterns: higher write volumes warr
 
 Send a `POST` request to `/indexes/{index_uid}/compact`:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/compact' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY'
-```
-
-</CodeGroup>
+<CodeSamplesCompactIndex1 />
 
 Meilisearch returns a summarized task object:
 
@@ -67,15 +62,7 @@ Meilisearch returns a summarized task object:
 
 Compaction runs [asynchronously](/capabilities/indexing/tasks_and_batches/async_operations). Check its progress with the task endpoint:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X GET 'MEILISEARCH_URL/tasks/87' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY'
-```
-
-</CodeGroup>
+<CodeSamplesGetTask1 />
 
 ## Disk space requirements
 

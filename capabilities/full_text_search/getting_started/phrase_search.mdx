@@ -51,19 +51,7 @@ For example, with the query `"science fiction" adventure comedy`:
 
 You can include more than one quoted phrase in a query:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "q": "\"star wars\" \"empire strikes\""
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesPhraseSearch1 />
 
 Each quoted phrase must appear as an exact sequence in the matching documents.
 

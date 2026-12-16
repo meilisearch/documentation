@@ -1,0 +1,13 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/movies/documents/edit' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "function": "doc.status = \"archived\"",
+    "filter": "release_date < \"2000-01-01\""
+  }'
+```
+</CodeGroup>

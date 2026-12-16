@@ -1,0 +1,31 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/multi-search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "queries": [
+      {
+        "indexUid": "products",
+        "q": "keyboard",
+        "filter": "category = electronics AND in_stock = true",
+        "sort": ["price:asc"],
+        "limit": 5
+      },
+      {
+        "indexUid": "articles",
+        "q": "keyboard",
+        "filter": "published_at > 1704067200",
+        "limit": 3
+      },
+      {
+        "indexUid": "users",
+        "q": "keyboard",
+        "limit": 3
+      }
+    ]
+  }'
+```
+</CodeGroup>

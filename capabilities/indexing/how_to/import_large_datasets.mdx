@@ -3,27 +3,18 @@ title: Import large datasets
 description: Efficiently index millions of documents using batch sizing, payload compression, progress monitoring, and error recovery.
 ---
 
+import CodeSamplesAddOrReplaceDocumentsCsv1 from '/snippets/generated-code-samples/code_samples_add_or_replace_documents_csv_1.mdx';
+import CodeSamplesAddOrReplaceDocumentsNdjson1 from '/snippets/generated-code-samples/code_samples_add_or_replace_documents_ndjson_1.mdx';
+import CodeSamplesAsyncGuideMultipleFilters1 from '/snippets/generated-code-samples/code_samples_async_guide_multiple_filters_1.mdx';
+import CodeSamplesImportLargeDatasets1 from '/snippets/generated-code-samples/code_samples_import_large_datasets_1.mdx';
+
 When working with datasets containing hundreds of thousands or millions of documents, how you send data to Meilisearch matters. This guide covers batch sizing, supported formats, compression, progress monitoring, and error handling for large imports.
 
 ## Configure settings before importing
 
 Always configure your index settings before adding documents. If you add documents first and then change settings like [ranking rules](/capabilities/full_text_search/relevancy/ranking_rules) or [filterable attributes](/capabilities/filtering_sorting_faceting/getting_started), Meilisearch re-indexes the entire dataset. For large imports, this doubles the work.
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/products/settings' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "searchableAttributes": ["title", "description"],
-    "filterableAttributes": ["category", "price"],
-    "sortableAttributes": ["price", "created_at"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesImportLargeDatasets1 />
 
 Wait for this task to complete before sending documents.
 
@@ -47,17 +38,7 @@ The ideal batch size depends on your document size. If each document is small (u
 
 For large imports, [NDJSON](https://jsonlines.org/) (Newline Delimited JSON) is more efficient than JSON arrays. NDJSON lets you stream documents line by line without loading the entire payload into memory:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/products/documents' \
-  -H 'Content-Type: application/x-ndjson' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary @products.ndjson
-```
-
-</CodeGroup>
+<CodeSamplesAddOrReplaceDocumentsNdjson1 />
 
 An NDJSON file has one JSON object per line:
 
@@ -73,17 +54,7 @@ An NDJSON file has one JSON object per line:
 
 Meilisearch also supports CSV for tabular data:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/products/documents' \
-  -H 'Content-Type: text/csv' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary @products.csv
-```
-
-</CodeGroup>
+<CodeSamplesAddOrReplaceDocumentsCsv1 />
 
 ## Compress payloads
 
@@ -153,15 +124,7 @@ The task response includes timing information:
 
 For batch imports, filter tasks by index to see all pending work:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X GET 'MEILISEARCH_URL/tasks?indexUids=products&statuses=enqueued,processing' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY'
-```
-
-</CodeGroup>
+<CodeSamplesAsyncGuideMultipleFilters1 />
 
 ## Handle errors in batches
 

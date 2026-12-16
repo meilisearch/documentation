@@ -1,0 +1,14 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "q": "hero",
+    "filter": "genres = Action AND rating > 7.0",
+    "sort": ["release_date:desc"]
+  }'
+```
+</CodeGroup>

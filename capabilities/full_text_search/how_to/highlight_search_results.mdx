@@ -3,25 +3,21 @@ title: Highlight search results
 description: Highlight and crop matched terms in search results to help users quickly see why a document was returned.
 ---
 
+import CodeSamplesHighlightSearchResults1 from '/snippets/generated-code-samples/code_samples_highlight_search_results_1.mdx';
+import CodeSamplesHighlightSearchResults2 from '/snippets/generated-code-samples/code_samples_highlight_search_results_2.mdx';
+import CodeSamplesHighlightSearchResults3 from '/snippets/generated-code-samples/code_samples_highlight_search_results_3.mdx';
+import CodeSamplesHighlightSearchResults4 from '/snippets/generated-code-samples/code_samples_highlight_search_results_4.mdx';
+import CodeSamplesHighlightSearchResults5 from '/snippets/generated-code-samples/code_samples_highlight_search_results_5.mdx';
+import CodeSamplesHighlightSearchResults6 from '/snippets/generated-code-samples/code_samples_highlight_search_results_6.mdx';
+import CodeSamplesHighlightSearchResults7 from '/snippets/generated-code-samples/code_samples_highlight_search_results_7.mdx';
+
 Highlighting wraps matched query terms in HTML tags so your frontend can visually emphasize them. Cropping trims long text fields to show only the relevant portion around matched terms. Both features work through search parameters and return their results in the `_formatted` object of each hit.
 
 ## Highlight specific attributes
 
 Use `attributesToHighlight` to specify which fields should have matched terms wrapped in tags:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "knight",
-    "attributesToHighlight": ["title", "overview"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesHighlightSearchResults1 />
 
 Matched terms appear in the `_formatted` object wrapped in `<em>` tags:
 
@@ -46,39 +42,13 @@ Set `attributesToHighlight` to `["*"]` to highlight matched terms across all [di
 `attributesToHighlight` highlights matches within any attribute you list, even attributes that are not part of `searchableAttributes`. Meilisearch does not produce new matches in non-searchable fields, but if the query term happens to appear verbatim in one of those fields, it will still be wrapped in highlight tags.
 </Note>
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "knight",
-    "attributesToHighlight": ["*"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesHighlightSearchResults2 />
 
 ## Custom highlight tags
 
 Replace the default `<em>` tags with any markup using `highlightPreTag` and `highlightPostTag`:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "knight",
-    "attributesToHighlight": ["title"],
-    "highlightPreTag": "<strong class=\"highlight\">",
-    "highlightPostTag": "</strong>"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesHighlightSearchResults3 />
 
 Result:
 
@@ -98,20 +68,7 @@ Result:
 
 Use `attributesToCrop` to trim long fields and show only the portion around the matched terms:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "battle",
-    "attributesToCrop": ["overview"],
-    "cropLength": 20
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesHighlightSearchResults4 />
 
 Result:
 
@@ -147,61 +104,19 @@ Crop markers are only inserted where content has been removed. If the cropped sn
 
 Override the global `cropLength` for specific attributes by appending `:length` to the attribute name:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "mystery",
-    "attributesToCrop": ["overview:40", "tagline:10"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesHighlightSearchResults5 />
 
 ### Custom crop marker
 
 Replace the default `"..."` truncation marker:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "mystery",
-    "attributesToCrop": ["overview"],
-    "cropMarker": " [...]"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesHighlightSearchResults6 />
 
 ## Combine highlighting and cropping
 
 For the best user experience, use both features together to show short, relevant snippets with visually emphasized matches:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "space adventure",
-    "attributesToHighlight": ["title", "overview"],
-    "attributesToCrop": ["overview"],
-    "cropLength": 25,
-    "highlightPreTag": "<mark>",
-    "highlightPostTag": "</mark>",
-    "cropMarker": "..."
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesHighlightSearchResults7 />
 
 Result:
 

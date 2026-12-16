@@ -4,6 +4,11 @@ sidebarTitle: Your first search
 description: "Run your first full-text search in Meilisearch: send a query, read the response format, see typo tolerance at work, and limit or paginate results."
 ---
 
+import CodeSamplesBasicSearch1 from '/snippets/generated-code-samples/code_samples_basic_search_1.mdx';
+import CodeSamplesBasicSearch2 from '/snippets/generated-code-samples/code_samples_basic_search_2.mdx';
+import CodeSamplesBasicSearch3 from '/snippets/generated-code-samples/code_samples_basic_search_3.mdx';
+import CodeSamplesBasicSearch4 from '/snippets/generated-code-samples/code_samples_basic_search_4.mdx';
+
 Full-text search is the core feature of Meilisearch. Once you have documents in an index, you can search them with a simple query and get relevant results in milliseconds.
 
 If you haven't added documents yet, follow the [indexing getting started guide](/capabilities/indexing/getting_started) first.
@@ -12,18 +17,7 @@ If you haven't added documents yet, follow the [indexing getting started guide](
 
 Send a search request to your index with the `q` parameter:
 
-<CodeGroup>
-
-```bash
-curl -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "q": "galaxy"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesBasicSearch1 />
 
 Meilisearch returns a JSON response with matching documents:
 
@@ -70,18 +64,7 @@ Meilisearch returns a JSON response with matching documents:
 
 Meilisearch handles typos automatically. A search for "galxy" or "galaxi" still returns results for "galaxy":
 
-<CodeGroup>
-
-```bash
-curl -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "q": "galxy"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesBasicSearch2 />
 
 This works because Meilisearch uses [typo tolerance](/capabilities/full_text_search/relevancy/typo_tolerance_settings) to match words even when they contain spelling mistakes.
 
@@ -89,18 +72,7 @@ This works because Meilisearch uses [typo tolerance](/capabilities/full_text_sea
 
 When you search with multiple words, Meilisearch finds documents containing any of those words and ranks them by how many words match:
 
-<CodeGroup>
-
-```bash
-curl -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "q": "dark knight"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesBasicSearch3 />
 
 Documents containing both "dark" and "knight" rank higher than documents containing only one of those words. You can control this behavior with the [matching strategy](/capabilities/full_text_search/how_to/use_matching_strategy).
 
@@ -108,20 +80,7 @@ Documents containing both "dark" and "knight" rank higher than documents contain
 
 Control how many results you get back with `limit` and `offset`:
 
-<CodeGroup>
-
-```bash
-curl -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "q": "action",
-    "limit": 5,
-    "offset": 10
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesBasicSearch4 />
 
 This returns 5 results starting from the 11th match.
 

@@ -4,6 +4,8 @@ sidebarTitle: Firebase
 description: Sync your Firestore documents to Meilisearch using the official Firebase extension.
 ---
 
+import CodeSamplesSearchPost1 from '/snippets/generated-code-samples/code_samples_search_post_1.mdx';
+
 The official [firestore-meilisearch](https://github.com/meilisearch/firestore-meilisearch) extension automatically synchronizes documents from a Cloud Firestore collection to a Meilisearch index, enabling full-text search on your Firestore data.
 
 <Note>
@@ -95,29 +97,7 @@ See the [import script documentation](https://github.com/meilisearch/firestore-m
 
 Once your data is synced, you can search it using any Meilisearch SDK or the REST API:
 
-<Tabs>
-<Tab title="JavaScript">
-```javascript
-import { Meilisearch } from 'meilisearch'
-
-const client = new Meilisearch({
-  host: process.env.MEILISEARCH_URL,
-  apiKey: process.env.MEILISEARCH_KEY
-})
-
-const results = await client.index('products').search('phone')
-console.log(results.hits)
-```
-</Tab>
-<Tab title="cURL">
-```bash
-curl "${MEILISEARCH_URL}/indexes/products/search" \
-  -H "Authorization: Bearer ${MEILISEARCH_KEY}" \
-  -H "Content-Type: application/json" \
-  -d '{"q": "phone"}'
-```
-</Tab>
-</Tabs>
+<CodeSamplesSearchPost1 />
 
 ## Resources
 

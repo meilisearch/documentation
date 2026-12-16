@@ -3,56 +3,19 @@ title: Combine text and image search
 description: Use multi-search to run text-based and image-based semantic searches in a single request, leveraging multiple embedders for richer results.
 ---
 
+import CodeSamplesCombineTextAndImageSearch1 from '/snippets/generated-code-samples/code_samples_combine_text_and_image_search_1.mdx';
+import CodeSamplesCombineTextAndImageSearch2 from '/snippets/generated-code-samples/code_samples_combine_text_and_image_search_2.mdx';
+import CodeSamplesCombineTextAndImageSearch3 from '/snippets/generated-code-samples/code_samples_combine_text_and_image_search_3.mdx';
+import CodeSamplesCombineTextAndImageSearch4 from '/snippets/generated-code-samples/code_samples_combine_text_and_image_search_4.mdx';
+import CodeSamplesCombineTextAndImageSearch5 from '/snippets/generated-code-samples/code_samples_combine_text_and_image_search_5.mdx';
+
 Multi-search lets you query the same index with different embedders in a single request. This is useful when your index has both a text embedder and an image embedder configured, and you want to combine their results.
 
 ## Configure multiple embedders
 
 Before running semantic multi-search queries, configure at least two embedders on your index. For example, a text embedder using OpenAI and an image embedder using a multimodal REST provider:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/products/settings' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "embedders": {
-      "text": {
-        "source": "openAi",
-        "apiKey": "OPEN_AI_API_KEY",
-        "model": "text-embedding-3-small",
-        "documentTemplate": "A product called {{doc.name}}: {{doc.description}}"
-      },
-      "image": {
-        "source": "rest",
-        "url": "https://api.voyageai.com/v1/multimodalembeddings",
-        "apiKey": "VOYAGE_API_KEY",
-        "request": {
-          "inputs": [
-            {
-              "content": [
-                { "type": "image_url", "image_url": "{{media.image}}" }
-              ]
-            }
-          ],
-          "model": "voyage-multimodal-3"
-        },
-        "response": {
-          "data": [{ "embedding": "{{embedding}}" }]
-        },
-        "indexingFragments": {
-          "image": { "value": "{{doc.image_url}}" }
-        },
-        "searchFragments": {
-          "image": { "value": "{{media.image}}" }
-        }
-      }
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesCombineTextAndImageSearch1 />
 
 For more on embedder configuration, see [Configure an OpenAI embedder](/capabilities/hybrid_search/how_to/configure_openai_embedder) and [Image search with a multimodal embedder](/capabilities/hybrid_search/how_to/image_search_with_multimodal).
 
@@ -60,39 +23,7 @@ For more on embedder configuration, see [Configure an OpenAI embedder](/capabili
 
 Use federated multi-search to combine a text query and an image query, each targeting a different embedder on the same index:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/multi-search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "federation": {},
-    "queries": [
-      {
-        "indexUid": "products",
-        "q": "comfortable running shoes",
-        "hybrid": {
-          "embedder": "text",
-          "semanticRatio": 0.8
-        }
-      },
-      {
-        "indexUid": "products",
-        "media": {
-          "image": "https://example.com/red-sneaker.jpg"
-        },
-        "hybrid": {
-          "embedder": "image",
-          "semanticRatio": 1.0
-        }
-      }
-    ]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesCombineTextAndImageSearch2 />
 
 Meilisearch runs both queries and merges the results into a single ranked list. Products matching both the text description and the image will rank higher.
 
@@ -100,41 +31,7 @@ Meilisearch runs both queries and merges the results into a single ranked list. 
 
 Use `federationOptions.weight` to control how much each query contributes to the final ranking:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/multi-search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "federation": {},
-    "queries": [
-      {
-        "indexUid": "products",
-        "q": "comfortable running shoes",
-        "hybrid": {
-          "embedder": "text",
-          "semanticRatio": 0.8
-        },
-        "federationOptions": { "weight": 1.0 }
-      },
-      {
-        "indexUid": "products",
-        "media": {
-          "image": "https://example.com/red-sneaker.jpg"
-        },
-        "hybrid": {
-          "embedder": "image",
-          "semanticRatio": 1.0
-        },
-        "federationOptions": { "weight": 0.5 }
-      }
-    ]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesCombineTextAndImageSearch3 />
 
 In this example, text results have twice the weight of image results. Adjust the weights to match your use case.
 
@@ -142,50 +39,7 @@ In this example, text results have twice the weight of image results. Adjust the
 
 You can go further and combine all three search modes in one request: keyword search, semantic text search, and image search.
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/multi-search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "federation": {},
-    "queries": [
-      {
-        "indexUid": "products",
-        "q": "red running shoes",
-        "hybrid": {
-          "embedder": "text",
-          "semanticRatio": 0.0
-        },
-        "federationOptions": { "weight": 1.0 }
-      },
-      {
-        "indexUid": "products",
-        "q": "red running shoes",
-        "hybrid": {
-          "embedder": "text",
-          "semanticRatio": 1.0
-        },
-        "federationOptions": { "weight": 0.8 }
-      },
-      {
-        "indexUid": "products",
-        "media": {
-          "image": "https://example.com/red-sneaker.jpg"
-        },
-        "hybrid": {
-          "embedder": "image",
-          "semanticRatio": 1.0
-        },
-        "federationOptions": { "weight": 0.5 }
-      }
-    ]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesCombineTextAndImageSearch4 />
 
 This sends three queries to the same index:
 1. **Keyword search** (`semanticRatio: 0.0`) for exact term matches
@@ -198,41 +52,7 @@ Meilisearch merges all results and ranks them using the configured weights.
 
 You can also target different indexes, each with its own embedders. For example, searching a `products` index with a text embedder and an `inspiration` index with an image embedder:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/multi-search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "federation": {},
-    "queries": [
-      {
-        "indexUid": "products",
-        "q": "summer dress",
-        "hybrid": {
-          "embedder": "text",
-          "semanticRatio": 0.7
-        },
-        "federationOptions": { "weight": 1.0 }
-      },
-      {
-        "indexUid": "inspiration",
-        "media": {
-          "image": "https://example.com/summer-outfit.jpg"
-        },
-        "hybrid": {
-          "embedder": "image",
-          "semanticRatio": 1.0
-        },
-        "federationOptions": { "weight": 0.6 }
-      }
-    ]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesCombineTextAndImageSearch5 />
 
 ## Next steps
 

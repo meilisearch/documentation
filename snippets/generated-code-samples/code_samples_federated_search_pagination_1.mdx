@@ -1,0 +1,20 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/multi-search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "federation": {
+      "page": 2,
+      "hitsPerPage": 10
+    },
+    "queries": [
+      { "indexUid": "profiles", "q": "Nguyen" },
+      { "indexUid": "chats", "q": "Nguyen" },
+      { "indexUid": "tickets", "q": "Nguyen" }
+    ]
+  }'
+```
+</CodeGroup>

@@ -2858,3 +2858,1763 @@ sharding_search_by_shard_1: |-
       "q": "batman",
       "filter": "_shard = \"shard-a\""
     }'
+debug_search_performance_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "glass",
+      "showPerformanceDetails": true
+    }'
+debug_search_performance_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "queries": [
+        {
+          "indexUid": "movies",
+          "q": "glass",
+          "showPerformanceDetails": true
+        },
+        {
+          "indexUid": "actors",
+          "q": "samuel",
+          "showPerformanceDetails": true
+        }
+      ]
+    }'
+debug_search_performance_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "federation": {
+        "showPerformanceDetails": true
+      },
+      "queries": [
+        { "indexUid": "movies", "q": "glass" },
+        { "indexUid": "books", "q": "glass" }
+      ]
+    }'
+debug_search_performance_4: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/similar' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "id": "143",
+      "showPerformanceDetails": true
+    }'
+performance_tuning_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/products/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "filterableAttributes": [
+        {
+          "attributePatterns": ["category", "brand"],
+          "features": {
+            "facetSearch": false,
+            "filter": { "equality": true, "comparison": false }
+          }
+        },
+        {
+          "attributePatterns": ["price"],
+          "features": {
+            "facetSearch": false,
+            "filter": { "equality": false, "comparison": true }
+          }
+        }
+      ]
+    }'
+typo_tolerance_guide_5: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/products/settings/typo-tolerance' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "disableOnNumbers": true
+    }'
+performance_tuning_2: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/products/settings/typo-tolerance' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "minWordSizeForTypos": {
+        "oneTypo": 6,
+        "twoTypos": 12
+      }
+    }'
+performance_tuning_3: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/products/settings/typo-tolerance' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "disableOnAttributes": ["sku", "product_code"]
+    }'
+performance_tuning_4: |-
+  curl \
+    -X PUT 'MEILISEARCH_URL/indexes/products/settings/search-cutoff-ms' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '500'
+basic_search_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "galaxy"
+    }'
+basic_search_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "galxy"
+    }'
+basic_search_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "dark knight"
+    }'
+basic_search_4: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "action",
+      "limit": 5,
+      "offset": 10
+    }'
+phrase_search_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "\"star wars\" \"empire strikes\""
+    }'
+placeholder_search_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": ""
+    }'
+placeholder_search_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "",
+      "filter": "genres = Action",
+      "sort": ["rating:desc"]
+    }'
+placeholder_search_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "",
+      "facets": ["genres", "release_year"]
+    }'
+placeholder_search_4: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "",
+      "limit": 20,
+      "offset": 40
+    }'
+search_with_snippets_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "american hero",
+      "attributesToHighlight": ["title", "overview"]
+    }'
+search_with_snippets_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "american hero",
+      "attributesToHighlight": ["title", "overview"],
+      "highlightPreTag": "<mark>",
+      "highlightPostTag": "</mark>"
+    }'
+search_with_snippets_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "romance",
+      "attributesToCrop": ["overview"],
+      "cropLength": 20
+    }'
+search_with_snippets_4: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "adventure",
+      "attributesToCrop": ["overview:30", "tagline:10"]
+    }'
+search_with_snippets_5: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "space adventure",
+      "attributesToHighlight": ["title", "overview"],
+      "attributesToCrop": ["overview"],
+      "cropLength": 30,
+      "highlightPreTag": "<mark>",
+      "highlightPostTag": "</mark>"
+    }'
+attributes_to_search_on_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "adventure",
+      "attributesToSearchOn": ["title"]
+    }'
+highlight_search_results_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "knight",
+      "attributesToHighlight": ["title", "overview"]
+    }'
+highlight_search_results_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "knight",
+      "attributesToHighlight": ["*"]
+    }'
+highlight_search_results_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "knight",
+      "attributesToHighlight": ["title"],
+      "highlightPreTag": "<strong class=\"highlight\">",
+      "highlightPostTag": "</strong>"
+    }'
+highlight_search_results_4: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "battle",
+      "attributesToCrop": ["overview"],
+      "cropLength": 20
+    }'
+highlight_search_results_5: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "mystery",
+      "attributesToCrop": ["overview:40", "tagline:10"]
+    }'
+highlight_search_results_6: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "mystery",
+      "attributesToCrop": ["overview"],
+      "cropMarker": " [...]"
+    }'
+highlight_search_results_7: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "space adventure",
+      "attributesToHighlight": ["title", "overview"],
+      "attributesToCrop": ["overview"],
+      "cropLength": 25,
+      "highlightPreTag": "<mark>",
+      "highlightPostTag": "</mark>",
+      "cropMarker": "..."
+    }'
+use_matching_strategy_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "batman dark knight",
+      "matchingStrategy": "last"
+    }'
+use_matching_strategy_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "batman dark knight",
+      "matchingStrategy": "all"
+    }'
+use_matching_strategy_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "the dark knight rises",
+      "matchingStrategy": "frequency"
+    }'
+ranking_score_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "batman dark knight",
+      "showRankingScore": true
+    }'
+ranking_score_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "batman dark knight",
+      "showRankingScore": true,
+      "showRankingScoreDetails": true
+    }'
+indexing_getting_started_search_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{ "q": "wonder" }'
+add_and_update_documents_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/documents' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '[
+      { "id": 1, "title": "Movie One" },
+      { "id": 2, "title": "Movie Two" },
+      { "id": 3, "title": "Movie Three" }
+    ]'
+add_and_update_documents_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/documents?skipCreation=true' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '[
+      { "id": 1, "title": "Updated Title" },
+      { "id": 99999, "title": "This document does not exist" }
+    ]'
+add_and_update_documents_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/documents/fetch' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "ids": ["id1", "id2", "id3"]
+    }'
+delete_documents_at_scale_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/listings/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "filterableAttributes": ["status", "expires_at"]
+    }'
+update_experimental_features_foreign_keys_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/experimental-features' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "foreignKeys": true
+    }'
+document_relations_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/actors/documents' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '[
+      { "id": 1, "name": "Tom Hanks", "born": 1956 },
+      { "id": 2, "name": "Robin Wright", "born": 1966 },
+      { "id": 3, "name": "Gary Sinise", "born": 1955 }
+    ]'
+document_relations_2: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/movies/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "foreignKeys": [
+        {
+          "fieldName": "actors",
+          "foreignIndexUid": "actors"
+        }
+      ]
+    }'
+document_relations_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/documents' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '[
+      { "id": 1, "title": "Forrest Gump", "actors": [1, 2, 3] },
+      { "id": 2, "title": "Cast Away", "actors": [1] }
+    ]'
+document_relations_4: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{ "q": "forrest" }'
+update_experimental_features_edit_documents_by_function_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/experimental-features' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "editDocumentsByFunction": true
+    }'
+edit_documents_with_functions_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/documents/edit' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "function": "doc.title = doc.title.to_upper()"
+    }'
+edit_documents_with_functions_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/documents/edit' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "function": "doc.status = \"archived\"",
+      "filter": "release_date < \"2000-01-01\""
+    }'
+edit_documents_with_functions_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/products/documents/edit' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "function": "if context.discounted_ids.contains(doc.id) { doc.price = doc.price * 0.8 }",
+      "context": {
+        "discounted_ids": [1, 42, 99, 120]
+      },
+      "filter": "category = \"electronics\""
+    }'
+edit_documents_with_functions_4: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/documents/edit' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "function": "doc.title_upper = doc.title.to_upper()"
+    }'
+edit_documents_with_functions_5: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/users/documents/edit' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "function": "doc.remove(\"temporary_field\")"
+    }'
+edit_documents_with_functions_6: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/contacts/documents/edit' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "function": "doc.full_name = `${doc.first_name} ${doc.last_name}`"
+    }'
+edit_documents_with_functions_7: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/products/documents/edit' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "function": "if doc.stock == 0 { doc.availability = \"out_of_stock\" } else { doc.availability = \"in_stock\" }"
+    }'
+edit_documents_with_functions_8: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/articles/documents/edit' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "function": "doc.tags = context.tags",
+      "context": {
+        "tags": ["featured", "2026"]
+      },
+      "filter": "category = \"blog\""
+    }'
+export_data_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/export' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "url": "https://destination-instance.example.com",
+      "apiKey": "destination-api-key"
+    }'
+import_large_datasets_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/products/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "searchableAttributes": ["title", "description"],
+      "filterableAttributes": ["category", "price"],
+      "sortableAttributes": ["price", "created_at"]
+    }'
+update_experimental_features_tasks_streaming_route_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/experimental-features' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{ "tasksStreamingRoute": true }'
+monitor_tasks_custom_metadata_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/documents?customMetadata=batch-2026-03-daily-update' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '[
+      { "id": 1, "title": "Movie One" },
+      { "id": 2, "title": "Movie Two" }
+    ]'
+build_faceted_navigation_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/books/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "classic",
+      "filter": "genres = Classics",
+      "facets": ["genres", "language", "rating"]
+    }'
+build_faceted_navigation_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/books/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "classic",
+      "filter": "genres = Classics AND language = English AND rating >= 4",
+      "facets": ["genres", "language", "rating"]
+    }'
+combine_filters_and_sort_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/movies/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "filterableAttributes": ["genres", "release_date"],
+      "sortableAttributes": ["rating", "release_date"]
+    }'
+combine_filters_and_sort_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "",
+      "filter": "genres = Action",
+      "sort": ["rating:desc"]
+    }'
+combine_filters_and_sort_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "hero",
+      "filter": "genres = Action AND rating > 7.0",
+      "sort": ["release_date:desc"]
+    }'
+combine_filters_and_sort_4: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "pizza",
+      "filter": "_geoRadius(45.472735, 9.184019, 2000)",
+      "sort": ["rating:desc"]
+    }'
+combine_filters_and_sort_5: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "",
+      "filter": "genres = Action",
+      "sort": ["rating:desc", "release_date:desc"]
+    }'
+configure_granular_filters_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/products/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "filterableAttributes": [
+        {
+          "attributePatterns": ["genre", "artist"],
+          "features": {
+            "facetSearch": true,
+            "filter": {
+              "equality": true,
+              "comparison": false
+            }
+          }
+        },
+        {
+          "attributePatterns": ["price", "rating"],
+          "features": {
+            "facetSearch": false,
+            "filter": {
+              "equality": true,
+              "comparison": true
+            }
+          }
+        }
+      ]
+    }'
+handle_large_facet_cardinality_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/products/settings/faceting' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "maxValuesPerFacet": 200
+    }'
+handle_large_facet_cardinality_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/products/facet-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "facetName": "brand",
+      "facetQuery": "ni"
+    }'
+handle_large_facet_cardinality_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/products/facet-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "facetName": "brand",
+      "facetQuery": "ni",
+      "q": "running shoes"
+    }'
+handle_large_facet_cardinality_4: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/products/facet-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "facetName": "brand",
+      "facetQuery": "ni",
+      "q": "running shoes",
+      "filter": "price < 200"
+    }'
+handle_large_facet_cardinality_5: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/products/settings/faceting' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "sortFacetValuesBy": {
+        "brand": "count"
+      }
+    }'
+search_and_filter_together_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/products/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "filterableAttributes": ["category", "brand", "price"],
+      "sortableAttributes": ["price"]
+    }'
+federated_search_add_documents_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/profiles/documents' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary @crm-profiles.json
+federated_search_pagination_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "federation": {
+        "page": 2,
+        "hitsPerPage": 10
+      },
+      "queries": [
+        { "indexUid": "profiles", "q": "Nguyen" },
+        { "indexUid": "chats", "q": "Nguyen" },
+        { "indexUid": "tickets", "q": "Nguyen" }
+      ]
+    }'
+federated_search_filterable_attributes_1: |-
+  curl \
+    -X PUT 'MEILISEARCH_URL/indexes/profiles/settings/filterable-attributes' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '["client_name"]'
+federated_search_distinct_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "federation": {
+        "distinct": "client_name"
+      },
+      "queries": [
+        { "indexUid": "profiles", "q": "Nguyen" },
+        { "indexUid": "chats", "q": "Nguyen" },
+        { "indexUid": "tickets", "q": "Nguyen" }
+      ]
+    }'
+boost_results_across_indexes_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "federation": {},
+      "queries": [
+        {
+          "indexUid": "products",
+          "q": "wireless headphones",
+          "federationOptions": { "weight": 1.5 }
+        },
+        {
+          "indexUid": "blog_posts",
+          "q": "wireless headphones",
+          "federationOptions": { "weight": 0.8 }
+        }
+      ]
+    }'
+build_unified_search_bar_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "queries": [
+        {
+          "indexUid": "products",
+          "q": "running shoes",
+          "limit": 4,
+          "attributesToRetrieve": ["id", "name", "price", "image_url"]
+        },
+        {
+          "indexUid": "articles",
+          "q": "running shoes",
+          "limit": 3,
+          "attributesToRetrieve": ["id", "title", "excerpt"]
+        },
+        {
+          "indexUid": "users",
+          "q": "running shoes",
+          "limit": 2,
+          "attributesToRetrieve": ["id", "username", "avatar_url"]
+        }
+      ]
+    }'
+build_unified_search_bar_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "federation": {},
+      "queries": [
+        {
+          "indexUid": "products",
+          "q": "running shoes",
+          "federationOptions": { "weight": 1.2 }
+        },
+        {
+          "indexUid": "articles",
+          "q": "running shoes"
+        },
+        {
+          "indexUid": "users",
+          "q": "running shoes"
+        }
+      ]
+    }'
+combine_text_and_image_search_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/products/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "embedders": {
+        "text": {
+          "source": "openAi",
+          "apiKey": "OPEN_AI_API_KEY",
+          "model": "text-embedding-3-small",
+          "documentTemplate": "A product called {{doc.name}}: {{doc.description}}"
+        },
+        "image": {
+          "source": "rest",
+          "url": "https://api.voyageai.com/v1/multimodalembeddings",
+          "apiKey": "VOYAGE_API_KEY",
+          "request": {
+            "inputs": [
+              {
+                "content": [
+                  { "type": "image_url", "image_url": "{{media.image}}" }
+                ]
+              }
+            ],
+            "model": "voyage-multimodal-3"
+          },
+          "response": {
+            "data": [{ "embedding": "{{embedding}}" }]
+          },
+          "indexingFragments": {
+            "image": { "value": "{{doc.image_url}}" }
+          },
+          "searchFragments": {
+            "image": { "value": "{{media.image}}" }
+          }
+        }
+      }
+    }'
+combine_text_and_image_search_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "federation": {},
+      "queries": [
+        {
+          "indexUid": "products",
+          "q": "comfortable running shoes",
+          "hybrid": {
+            "embedder": "text",
+            "semanticRatio": 0.8
+          }
+        },
+        {
+          "indexUid": "products",
+          "media": {
+            "image": "https://example.com/red-sneaker.jpg"
+          },
+          "hybrid": {
+            "embedder": "image",
+            "semanticRatio": 1.0
+          }
+        }
+      ]
+    }'
+combine_text_and_image_search_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "federation": {},
+      "queries": [
+        {
+          "indexUid": "products",
+          "q": "comfortable running shoes",
+          "hybrid": {
+            "embedder": "text",
+            "semanticRatio": 0.8
+          },
+          "federationOptions": { "weight": 1.0 }
+        },
+        {
+          "indexUid": "products",
+          "media": {
+            "image": "https://example.com/red-sneaker.jpg"
+          },
+          "hybrid": {
+            "embedder": "image",
+            "semanticRatio": 1.0
+          },
+          "federationOptions": { "weight": 0.5 }
+        }
+      ]
+    }'
+combine_text_and_image_search_4: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "federation": {},
+      "queries": [
+        {
+          "indexUid": "products",
+          "q": "red running shoes",
+          "hybrid": {
+            "embedder": "text",
+            "semanticRatio": 0.0
+          },
+          "federationOptions": { "weight": 1.0 }
+        },
+        {
+          "indexUid": "products",
+          "q": "red running shoes",
+          "hybrid": {
+            "embedder": "text",
+            "semanticRatio": 1.0
+          },
+          "federationOptions": { "weight": 0.8 }
+        },
+        {
+          "indexUid": "products",
+          "media": {
+            "image": "https://example.com/red-sneaker.jpg"
+          },
+          "hybrid": {
+            "embedder": "image",
+            "semanticRatio": 1.0
+          },
+          "federationOptions": { "weight": 0.5 }
+        }
+      ]
+    }'
+combine_text_and_image_search_5: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "federation": {},
+      "queries": [
+        {
+          "indexUid": "products",
+          "q": "summer dress",
+          "hybrid": {
+            "embedder": "text",
+            "semanticRatio": 0.7
+          },
+          "federationOptions": { "weight": 1.0 }
+        },
+        {
+          "indexUid": "inspiration",
+          "media": {
+            "image": "https://example.com/summer-outfit.jpg"
+          },
+          "hybrid": {
+            "embedder": "image",
+            "semanticRatio": 1.0
+          },
+          "federationOptions": { "weight": 0.6 }
+        }
+      ]
+    }'
+search_with_different_filters_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "queries": [
+        {
+          "indexUid": "products",
+          "q": "keyboard",
+          "filter": "category = electronics AND in_stock = true",
+          "sort": ["price:asc"],
+          "limit": 5
+        },
+        {
+          "indexUid": "articles",
+          "q": "keyboard",
+          "filter": "published_at > 1704067200",
+          "limit": 3
+        },
+        {
+          "indexUid": "users",
+          "q": "keyboard",
+          "limit": 3
+        }
+      ]
+    }'
+search_with_different_filters_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "federation": {},
+      "queries": [
+        {
+          "indexUid": "products",
+          "q": "keyboard",
+          "filter": "category = electronics"
+        },
+        {
+          "indexUid": "articles",
+          "q": "keyboard",
+          "filter": "published_at > 1704067200"
+        }
+      ]
+    }'
+filter_by_geo_bounding_box_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    -H 'Content-type:application/json' \
+    --data-binary '{
+      "filter": "_geoBoundingBox([45.494181, 9.214024], [45.449484, 9.179175]) AND type = pizza"
+    }'
+filter_by_geo_polygon_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    -H 'Content-type:application/json' \
+    --data-binary '{
+      "filter": "_geoPolygon([45.490, 9.170], [45.490, 9.210], [45.450, 9.190])"
+    }'
+filter_by_geo_polygon_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    -H 'Content-type:application/json' \
+    --data-binary '{
+      "filter": "_geoPolygon([45.495, 9.175], [45.495, 9.205], [45.475, 9.215], [45.450, 9.195], [45.460, 9.165])"
+    }'
+filter_by_geo_polygon_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    -H 'Content-type:application/json' \
+    --data-binary '{
+      "filter": "_geoPolygon([45.490, 9.170], [45.490, 9.210], [45.450, 9.190]) AND type = pizza"
+    }'
+filter_by_geo_polygon_4: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    -H 'Content-type:application/json' \
+    --data-binary '{
+      "filter": "_geoPolygon([45.490, 9.170], [45.490, 9.210], [45.450, 9.190]) AND _geoRadius(45.472735, 9.184019, 1000)"
+    }'
+sort_by_geo_point_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    -H 'Content-type:application/json' \
+    --data-binary '{
+      "filter": "_geoRadius(45.472735, 9.184019, 5000)",
+      "sort": ["_geoPoint(45.472735, 9.184019):asc"]
+    }'
+use_geojson_format_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/neighborhoods/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    -H 'Content-type:application/json' \
+    --data-binary '{
+      "filter": "_geoRadius(45.4700, 9.1880, 1000)"
+    }'
+binary_quantization_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/products/settings/embedders' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "default": {
+        "binaryQuantized": true
+      }
+    }'
+binary_quantization_2: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/products/settings/embedders' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "default": {
+        "source": "openAi",
+        "apiKey": "OPEN_AI_API_KEY",
+        "model": "text-embedding-3-large",
+        "binaryQuantized": true
+      }
+    }'
+update_experimental_features_composite_embedders_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/experimental-features' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "compositeEmbedders": true
+    }'
+composite_embedders_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/movies/settings/embedders' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "hybrid": {
+        "source": "composite",
+        "searchEmbedder": {
+          "source": "huggingFace",
+          "model": "BAAI/bge-base-en-v1.5"
+        },
+        "indexingEmbedder": {
+          "source": "rest",
+          "url": "https://your-embedding-api.example.com/embed",
+          "request": {
+            "input": "{{text}}"
+          },
+          "response": {
+            "data": [
+              {
+                "embedding": "{{embedding}}"
+              }
+            ]
+          },
+          "dimensions": 768
+        }
+      }
+    }'
+composite_embedders_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "feel-good adventure movie",
+      "hybrid": {
+        "semanticRatio": 0.7,
+        "embedder": "hybrid"
+      }
+    }'
+multiple_embedders_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/products/settings/embedders' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "text": {
+        "source": "openAi",
+        "apiKey": "OPEN_AI_API_KEY",
+        "model": "text-embedding-3-small"
+      },
+      "image": {
+        "source": "rest",
+        "url": "https://api.voyageai.com/v1/multimodalembeddings",
+        "apiKey": "VOYAGE_API_KEY",
+        "indexingFragments": {
+          "poster": {
+            "value": {
+              "content": [
+                { "type": "image_url", "image_url": "{{doc.poster_url}}" }
+              ]
+            }
+          }
+        },
+        "searchFragments": {
+          "image": {
+            "value": {
+              "content": [
+                { "type": "image_url", "image_url": "{{media.image}}" }
+              ]
+            }
+          }
+        },
+        "request": {
+          "inputs": ["{{fragment}}", "{{..}}"],
+          "model": "voyage-multimodal-3"
+        },
+        "response": {
+          "data": [{ "embedding": "{{embedding}}" }, "{{..}}"]
+        }
+      }
+    }'
+multiple_embedders_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "federation": {},
+      "queries": [
+        {
+          "indexUid": "products",
+          "q": "running shoes",
+          "hybrid": {
+            "embedder": "text",
+            "semanticRatio": 0.0
+          },
+          "federationOptions": { "weight": 1.0 }
+        },
+        {
+          "indexUid": "products",
+          "q": "running shoes",
+          "hybrid": {
+            "embedder": "text",
+            "semanticRatio": 1.0
+          },
+          "federationOptions": { "weight": 0.8 }
+        },
+        {
+          "indexUid": "products",
+          "media": {
+            "image": "https://example.com/shoe.jpg"
+          },
+          "hybrid": {
+            "embedder": "image",
+            "semanticRatio": 1.0
+          },
+          "federationOptions": { "weight": 0.5 }
+        }
+      ]
+    }'
+configure_cohere_embedder_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "embedders": {
+        "my-cohere": {
+          "source": "rest",
+          "url": "https://api.cohere.com/v1/embed",
+          "apiKey": "COHERE_API_KEY",
+          "dimensions": 1024,
+          "documentTemplate": "A product named '\''{{doc.name}}'\'' described as '\''{{doc.description}}'\''",
+          "request": {
+            "model": "embed-english-v3.0",
+            "texts": ["{{text}}", "{{..}}"],
+            "input_type": "search_document"
+          },
+          "response": {
+            "embeddings": ["{{embedding}}", "{{..}}"]
+          }
+        }
+      }
+    }'
+configure_huggingface_embedder_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "embedders": {
+        "my-hf": {
+          "source": "huggingFace",
+          "model": "BAAI/bge-base-en-v1.5",
+          "documentTemplate": "A product named '\''{{doc.name}}'\'' described as '\''{{doc.description}}'\''"
+        }
+      }
+    }'
+configure_openai_embedder_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "embedders": {
+        "my-openai": {
+          "source": "openAi",
+          "model": "text-embedding-3-small",
+          "apiKey": "OPEN_AI_API_KEY",
+          "documentTemplate": "A product named '\''{{doc.name}}'\'' described as '\''{{doc.description}}'\''"
+        }
+      }
+    }'
+cloudflare_embedder_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "embedders": {
+        "cloudflare": {
+          "source": "rest",
+          "apiKey": "<CLOUDFLARE_API_KEY>",
+          "dimensions": 384,
+          "documentTemplate": "A product named '\''{{doc.name}}'\'': {{doc.description}}",
+          "url": "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/run/@cf/baai/bge-small-en-v1.5",
+          "request": {
+            "text": ["{{text}}", "{{..}}"]
+          },
+          "response": {
+            "result": {
+              "data": ["{{embedding}}", "{{..}}"]
+            }
+          }
+        }
+      }
+    }'
+jina_embedder_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "embedders": {
+        "jina": {
+          "source": "rest",
+          "apiKey": "<JINA_API_KEY>",
+          "dimensions": 1024,
+          "documentTemplate": "A product named '\''{{doc.name}}'\'': {{doc.description}}",
+          "url": "https://api.jina.ai/v1/embeddings",
+          "request": {
+            "model": "jina-embeddings-v5-text-small",
+            "input": ["{{text}}", "{{..}}"]
+          },
+          "response": {
+            "data": [
+              { "embedding": "{{embedding}}" },
+              "{{..}}"
+            ]
+          }
+        }
+      }
+    }'
+twelvelabs_embedder_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "embedders": {
+        "marengo": {
+          "source": "rest",
+          "url": "https://api.twelvelabs.io/v1.3/embed-v2",
+          "headers": {
+            "x-api-key": "<TWELVELABS_API_KEY>"
+          },
+          "dimensions": 512,
+          "indexingFragments": {
+            "text": {
+              "value": {
+                "input_text": "A product named {{doc.name}}: {{doc.description}}"
+              }
+            },
+            "image": {
+              "value": {
+                "media_sources": [
+                  { "media_type": "image", "url": "{{doc.image_url}}" }
+                ]
+              }
+            }
+          },
+          "searchFragments": {
+            "text": {
+              "value": {
+                "input_text": "{{q}}"
+              }
+            },
+            "image": {
+              "value": {
+                "media_sources": [
+                  { "media_type": "image", "base64_string": "{{media.image.data}}" }
+                ]
+              }
+            },
+            "text_and_image": {
+              "value": {
+                "input_text": "{{media.composed.text}}",
+                "media_sources": [
+                  { "media_type": "image", "base64_string": "{{media.composed.image}}" }
+                ]
+              }
+            }
+          },
+          "request": {
+            "input_type": "multi_input",
+            "model_name": "marengo3.5",
+            "multi_input": "{{fragment}}"
+          },
+          "response": {
+            "data": [
+              { "embedding": "{{embedding}}" }
+            ]
+          }
+        }
+      }
+    }'
+voyage_embedder_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "embedders": {
+        "voyage": {
+          "source": "rest",
+          "apiKey": "<VOYAGE_API_KEY>",
+          "documentTemplate": "A product named '\''{{doc.name}}'\'': {{doc.description}}",
+          "url": "https://api.voyageai.com/v1/embeddings",
+          "request": {
+            "model": "voyage-4-lite",
+            "input": ["{{text}}", "{{..}}"]
+          },
+          "response": {
+            "data": [
+              { "embedding": "{{embedding}}" },
+              "{{..}}"
+            ]
+          }
+        }
+      }
+    }'
+personalized_search_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "federation": {
+        "limit": 20,
+        "personalize": {
+          "userContext": "Enjoys hiking and camping, recently bought a two-person tent"
+        }
+      },
+      "queries": [
+        { "indexUid": "products", "q": "sleeping bag" },
+        { "indexUid": "guides", "q": "sleeping bag" }
+      ]
+    }'
+recommendations_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/movies/settings/embedders' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "movies-text": {
+        "source": "openAi",
+        "apiKey": "OPENAI_API_KEY",
+        "model": "text-embedding-3-small",
+        "documentTemplate": "A movie titled {{doc.title}} whose plot is: {{doc.overview}}"
+      }
+    }'
+recommendations_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "batman",
+      "hybrid": {
+        "semanticRatio": 0.5,
+        "embedder": "movies-text"
+      }
+    }'
+recommendations_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/similar' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "id": 192,
+      "embedder": "movies-text"
+    }'
+generate_user_context_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/products/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "running shoes",
+      "personalize": {
+        "userContext": "Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week."
+      }
+    }'
+personalize_ecommerce_search_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/products/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "headphones",
+      "personalize": {
+        "userContext": "Frequently buys electronics. Prefers Samsung, Sony. Budget-conscious shopper. Recently searched for wireless earbuds, portable speakers."
+      }
+    }'
+manage_api_keys_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/keys' \
+    -H 'Authorization: Bearer MASTER_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "description": "Search-only key for products index",
+      "actions": ["search"],
+      "indexes": ["products"],
+      "expiresAt": "2026-12-31T00:00:00Z"
+    }'
+manage_api_keys_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/keys' \
+    -H 'Authorization: Bearer MASTER_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "description": "Documents admin for products and reviews",
+      "actions": ["documents.add", "documents.get", "documents.delete"],
+      "indexes": ["products", "reviews"],
+      "expiresAt": null
+    }'
+manage_api_keys_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/keys' \
+    -H 'Authorization: Bearer MASTER_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "description": "Rotating search key - Q1 2026",
+      "actions": ["search"],
+      "indexes": ["*"],
+      "expiresAt": "2026-04-01T00:00:00Z"
+    }'
+analytics_search_with_metadata_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    -H 'Meili-Include-Metadata: true' \
+    --data-binary '{
+      "q": "action hero"
+    }'
+analytics_custom_fields_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    -H 'Meili-Include-Metadata: true' \
+    --data-binary '{
+      "q": "action hero",
+      "analyticsCustomFields": {
+        "page": "homepage",
+        "abTestGroup": "variant-b",
+        "platform": "mobile"
+      }
+    }'
+analytics_event_bind_user_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/events' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "eventType": "click",
+      "eventName": "Search Result Clicked",
+      "indexUid": "products",
+      "objectId": "0",
+      "position": 0,
+      "userId": "SEARCH_USER_ID"
+    }'
+optimize_chat_prompts_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/chats/WORKSPACE_NAME/indexes/products' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "description": "Product catalog with hiking, camping, and climbing equipment. Each product has a name, description, price, category, brand, weight, and customer rating.",
+      "searchParameters": {
+        "limit": 5,
+        "hybrid": {
+          "semanticRatio": 0.7,
+          "embedder": "my-embedder"
+        },
+        "attributesToRetrieve": ["name", "description", "price", "category", "rating"]
+      }
+    }'
+chats_api_summarization_completion_1: |-
+  curl -N \
+    -X POST 'MEILISEARCH_URL/chats/WORKSPACE_NAME/chat/completions' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "model": "PROVIDER_MODEL_UID",
+      "stream": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is the return policy for electronics?"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "_meiliSearchSources",
+            "description": "Provides sources of the search",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "call_id": { "type": "string", "description": "The call ID to track the original search" },
+                "documents": { "type": "array", "items": { "type": "object" }, "description": "The documents associated with the search" }
+              },
+              "required": ["call_id", "documents"],
+              "additionalProperties": false
+            },
+            "strict": true
+          }
+        }
+      ]
+    }'
+chats_api_summarization_settings_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/chats/WORKSPACE_NAME/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "prompts": {
+        "system": "You are a search assistant. When the user asks a question, provide a single concise answer based only on the search results. Keep your response to 2-3 sentences maximum. Do not ask follow-up questions. Do not use your general knowledge. If the search results do not contain enough information, say so briefly."
+      }
+    }'
+chats_api_streaming_completion_1: |-
+  curl -N \
+    -X POST 'MEILISEARCH_URL/chats/WORKSPACE_NAME/chat/completions' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "model": "PROVIDER_MODEL_UID",
+      "stream": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What movies are about artificial intelligence?"
+        }
+      ]
+    }'
+chats_api_workspace_settings_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/chats/WORKSPACE_NAME/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "source": "openAi",
+      "apiKey": "PROVIDER_API_KEY",
+      "prompts": {
+        "system": "You are a helpful assistant. Answer questions based only on the provided context."
+      }
+    }'
+update_experimental_features_chat_completions_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/experimental-features/' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "chatCompletions": true
+    }'
+configure_guardrails_system_prompt_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/chats/WORKSPACE_NAME/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "prompts": {
+        "system": "Your system prompt goes here."
+      }
+    }'
+multiple_embedders_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/products/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "comfortable running shoes",
+      "hybrid": {
+        "embedder": "text",
+        "semanticRatio": 0.5
+      }
+    }'
+multiple_embedders_4: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/products/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "media": {
+        "image": "https://example.com/shoe.jpg"
+      },
+      "hybrid": {
+        "embedder": "image",
+        "semanticRatio": 1.0
+      }
+    }'
+search_with_different_filters_3: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/products/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "filterableAttributes": ["category", "price", "in_stock"],
+      "sortableAttributes": ["price"]
+    }'
+search_with_different_filters_4: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/articles/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "filterableAttributes": ["published_at", "topic"]
+    }'
+good_practices_settings_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/movies/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "searchableAttributes": ["title", "overview"],
+      "filterableAttributes": ["genre", "release_year"],
+      "sortableAttributes": ["release_year", "rating"]
+    }'
+indexing_performance_stats_1: |-
+  curl \
+    -X GET 'MEILISEARCH_URL/indexes/movies/stats?showInternalDatabaseSizes=true&sizeFormat=human' \
+    -H 'Authorization: Bearer API_KEY'

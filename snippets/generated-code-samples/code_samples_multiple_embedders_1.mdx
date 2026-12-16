@@ -1,0 +1,46 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/products/settings/embedders' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "text": {
+      "source": "openAi",
+      "apiKey": "OPEN_AI_API_KEY",
+      "model": "text-embedding-3-small"
+    },
+    "image": {
+      "source": "rest",
+      "url": "https://api.voyageai.com/v1/multimodalembeddings",
+      "apiKey": "VOYAGE_API_KEY",
+      "indexingFragments": {
+        "poster": {
+          "value": {
+            "content": [
+              { "type": "image_url", "image_url": "{{doc.poster_url}}" }
+            ]
+          }
+        }
+      },
+      "searchFragments": {
+        "image": {
+          "value": {
+            "content": [
+              { "type": "image_url", "image_url": "{{media.image}}" }
+            ]
+          }
+        }
+      },
+      "request": {
+        "inputs": ["{{fragment}}", "{{..}}"],
+        "model": "voyage-multimodal-3"
+      },
+      "response": {
+        "data": [{ "embedding": "{{embedding}}" }, "{{..}}"]
+      }
+    }
+  }'
+```
+</CodeGroup>

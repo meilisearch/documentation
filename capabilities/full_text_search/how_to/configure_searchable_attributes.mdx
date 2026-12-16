@@ -6,6 +6,7 @@ description: Choose which document fields Meilisearch scans during a search quer
 import CodeSamplesGetSearchableAttributes1 from '/snippets/generated-code-samples/code_samples_get_searchable_attributes_1.mdx';
 import CodeSamplesUpdateSearchableAttributes1 from '/snippets/generated-code-samples/code_samples_update_searchable_attributes_1.mdx';
 import CodeSamplesResetSearchableAttributes1 from '/snippets/generated-code-samples/code_samples_reset_searchable_attributes_1.mdx';
+import CodeSamplesAttributesToSearchOn1 from '/snippets/generated-code-samples/code_samples_attributes_to_search_on_1.mdx';
 
 By default, Meilisearch searches through all document fields. Use the `searchableAttributes` setting to limit which fields are searchable and control their relative importance in the [attribute ranking order](/capabilities/full_text_search/relevancy/attribute_ranking_order). This also affects [ranking rules](/capabilities/full_text_search/relevancy/ranking_rules) that depend on attribute order.
 
@@ -58,19 +59,7 @@ After resetting, new attributes will once again be automatically added to the se
 
 If you need to limit which attributes are searched for a specific query without changing the index setting, use the `attributesToSearchOn` search parameter:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "adventure",
-    "attributesToSearchOn": ["title"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesAttributesToSearchOn1 />
 
 This searches only the `title` field for this request, regardless of the index-level `searchableAttributes` setting. The attributes specified must be a subset of the configured `searchableAttributes`.
 

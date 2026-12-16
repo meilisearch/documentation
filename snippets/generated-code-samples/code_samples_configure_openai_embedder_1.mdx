@@ -1,0 +1,19 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "embedders": {
+      "my-openai": {
+        "source": "openAi",
+        "model": "text-embedding-3-small",
+        "apiKey": "OPEN_AI_API_KEY",
+        "documentTemplate": "A product named '\''{{doc.name}}'\'' described as '\''{{doc.description}}'\''"
+      }
+    }
+  }'
+```
+</CodeGroup>
