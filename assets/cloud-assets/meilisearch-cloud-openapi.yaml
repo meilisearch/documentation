@@ -644,7 +644,7 @@ paths:
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#forbidden
                 organization_not_self_serve:
                   value:
-                    message: Operation not allowed
+                    message: Only self-serve organizations can perform this action.
                     code: organization_not_self_serve
                     type: invalid_request
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#organization_not_self_serve
@@ -657,7 +657,8 @@ paths:
               examples:
                 project_billing_information_missing:
                   value:
-                    message: Missing billing information
+                    message: The organization has no billing information. Add a payment
+                      method and a billing address in the dashboard first.
                     code: project_billing_information_missing
                     type: invalid_request
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_information_missing
@@ -695,12 +696,8 @@ paths:
       - oauth2:
         - write
       responses:
-        '202':
+        '204':
           description: Add-on removed
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/Addon"
         '401':
           description: Unauthorized
           content:
@@ -725,6 +722,13 @@ paths:
                     code: project_not_found
                     type: invalid_request
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#project_not_found
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '422':
+          description: Unprocessable Content
+          content:
+            application/json:
+              examples:
                 addon_not_enabled:
                   value:
                     message: The add-on is not enabled on this project.
@@ -1047,7 +1051,7 @@ paths:
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#forbidden
                 organization_not_self_serve:
                   value:
-                    message: Operation not allowed
+                    message: Only self-serve organizations can perform this action.
                     code: organization_not_self_serve
                     type: invalid_request
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#organization_not_self_serve
@@ -1090,7 +1094,8 @@ paths:
                       message: Unable to change plan to the specified resource
                 project_billing_information_missing:
                   value:
-                    message: Missing billing information
+                    message: The organization has no billing information. Add a payment
+                      method and a billing address in the dashboard first.
                     code: project_billing_information_missing
                     type: invalid_request
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_information_missing
@@ -1222,12 +1227,6 @@ paths:
                     code: search_rule_invalid
                     type: invalid_request
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#search_rule_invalid
-                project_not_running:
-                  value:
-                    message: The project must be running.
-                    code: project_not_running
-                    type: invalid_request
-                    link: https://www.meilisearch.com/docs/reference/management-api-errors#project_not_running
                 search_rules_version_unsupported:
                   value:
                     message: Search rules need Meilisearch v1.50 or later. Update
@@ -1235,6 +1234,19 @@ paths:
                     code: search_rules_version_unsupported
                     type: invalid_request
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#search_rules_version_unsupported
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '423':
+          description: Locked
+          content:
+            application/json:
+              examples:
+                project_not_running:
+                  value:
+                    message: The project must be running.
+                    code: project_not_running
+                    type: invalid_request
+                    link: https://www.meilisearch.com/docs/reference/management-api-errors#project_not_running
               schema:
                 "$ref": "#/components/schemas/Error"
         '400':
@@ -1347,8 +1359,8 @@ paths:
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#project_not_found
               schema:
                 "$ref": "#/components/schemas/Error"
-        '422':
-          description: Unprocessable Content
+        '423':
+          description: Locked
           content:
             application/json:
               examples:
@@ -1414,8 +1426,8 @@ paths:
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#project_not_found
               schema:
                 "$ref": "#/components/schemas/Error"
-        '422':
-          description: Unprocessable Content
+        '423':
+          description: Locked
           content:
             application/json:
               examples:
@@ -1800,7 +1812,7 @@ paths:
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#project_limit_reached
                 organization_not_self_serve:
                   value:
-                    message: Operation not allowed
+                    message: Only self-serve organizations can perform this action.
                     code: organization_not_self_serve
                     type: invalid_request
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#organization_not_self_serve
@@ -1813,19 +1825,22 @@ paths:
               examples:
                 project_billing_information_missing:
                   value:
-                    message: Missing billing information
+                    message: The organization has no billing information. Add a payment
+                      method and a billing address in the dashboard first.
                     code: project_billing_information_missing
                     type: invalid_request
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_information_missing
                 project_payment_method_missing:
                   value:
-                    message: Missing payment method
+                    message: The organization has no payment method. Add one in the
+                      dashboard first.
                     code: project_payment_method_missing
                     type: invalid_request
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#project_payment_method_missing
                 project_billing_address_missing:
                   value:
-                    message: Missing billing address
+                    message: The organization has no billing address. Add one in the
+                      dashboard first.
                     code: project_billing_address_missing
                     type: invalid_request
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_address_missing
@@ -2116,7 +2131,7 @@ paths:
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#forbidden
                 organization_not_self_serve:
                   value:
-                    message: Operation not allowed
+                    message: Only self-serve organizations can perform this action.
                     code: organization_not_self_serve
                     type: invalid_request
                     link: https://www.meilisearch.com/docs/reference/management-api-errors#organization_not_self_serve

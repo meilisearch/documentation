@@ -92,7 +92,7 @@ These codes are returned by the Management API. Each one is listed with the HTTP
 
 ### `addon_not_enabled`
 
-`404` **The add-on is not enabled on this project.**
+`422` **The add-on is not enabled on this project.**
 
 ### `addon_not_found`
 
@@ -226,21 +226,15 @@ You have reached the maximum number of organizations allowed. Please contact sup
 
 ### `organization_not_self_serve`
 
-`403` **Operation not allowed**
-
-This operation is not available for your organization. Please contact support.
+`403` **Only self-serve organizations can perform this action.**
 
 ### `project_billing_address_missing`
 
-`422` **Missing billing address**
-
-The customer billing address is missing
+`422` **The organization has no billing address. Add one in the dashboard first.**
 
 ### `project_billing_information_missing`
 
-`422` **Missing billing information**
-
-The billing information are missing
+`422` **The organization has no billing information. Add a payment method and a billing address in the dashboard first.**
 
 ### `project_cannot_be_updated`
 
@@ -302,13 +296,11 @@ The project's name should be between 3 and 40 characters
 
 ### `project_not_running`
 
-`422` **The project must be running.**
+`423` **The project must be running.**
 
 ### `project_payment_method_missing`
 
-`422` **Missing payment method**
-
-The payment method is missing
+`422` **The organization has no payment method. Add one in the dashboard first.**
 
 ### `project_resource_invalid`
 
