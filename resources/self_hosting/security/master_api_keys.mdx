@@ -4,6 +4,8 @@ sidebarTitle: Master key & API keys
 description: Understand the differences between master key and API keys, and how to manage them in self-hosted Meilisearch.
 ---
 
+import CodeSamplesCreateAKey1 from '/snippets/generated-code-samples/code_samples_create_a_key_1.mdx';
+
 This guide explains the differences between the master key and API keys, and how to manage them in self-hosted Meilisearch instances.
 
 ## Master key
@@ -79,17 +81,7 @@ In most cases, these default keys are sufficient:
 
 Create custom API keys for more granular control:
 
-```bash
-curl -X POST "${MEILISEARCH_URL}/keys" \
-  -H "Authorization: Bearer ${MASTER_KEY}" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "description": "Search key for products index",
-    "actions": ["search"],
-    "indexes": ["products"],
-    "expiresAt": "2025-12-31T23:59:59Z"
-  }'
-```
+<CodeSamplesCreateAKey1 />
 
 ## Best practices
 

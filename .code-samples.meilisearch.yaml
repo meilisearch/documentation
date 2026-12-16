@@ -2740,3 +2740,121 @@ rbac_multi_level_1: |-
       "q": "sensitive",
       "filter": "_foreign(access, (user = \"jeremy@meilisearch.com\" AND roles IN [\"editor\", \"owner\"]) OR (teams IN [\"product\", \"engineering\"] AND roles IN [\"editor\"]))"
     }'
+migration_filterable_sortable_settings_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "filterableAttributes": ["category", "price", "status", "_geo"],
+      "sortableAttributes": ["price", "created_at", "_geo"]
+    }'
+huggingface_gpu_embedders_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings/embedders' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "default": {
+        "source": "huggingFace"
+      }
+    }'
+update_experimental_features_network_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/experimental-features/' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "network": true
+    }'
+sharding_setup_network_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/network' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "leader": "ms-00",
+      "self": "ms-00",
+      "remotes": {
+        "ms-00": {
+          "url": "http://ms-00.example.com:7700",
+          "searchApiKey": "SEARCH_KEY_00",
+          "writeApiKey": "WRITE_KEY_00"
+        },
+        "ms-01": {
+          "url": "http://ms-01.example.com:7701",
+          "searchApiKey": "SEARCH_KEY_01",
+          "writeApiKey": "WRITE_KEY_01"
+        },
+        "ms-02": {
+          "url": "http://ms-02.example.com:7702",
+          "searchApiKey": "SEARCH_KEY_02",
+          "writeApiKey": "WRITE_KEY_02"
+        }
+      },
+      "shards": {
+        "shard-a": { "remotes": ["ms-00"] },
+        "shard-b": { "remotes": ["ms-01"] },
+        "shard-c": { "remotes": ["ms-02"] }
+      }
+    }'
+sharding_replication_shards_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/network' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "shards": {
+        "shard-a": { "remotes": ["ms-00", "ms-01"] },
+        "shard-b": { "remotes": ["ms-01", "ms-02"] },
+        "shard-c": { "remotes": ["ms-02", "ms-00"] }
+      }
+    }'
+sharding_add_remote_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/network' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "remotes": {
+        "ms-03": {
+          "url": "http://ms-03.example.com:7703",
+          "searchApiKey": "SEARCH_KEY_03",
+          "writeApiKey": "WRITE_KEY_03"
+        }
+      },
+      "shards": {
+        "shard-a": { "addRemotes": ["ms-03"] }
+      }
+    }'
+sharding_remove_remote_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/network' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "shards": {
+        "shard-a": { "removeRemotes": ["ms-03"] }
+      }
+    }'
+sharding_update_shards_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/network' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "shards": {
+        "shard-a": { "remotes": ["ms-00", "ms-01", "ms-03"] },
+        "shard-b": { "remotes": ["ms-01", "ms-02"] },
+        "shard-c": { "remotes": ["ms-02", "ms-03"] }
+      }
+    }'
+sharding_search_by_shard_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "batman",
+      "filter": "_shard = \"shard-a\""
+    }'

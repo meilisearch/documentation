@@ -4,6 +4,9 @@ sidebarTitle: Overview
 description: Scale Meilisearch horizontally by distributing documents across multiple instances with sharding, and ensure high availability with replication.
 ---
 
+import CodeSamplesMultiSearch1 from '/snippets/generated-code-samples/code_samples_multi_search_1.mdx';
+import CodeSamplesSearchPost1 from '/snippets/generated-code-samples/code_samples_search_post_1.mdx';
+
 Replication and sharding let you run Meilisearch across multiple instances as a coordinated network. Sharding splits your data across instances so each one handles a smaller portion. Replication duplicates shards across instances so your search stays available if one goes down.
 
 <Note>
@@ -66,19 +69,7 @@ To search across all instances:
 `useNetwork` defaults to `true` when a network topology is defined.
 </Note>
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "q": "batman"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesSearchPost1 />
 
 The response includes `_federation` metadata showing which remote each result came from. You can also use the `_shard` filter to target specific shards:
 
@@ -93,22 +84,7 @@ The response includes `_federation` metadata showing which remote each result ca
 
 Network search works with [multi-search](/capabilities/multi_search/getting_started/federated_search) and [federated search](/capabilities/multi_search/getting_started/federated_search). Add `useNetwork: true` to individual queries within a multi-search request:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/multi-search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "queries": [
-      { "indexUid": "movies", "q": "batman" },
-      { "indexUid": "comics", "q": "batman" }
-    ]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesMultiSearch1 />
 
 ## Feature compatibility
 

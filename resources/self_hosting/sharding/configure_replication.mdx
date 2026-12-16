@@ -4,6 +4,10 @@ sidebarTitle: Configure replication
 description: Set up replicated shards across multiple Meilisearch instances to ensure high availability and distribute search load.
 ---
 
+import CodeSamplesGetNetwork1 from '/snippets/generated-code-samples/code_samples_get_network_1.mdx';
+import CodeSamplesShardingAddRemote1 from '/snippets/generated-code-samples/code_samples_sharding_add_remote_1.mdx';
+import CodeSamplesShardingReplicationShards1 from '/snippets/generated-code-samples/code_samples_sharding_replication_shards_1.mdx';
+
 Replication assigns the same shard to multiple remotes in your Meilisearch network. This guide covers how to configure replication, common patterns, and scaling read throughput.
 
 <Note>
@@ -18,23 +22,7 @@ When you configure shards, each shard can be assigned to one or more remotes. If
 
 To replicate a shard, list multiple remotes in its configuration:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/network' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "shards": {
-      "shard-a": { "remotes": ["ms-00", "ms-01"] },
-      "shard-b": { "remotes": ["ms-01", "ms-02"] },
-      "shard-c": { "remotes": ["ms-02", "ms-00"] }
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesShardingReplicationShards1 />
 
 In this configuration, every shard exists on two remotes. If any single instance goes down, all shard data still exists on another instance.
 
@@ -130,28 +118,7 @@ Replication is the primary way to scale search throughput in Meilisearch. Each r
 
 To add a new replica for an existing shard, add the new remote and use `addRemotes` to append it to the shard without rewriting the full assignment:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/network' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "remotes": {
-      "ms-03": {
-        "url": "http://ms-03.example.com:7703",
-        "searchApiKey": "SEARCH_KEY_03",
-        "writeApiKey": "WRITE_KEY_03"
-      }
-    },
-    "shards": {
-      "shard-a": { "addRemotes": ["ms-03"] }
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesShardingAddRemote1 />
 
 This triggers a `NetworkTopologyChange` task that replicates the shard's documents to `ms-03`.
 
@@ -173,15 +140,7 @@ There is no automatic leader election. If your leader goes down, you must manual
 
 Check the current network topology to see which remotes are configured:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X GET 'MEILISEARCH_URL/network' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY'
-```
-
-</CodeGroup>
+<CodeSamplesGetNetwork1 />
 
 To verify a specific remote is responding, query it directly or use the health endpoint:
 

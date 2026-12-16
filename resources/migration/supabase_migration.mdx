@@ -5,6 +5,10 @@ description: A step-by-step guide to moving search from Supabase (tsvector/tsque
 sidebarDepth: 3
 ---
 
+import CodeSamplesMigrationFilterableSortableSettings1 from '/snippets/generated-code-samples/code_samples_migration_filterable_sortable_settings_1.mdx';
+import CodeSamplesUpdateEmbedders1 from '/snippets/generated-code-samples/code_samples_update_embedders_1.mdx';
+import CodeSamplesUserProvidedEmbeddingsSettings1 from '/snippets/generated-code-samples/code_samples_user_provided_embeddings_settings_1.mdx';
+
 This page aims to help Supabase users who rely on built-in full-text search (`.textSearch()`) and/or Supabase Vector move their search workload to Meilisearch.
 
 For a high-level comparison with PostgreSQL-based search, see [Meilisearch vs PostgreSQL](/resources/comparisons/postgresql).
@@ -633,21 +637,7 @@ To customize your index settings, see [configuring index settings](/resources/in
 
 If you currently use Supabase Vector for semantic similarity search, you can replace the entire pipeline (embedding generation in Edge Functions, vector columns, RPC functions, pgvector indexes) with Meilisearch's built-in hybrid search. Configure an [embedder](/capabilities/hybrid_search/getting_started) and Meilisearch handles all vectorization automatically, both at indexing time and at search time.
 
-```bash
-curl -X PATCH 'MEILI_HOST/indexes/MEILI_INDEX_NAME/settings' \
-  -H 'Authorization: Bearer MEILI_API_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "embedders": {
-      "default": {
-        "source": "openAi",
-        "apiKey": "OPENAI_API_KEY",
-        "model": "text-embedding-3-small",
-        "documentTemplate": "A document titled {{doc.title}}: {{doc.description}}"
-      }
-    }
-  }'
-```
+<CodeSamplesUpdateEmbedders1 />
 
 The `documentTemplate` controls what text is sent to the embedding model. Adjust it to match the fields in your documents. With this single configuration, you can remove:
 
@@ -662,36 +652,16 @@ For more options including HuggingFace models, Ollama, and custom REST endpoints
 <Accordion title="Alternative: use existing pgvector embeddings">
 If you already have embeddings stored in a pgvector `vector` column and prefer not to re-embed, export them from Supabase and include them in the `_vectors` field of each document. Then configure a `userProvided` embedder:
 
-```bash
-curl -X PATCH 'MEILI_HOST/indexes/MEILI_INDEX_NAME/settings' \
-  -H 'Authorization: Bearer MEILI_API_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "embedders": {
-      "default": {
-        "source": "userProvided",
-        "dimensions": 1536
-      }
-    }
-  }'
-```
+<CodeSamplesUserProvidedEmbeddingsSettings1 />
 
-Replace `1536` with the dimension of your pgvector embeddings. With this approach, you remain responsible for computing and providing vectors when adding or updating documents, and for computing query vectors client-side when searching.
+Replace `MODEL_DIMENSIONS` with the dimension of your pgvector embeddings. With this approach, you remain responsible for computing and providing vectors when adding or updating documents, and for computing query vectors client-side when searching.
 </Accordion>
 
 ### Configure filterable and sortable attributes
 
 In Supabase, any column can be used with `.eq()`, `.gt()`, `.lt()`, and `.order()`. In Meilisearch, you must declare which fields are [`filterableAttributes`](/reference/api/settings/update-filterableattributes) and [`sortableAttributes`](/reference/api/settings/update-sortableattributes):
 
-```bash
-curl -X PATCH 'MEILI_HOST/indexes/MEILI_INDEX_NAME/settings' \
-  -H 'Authorization: Bearer MEILI_API_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "filterableAttributes": ["category", "status", "price", "_geo"],
-    "sortableAttributes": ["price", "created_at", "_geo"]
-  }'
-```
+<CodeSamplesMigrationFilterableSortableSettings1 />
 
 ### What you gain
 

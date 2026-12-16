@@ -1,0 +1,35 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/network' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "leader": "ms-00",
+    "self": "ms-00",
+    "remotes": {
+      "ms-00": {
+        "url": "http://ms-00.example.com:7700",
+        "searchApiKey": "SEARCH_KEY_00",
+        "writeApiKey": "WRITE_KEY_00"
+      },
+      "ms-01": {
+        "url": "http://ms-01.example.com:7701",
+        "searchApiKey": "SEARCH_KEY_01",
+        "writeApiKey": "WRITE_KEY_01"
+      },
+      "ms-02": {
+        "url": "http://ms-02.example.com:7702",
+        "searchApiKey": "SEARCH_KEY_02",
+        "writeApiKey": "WRITE_KEY_02"
+      }
+    },
+    "shards": {
+      "shard-a": { "remotes": ["ms-00"] },
+      "shard-b": { "remotes": ["ms-01"] },
+      "shard-c": { "remotes": ["ms-02"] }
+    }
+  }'
+```
+</CodeGroup>
