@@ -1,0 +1,14 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/actors/documents' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '[
+    { "id": 1, "name": "Tom Hanks", "born": 1956 },
+    { "id": 2, "name": "Robin Wright", "born": 1966 },
+    { "id": 3, "name": "Gary Sinise", "born": 1955 }
+  ]'
+```
+</CodeGroup>

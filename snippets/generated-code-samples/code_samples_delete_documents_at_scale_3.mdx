@@ -1,0 +1,10 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/products/documents/delete-batch' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '["id1", "id2", "id3", "id4", "id5"]'
+```
+</CodeGroup>

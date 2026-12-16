@@ -1,0 +1,17 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/movies/settings/embedders' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "movies-text": {
+      "source": "openAi",
+      "apiKey": "OPENAI_API_KEY",
+      "model": "text-embedding-3-small",
+      "documentTemplate": "A movie titled {{doc.title}} whose plot is: {{doc.overview}}"
+    }
+  }'
+```
+</CodeGroup>

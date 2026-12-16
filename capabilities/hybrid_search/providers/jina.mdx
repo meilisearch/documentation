@@ -4,6 +4,8 @@ sidebarTitle: Jina
 description: Set up Meilisearch with Jina embedding models for semantic search.
 ---
 
+import CodeSamplesJinaEmbedder1 from '/snippets/generated-code-samples/code_samples_jina_embedder_1.mdx';
+
 Jina AI provides a range of embedding models with strong multilingual support and competitive pricing. This guide shows you how to configure Meilisearch with Jina embeddings using the REST embedder.
 
 ## Requirements
@@ -83,33 +85,7 @@ Adjust `model` and `dimensions` to match the model you choose (1024 for v5-text-
 
 ### Send the configuration
 
-```sh
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "embedders": {
-      "jina": {
-        "source": "rest",
-        "apiKey": "<JINA_API_KEY>",
-        "dimensions": 1024,
-        "documentTemplate": "A product named '\''{{doc.name}}'\'': {{doc.description}}",
-        "url": "https://api.jina.ai/v1/embeddings",
-        "request": {
-          "model": "jina-embeddings-v5-text-small",
-          "input": ["{{text}}", "{{..}}"]
-        },
-        "response": {
-          "data": [
-            { "embedding": "{{embedding}}" },
-            "{{..}}"
-          ]
-        }
-      }
-    }
-  }'
-```
+<CodeSamplesJinaEmbedder1 />
 
 Replace `<JINA_API_KEY>` with your actual Jina API key.
 

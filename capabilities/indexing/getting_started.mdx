@@ -7,6 +7,7 @@ description: Add your first documents to a Meilisearch index, check task status,
 import CodeSamplesGettingStartedAddDocuments from '/snippets/generated-code-samples/code_samples_getting_started_add_documents.mdx';
 import CodeSamplesGettingStartedCheckTaskStatus from '/snippets/generated-code-samples/code_samples_getting_started_check_task_status.mdx';
 import CodeSamplesAddOrReplaceDocuments1 from '/snippets/generated-code-samples/code_samples_add_or_replace_documents_1.mdx';
+import CodeSamplesIndexingGettingStartedSearch1 from '/snippets/generated-code-samples/code_samples_indexing_getting_started_search_1.mdx';
 
 This guide walks you through adding documents to Meilisearch for the first time. You will prepare a dataset, send it to an index, monitor the indexing task, and verify the documents are searchable.
 
@@ -110,17 +111,7 @@ If the status is `failed`, the response includes an `error` object explaining wh
 
 Once the task succeeds, your documents are ready to search. Test with a simple query:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{ "q": "wonder" }'
-```
-
-</CodeGroup>
+<CodeSamplesIndexingGettingStartedSearch1 />
 
 You should see "Wonder Woman" in the results.
 

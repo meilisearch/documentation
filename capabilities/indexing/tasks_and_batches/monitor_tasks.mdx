@@ -6,6 +6,9 @@ description: In this tutorial, you'll use the Meilisearch API to add documents t
 
 import CodeSamplesAddMoviesJson1 from '/snippets/generated-code-samples/code_samples_add_movies_json_1.mdx';
 import CodeSamplesGetTask1 from '/snippets/generated-code-samples/code_samples_get_task_1.mdx';
+import CodeSamplesGetTasksStream1 from '/snippets/generated-code-samples/code_samples_get_tasks_stream_1.mdx';
+import CodeSamplesMonitorTasksCustomMetadata1 from '/snippets/generated-code-samples/code_samples_monitor_tasks_custom_metadata_1.mdx';
+import CodeSamplesUpdateExperimentalFeaturesTasksStreamingRoute1 from '/snippets/generated-code-samples/code_samples_update_experimental_features_tasks_streaming_route_1.mdx';
 
 [Many Meilisearch operations are processed asynchronously](/capabilities/indexing/tasks_and_batches/async_operations) in a task. Asynchronous tasks allow you to make resource-intensive changes to your Meilisearch project without any downtime for users.
 
@@ -104,29 +107,11 @@ Polling `GET /tasks/{task_uid}` works, but it costs a request per check and leav
 
 Both routes are experimental. Enable the `tasksStreamingRoute` flag before using them:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/experimental-features' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer API_KEY' \
-  --data-binary '{ "tasksStreamingRoute": true }'
-```
-
-</CodeGroup>
+<CodeSamplesUpdateExperimentalFeaturesTasksStreamingRoute1 />
 
 Then hold the connection open and read events as they arrive. Pass `-N` so curl does not buffer the stream:
 
-<CodeGroup>
-
-```bash
-curl -N \
-  -X GET 'MEILISEARCH_URL/tasks/stream' \
-  -H 'Authorization: Bearer API_KEY'
-```
-
-</CodeGroup>
+<CodeSamplesGetTasksStream1 />
 
 Each event carries the same task object the other task routes return, so existing status handling works unchanged. Neither route replays history: you receive changes that happen while you are connected, so treat a stream as a live feed rather than a substitute for [`GET /tasks`](/reference/api/async-task-management/list-tasks) when you need to inspect the past. If your client reconnects, query the task or batch you care about once to resynchronise before relying on the stream again.
 
@@ -172,19 +157,7 @@ Example `error` object returned for a failed document addition:
 
 You can attach a `customMetadata` query parameter to document operations. This metadata string appears in task responses and webhook payloads, making it easier to track which batch of data triggered a specific task.
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/documents?customMetadata=batch-2026-03-daily-update' \
-  -H 'Content-Type: application/json' \
-  --data-binary '[
-    { "id": 1, "title": "Movie One" },
-    { "id": 2, "title": "Movie Two" }
-  ]'
-```
-
-</CodeGroup>
+<CodeSamplesMonitorTasksCustomMetadata1 />
 
 The summarized task object returned by this request includes the metadata you specified:
 

@@ -1,0 +1,16 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/network' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "shards": {
+      "shard-a": { "remotes": ["ms-00", "ms-01", "ms-03"] },
+      "shard-b": { "remotes": ["ms-01", "ms-02"] },
+      "shard-c": { "remotes": ["ms-02", "ms-03"] }
+    }
+  }'
+```
+</CodeGroup>

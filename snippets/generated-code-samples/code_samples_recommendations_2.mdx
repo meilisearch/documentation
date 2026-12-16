@@ -1,0 +1,16 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "q": "batman",
+    "hybrid": {
+      "semanticRatio": 0.5,
+      "embedder": "movies-text"
+    }
+  }'
+```
+</CodeGroup>

@@ -7,6 +7,8 @@ description: Build an ecommerce-style faceted sidebar that shows available optio
 import CodeSamplesFacetedSearchUpdateSettings1 from '/snippets/generated-code-samples/code_samples_faceted_search_update_settings_1.mdx';
 import CodeSamplesFacetedSearch1 from '/snippets/generated-code-samples/code_samples_faceted_search_1.mdx';
 import CodeSamplesUpdateFacetingSettingsMaxValuesPerFacet1 from '/snippets/generated-code-samples/code_samples_update_faceting_settings_max_values_per_facet_1.mdx';
+import CodeSamplesBuildFacetedNavigation1 from '/snippets/generated-code-samples/code_samples_build_faceted_navigation_1.mdx';
+import CodeSamplesBuildFacetedNavigation2 from '/snippets/generated-code-samples/code_samples_build_faceted_navigation_2.mdx';
 
 Faceted navigation displays filter options alongside the number of matching documents, letting users progressively refine their search. This is the pattern behind product sidebars on ecommerce sites, where users can click "Electronics (42)" or "Books (18)" to narrow results.
 
@@ -117,20 +119,7 @@ A wildcard makes it easy to request far more facets than your interface displays
 
 When a user clicks a facet value, send a new search request with a `filter` parameter:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/books/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "classic",
-    "filter": "genres = Classics",
-    "facets": ["genres", "language", "rating"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesBuildFacetedNavigation1 />
 
 The response updates both the `hits` and the `facetDistribution` to reflect the active filter. This means the facet counts adjust dynamically, showing users how many results remain for each option.
 
@@ -138,20 +127,7 @@ The response updates both the `hits` and the `facetDistribution` to reflect the 
 
 Users often select multiple facet values. Combine them using `AND` and `OR` operators:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/books/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "classic",
-    "filter": "genres = Classics AND language = English AND rating >= 4",
-    "facets": ["genres", "language", "rating"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesBuildFacetedNavigation2 />
 
 Use `AND` to require all conditions (narrow results) and `OR` to match any condition (broaden results within a facet group). See the [filter expression syntax](/capabilities/filtering_sorting_faceting/advanced/filter_expression_syntax) reference for the full list of operators:
 

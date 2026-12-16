@@ -4,6 +4,9 @@ sidebarTitle: Build a unified search bar
 description: Combine results from multiple indexes like products, articles, and users into a single search bar experience.
 ---
 
+import CodeSamplesBuildUnifiedSearchBar1 from '/snippets/generated-code-samples/code_samples_build_unified_search_bar_1.mdx';
+import CodeSamplesBuildUnifiedSearchBar2 from '/snippets/generated-code-samples/code_samples_build_unified_search_bar_2.mdx';
+
 A unified search bar queries multiple indexes and presents all results in one interface. Depending on your needs, you can display results in categorized sections ([multi-index](/capabilities/multi_search/getting_started/multi_search) mode) or as a single merged list ([federated](/capabilities/multi_search/getting_started/federated_search) mode). This page walks through both patterns and shows how to implement them in a frontend application.
 
 ## Choose a display mode
@@ -19,37 +22,7 @@ Use multi-index search when you want to display results from each index in its o
 
 Send a multi-search request without the `federation` parameter:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/multi-search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "queries": [
-      {
-        "indexUid": "products",
-        "q": "running shoes",
-        "limit": 4,
-        "attributesToRetrieve": ["id", "name", "price", "image_url"]
-      },
-      {
-        "indexUid": "articles",
-        "q": "running shoes",
-        "limit": 3,
-        "attributesToRetrieve": ["id", "title", "excerpt"]
-      },
-      {
-        "indexUid": "users",
-        "q": "running shoes",
-        "limit": 2,
-        "attributesToRetrieve": ["id", "username", "avatar_url"]
-      }
-    ]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesBuildUnifiedSearchBar1 />
 
 Each query limits results and selects only the fields needed for the search bar display.
 
@@ -124,33 +97,7 @@ Here is a simple JavaScript pattern for rendering categorized results:
 
 Use federated search when you want a single ranked list where the most relevant results appear first, regardless of which index they come from.
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/multi-search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "federation": {},
-    "queries": [
-      {
-        "indexUid": "products",
-        "q": "running shoes",
-        "federationOptions": { "weight": 1.2 }
-      },
-      {
-        "indexUid": "articles",
-        "q": "running shoes"
-      },
-      {
-        "indexUid": "users",
-        "q": "running shoes"
-      }
-    ]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesBuildUnifiedSearchBar2 />
 
 The response returns a flat `hits` array. Each hit includes a `_federation` object that tells you which index it came from:
 

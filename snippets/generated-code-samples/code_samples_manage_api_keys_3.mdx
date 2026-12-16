@@ -1,0 +1,15 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/keys' \
+  -H 'Authorization: Bearer MASTER_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "description": "Rotating search key - Q1 2026",
+    "actions": ["search"],
+    "indexes": ["*"],
+    "expiresAt": "2026-04-01T00:00:00Z"
+  }'
+```
+</CodeGroup>

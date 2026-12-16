@@ -1,0 +1,12 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/contacts/documents/edit' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "function": "doc.full_name = `${doc.first_name} ${doc.last_name}`"
+  }'
+```
+</CodeGroup>

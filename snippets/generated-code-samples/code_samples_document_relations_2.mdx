@@ -1,0 +1,17 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/movies/settings' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "foreignKeys": [
+      {
+        "fieldName": "actors",
+        "foreignIndexUid": "actors"
+      }
+    ]
+  }'
+```
+</CodeGroup>

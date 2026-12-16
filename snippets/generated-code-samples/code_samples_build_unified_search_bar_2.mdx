@@ -1,0 +1,27 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/multi-search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "federation": {},
+    "queries": [
+      {
+        "indexUid": "products",
+        "q": "running shoes",
+        "federationOptions": { "weight": 1.2 }
+      },
+      {
+        "indexUid": "articles",
+        "q": "running shoes"
+      },
+      {
+        "indexUid": "users",
+        "q": "running shoes"
+      }
+    ]
+  }'
+```
+</CodeGroup>

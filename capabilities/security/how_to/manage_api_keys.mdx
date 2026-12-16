@@ -4,6 +4,13 @@ sidebarTitle: Manage API keys
 description: Create, rotate, and scope API keys to control access to your Meilisearch instance.
 ---
 
+import CodeSamplesDeleteAKey1 from '/snippets/generated-code-samples/code_samples_delete_a_key_1.mdx';
+import CodeSamplesAuthorizationHeader1 from '/snippets/generated-code-samples/code_samples_authorization_header_1.mdx';
+import CodeSamplesManageApiKeys1 from '/snippets/generated-code-samples/code_samples_manage_api_keys_1.mdx';
+import CodeSamplesManageApiKeys2 from '/snippets/generated-code-samples/code_samples_manage_api_keys_2.mdx';
+import CodeSamplesManageApiKeys3 from '/snippets/generated-code-samples/code_samples_manage_api_keys_3.mdx';
+import CodeSamplesUpdateAKey1 from '/snippets/generated-code-samples/code_samples_update_a_key_1.mdx';
+
 API keys control who can access your Meilisearch instance and what actions they can perform. Each key has specific permissions and can be scoped to specific indexes. For multi-tenant scenarios, consider using [tenant tokens](/capabilities/security/overview) to restrict search results per user.
 
 ## API key types
@@ -24,15 +31,7 @@ Never expose admin API keys in client-side code or public repositories. Use them
 
 Retrieve all existing API keys. This endpoint requires the admin API key.
 
-<CodeGroup>
-
-```bash
-curl \
-  -X GET 'MEILISEARCH_URL/keys' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY'
-```
-
-</CodeGroup>
+<CodeSamplesAuthorizationHeader1 />
 
 The response includes each key's `uid`, `key`, `actions`, `indexes`, `expiresAt`, and timestamps.
 
@@ -40,22 +39,7 @@ The response includes each key's `uid`, `key`, `actions`, `indexes`, `expiresAt`
 
 Create a new key with specific permissions. Specify which `actions` the key can perform and which `indexes` it can access.
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/keys' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "description": "Search-only key for products index",
-    "actions": ["search"],
-    "indexes": ["products"],
-    "expiresAt": "2026-12-31T00:00:00Z"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesManageApiKeys1 />
 
 <Warning>
 For security reasons, we do not recommend creating keys that can perform all actions (`"actions": ["*"]`). Scope each key to the narrowest set of actions it needs so that a compromised key cannot be used to take over your instance.
@@ -95,22 +79,7 @@ Actions define what operations a key can perform:
 
 The `indexes` field accepts an array of index UIDs. Use `["*"]` to grant access to all indexes, or specify individual ones:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/keys' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "description": "Documents admin for products and reviews",
-    "actions": ["documents.add", "documents.get", "documents.delete"],
-    "indexes": ["products", "reviews"],
-    "expiresAt": null
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesManageApiKeys2 />
 
 Setting `expiresAt` to `null` creates a key that never expires.
 
@@ -122,22 +91,9 @@ The `actions`, `indexes`, and `expiresAt` fields cannot be changed after a key i
 
 You can update a key's `name` and `description`. The `actions`, `indexes`, and `expiresAt` fields cannot be modified after creation. If you need different permissions, create a new key instead.
 
-<CodeGroup>
+<CodeSamplesUpdateAKey1 />
 
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/keys/API_KEY_UID' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "name": "Products search key",
-    "description": "Updated description for the products search key"
-  }'
-```
-
-</CodeGroup>
-
-Replace `API_KEY_UID` with the key's `uid` value (not the key itself).
+The path parameter (`6062abda-a5aa-4414-ac91-ecd7944c0f8d` in the example) is the key's `uid`, not the `key` value itself.
 
 <Tip>
 Custom API keys are deterministic: `key` is a SHA256 hash of the `uid` and the master key. To reuse the exact same custom API keys on a new instance, launch that instance with the same master key and recreate each key with the same `uid`. This is useful when restoring from a backup, cloning an environment, or rotating instances without changing client code.
@@ -147,15 +103,7 @@ Custom API keys are deterministic: `key` is a SHA256 hash of the `uid` and the m
 
 Permanently revoke a key by deleting it. Any requests using this key will be rejected immediately.
 
-<CodeGroup>
-
-```bash
-curl \
-  -X DELETE 'MEILISEARCH_URL/keys/API_KEY_UID' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY'
-```
-
-</CodeGroup>
+<CodeSamplesDeleteAKey1 />
 
 ## Key rotation
 
@@ -168,22 +116,7 @@ Regularly rotating API keys reduces the risk of compromised credentials. To rota
 
 Use the `expiresAt` field to enforce automatic expiration. When a key expires, all requests using it will return a `403` error.
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/keys' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "description": "Rotating search key - Q1 2026",
-    "actions": ["search"],
-    "indexes": ["*"],
-    "expiresAt": "2026-04-01T00:00:00Z"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesManageApiKeys3 />
 
 <Tip>
 Set `expiresAt` to a date in the near future (for example, 90 days) and schedule key rotation before expiration. This limits the window of exposure if a key is compromised.

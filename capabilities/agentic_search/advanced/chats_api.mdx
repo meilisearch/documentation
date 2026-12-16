@@ -8,6 +8,12 @@ import CodeSamplesAuthorizationHeader1 from '/snippets/generated-code-samples/co
 import CodeSamplesChatCreateKey1 from '/snippets/generated-code-samples/code_samples_chat_create_key_1.mdx';
 import CodeSamplesChatGetSettings1 from '/snippets/generated-code-samples/code_samples_chat_get_settings_1.mdx';
 import CodeSamplesChatPatchSettings1 from '/snippets/generated-code-samples/code_samples_chat_patch_settings_1.mdx';
+import CodeSamplesChatsApiStreamingCompletion1 from '/snippets/generated-code-samples/code_samples_chats_api_streaming_completion_1.mdx';
+import CodeSamplesChatsApiSummarizationCompletion1 from '/snippets/generated-code-samples/code_samples_chats_api_summarization_completion_1.mdx';
+import CodeSamplesChatsApiSummarizationSettings1 from '/snippets/generated-code-samples/code_samples_chats_api_summarization_settings_1.mdx';
+import CodeSamplesChatsApiWorkspaceSettings1 from '/snippets/generated-code-samples/code_samples_chats_api_workspace_settings_1.mdx';
+import CodeSamplesUpdateChatSettings1 from '/snippets/generated-code-samples/code_samples_update_chat_settings_1.mdx';
+import CodeSamplesUpdateExperimentalFeaturesChatCompletions1 from '/snippets/generated-code-samples/code_samples_update_experimental_features_chat_completions_1.mdx';
 
 This page documents direct use of the Meilisearch `/chats` API: an engine-managed endpoint that consolidates retrieval, context management, and generation into a single call. For most agentic and conversational search projects, we recommend [starting with the AI SDK](/capabilities/agentic_search/getting_started).
 
@@ -29,18 +35,7 @@ Enable chat completions from your Meilisearch Cloud project in one of two ways:
 <Note>
 For self-hosted instances, enable the feature through the [experimental features API](/reference/api/experimental-features/configure-experimental-features) by sending a `PATCH` request with `chatCompletions` set to `true`:
 
-<CodeGroup>
-
-```bash cURL
-curl \
-  -X PATCH 'MEILISEARCH_URL/experimental-features/' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "chatCompletions": true
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesUpdateExperimentalFeaturesChatCompletions1 />
 </Note>
 
 ### Find your chat API key
@@ -70,21 +65,7 @@ If your instance does not have a Default Chat API Key, create one manually:
 
 Configure chat settings for each index you want the agent to search:
 
-<CodeGroup>
-
-```bash cURL
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings/chat' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "description": "A movie database containing titles, genres, release dates, keywords, and plot overviews to help users find films to watch",
-    "documentTemplate": "A movie titled '\''{{doc.title}}'\'' that released in {{ doc.release_date | date: '\''%Y'\'' }}. The movie genres are: {{doc.genres}}. The key themes include: {{doc.keywords}}. The storyline is about: {{doc.overview|truncatewords: 100}}",
-    "documentTemplateMaxBytes": 400
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesUpdateChatSettings1 />
 
 - `description` tells the LLM what the index contains
 - `documentTemplate` is a [Liquid](https://shopify.github.io/liquid/) template that defines the text sent to the LLM for each document
@@ -100,23 +81,7 @@ On Meilisearch Cloud, your project comes with a single default workspace named `
 
 On self-hosted instances, you can create as many workspaces as you need. If the workspace does not exist, Meilisearch creates it when you first `PATCH` its settings:
 
-<CodeGroup>
-
-```bash cURL
-curl \
-  -X PATCH 'MEILISEARCH_URL/chats/WORKSPACE_NAME/settings' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "source": "openAi",
-    "apiKey": "PROVIDER_API_KEY",
-    "prompts": {
-      "system": "You are a helpful assistant. Answer questions based only on the provided context."
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesChatsApiWorkspaceSettings1 />
 
 `baseUrl` is required for all providers except OpenAI. See [workspace settings](#workspace-settings) for the provider matrix, then [configure guardrails](/capabilities/agentic_search/how_to/configure_guardrails) and [optimize chat prompts](/capabilities/agentic_search/how_to/optimize_chat_prompts) for the system prompt.
 
@@ -146,24 +111,9 @@ Every entry in the `messages` array carries a `role` that tells the LLM who auth
 
 Send a `POST` request to `/chats/{workspace}/chat/completions` with `stream: true`:
 
-<CodeGroup>
+<CodeSamplesChatsApiStreamingCompletion1 />
 
-```bash cURL
-curl -N \
-  -X POST 'MEILISEARCH_URL/chats/WORKSPACE_NAME/chat/completions' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "model": "PROVIDER_MODEL_UID",
-    "stream": true,
-    "messages": [
-      {
-        "role": "user",
-        "content": "What movies are about artificial intelligence?"
-      }
-    ]
-  }'
-```
+<CodeGroup>
 
 ```javascript OpenAI SDK
 import OpenAI from 'openai';
@@ -361,65 +311,13 @@ One-shot summarization uses the same `/chats` API, but with a different prompt s
 
 Configure a dedicated workspace prompt that asks for short, self-contained answers and avoids follow-up questions:
 
-<CodeGroup>
-
-```bash cURL
-curl \
-  -X PATCH 'MEILISEARCH_URL/chats/WORKSPACE_NAME/settings' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "prompts": {
-      "system": "You are a search assistant. When the user asks a question, provide a single concise answer based only on the search results. Keep your response to 2-3 sentences maximum. Do not ask follow-up questions. Do not use your general knowledge. If the search results do not contain enough information, say so briefly."
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesChatsApiSummarizationSettings1 />
 
 Use a dedicated workspace for summarization rather than reusing a chat workspace, so the prompts stay separate. On Meilisearch Cloud, if you need a second workspace, contact support.
 
 Send one user message and do not maintain conversation history:
 
-<CodeGroup>
-
-```bash cURL
-curl -N \
-  -X POST 'MEILISEARCH_URL/chats/WORKSPACE_NAME/chat/completions' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "model": "PROVIDER_MODEL_UID",
-    "stream": true,
-    "messages": [
-      {
-        "role": "user",
-        "content": "What is the return policy for electronics?"
-      }
-    ],
-    "tools": [
-      {
-        "type": "function",
-        "function": {
-          "name": "_meiliSearchSources",
-          "description": "Provides sources of the search",
-          "parameters": {
-            "type": "object",
-            "properties": {
-              "call_id": { "type": "string", "description": "The call ID to track the original search" },
-              "documents": { "type": "array", "items": { "type": "object" }, "description": "The documents associated with the search" }
-            },
-            "required": ["call_id", "documents"],
-            "additionalProperties": false
-          },
-          "strict": true
-        }
-      }
-    ]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesChatsApiSummarizationCompletion1 />
 
 Including `_meiliSearchSources` lets you display the source documents next to the summary. In a real application, run this in parallel with a standard Meilisearch search request and display both results together.
 

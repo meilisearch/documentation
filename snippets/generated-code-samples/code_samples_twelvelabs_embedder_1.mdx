@@ -1,0 +1,67 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "embedders": {
+      "marengo": {
+        "source": "rest",
+        "url": "https://api.twelvelabs.io/v1.3/embed-v2",
+        "headers": {
+          "x-api-key": "<TWELVELABS_API_KEY>"
+        },
+        "dimensions": 512,
+        "indexingFragments": {
+          "text": {
+            "value": {
+              "input_text": "A product named {{doc.name}}: {{doc.description}}"
+            }
+          },
+          "image": {
+            "value": {
+              "media_sources": [
+                { "media_type": "image", "url": "{{doc.image_url}}" }
+              ]
+            }
+          }
+        },
+        "searchFragments": {
+          "text": {
+            "value": {
+              "input_text": "{{q}}"
+            }
+          },
+          "image": {
+            "value": {
+              "media_sources": [
+                { "media_type": "image", "base64_string": "{{media.image.data}}" }
+              ]
+            }
+          },
+          "text_and_image": {
+            "value": {
+              "input_text": "{{media.composed.text}}",
+              "media_sources": [
+                { "media_type": "image", "base64_string": "{{media.composed.image}}" }
+              ]
+            }
+          }
+        },
+        "request": {
+          "input_type": "multi_input",
+          "model_name": "marengo3.5",
+          "multi_input": "{{fragment}}"
+        },
+        "response": {
+          "data": [
+            { "embedding": "{{embedding}}" }
+          ]
+        }
+      }
+    }
+  }'
+```
+</CodeGroup>

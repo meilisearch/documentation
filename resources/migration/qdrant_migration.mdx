@@ -5,6 +5,10 @@ description: A step-by-step guide to exporting data from Qdrant and importing it
 sidebarDepth: 3
 ---
 
+import CodeSamplesMigrationFilterableSortableSettings1 from '/snippets/generated-code-samples/code_samples_migration_filterable_sortable_settings_1.mdx';
+import CodeSamplesUpdateEmbedders1 from '/snippets/generated-code-samples/code_samples_update_embedders_1.mdx';
+import CodeSamplesUserProvidedEmbeddingsSettings1 from '/snippets/generated-code-samples/code_samples_user_provided_embeddings_settings_1.mdx';
+
 This page aims to help current users of Qdrant make the transition to Meilisearch.
 
 ## Overview
@@ -618,21 +622,7 @@ This means you can **remove all embedding logic from your application code**. In
 
 Configure an [embedder](/capabilities/hybrid_search/getting_started) source such as OpenAI, HuggingFace, or a custom REST endpoint:
 
-```bash
-curl -X PATCH 'MEILI_HOST/indexes/MEILI_INDEX_NAME/settings' \
-  -H 'Authorization: Bearer MEILI_API_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "embedders": {
-      "default": {
-        "source": "openAi",
-        "apiKey": "OPENAI_API_KEY",
-        "model": "text-embedding-3-small",
-        "documentTemplate": "A document titled {{doc.title}}: {{doc.description}}"
-      }
-    }
-  }'
-```
+<CodeSamplesUpdateEmbedders1 />
 
 The `documentTemplate` controls what text is sent to the embedding model. Adjust it to match the fields in your documents. Meilisearch will automatically embed all existing documents and keep vectors up to date as you add, update, or delete documents.
 
@@ -641,21 +631,9 @@ For more options including HuggingFace models, Ollama, and custom REST endpoints
 <Accordion title="Alternative: use existing vectors from Qdrant">
 If you prefer to keep your existing Qdrant vectors instead of re-embedding, you can export them (set `with_vectors: true` in the migration script) and configure a `userProvided` embedder:
 
-```bash
-curl -X PATCH 'MEILI_HOST/indexes/MEILI_INDEX_NAME/settings' \
-  -H 'Authorization: Bearer MEILI_API_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "embedders": {
-      "default": {
-        "source": "userProvided",
-        "dimensions": 1536
-      }
-    }
-  }'
-```
+<CodeSamplesUserProvidedEmbeddingsSettings1 />
 
-Replace `1536` with the vector dimension used in your Qdrant collection. With this approach, you remain responsible for computing and providing vectors when adding or updating documents. You also need to compute query vectors client-side when searching.
+Replace `EMBEDDER_NAME` with `default`, the key the migration script writes to `_vectors`, and `MODEL_DIMENSIONS` with the vector dimension used in your Qdrant collection. With this approach, you remain responsible for computing and providing vectors when adding or updating documents. You also need to compute query vectors client-side when searching.
 
 If your Qdrant collection uses **named vectors**, create a separate embedder for each vector name. The embedder names in Meilisearch must match the keys used in the `_vectors` field of your documents.
 </Accordion>
@@ -664,15 +642,7 @@ If your Qdrant collection uses **named vectors**, create a separate embedder for
 
 In Qdrant, payload indexes must be created explicitly for filtering. In Meilisearch, configure [`filterableAttributes`](/reference/api/settings/update-filterableattributes) and [`sortableAttributes`](/reference/api/settings/update-sortableattributes) for the fields you want to filter and sort on:
 
-```bash
-curl -X PATCH 'MEILI_HOST/indexes/MEILI_INDEX_NAME/settings' \
-  -H 'Authorization: Bearer MEILI_API_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "filterableAttributes": ["category", "price", "_geo"],
-    "sortableAttributes": ["price", "date", "_geo"]
-  }'
-```
+<CodeSamplesMigrationFilterableSortableSettings1 />
 
 ### What you gain
 

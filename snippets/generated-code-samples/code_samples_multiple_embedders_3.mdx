@@ -1,0 +1,16 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/products/search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "q": "comfortable running shoes",
+    "hybrid": {
+      "embedder": "text",
+      "semanticRatio": 0.5
+    }
+  }'
+```
+</CodeGroup>

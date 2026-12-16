@@ -4,6 +4,7 @@ description: Improve conversational search response quality by tuning system pro
 ---
 
 import CodeSamplesChatPatchSettingsPrompts1 from '/snippets/generated-code-samples/code_samples_chat_patch_settings_prompts_1.mdx';
+import CodeSamplesOptimizeChatPrompts1 from '/snippets/generated-code-samples/code_samples_optimize_chat_prompts_1.mdx';
 
 The quality of conversational search responses depends on three layers of configuration: the system prompt, the document template, and the index-level chat settings. Each layer shapes what the LLM receives and how it responds. This guide covers how to tune each one for better results.
 
@@ -90,27 +91,7 @@ Change one prompt at a time and re-run your evaluation queries. Tool prompts com
 
 Each index has chat-specific settings that control how documents are prepared for the LLM. Configure these through the [index chat settings](/capabilities/agentic_search/advanced/chats_api#index-chat-settings) endpoint:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/chats/WORKSPACE_NAME/indexes/products' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "description": "Product catalog with hiking, camping, and climbing equipment. Each product has a name, description, price, category, brand, weight, and customer rating.",
-    "searchParameters": {
-      "limit": 5,
-      "hybrid": {
-        "semanticRatio": 0.7,
-        "embedder": "my-embedder"
-      },
-      "attributesToRetrieve": ["name", "description", "price", "category", "rating"]
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesOptimizeChatPrompts1 />
 
 ### Write a good index description
 

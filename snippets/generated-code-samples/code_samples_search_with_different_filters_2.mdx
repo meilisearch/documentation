@@ -1,0 +1,24 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/multi-search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "federation": {},
+    "queries": [
+      {
+        "indexUid": "products",
+        "q": "keyboard",
+        "filter": "category = electronics"
+      },
+      {
+        "indexUid": "articles",
+        "q": "keyboard",
+        "filter": "published_at > 1704067200"
+      }
+    ]
+  }'
+```
+</CodeGroup>

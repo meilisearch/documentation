@@ -4,6 +4,9 @@ sidebarTitle: Binary quantization
 description: Compress embedding vectors to reduce storage and improve indexing speed while using larger, more capable models.
 ---
 
+import CodeSamplesBinaryQuantization1 from '/snippets/generated-code-samples/code_samples_binary_quantization_1.mdx';
+import CodeSamplesBinaryQuantization2 from '/snippets/generated-code-samples/code_samples_binary_quantization_2.mdx';
+
 Binary quantization compresses embedding vectors by representing each dimension with a single bit instead of a full floating-point number. This dramatically reduces storage requirements and speeds up vector operations, making it practical to use larger, higher-quality embedding models that produce more dimensions.
 
 ## Why use binary quantization
@@ -36,21 +39,7 @@ Binary quantization is less effective with low-dimensional models (under 512 dim
 
 Set `binaryQuantized` to `true` in your embedder configuration:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/products/settings/embedders' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "default": {
-      "binaryQuantized": true
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesBinaryQuantization1 />
 
 This works with any embedder source ([OpenAI](/capabilities/hybrid_search/how_to/configure_openai_embedder), [Cohere](/capabilities/hybrid_search/how_to/configure_cohere_embedder), [HuggingFace](/capabilities/hybrid_search/how_to/configure_huggingface_embedder), [REST](/capabilities/hybrid_search/how_to/configure_rest_embedder), or user-provided).
 
@@ -58,24 +47,7 @@ This works with any embedder source ([OpenAI](/capabilities/hybrid_search/how_to
 
 Use OpenAI's largest embedding model with binary quantization for the best balance of quality and efficiency:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/products/settings/embedders' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "default": {
-      "source": "openAi",
-      "apiKey": "OPEN_AI_API_KEY",
-      "model": "text-embedding-3-large",
-      "binaryQuantized": true
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesBinaryQuantization2 />
 
 <Warning>
 **Activating binary quantization is irreversible.** Once enabled, Meilisearch converts all vectors and discards the original full-precision data. The only way to recover the original vectors is to re-index all documents in a new embedder without binary quantization.

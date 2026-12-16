@@ -4,6 +4,8 @@ sidebarTitle: HuggingFace (local)
 description: Run open-source embedding models locally with the HuggingFace embedder for semantic search without external API dependencies.
 ---
 
+import CodeSamplesConfigureHuggingfaceEmbedder1 from '/snippets/generated-code-samples/code_samples_configure_huggingface_embedder_1.mdx';
+
 The HuggingFace embedder runs open-source models directly on your machine or server. This eliminates external API calls, giving you full control over latency and data privacy. It is best suited for self-hosted Meilisearch instances with small, static datasets.
 
 <Note>
@@ -89,25 +91,7 @@ If in doubt, use `"useModel"`. `"forceMean"` and `"forceCls"` are compatibility 
 
 Send the embedder configuration to Meilisearch:
 
-<CodeGroup>
-
-```sh
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "embedders": {
-      "my-hf": {
-        "source": "huggingFace",
-        "model": "BAAI/bge-base-en-v1.5",
-        "documentTemplate": "A product named '\''{{doc.name}}'\'' described as '\''{{doc.description}}'\''"
-      }
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesConfigureHuggingfaceEmbedder1 />
 
 Replace `MEILISEARCH_URL` with the address of your Meilisearch instance, `INDEX_NAME` with your index name, and `MEILISEARCH_KEY` with your Meilisearch API key.
 

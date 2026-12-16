@@ -1,0 +1,13 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/neighborhoods/search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  -H 'Content-type:application/json' \
+  --data-binary '{
+    "filter": "_geoRadius(45.4700, 9.1880, 1000)"
+  }'
+```
+</CodeGroup>

@@ -3,6 +3,10 @@ title: Composite embedders
 description: Use different embedding providers for indexing and search to optimize cost, latency, and throughput independently.
 ---
 
+import CodeSamplesCompositeEmbedders1 from '/snippets/generated-code-samples/code_samples_composite_embedders_1.mdx';
+import CodeSamplesCompositeEmbedders2 from '/snippets/generated-code-samples/code_samples_composite_embedders_2.mdx';
+import CodeSamplesUpdateExperimentalFeaturesCompositeEmbedders1 from '/snippets/generated-code-samples/code_samples_update_experimental_features_composite_embedders_1.mdx';
+
 Composite embedders let you assign one embedder for indexing and a different one for search within the same index. This decouples the two operations so you can optimize each independently, for example using a high-throughput cloud API for bulk indexing and a local model for low-latency search.
 
 <Warning>
@@ -28,58 +32,13 @@ This guide requires two embedding providers that produce vectors with the same n
 
 Activate the `compositeEmbedders` flag:
 
-<CodeGroup>
-
-```sh
-curl \
-  -X PATCH 'http://localhost:7700/experimental-features' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "compositeEmbedders": true
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesUpdateExperimentalFeaturesCompositeEmbedders1 />
 
 ## Step 2: configure a composite embedder
 
 Set the embedder source to `"composite"` and define separate `searchEmbedder` and `indexingEmbedder` objects. Each sub-embedder uses the same configuration format as a standard embedder.
 
-<CodeGroup>
-
-```sh
-curl \
-  -X PATCH 'http://localhost:7700/indexes/movies/settings/embedders' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "hybrid": {
-      "source": "composite",
-      "searchEmbedder": {
-        "source": "huggingFace",
-        "model": "BAAI/bge-base-en-v1.5"
-      },
-      "indexingEmbedder": {
-        "source": "rest",
-        "url": "https://your-embedding-api.example.com/embed",
-        "request": {
-          "input": "{{text}}"
-        },
-        "response": {
-          "data": [
-            {
-              "embedding": "{{embedding}}"
-            }
-          ]
-        },
-        "dimensions": 768
-      }
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesCompositeEmbedders1 />
 
 In this example:
 
@@ -92,23 +51,7 @@ Both produce 768-dimensional vectors, so their outputs are compatible.
 
 Search works exactly like any other hybrid search. Reference the composite embedder by name:
 
-<CodeGroup>
-
-```sh
-curl \
-  -X POST 'http://localhost:7700/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "q": "feel-good adventure movie",
-    "hybrid": {
-      "semanticRatio": 0.7,
-      "embedder": "hybrid"
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesCompositeEmbedders2 />
 
 Meilisearch automatically uses the search embedder for the query and the indexing embedder when processing new or updated documents.
 

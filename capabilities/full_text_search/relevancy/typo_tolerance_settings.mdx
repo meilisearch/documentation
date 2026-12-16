@@ -8,6 +8,7 @@ import CodeSamplesTypoToleranceGuide1 from '/snippets/generated-code-samples/cod
 import CodeSamplesTypoToleranceGuide4 from '/snippets/generated-code-samples/code_samples_typo_tolerance_guide_4.mdx';
 import CodeSamplesTypoToleranceGuide3 from '/snippets/generated-code-samples/code_samples_typo_tolerance_guide_3.mdx';
 import CodeSamplesTypoToleranceGuide2 from '/snippets/generated-code-samples/code_samples_typo_tolerance_guide_2.mdx';
+import CodeSamplesTypoToleranceGuide5 from '/snippets/generated-code-samples/code_samples_typo_tolerance_guide_5.mdx';
 
 Typo tolerance helps users find relevant results even when their search queries contain spelling mistakes or typos, for example, typing `phnoe` instead of `phone`. You can [configure the typo tolerance feature for each index](/reference/api/settings/update-typotolerance).
 
@@ -70,19 +71,7 @@ With the above settings, matches in the `title` attribute will not tolerate any 
 
 You can disable typo tolerance for all numeric values across all indexes and search requests by setting `disableOnNumbers` to `true`:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings/typo-tolerance' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "disableOnNumbers": true
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesTypoToleranceGuide5 />
 
 By default, typo tolerance on numerical values is turned on. This may lead to false positives, such as a search for `2024` matching documents containing `2025` or `2004`.
 

@@ -1,0 +1,16 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/products/documents/edit' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "function": "if context.discounted_ids.contains(doc.id) { doc.price = doc.price * 0.8 }",
+    "context": {
+      "discounted_ids": [1, 42, 99, 120]
+    },
+    "filter": "category = \"electronics\""
+  }'
+```
+</CodeGroup>

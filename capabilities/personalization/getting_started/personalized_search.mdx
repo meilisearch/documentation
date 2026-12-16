@@ -5,6 +5,7 @@ description: Search personalization uses context about the person performing the
 ---
 
 import CodeSamplesPersonalizationSearch1 from '/snippets/generated-code-samples/code_samples_personalization_search_1.mdx';
+import CodeSamplesPersonalizedSearch1 from '/snippets/generated-code-samples/code_samples_personalized_search_1.mdx';
 
 ## Generating a user profile
 
@@ -31,28 +32,7 @@ Submit a search query and include the `personalize` search parameter. `personali
 
 Personalization also works with [federated search](/capabilities/multi_search/getting_started/federated_search). Set `personalize` inside the `federation` object, alongside options such as `limit` and `offset`, so one user profile reranks the single merged result list:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/multi-search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "federation": {
-      "limit": 20,
-      "personalize": {
-        "userContext": "Enjoys hiking and camping, recently bought a two-person tent"
-      }
-    },
-    "queries": [
-      { "indexUid": "products", "q": "sleeping bag" },
-      { "indexUid": "guides", "q": "sleeping bag" }
-    ]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesPersonalizedSearch1 />
 
 Setting `personalize` on an individual query inside a federated request returns an error asking you to move it into `federation`.
 

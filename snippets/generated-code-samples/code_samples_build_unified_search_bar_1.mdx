@@ -1,0 +1,31 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/multi-search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "queries": [
+      {
+        "indexUid": "products",
+        "q": "running shoes",
+        "limit": 4,
+        "attributesToRetrieve": ["id", "name", "price", "image_url"]
+      },
+      {
+        "indexUid": "articles",
+        "q": "running shoes",
+        "limit": 3,
+        "attributesToRetrieve": ["id", "title", "excerpt"]
+      },
+      {
+        "indexUid": "users",
+        "q": "running shoes",
+        "limit": 2,
+        "attributesToRetrieve": ["id", "username", "avatar_url"]
+      }
+    ]
+  }'
+```
+</CodeGroup>
