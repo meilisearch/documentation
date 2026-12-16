@@ -329,7 +329,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.GetBatches();"
+            "source": "client.GetBatches(context.Background(), nil)"
           },
           {
             "lang": "Rust",
@@ -542,7 +542,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.GetBatch(BATCH_UID);"
+            "source": "client.GetBatch(context.Background(), BATCH_UID)"
           },
           {
             "lang": "Rust",
@@ -1005,6 +1005,10 @@
             "source": "client.get_chat_workspace_settings('WORKSPACE_NAME')"
           },
           {
+            "lang": "Go",
+            "source": "client.GetChatWorkspaceSettings(context.Background(), \"WORKSPACE_NAME\")"
+          },
+          {
             "lang": "Rust",
             "source": "let settings: ChatWorkspaceSettings = client\n  .get_chat_workspace_settings(\"WORKSPACE_NAME\")\n  .await\n  .unwrap();"
           }
@@ -1205,6 +1209,10 @@
             "source": "client.update_chat_workspace_settings('WORKSPACE_NAME', {\n  'apiKey': 'your-valid-api-key'\n})"
           },
           {
+            "lang": "Go",
+            "source": "client.UpdateChatWorkspace(context.Background(), \"WORKSPACE_NAME\", &meilisearch.ChatWorkspaceSettings{\n  ApiKey: \"your-valid-api-key\",\n})"
+          },
+          {
             "lang": "Rust",
             "source": "let mut settings = ChatWorkspaceSettings::new();\nsettings.set_api_key(\"your-valid-api-key\");\n\nlet updated: ChatWorkspaceSettings = client\n  .update_chat_workspace_settings(\"WORKSPACE_NAME\", &settings)\n  .await\n  .unwrap();"
           }
@@ -1291,7 +1299,7 @@
           },
           {
             "lang": "Go",
-            "source": "resp, err := client.CreateDump()"
+            "source": "resp, err := client.CreateDump(context.Background())"
           },
           {
             "lang": "C#",
@@ -1423,7 +1431,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.ListSearchRules(&meilisearch.SearchRulesParams{})"
+            "source": "client.ListSearchRules(context.Background(), &meilisearch.SearchRulesParams{\n  Limit: 20,\n})"
           },
           {
             "lang": "C#",
@@ -1622,7 +1630,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.GetSearchRule(\"black-friday\")"
+            "source": "client.GetSearchRule(context.Background(), \"black-friday\")"
           },
           {
             "lang": "C#",
@@ -1718,7 +1726,7 @@
           },
           {
             "lang": "Go",
-            "source": "uid := \"black-friday\"\nclient.DeleteSearchRule(&uid)"
+            "source": "uid := \"black-friday\"\nclient.DeleteSearchRule(context.Background(), &uid)"
           },
           {
             "lang": "C#",
@@ -1823,7 +1831,7 @@
           },
           {
             "lang": "Go",
-            "source": "active := true\nisEmpty := true\nstartTime, _ := time.Parse(time.RFC3339, \"2025-11-28T00:00:00Z\")\nendTime, _ := time.Parse(time.RFC3339, \"2025-11-28T23:59:59Z\")\nclient.UpdateSearchRule(\"black-friday\", &meilisearch.SearchRulesRequest{\n  Description: \"Black Friday 2025 rules\",\n  Priority: 10,\n  Active: &active,\n  Conditions: &meilisearch.Conditions{\n    Query: &meilisearch.QueryCondition{\n      IsEmpty: &isEmpty,\n    },\n    Time: &meilisearch.TimeCondition{\n      Start: &startTime,\n      End: &endTime,\n    },\n  },\n  Actions: []meilisearch.Action{\n    {\n      Selector: meilisearch.Selector{\n        IndexUid: \"products\",\n        ID:       \"123\",\n      },\n      Action: meilisearch.ActionDef{\n        Type:     \"pin\",\n        Position: 1,\n      },\n    },\n  },\n})"
+            "source": "startTime, _ := time.Parse(time.RFC3339, \"2025-11-28T00:00:00Z\")\nendTime, _ := time.Parse(time.RFC3339, \"2025-11-28T23:59:59Z\")\nclient.UpdateSearchRule(context.Background(), \"black-friday\", &meilisearch.SearchRulesRequest{\n  Description: \"Black Friday 2025 rules\",\n  Precedence: meilisearch.IntPtr(10),\n  Active: meilisearch.BoolPtr(true),\n  Conditions: &meilisearch.Conditions{\n    Query: &meilisearch.QueryCondition{\n      IsEmpty: meilisearch.BoolPtr(true),\n    },\n    Time: &meilisearch.TimeCondition{\n      Start: &startTime,\n      End: &endTime,\n    },\n  },\n  Actions: &meilisearch.Actions{\n    Pin: []meilisearch.Pin{\n      {\n        IndexUid: \"products\",\n        ID:       \"123\",\n        Position: 1,\n      },\n    },\n  },\n})"
           },
           {
             "lang": "C#",
@@ -2022,7 +2030,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.ExperimentalFeatures().Get()"
+            "source": "client.ExperimentalFeatures().Get(context.Background())"
           },
           {
             "lang": "Rust",
@@ -2126,7 +2134,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.ExperimentalFeatures().SetMetrics(true).Update()"
+            "source": "client.ExperimentalFeatures().SetMetrics(true).Update(context.Background())"
           },
           {
             "lang": "Rust",
@@ -2219,6 +2227,10 @@
             "source": "Map<String, ExportIndexFilter> indexes = new HashMap<>();\nindexes.put(\"*\", ExportIndexFilter.builder().overrideSettings(true).build());\nExportRequest request = ExportRequest.builder().url(\"TARGET_INSTANCE_URL\").indexes(indexes).build();\nclient.export(request);"
           },
           {
+            "lang": "Go",
+            "source": "client.Export(context.Background(), &meilisearch.ExportParams{\n  URL: \"TARGET_INSTANCE_URL\",\n  Indexes: map[string]meilisearch.IndexExportOptions{\n    \"*\": {OverrideSettings: true},\n  },\n})"
+          },
+          {
             "lang": "Dart",
             "source": "await client.export(\n  ExportQuery(\n    url: exportSinkUrl,\n    apiKey: 'new_instance_api_key',\n    payloadSize: \"100 MiB\",\n  ),\n);"
           }
@@ -2295,7 +2307,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Health()"
+            "source": "client.Health(context.Background())"
           },
           {
             "lang": "C#",
@@ -2432,7 +2444,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.GetIndexes(&meilisearch.IndexesQuery{\n  Limit: 3,\n})"
+            "source": "client.ListIndexes(context.Background(), &meilisearch.IndexesQuery{\n  Limit: 3,\n})"
           },
           {
             "lang": "C#",
@@ -2546,7 +2558,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.CreateIndex(&meilisearch.IndexConfig{\n  Uid: \"movies\",\n  PrimaryKey: \"id\",\n})"
+            "source": "client.CreateIndex(context.Background(), &meilisearch.IndexConfig{\n  Uid: \"movies\",\n  PrimaryKey: \"id\",\n})"
           },
           {
             "lang": "C#",
@@ -2679,7 +2691,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.GetIndex(\"movies\")"
+            "source": "client.GetIndex(context.Background(), \"movies\")"
           },
           {
             "lang": "C#",
@@ -2811,7 +2823,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.DeleteIndex(\"movies\")\n// OR\nclient.Index(\"movies\").Delete()"
+            "source": "client.DeleteIndex(context.Background(), \"movies\")"
           },
           {
             "lang": "C#",
@@ -2953,7 +2965,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").UpdateIndex(&meilisearch.UpdateIndexRequestParams{\n  PrimaryKey: \"id\",\n})"
+            "source": "client.Index(\"movies\").UpdateIndex(context.Background(), &meilisearch.UpdateIndexRequestParams{\n  PrimaryKey: \"id\",\n})"
           },
           {
             "lang": "C#",
@@ -3081,7 +3093,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"INDEX_UID\").Compact();"
+            "source": "client.Index(\"INDEX_UID\").Compact(context.Background())"
           },
           {
             "lang": "Rust",
@@ -3301,7 +3313,7 @@
           },
           {
             "lang": "Go",
-            "source": "var result meilisearch.DocumentsResult\n\nclient.Index(\"movies\").GetDocuments(&meilisearch.DocumentsQuery{\n  Limit: 2,\n  Filter: \"genres = action\",\n}, &result)"
+            "source": "var result meilisearch.DocumentsResult\n\nclient.Index(\"movies\").GetDocuments(context.Background(), &meilisearch.DocumentsQuery{\n  Limit: 2,\n  Filter: \"genres = action\",\n}, &result)"
           },
           {
             "lang": "C#",
@@ -3482,7 +3494,7 @@
           },
           {
             "lang": "Go",
-            "source": "documents := []map[string]interface{}{\n  {\n    \"id\":     287947,\n    \"title\":  \"Shazam ⚡️\",\n    \"genres\": \"comedy\",\n  },\n}\noptions := &meilisearch.DocumentOptions{SkipCreation: true}\nclient.Index(\"movies\").UpdateDocuments(documents, options)"
+            "source": "documents := []map[string]interface{}{\n  {\n    \"id\":     287947,\n    \"title\":  \"Shazam ⚡️\",\n    \"genres\": \"comedy\",\n  },\n}\nclient.Index(\"movies\").UpdateDocuments(context.Background(), documents, nil)"
           },
           {
             "lang": "C#",
@@ -3663,7 +3675,7 @@
           },
           {
             "lang": "Go",
-            "source": "documents := []map[string]interface{}{\n  {\n    \"id\":           287947,\n    \"title\":        \"Shazam\",\n    \"poster\":       \"https://image.tmdb.org/t/p/w1280/xnopI5Xtky18MPhK40cZAGAOVeV.jpg\",\n    \"overview\":     \"A boy is given the ability to become an adult superhero in times of need with a single magic word.\",\n    \"release_date\": \"2019-03-23\",\n  },\n}\noptions := &meilisearch.DocumentOptions{SkipCreation: false}\nclient.Index(\"movies\").AddDocuments(documents, options)"
+            "source": "documents := []map[string]interface{}{\n  {\n    \"id\":           287947,\n    \"title\":        \"Shazam\",\n    \"poster\":       \"https://image.tmdb.org/t/p/w1280/xnopI5Xtky18MPhK40cZAGAOVeV.jpg\",\n    \"overview\":     \"A boy is given the ability to become an adult superhero in times of need with a single magic word.\",\n    \"release_date\": \"2019-03-23\",\n  },\n}\nclient.Index(\"movies\").AddDocuments(context.Background(), documents, nil)"
           },
           {
             "lang": "C#",
@@ -3805,7 +3817,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").DeleteAllDocuments()"
+            "source": "client.Index(\"movies\").DeleteAllDocuments(context.Background(), nil)"
           },
           {
             "lang": "C#",
@@ -3959,7 +3971,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").DeleteDocumentsByFilter(\"genres=action OR genres=adventure\")"
+            "source": "client.Index(\"movies\").DeleteDocumentsByFilter(context.Background(), \"genres = action OR genres = adventure\", nil)"
           },
           {
             "lang": "C#",
@@ -4110,7 +4122,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").DeleteDocuments([]string{\n  \"23488\",\n  \"153738\",\n  \"437035\",\n  \"363869\",\n})"
+            "source": "client.Index(\"movies\").DeleteDocuments(context.Background(), []string{\n  \"23488\",\n  \"153738\",\n  \"437035\",\n  \"363869\",\n}, nil)"
           },
           {
             "lang": "C#",
@@ -4378,7 +4390,7 @@
           },
           {
             "lang": "Go",
-            "source": "var result meilisearch.DocumentsResult\n\nclient.Index(\"books\").GetDocuments(&meilisearch.DocumentsQuery{\n  Fields: []string{\"title\", \"genres\", \"rating\", \"language\"},\n  Filter: \"(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English\",\n}, &result)"
+            "source": "var result meilisearch.DocumentsResult\n\nclient.Index(\"books\").GetDocuments(context.Background(), &meilisearch.DocumentsQuery{\n  Fields: []string{\"title\", \"genres\", \"rating\", \"language\"},\n  Filter: \"(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English\",\n  Limit: 3,\n}, &result)"
           },
           {
             "lang": "C#",
@@ -4547,7 +4559,7 @@
           },
           {
             "lang": "Go",
-            "source": "var a interface{}\nclient.Index(\"movies\").GetDocument(\"25684\",&meilisearch.DocumentQuery{\n  Fields: []string{\"id\", \"title\", \"poster\", \"release_date\"},\n}, &a)"
+            "source": "var a interface{}\nclient.Index(\"movies\").GetDocument(context.Background(), \"25684\", &meilisearch.DocumentQuery{\n  Fields: []string{\"id\", \"title\", \"poster\", \"release_date\"},\n}, &a)"
           },
           {
             "lang": "C#",
@@ -4699,7 +4711,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").DeleteDocument(\"25684\")"
+            "source": "client.Index(\"movies\").DeleteDocument(context.Background(), \"25684\", nil)"
           },
           {
             "lang": "C#",
@@ -4849,7 +4861,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").FacetSearch(&meilisearch.FacetSearchRequest{\n  FacetQuery: \"fiction\",\n  FacetName: \"genres\",\n  Filter: \"rating > 3\",\n})"
+            "source": "client.Index(\"books\").FacetSearch(context.Background(), &meilisearch.FacetSearchRequest{\n  FacetQuery: \"fiction\",\n  FacetName: \"genres\",\n  Filter: \"rating > 3\",\n})"
           },
           {
             "lang": "C#",
@@ -5593,7 +5605,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").Search(\"american ninja\", &meilisearch.SearchRequest{})"
+            "source": "client.Index(\"movies\").Search(context.Background(), \"american ninja\", &meilisearch.SearchRequest{})"
           },
           {
             "lang": "C#",
@@ -5820,7 +5832,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").GetSettings()"
+            "source": "client.Index(\"movies\").GetSettings(context.Background())"
           },
           {
             "lang": "C#",
@@ -5952,7 +5964,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").ResetSettings()"
+            "source": "client.Index(\"movies\").ResetSettings(context.Background())"
           },
           {
             "lang": "C#",
@@ -6094,7 +6106,7 @@
           },
           {
             "lang": "Go",
-            "source": "distinctAttribute := \"movie_id\"\nsettings := meilisearch.Settings{\n  RankingRules: []string{\n    \"words\",\n    \"typo\",\n    \"proximity\",\n    \"attribute\",\n    \"sort\",\n    \"exactness\",\n    \"release_date:desc\",\n    \"rank:desc\",\n  },\n  DistinctAttribute: &distinctAttribute,\n  SearchableAttributes: []string{\n    \"title\",\n    \"overview\",\n    \"genres\",\n  },\n  DisplayedAttributes: []string{\n    \"title\",\n    \"overview\",\n    \"genres\",\n    \"release_date\",\n  },\n  StopWords: []string{\n    \"the\",\n    \"a\",\n    \"an\",\n  },\n  SortableAttributes: []string{\n    \"title\",\n    \"release_date\",\n  },\n  Synonyms: map[string][]string{\n    \"wolverine\": []string{\"xmen\", \"logan\"},\n    \"logan\":     []string{\"wolverine\"},\n  },\n  TypoTolerance: &meilisearch.TypoTolerance{\n    MinWordSizeForTypos: meilisearch.MinWordSizeForTypos{\n      OneTypo:  8,\n      TwoTypos: 10,\n    },\n    DisableOnAttributes: []string{\"title\"},\n  },\n  Pagination: &meilisearch.Pagination{\n    MaxTotalHits: 5000,\n  },\n  Faceting: &meilisearch.Faceting{\n    MaxValuesPerFacet: 200,\n  },\n  SearchCutoffMs: 150,\n}\nclient.Index(\"movies\").UpdateSettings(&settings)"
+            "source": "distinctAttribute := \"movie_id\"\nsettings := meilisearch.Settings{\n  RankingRules: []string{\n    \"words\",\n    \"typo\",\n    \"proximity\",\n    \"attributeRank\",\n    \"sort\",\n    \"wordPosition\",\n    \"exactness\",\n    \"release_date:desc\",\n    \"rank:desc\",\n  },\n  DistinctAttribute: &distinctAttribute,\n  SearchableAttributes: []string{\n    \"title\",\n    \"overview\",\n    \"genres\",\n  },\n  DisplayedAttributes: []string{\n    \"title\",\n    \"overview\",\n    \"genres\",\n    \"release_date\",\n  },\n  StopWords: []string{\n    \"the\",\n    \"a\",\n    \"an\",\n  },\n  SortableAttributes: []string{\n    \"title\",\n    \"release_date\",\n  },\n  Synonyms: map[string][]string{\n    \"wolverine\": []string{\"xmen\", \"logan\"},\n    \"logan\":     []string{\"wolverine\"},\n  },\n  TypoTolerance: &meilisearch.TypoTolerance{\n    MinWordSizeForTypos: &meilisearch.MinWordSizeForTypos{\n      OneTypo:  8,\n      TwoTypos: 10,\n    },\n    DisableOnAttributes: []string{\"title\"},\n  },\n  Pagination: &meilisearch.Pagination{\n    MaxTotalHits: 5000,\n  },\n  Faceting: &meilisearch.Faceting{\n    MaxValuesPerFacet: 200,\n  },\n  SearchCutoffMs: 150,\n}\nclient.Index(\"movies\").UpdateSettings(context.Background(), &settings)"
           },
           {
             "lang": "C#",
@@ -6409,6 +6421,10 @@
           {
             "lang": "Python",
             "source": "client.index('INDEX_NAME').update_settings({\n  'chat': {\n    'description': 'An index of movies.',\n    'documentTemplate': \"A movie titled '{{doc.title}}' released in {{ doc.release_date }}\",\n    'documentTemplateMaxBytes': 400\n  }\n})"
+          },
+          {
+            "lang": "Go",
+            "source": "client.Index(\"INDEX_NAME\").UpdateSettings(context.Background(), &meilisearch.Settings{\n  Chat: &meilisearch.Chat{\n    Description:              \"An index of movies.\",\n    DocumentTemplate:         \"A movie titled '{{doc.title}}' released in {{ doc.release_date }}\",\n    DocumentTemplateMaxBytes: 400,\n  },\n})"
           }
         ]
       }
@@ -6519,7 +6535,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").GetDictionary()"
+            "source": "client.Index(\"books\").GetDictionary(context.Background())"
           },
           {
             "lang": "C#",
@@ -6670,7 +6686,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").UpdateDictionary([]string{\n  \"J. R. R.\",\n  \"W. E. B.\",\n})"
+            "source": "client.Index(\"books\").UpdateDictionary(context.Background(), []string{\n  \"J. R. R.\",\n  \"W. E. B.\",\n})"
           },
           {
             "lang": "C#",
@@ -6798,7 +6814,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").ResetDictionary()"
+            "source": "client.Index(\"books\").ResetDictionary(context.Background())"
           },
           {
             "lang": "C#",
@@ -6920,7 +6936,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").GetDisplayedAttributes()"
+            "source": "client.Index(\"movies\").GetDisplayedAttributes(context.Background())"
           },
           {
             "lang": "C#",
@@ -7078,7 +7094,7 @@
           },
           {
             "lang": "Go",
-            "source": "displayedAttributes := []string{\n  \"title\",\n  \"overview\",\n  \"genres\",\n  \"release_date\",\n}\nclient.Index(\"movies\").UpdateDisplayedAttributes(&displayedAttributes)"
+            "source": "displayedAttributes := []string{\n  \"title\",\n  \"overview\",\n  \"genres\",\n  \"release_date\",\n}\nclient.Index(\"movies\").UpdateDisplayedAttributes(context.Background(), &displayedAttributes)"
           },
           {
             "lang": "C#",
@@ -7210,7 +7226,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").ResetDisplayedAttributes()"
+            "source": "client.Index(\"movies\").ResetDisplayedAttributes(context.Background())"
           },
           {
             "lang": "C#",
@@ -7333,7 +7349,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"shoes\").GetDistinctAttribute()"
+            "source": "client.Index(\"shoes\").GetDistinctAttribute(context.Background())"
           },
           {
             "lang": "C#",
@@ -7478,7 +7494,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"shoes\").UpdateDistinctAttribute(\"skuid\")"
+            "source": "client.Index(\"shoes\").UpdateDistinctAttribute(context.Background(), \"skuid\")"
           },
           {
             "lang": "C#",
@@ -7610,7 +7626,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"shoes\").ResetDistinctAttribute()"
+            "source": "client.Index(\"shoes\").ResetDistinctAttribute(context.Background())"
           },
           {
             "lang": "C#",
@@ -7979,12 +7995,16 @@
             "source": "client.index('INDEX_NAME').update_embedders(\n  default: {\n    source: 'openAi',\n    api_key: 'OPEN_AI_API_KEY',\n    model: 'text-embedding-3-small',\n    document_template: \"A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}\"\n  }\n)"
           },
           {
+            "lang": "Go",
+            "source": "client.Index(\"INDEX_NAME\").UpdateEmbedders(context.Background(), map[string]meilisearch.Embedder{\n  \"default\": {\n    Source:           meilisearch.OpenaiEmbedderSource,\n    APIKey:           \"OPEN_AI_API_KEY\",\n    Model:            \"text-embedding-3-small\",\n    DocumentTemplate: \"A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}\",\n  },\n})"
+          },
+          {
             "lang": "C#",
             "source": "var embedders = new Dictionary<string, Embedder>\n{\n    {\n        \"default\", new Embedder\n        {\n            Source = EmbedderSource.OpenAi,\n            ApiKey = \"OPEN_AI_API_KEY\",\n            Model = \"text-embedding-3-small\",\n            DocumentTemplate = \"A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}\"\n        }\n    }\n};\nawait client.Index(\"INDEX_NAME\").UpdateEmbeddersAsync(embedders);"
           },
           {
             "lang": "Rust",
-            "source": "let embedders = HashMap::from([(\n  String::from(\"default\"),\n  Embedder {\n    source: EmbedderSource::OpenAi,\n    api_key: Some(String::from(\"OPEN_AI_API_KEY\")),\n    model: Some(String::from(\"text-embedding-3-small\")),\n    document_template: Some(String::from(\"A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}\")),\n    ..Embedder::default()\n  }\n)]);\nlet task = index\n  .set_embedders(&embedders)\n  .await\n  .unwrap();"
+            "source": "let embedders = HashMap::from([(\n  String::from(\"default\"),\n  Embedder {\n    source: Some(EmbedderSource::OpenAi),\n    api_key: Some(String::from(\"OPEN_AI_API_KEY\")),\n    model: Some(String::from(\"text-embedding-3-small\")),\n    document_template: Some(String::from(\"A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}\")),\n    ..Embedder::default()\n  }\n)]);\nlet task = index\n  .set_embedders(&embedders)\n  .await\n  .unwrap();"
           }
         ]
       }
@@ -8087,7 +8107,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").GetFacetSearch()"
+            "source": "client.Index(\"books\").GetFacetSearch(context.Background())"
           },
           {
             "lang": "C#",
@@ -8220,7 +8240,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").UpdateFacetSearch(false)"
+            "source": "client.Index(\"books\").UpdateFacetSearch(context.Background(), false)"
           },
           {
             "lang": "C#",
@@ -8340,7 +8360,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").ResetFacetSearch()"
+            "source": "client.Index(\"books\").ResetFacetSearch(context.Background())"
           },
           {
             "lang": "C#",
@@ -8455,7 +8475,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").GetFaceting()"
+            "source": "client.Index(\"books\").GetFaceting(context.Background())"
           },
           {
             "lang": "C#",
@@ -8583,7 +8603,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").ResetFaceting()"
+            "source": "client.Index(\"books\").ResetFaceting(context.Background())"
           },
           {
             "lang": "C#",
@@ -8734,7 +8754,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").UpdateFaceting(&meilisearch.Faceting{\n    MaxValuesPerFacet: 2,\n    SortFacetValuesBy: {\n       \"*\":      SortFacetTypeAlpha,\n       \"genres\": SortFacetTypeSampledCount,\n    }\n})"
+            "source": "client.Index(\"books\").UpdateFaceting(context.Background(), &meilisearch.Faceting{\n  MaxValuesPerFacet: 2,\n  SortFacetValuesBy: map[string]meilisearch.SortFacetType{\n    \"*\":        meilisearch.SortFacetTypeAlpha,\n    \"genres\":   meilisearch.SortFacetTypeCount,\n    \"language\": meilisearch.SortFacetTypeSampledCount,\n  },\n})"
           },
           {
             "lang": "C#",
@@ -8742,7 +8762,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let mut facet_sort_setting = BTreeMap::new();\nfacet_sort_setting.insert(String::from(\"*\"), FacetSortValue::Alpha);\nfacet_sort_setting.insert(String::from(\"genres\"), FacetSortValue::Count);\nlet mut faceting = FacetingSettings {\n  max_values_per_facet: 2,\n  sort_facet_values_by: Some(facet_sort_setting),\n};\n\nlet task: TaskInfo = client\n  .index(\"books\")\n  .set_faceting(&faceting)\n  .await\n  .unwrap();"
+            "source": "let mut facet_sort_setting = BTreeMap::new();\nfacet_sort_setting.insert(String::from(\"*\"), FacetSortValue::Alpha);\nfacet_sort_setting.insert(String::from(\"genres\"), FacetSortValue::Count);\nlet mut faceting = FacetingSettings {\n  max_values_per_facet: Some(2),\n  sort_facet_values_by: Some(facet_sort_setting),\n};\n\nlet task: TaskInfo = client\n  .index(\"books\")\n  .set_faceting(&faceting)\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -8856,7 +8876,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").GetFilterableAttributes()"
+            "source": "client.Index(\"movies\").GetFilterableAttributes(context.Background())"
           },
           {
             "lang": "C#",
@@ -9034,7 +9054,7 @@
           },
           {
             "lang": "Go",
-            "source": "filterableAttributes := []interface{}{\n  \"genres\",\n  \"director\",\n  AttributeRule{\n    AttributePatterns: []string{\"tag\"}\n    Features: AttributeFeatures{\n      FacetSearch: false,\n      Filter: FilterFeatures{\n        Equality:   true,\n        Comparison: false,\n      }\n    }\n  },\n  map[string]interface{}{\n    \"attributePatterns\": []interface{}{\"year\"}\n    \"features\": map[string]interface{}{\n      \"facetSearch\": false,\n      \"filter\": map[string]interface{}{\n        \"equality\":   true,\n        \"comparison\": true,\n      }\n    }\n  }\n}\nclient.Index(\"movies\").UpdateFilterableAttributes(&filterableAttributes)"
+            "source": "filterableAttributes := []interface{}{\n  \"genres\",\n  \"director\",\n  meilisearch.AttributeRule{\n    AttributePatterns: []string{\"*_ratings\"},\n    Features: meilisearch.AttributeFeatures{\n      FacetSearch: false,\n      Filter: meilisearch.FilterFeatures{\n        Equality:   true,\n        Comparison: false,\n      },\n    },\n  },\n}\nclient.Index(\"movies\").UpdateFilterableAttributes(context.Background(), &filterableAttributes)"
           },
           {
             "lang": "C#",
@@ -9166,7 +9186,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").ResetFilterableAttributes()"
+            "source": "client.Index(\"movies\").ResetFilterableAttributes(context.Background())"
           },
           {
             "lang": "C#",
@@ -9280,7 +9300,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").GetForeignKeys()"
+            "source": "client.Index(\"books\").GetForeignKeys(context.Background())"
           }
         ]
       },
@@ -9410,7 +9430,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").UpdateForeignKeys([]meilisearch.ForeignKey{\n  {\n    FieldName: \"author\",\n    ForeignIndexUid: \"authors\",\n  },\n})"
+            "source": "client.Index(\"books\").UpdateForeignKeys(context.Background(), []meilisearch.ForeignKey{\n  {\n    FieldName: \"author\",\n    ForeignIndexUid: \"authors\",\n  },\n  {\n    FieldName: \"related_authors\",\n    ForeignIndexUid: \"authors\",\n  },\n})"
           }
         ]
       },
@@ -9514,7 +9534,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").ResetForeignKeys()"
+            "source": "client.Index(\"books\").ResetForeignKeys(context.Background())"
           }
         ]
       }
@@ -9624,7 +9644,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.index(\"INDEX_NAME\").GetLocalizedAttributes()"
+            "source": "client.Index(\"INDEX_NAME\").GetLocalizedAttributes(context.Background())"
           },
           {
             "lang": "Rust",
@@ -9778,7 +9798,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.index(\"INDEX_NAME\").UpdateLocalizedAttributes([]*LocalizedAttributes{\n    { AttributePatterns: [\"*_ja\"], Locales: [\"jpn\"] },\n})"
+            "source": "client.Index(\"INDEX_NAME\").UpdateLocalizedAttributes(context.Background(), []*meilisearch.LocalizedAttributes{\n  {AttributePatterns: []string{\"*_ja\"}, Locales: []string{\"jpn\"}},\n})"
           },
           {
             "lang": "Rust",
@@ -9898,7 +9918,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.index(\"INDEX_NAME\").ResetLocalizedAttributes()"
+            "source": "client.Index(\"INDEX_NAME\").ResetLocalizedAttributes(context.Background())"
           },
           {
             "lang": "Rust",
@@ -10013,7 +10033,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"articles\").GetNonSeparatorTokens()"
+            "source": "client.Index(\"articles\").GetNonSeparatorTokens(context.Background())"
           },
           {
             "lang": "C#",
@@ -10168,7 +10188,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"articles\").UpdateNonSeparatorTokens([]string{\n  \"@\",\n  \"#\",\n})"
+            "source": "client.Index(\"articles\").UpdateNonSeparatorTokens(context.Background(), []string{\n  \"@\",\n  \"#\",\n})"
           },
           {
             "lang": "C#",
@@ -10300,7 +10320,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"articles\").ResetNonSeparatorTokens()"
+            "source": "client.Index(\"articles\").ResetNonSeparatorTokens(context.Background())"
           },
           {
             "lang": "C#",
@@ -10423,7 +10443,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").GetPagination()"
+            "source": "client.Index(\"books\").GetPagination(context.Background())"
           },
           {
             "lang": "C#",
@@ -10551,7 +10571,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").ResetPagination()"
+            "source": "client.Index(\"books\").ResetPagination(context.Background())"
           },
           {
             "lang": "C#",
@@ -10696,7 +10716,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").UpdatePagination(&meilisearch.Pagination{\n    MaxTotalHits: 100,\n})"
+            "source": "client.Index(\"books\").UpdatePagination(context.Background(), &meilisearch.Pagination{\n  MaxTotalHits: 100,\n})"
           },
           {
             "lang": "C#",
@@ -10811,7 +10831,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").GetPrefixSearch()"
+            "source": "client.Index(\"books\").GetPrefixSearch(context.Background())"
           },
           {
             "lang": "C#",
@@ -10944,7 +10964,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").UpdatePrefixSearch(\"disabled\")"
+            "source": "client.Index(\"books\").UpdatePrefixSearch(context.Background(), \"disabled\")"
           },
           {
             "lang": "C#",
@@ -11064,7 +11084,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").ResetPrefixSearch()"
+            "source": "client.Index(\"books\").ResetPrefixSearch(context.Background())"
           },
           {
             "lang": "C#",
@@ -11179,7 +11199,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").GetProximityPrecision()"
+            "source": "client.Index(\"books\").GetProximityPrecision(context.Background())"
           },
           {
             "lang": "C#",
@@ -11320,7 +11340,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").UpdateProximityPrecision(ByAttribute)"
+            "source": "client.Index(\"books\").UpdateProximityPrecision(context.Background(), meilisearch.ByAttribute)"
           },
           {
             "lang": "C#",
@@ -11448,7 +11468,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").ResetProximityPrecision()"
+            "source": "client.Index(\"books\").ResetProximityPrecision(context.Background())"
           },
           {
             "lang": "C#",
@@ -11570,7 +11590,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").GetRankingRules()"
+            "source": "client.Index(\"movies\").GetRankingRules(context.Background())"
           },
           {
             "lang": "C#",
@@ -11732,7 +11752,7 @@
           },
           {
             "lang": "Go",
-            "source": "rankingRules := []string{\n  \"words\",\n  \"typo\",\n  \"proximity\",\n  \"attribute\",\n  \"sort\",\n  \"exactness\",\n  \"release_date:asc\",\n  \"rank:desc\",\n}\nclient.Index(\"movies\").UpdateRankingRules(&rankingRules)"
+            "source": "rankingRules := []string{\n  \"words\",\n  \"typo\",\n  \"proximity\",\n  \"attributeRank\",\n  \"sort\",\n  \"wordPosition\",\n  \"exactness\",\n  \"release_date:asc\",\n  \"rank:desc\",\n}\nclient.Index(\"movies\").UpdateRankingRules(context.Background(), &rankingRules)"
           },
           {
             "lang": "C#",
@@ -11864,7 +11884,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").ResetRankingRules()"
+            "source": "client.Index(\"movies\").ResetRankingRules(context.Background())"
           },
           {
             "lang": "C#",
@@ -11989,7 +12009,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").GetSearchCutoffMs()"
+            "source": "client.Index(\"movies\").GetSearchCutoffMs(context.Background())"
           },
           {
             "lang": "C#",
@@ -12132,7 +12152,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").UpdateSearchCutoffMs(150)"
+            "source": "client.Index(\"movies\").UpdateSearchCutoffMs(context.Background(), 150)"
           },
           {
             "lang": "C#",
@@ -12260,7 +12280,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").ResetSearchCutoffMs()"
+            "source": "client.Index(\"movies\").ResetSearchCutoffMs(context.Background())"
           },
           {
             "lang": "C#",
@@ -12382,7 +12402,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").GetSearchableAttributes()"
+            "source": "client.Index(\"movies\").GetSearchableAttributes(context.Background())"
           },
           {
             "lang": "C#",
@@ -12538,7 +12558,7 @@
           },
           {
             "lang": "Go",
-            "source": "searchableAttributes := []string{\n  \"title\",\n  \"overview\",\n  \"genres\",\n}\nclient.Index(\"movies\").UpdateSearchableAttributes(&searchableAttributes)"
+            "source": "searchableAttributes := []string{\n  \"title\",\n  \"overview\",\n  \"genres\",\n}\nclient.Index(\"movies\").UpdateSearchableAttributes(context.Background(), &searchableAttributes)"
           },
           {
             "lang": "C#",
@@ -12670,7 +12690,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").ResetSearchableAttributes()"
+            "source": "client.Index(\"movies\").ResetSearchableAttributes(context.Background())"
           },
           {
             "lang": "C#",
@@ -12797,7 +12817,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"articles\").GetSeparatorTokens()"
+            "source": "client.Index(\"articles\").GetSeparatorTokens(context.Background())"
           },
           {
             "lang": "C#",
@@ -12952,7 +12972,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"articles\").UpdateSeparatorTokens([]string{\n  \"|\",\n  \"&hellip;\",\n})"
+            "source": "client.Index(\"articles\").UpdateSeparatorTokens(context.Background(), []string{\n  \"|\",\n  \"&hellip;\",\n})"
           },
           {
             "lang": "C#",
@@ -13084,7 +13104,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"articles\").ResetSeparatorTokens()"
+            "source": "client.Index(\"articles\").ResetSeparatorTokens(context.Background())"
           },
           {
             "lang": "C#",
@@ -13211,7 +13231,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").GetSortableAttributes()"
+            "source": "client.Index(\"books\").GetSortableAttributes(context.Background())"
           },
           {
             "lang": "C#",
@@ -13366,7 +13386,7 @@
           },
           {
             "lang": "Go",
-            "source": "sortableAttributes := []string{\n  \"price\",\n  \"author\",\n}\nclient.Index(\"books\").UpdateSortableAttributes(&sortableAttributes)"
+            "source": "sortableAttributes := []string{\n  \"price\",\n  \"author\",\n}\nclient.Index(\"books\").UpdateSortableAttributes(context.Background(), &sortableAttributes)"
           },
           {
             "lang": "C#",
@@ -13498,7 +13518,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").ResetSortableAttributes()"
+            "source": "client.Index(\"books\").ResetSortableAttributes(context.Background())"
           },
           {
             "lang": "C#",
@@ -13625,7 +13645,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").GetStopWords()"
+            "source": "client.Index(\"movies\").GetStopWords(context.Background())"
           },
           {
             "lang": "C#",
@@ -13782,7 +13802,7 @@
           },
           {
             "lang": "Go",
-            "source": "stopWords := []string{\"of\", \"the\", \"to\"}\nclient.Index(\"movies\").UpdateStopWords(&stopWords)"
+            "source": "stopWords := []string{\"the\", \"of\", \"to\"}\nclient.Index(\"movies\").UpdateStopWords(context.Background(), &stopWords)"
           },
           {
             "lang": "C#",
@@ -13914,7 +13934,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").ResetStopWords()"
+            "source": "client.Index(\"movies\").ResetStopWords(context.Background())"
           },
           {
             "lang": "C#",
@@ -14046,7 +14066,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").GetSynonyms()"
+            "source": "client.Index(\"movies\").GetSynonyms(context.Background())"
           },
           {
             "lang": "C#",
@@ -14216,7 +14236,7 @@
           },
           {
             "lang": "Go",
-            "source": "synonyms := map[string][]string{\n  \"wolverine\": []string{\"xmen\", \"logan\"},\n  \"logan\":     []string{\"wolverine\", \"xmen\"},\n  \"wow\":       []string{\"world of warcraft\"},\n}\nclient.Index(\"movies\").UpdateSynonyms(&synonyms)"
+            "source": "synonyms := map[string][]string{\n  \"wolverine\": []string{\"xmen\", \"logan\"},\n  \"logan\":     []string{\"wolverine\", \"xmen\"},\n  \"wow\":       []string{\"world of warcraft\"},\n}\nclient.Index(\"movies\").UpdateSynonyms(context.Background(), &synonyms)"
           },
           {
             "lang": "C#",
@@ -14348,7 +14368,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").ResetSynonyms()"
+            "source": "client.Index(\"movies\").ResetSynonyms(context.Background())"
           },
           {
             "lang": "C#",
@@ -14471,7 +14491,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").GetTypoTolerance()"
+            "source": "client.Index(\"books\").GetTypoTolerance(context.Background())"
           },
           {
             "lang": "C#",
@@ -14599,7 +14619,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").ResetTypoTolerance()"
+            "source": "client.Index(\"books\").ResetTypoTolerance(context.Background())"
           },
           {
             "lang": "C#",
@@ -14764,7 +14784,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").UpdateTypoTolerance(&meilisearch.TypoTolerance{\n  MinWordSizeForTypos: meilisearch.MinWordSizeForTypos{\n      OneTypo: 4,\n      TwoTypos: 10,\n    },\n    DisableOnAttributes: []string{\"title\"},\n})"
+            "source": "client.Index(\"books\").UpdateTypoTolerance(context.Background(), &meilisearch.TypoTolerance{\n  MinWordSizeForTypos: &meilisearch.MinWordSizeForTypos{\n    OneTypo: 4,\n    TwoTypos: 10,\n  },\n  DisableOnAttributes: []string{\"title\"},\n})"
           },
           {
             "lang": "C#",
@@ -14871,7 +14891,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").GetWordPosition()"
+            "source": "client.Index(\"books\").GetWordPosition(context.Background())"
           }
         ]
       },
@@ -14970,7 +14990,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").ResetWordPosition()"
+            "source": "client.Index(\"books\").ResetWordPosition(context.Background())"
           }
         ]
       },
@@ -15086,7 +15106,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"books\").UpdateWordPosition(&meilisearch.WordPosition{\n  Enabled: meilisearch.BoolPtr(false),\n})"
+            "source": "client.Index(\"books\").UpdateWordPosition(context.Background(), &meilisearch.WordPosition{\n  Enabled: meilisearch.BoolPtr(false),\n})"
           }
         ]
       }
@@ -15447,7 +15467,7 @@
           },
           {
             "lang": "Go",
-            "source": "resp := new(meilisearch.SimilarDocumentResult)\nclient.Index(\"INDEX_NAME\").SearchSimilarDocuments(&meilisearch.SimilarDocumentQuery{\n  Id: \"TARGET_DOCUMENT_ID\",\n  Embedder: \"default\",\n}, resp)"
+            "source": "resp := new(meilisearch.SimilarDocumentResult)\nclient.Index(\"INDEX_NAME\").SearchSimilarDocuments(context.Background(), &meilisearch.SimilarDocumentQuery{\n  Id: \"TARGET_DOCUMENT_ID\",\n  Embedder: \"EMBEDDER_NAME\",\n}, resp)"
           },
           {
             "lang": "Rust",
@@ -15596,7 +15616,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.Index(\"movies\").GetStats(nil)"
+            "source": "client.Index(\"movies\").GetStats(context.Background(), nil)"
           },
           {
             "lang": "C#",
@@ -15741,7 +15761,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.GetKeys(&meilisearch.KeysQuery{\n  Limit: 3\n});"
+            "source": "client.GetKeys(context.Background(), &meilisearch.KeysQuery{\n  Limit: 3,\n})"
           },
           {
             "lang": "C#",
@@ -15863,7 +15883,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.CreateKey(&meilisearch.Key{\n  Description: \"Add documents: Products API key\",\n  Actions: []string{\"documents.add\"},\n  Indexes: []string{\"products\"},\n  ExpiresAt: time.Date(2042, time.April, 02, 0, 42, 42, 0, time.UTC),\n})"
+            "source": "client.CreateKey(context.Background(), &meilisearch.Key{\n  Description: \"Add documents: Products API key\",\n  Actions: []string{\"documents.add\"},\n  Indexes: []string{\"products\"},\n  ExpiresAt: time.Date(2042, time.April, 02, 0, 42, 42, 0, time.UTC),\n})"
           },
           {
             "lang": "C#",
@@ -16006,7 +16026,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.GetKey(\"6062abda-a5aa-4414-ac91-ecd7944c0f8d\")"
+            "source": "client.GetKey(context.Background(), \"6062abda-a5aa-4414-ac91-ecd7944c0f8d\")"
           },
           {
             "lang": "C#",
@@ -16125,7 +16145,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.DeleteKey(\"6062abda-a5aa-4414-ac91-ecd7944c0f8d\")"
+            "source": "client.DeleteKey(context.Background(), \"6062abda-a5aa-4414-ac91-ecd7944c0f8d\")"
           },
           {
             "lang": "C#",
@@ -16276,7 +16296,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.UpdateKey(\"6062abda-a5aa-4414-ac91-ecd7944c0f8d\", &meilisearch.Key{\n  Description: \"Manage documents: Products/Reviews API key\",\n  Actions: []string{\"documents.add\", \"document.delete\"},\n  Indexes: []string{\"products\", \"reviews\"},\n  ExpiresAt: time.Date(2042, time.April, 02, 0, 42, 42, 0, time.UTC),\n})"
+            "source": "client.UpdateKey(context.Background(), \"6062abda-a5aa-4414-ac91-ecd7944c0f8d\", &meilisearch.Key{\n  Name: \"Products/Reviews API key\",\n  Description: \"Manage documents: Products/Reviews API key\",\n})"
           },
           {
             "lang": "C#",
@@ -16727,7 +16747,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.MultiSearch(&MultiSearchRequest{\n  Queries: []SearchRequest{\n    {\n      IndexUID: \"movies\",\n      Query:    \"pooh\",\n      Limit:    5,\n    },\n    {\n      IndexUID: \"movies\",\n      Query:    \"nemo\",\n      Limit:    5,\n    },\n    {\n      IndexUID: \"movie_ratings\",\n      Query:    \"us\",\n    },\n  },\n})"
+            "source": "client.MultiSearch(context.Background(), &meilisearch.MultiSearchRequest{\n  Queries: []*meilisearch.SearchRequest{\n    {\n      IndexUID: \"movies\",\n      Query:    \"pooh\",\n      Limit:    5,\n    },\n    {\n      IndexUID: \"movies\",\n      Query:    \"nemo\",\n      Limit:    5,\n    },\n    {\n      IndexUID: \"movie_ratings\",\n      Query:    \"us\",\n    },\n  },\n})"
           },
           {
             "lang": "C#",
@@ -16828,7 +16848,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.GetNetwork();"
+            "source": "client.GetNetwork(context.Background())"
           },
           {
             "lang": "Rust",
@@ -16929,11 +16949,11 @@
           },
           {
             "lang": "Go",
-            "source": "client.UpdateNetwork(&meilisearch.UpdateNetworkRequest{\n  Self: meilisearch.String(\"ms-00\"),\n  Leader: meilisearch.String(\"ms-00\"),\n  Remotes: meilisearch.NewOpt(map[string]meilisearch.Opt[meilisearch.UpdateRemote]{\n    \"ms-00\": meilisearch.NewOpt(meilisearch.UpdateRemote{\n      URL:          meilisearch.String(\"https://meilisearch.com\"),\n      SearchAPIKey: meilisearch.String(\"ReadKey\"),\n      WriteAPIKey:  meilisearch.String(\"WriteKey\"),\n    }),\n  }),\n  Shards: meilisearch.NewOpt(map[string]meilisearch.Opt[meilisearch.UpdateRemoteShard]{\n    \"ms-00\": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{\n      Remotes: meilisearch.NewOpt([]string{\"ms-00\"}),\n    }),\n  }),\n})"
+            "source": "client.UpdateNetwork(context.Background(), &meilisearch.UpdateNetworkRequest{\n  Self: meilisearch.String(\"ms-00\"),\n  Remotes: meilisearch.NewOpt(map[string]meilisearch.Opt[meilisearch.UpdateRemote]{\n    \"ms-00\": meilisearch.NewOpt(meilisearch.UpdateRemote{\n      URL:          meilisearch.String(\"http://INSTANCE_URL\"),\n      SearchAPIKey: meilisearch.String(\"INSTANCE_API_KEY\"),\n    }),\n    \"ms-01\": meilisearch.NewOpt(meilisearch.UpdateRemote{\n      URL:          meilisearch.String(\"http://ANOTHER_INSTANCE_URL\"),\n      SearchAPIKey: meilisearch.String(\"ANOTHER_INSTANCE_API_KEY\"),\n    }),\n  }),\n})"
           },
           {
             "lang": "Rust",
-            "source": "let mut remotes = std::collections::HashMap::new();\nremotes.insert(String::from(\"ms-00\"), Some(meilisearch_sdk::network::RemoteConfig {\n  url: \"http://INSTANCE_URL\".to_string(),\n  search_api_key: \"INSTANCE_API_KEY\".to_string(),\n  write_api_key: None,\n}));\nremotes.insert(String::from(\"ms-01\"), Some(meilisearch_sdk::network::RemoteConfig {\n  url: \"http://ANOTHER_INSTANCE_URL\".to_string(),\n  search_api_key: \"ANOTHER_INSTANCE_API_KEY\".to_string(),\n  write_api_key: None,\n}));\n\nlet update = meilisearch_sdk::network::NetworkUpdate {\n  self_name: Some(\"ms-00\".to_string()),\n  remotes: Some(remotes),\n  ..meilisearch_sdk::network::NetworkUpdate::default()\n};\n\nlet task: TaskInfo = client\n  .update_network_state(&update)\n  .await\n  .unwrap();"
+            "source": "let mut remotes = std::collections::HashMap::new();\nremotes.insert(String::from(\"ms-00\"), Some(meilisearch_sdk::network::RemoteConfig {\n  url: \"http://INSTANCE_URL\".to_string(),\n  search_api_key: \"INSTANCE_API_KEY\".to_string(),\n  write_api_key: None,\n}));\nremotes.insert(String::from(\"ms-01\"), Some(meilisearch_sdk::network::RemoteConfig {\n  url: \"http://ANOTHER_INSTANCE_URL\".to_string(),\n  search_api_key: \"ANOTHER_INSTANCE_API_KEY\".to_string(),\n  write_api_key: None,\n}));\n\nlet update = meilisearch_sdk::network::NetworkUpdate {\n  self_name: Some(\"ms-00\".to_string()),\n  remotes: Some(remotes),\n  ..meilisearch_sdk::network::NetworkUpdate::default()\n};\n\nlet response: meilisearch_sdk::network::NetworkUpdateResponse = client\n  .update_network_state(&update)\n  .await\n  .unwrap();"
           }
         ]
       }
@@ -17105,7 +17125,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.RenderTemplate(&meilisearch.RenderTemplateParams{\n  Template: meilisearch.Template{\n    Kind: meilisearch.InlineDocumentTemplate,\n    Inline: \"An inline document template rendered on {{doc.id}}\",\n  },\n  Input: &meilisearch.TempelateInput{\n    Kind: meilisearch.InlineDocument,\n    Inline: map[string]any{\n      \"id\": \"this document\",\n    },\n  },\n})"
+            "source": "client.RenderTemplate(context.Background(), &meilisearch.RenderTemplateParams{\n  Template: meilisearch.Template{\n    Kind: meilisearch.InlineDocumentTemplate,\n    Inline: \"An inline document template rendered on {{doc.id}}\",\n  },\n  Input: &meilisearch.TempelateInput{\n    Kind: meilisearch.InlineDocument,\n    Inline: map[string]any{\n      \"id\": \"this document\",\n    },\n  },\n})"
           }
         ]
       }
@@ -17190,7 +17210,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.CreateSnapshot()"
+            "source": "client.CreateSnapshot(context.Background())"
           },
           {
             "lang": "C#",
@@ -17327,7 +17347,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.GetStats(nil)"
+            "source": "client.GetStats(context.Background(), nil)"
           },
           {
             "lang": "C#",
@@ -17440,7 +17460,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.SwapIndexes([]SwapIndexesParams{\n  {Indexes: []string{\"indexA\", \"indexB\"}},\n  {Indexes: []string{\"indexX\", \"indexY\"}},\n})"
+            "source": "client.SwapIndexes(context.Background(), []*meilisearch.SwapIndexesParams{\n  {Indexes: []string{\"indexA\", \"indexB\"}},\n  {Indexes: []string{\"indexX\", \"indexY\"}},\n})"
           },
           {
             "lang": "C#",
@@ -17762,7 +17782,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.GetTasks(nil);"
+            "source": "client.GetTasks(context.Background(), nil)"
           },
           {
             "lang": "C#",
@@ -18063,7 +18083,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.DeleteTaks(&meilisearch.DeleteTasksQuery{\n  UIDS: []int64{1, 2},\n});"
+            "source": "client.DeleteTasks(context.Background(), &meilisearch.DeleteTasksQuery{\n  UIDS: []int64{1, 2},\n})"
           },
           {
             "lang": "C#",
@@ -18350,7 +18370,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.CancelTasks(&meilisearch.CancelTasksQuery{\n  UIDS: []int64{1, 2},\n});"
+            "source": "client.CancelTasks(context.Background(), &meilisearch.CancelTasksQuery{\n  UIDS: []int64{1, 2},\n})"
           },
           {
             "lang": "C#",
@@ -18633,7 +18653,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.GetTask(1);"
+            "source": "client.GetTask(context.Background(), 1)"
           },
           {
             "lang": "C#",
@@ -18641,7 +18661,7 @@
           },
           {
             "lang": "Rust",
-            "source": "let tasks: TasksResults = TasksSearchQuery::new(&client)\n  .with_uids(&[1])\n  .execute()\n  .await\n  .unwrap();"
+            "source": "let task: Task = client\n  .get_task(1)\n  .await\n  .unwrap();"
           },
           {
             "lang": "Dart",
@@ -18743,7 +18763,7 @@
           },
           {
             "lang": "Go",
-            "source": "var documents []map[string]interface{}\nclient.GetTaskDocuments(1, &documents);"
+            "source": "var documents []map[string]interface{}\nclient.GetTaskDocuments(context.Background(), 1, &documents)"
           }
         ]
       }
@@ -18830,7 +18850,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.GetVersion()"
+            "source": "client.Version(context.Background())"
           },
           {
             "lang": "C#",
@@ -18938,7 +18958,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.ListWebhooks();"
+            "source": "client.ListWebhooks(context.Background())"
           },
           {
             "lang": "Rust",
@@ -19048,7 +19068,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.AddWebhook(&meilisearch.AddWebhookRequest{\n  URL: \"WEBHOOK_TARGET_URL\",\n  Headers: map[string]string{\n    \"authorization\": \"SECURITY_KEY\",\n    \"referer\": \"https://example.com\"\n  },\n});"
+            "source": "client.AddWebhook(context.Background(), &meilisearch.AddWebhookRequest{\n  URL: \"WEBHOOK_TARGET_URL\",\n  Headers: map[string]string{\n    \"authorization\": \"SECURITY_KEY\",\n    \"referer\": \"https://example.com\",\n  },\n})"
           },
           {
             "lang": "Rust",
@@ -19163,7 +19183,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.GetWebhook(\"WEBHOOK_UUID\");"
+            "source": "client.GetWebhook(context.Background(), \"WEBHOOK_UUID\")"
           },
           {
             "lang": "Rust",
@@ -19260,7 +19280,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.DeleteWebhook(\"WEBHOOK_UUID\");"
+            "source": "client.DeleteWebhook(context.Background(), \"WEBHOOK_UUID\")"
           },
           {
             "lang": "Rust",
@@ -19398,7 +19418,7 @@
           },
           {
             "lang": "Go",
-            "source": "client.UpdateWebhook(\"WEBHOOK_UUID\", &meilisearch.UpdateWebhookRequest{\n  Header: map[string]string{\n    \"referer\": \"\"\n  },\n});"
+            "source": "client.UpdateWebhook(context.Background(), \"WEBHOOK_UUID\", &meilisearch.UpdateWebhookRequest{\n  Headers: map[string]*string{\n    \"referer\": nil,\n  },\n})"
           },
           {
             "lang": "Rust",
