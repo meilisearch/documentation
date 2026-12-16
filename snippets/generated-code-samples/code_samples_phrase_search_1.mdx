@@ -36,6 +36,10 @@ client.index("movies").search("\"star wars\" \"empire strikes\"");
 client.index('movies').search('"star wars" "empire strikes"')
 ```
 
+```go Go
+client.Index("movies").Search(context.Background(), "\"star wars\" \"empire strikes\"", &meilisearch.SearchRequest{})
+```
+
 ```csharp C#
 await client.Index("movies").SearchAsync<Movie>("\"star wars\" \"empire strikes\"");
 ```

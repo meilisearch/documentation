@@ -27,7 +27,7 @@ client.index('movies').search_cutoff_ms
 ```
 
 ```go Go
-client.Index("movies").GetSearchCutoffMs()
+client.Index("movies").GetSearchCutoffMs(context.Background())
 ```
 
 ```csharp C#

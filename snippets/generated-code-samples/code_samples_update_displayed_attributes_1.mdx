@@ -73,7 +73,7 @@ displayedAttributes := []string{
   "genres",
   "release_date",
 }
-client.Index("movies").UpdateDisplayedAttributes(&displayedAttributes)
+client.Index("movies").UpdateDisplayedAttributes(context.Background(), &displayedAttributes)
 ```
 
 ```csharp C#

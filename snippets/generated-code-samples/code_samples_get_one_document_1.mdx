@@ -41,7 +41,7 @@ client.index('movies').document(25684, fields: ['id', 'title', 'poster', 'releas
 
 ```go Go
 var a interface{}
-client.Index("movies").GetDocument("25684",&meilisearch.DocumentQuery{
+client.Index("movies").GetDocument(context.Background(), "25684", &meilisearch.DocumentQuery{
   Fields: []string{"id", "title", "poster", "release_date"},
 }, &a)
 ```

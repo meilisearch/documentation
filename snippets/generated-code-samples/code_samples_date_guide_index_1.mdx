@@ -61,7 +61,7 @@ byteValue, _ := io.ReadAll(jsonFile)
 var games []map[string]interface{}
 json.Unmarshal(byteValue, &games)
 
-client.Index("games").AddDocuments(games, nil)
+client.Index("games").AddDocuments(context.Background(), games, nil)
 ```
 
 ```csharp C#

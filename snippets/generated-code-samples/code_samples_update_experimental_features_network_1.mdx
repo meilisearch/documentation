@@ -28,6 +28,10 @@ client.experimentalFeatures(Map.of("network", true));
 client.update_experimental_features(network: true)
 ```
 
+```go Go
+client.ExperimentalFeatures().SetNetwork(true).Update(context.Background())
+```
+
 ```rust Rust
 let mut features = ExperimentalFeatures::new(&client);
 features.set_network(true);

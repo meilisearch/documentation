@@ -33,7 +33,7 @@ client.index('movies').reset_synonyms
 ```
 
 ```go Go
-client.Index("movies").ResetSynonyms()
+client.Index("movies").ResetSynonyms(context.Background())
 ```
 
 ```csharp C#

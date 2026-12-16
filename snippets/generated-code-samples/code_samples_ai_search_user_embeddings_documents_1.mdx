@@ -64,6 +64,14 @@ client.index('INDEX_NAME').add_documents([
 ])
 ```
 
+```go Go
+documents := []map[string]interface{}{
+  {"id": 0, "_vectors": map[string]interface{}{"EMBEDDER_NAME": []float64{0, 0.8, -0.2}}, "text": "frying pan"},
+  {"id": 1, "_vectors": map[string]interface{}{"EMBEDDER_NAME": []float64{1, -0.2, 0}}, "text": "baking dish"},
+}
+client.Index("INDEX_NAME").AddDocuments(context.Background(), documents, nil)
+```
+
 ```csharp C#
 var documents = new[]
 {

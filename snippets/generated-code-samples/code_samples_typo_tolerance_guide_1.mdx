@@ -44,8 +44,8 @@ client.index('books').update_typo_tolerance({ enabled: false })
 ```
 
 ```go Go
-client.Index("movies").UpdateTypoTolerance(&meilisearch.TypoTolerance{
-  Enabled: false,
+client.Index("movies").UpdateTypoTolerance(context.Background(), &meilisearch.TypoTolerance{
+  Enabled: meilisearch.BoolPtr(false),
 })
 ```
 

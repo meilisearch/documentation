@@ -33,4 +33,10 @@ client.index('products').update_documents_by_function(
   function: 'if doc.stock == 0 { doc.availability = "out_of_stock" } else { doc.availability = "in_stock" }'
 )
 ```
+
+```go Go
+client.Index("products").UpdateDocumentsByFunction(context.Background(), &meilisearch.UpdateDocumentByFunctionRequest{
+  Function: "if doc.stock == 0 { doc.availability = \"out_of_stock\" } else { doc.availability = \"in_stock\" }",
+})
+```
 </CodeGroup>

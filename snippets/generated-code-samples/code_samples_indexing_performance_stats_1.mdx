@@ -20,4 +20,11 @@ client.index('movies').getStats({ showInternalDatabaseSizes: true, sizeFormat: '
 ```python Python
 client.index('movies').get_stats(show_internal_database_sizes=True, size_format='human')
 ```
+
+```go Go
+client.Index("movies").GetStats(context.Background(), &meilisearch.StatsParams{
+  ShowInternalDatabaseSizes: true,
+  SizeFormat:                "human",
+})
+```
 </CodeGroup>

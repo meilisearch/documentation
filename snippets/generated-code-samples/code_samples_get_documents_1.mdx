@@ -44,7 +44,7 @@ client.index('movies').get_documents(limit: 2, filter: 'genres = action')
 ```go Go
 var result meilisearch.DocumentsResult
 
-client.Index("movies").GetDocuments(&meilisearch.DocumentsQuery{
+client.Index("movies").GetDocuments(context.Background(), &meilisearch.DocumentsQuery{
   Limit: 2,
   Filter: "genres = action",
 }, &result)

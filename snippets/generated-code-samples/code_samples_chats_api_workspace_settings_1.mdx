@@ -44,6 +44,16 @@ $client->chatWorkspace('WORKSPACE_NAME')->updateSettings([
 ]);
 ```
 
+```go Go
+client.UpdateChatWorkspace(context.Background(), "WORKSPACE_NAME", &meilisearch.ChatWorkspaceSettings{
+  Source: meilisearch.OpenaiChatSource,
+  ApiKey: "PROVIDER_API_KEY",
+  Prompts: &meilisearch.ChatWorkspaceSettingsPrompts{
+    System: "You are a helpful assistant. Answer questions based only on the provided context.",
+  },
+})
+```
+
 ```rust Rust
 let mut prompts = ChatPrompts::new();
 prompts.set_system("You are a helpful assistant. Answer questions based only on the provided context.");

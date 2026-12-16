@@ -94,31 +94,26 @@ TaskInfo task = client.updateDynamicSearchRule("black-friday", rule);
 ```
 
 ```go Go
-active := true
-isEmpty := true
 startTime, _ := time.Parse(time.RFC3339, "2025-11-28T00:00:00Z")
 endTime, _ := time.Parse(time.RFC3339, "2025-11-28T23:59:59Z")
-client.UpdateSearchRule("black-friday", &meilisearch.SearchRulesRequest{
+client.UpdateSearchRule(context.Background(), "black-friday", &meilisearch.SearchRulesRequest{
   Description: "Black Friday 2025 rules",
-  Priority: 10,
-  Active: &active,
+  Precedence: meilisearch.IntPtr(10),
+  Active: meilisearch.BoolPtr(true),
   Conditions: &meilisearch.Conditions{
     Query: &meilisearch.QueryCondition{
-      IsEmpty: &isEmpty,
+      IsEmpty: meilisearch.BoolPtr(true),
     },
     Time: &meilisearch.TimeCondition{
       Start: &startTime,
       End: &endTime,
     },
   },
-  Actions: []meilisearch.Action{
-    {
-      Selector: meilisearch.Selector{
+  Actions: &meilisearch.Actions{
+    Pin: []meilisearch.Pin{
+      {
         IndexUid: "products",
         ID:       "123",
-      },
-      Action: meilisearch.ActionDef{
-        Type:     "pin",
         Position: 1,
       },
     },

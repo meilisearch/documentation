@@ -105,6 +105,24 @@ client.multi_search(
 )
 ```
 
+```go Go
+client.MultiSearch(context.Background(), &meilisearch.MultiSearchRequest{
+  Federation: &meilisearch.MultiSearchFederation{},
+  Queries: []*meilisearch.SearchRequest{
+    {
+      IndexUID: "products",
+      Query:    "keyboard",
+      Filter:   "category = electronics",
+    },
+    {
+      IndexUID: "articles",
+      Query:    "keyboard",
+      Filter:   "published_at > 1704067200",
+    },
+  },
+})
+```
+
 ```csharp C#
 await client.FederatedMultiSearchAsync<Dictionary<string, object>>(new FederatedMultiSearchQuery
 {

@@ -34,7 +34,7 @@ client.index('movies').reset_filterable_attributes
 ```
 
 ```go Go
-client.Index("movies").ResetFilterableAttributes()
+client.Index("movies").ResetFilterableAttributes(context.Background())
 ```
 
 ```csharp C#

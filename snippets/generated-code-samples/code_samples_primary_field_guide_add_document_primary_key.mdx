@@ -102,8 +102,9 @@ documents := []map[string]interface{}{
     "price":            5.00,
   },
 }
-refrenceNumber := "reference_number"
-client.Index("books").AddDocuments(documents, &refrenceNumber)
+client.Index("books").AddDocuments(context.Background(), documents, &meilisearch.DocumentOptions{
+  PrimaryKey: meilisearch.StringPtr("reference_number"),
+})
 ```
 
 ```csharp C#

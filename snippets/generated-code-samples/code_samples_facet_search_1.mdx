@@ -52,7 +52,7 @@ client.index('books').facet_search('genres', 'fiction', filter: 'rating > 3')
 ```
 
 ```go Go
-client.Index("books").FacetSearch(&meilisearch.FacetSearchRequest{
+client.Index("books").FacetSearch(context.Background(), &meilisearch.FacetSearchRequest{
   FacetQuery: "fiction",
   FacetName: "genres",
   Filter: "rating > 3",

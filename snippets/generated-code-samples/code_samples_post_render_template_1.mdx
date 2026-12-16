@@ -55,7 +55,7 @@ client.renderTemplate(request);
 ```
 
 ```go Go
-client.RenderTemplate(&meilisearch.RenderTemplateParams{
+client.RenderTemplate(context.Background(), &meilisearch.RenderTemplateParams{
   Template: meilisearch.Template{
     Kind: meilisearch.InlineDocumentTemplate,
     Inline: "An inline document template rendered on {{doc.id}}",

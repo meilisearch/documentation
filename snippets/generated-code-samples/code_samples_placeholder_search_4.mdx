@@ -49,6 +49,13 @@ client.index("movies").search(searchRequest);
 client.index('movies').search('', { limit: 20, offset: 40 })
 ```
 
+```go Go
+client.Index("movies").Search(context.Background(), "", &meilisearch.SearchRequest{
+  Limit:  20,
+  Offset: 40,
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

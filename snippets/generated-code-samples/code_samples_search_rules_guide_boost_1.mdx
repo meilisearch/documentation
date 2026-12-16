@@ -104,6 +104,30 @@ rule.setActions(Map.of(
 client.updateDynamicSearchRule("summer-sale", rule);
 ```
 
+```go Go
+startTime, _ := time.Parse(time.RFC3339, "2026-06-01T00:00:00Z")
+endTime, _ := time.Parse(time.RFC3339, "2026-06-30T23:59:59Z")
+client.UpdateSearchRule(context.Background(), "summer-sale", &meilisearch.SearchRulesRequest{
+  Description: "Boost the products on sale during the summer sale",
+  Active:      meilisearch.BoolPtr(true),
+  Conditions: &meilisearch.Conditions{
+    Time: &meilisearch.TimeCondition{
+      Start: &startTime,
+      End:   &endTime,
+    },
+  },
+  Actions: &meilisearch.Actions{
+    Scale: []meilisearch.Scale{
+      {
+        IndexUid: "products",
+        Filter:   "on_sale = true",
+        Weight:   1.5,
+      },
+    },
+  },
+})
+```
+
 ```csharp C#
 var rule = new PatchDynamicSearchRule
 {

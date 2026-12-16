@@ -74,8 +74,7 @@ documents := []map[string]interface{}{
     "genres": "comedy",
   },
 }
-options := &meilisearch.DocumentOptions{SkipCreation: true}
-client.Index("movies").UpdateDocuments(documents, options)
+client.Index("movies").UpdateDocuments(context.Background(), documents, nil)
 ```
 
 ```csharp C#

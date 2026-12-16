@@ -21,6 +21,6 @@ client.index('books').reset_foreign_keys()
 ```
 
 ```go Go
-client.Index("books").ResetForeignKeys()
+client.Index("books").ResetForeignKeys(context.Background())
 ```
 </CodeGroup>

@@ -44,6 +44,15 @@ profiles = JSON.parse(File.read('crm-profiles.json'))
 client.index('profiles').add_documents(profiles)
 ```
 
+```go Go
+file, _ := os.ReadFile("crm-profiles.json")
+
+var profiles []map[string]interface{}
+json.Unmarshal(file, &profiles)
+
+client.Index("profiles").AddDocuments(context.Background(), profiles, nil)
+```
+
 ```csharp C#
 string jsonDocuments = await File.ReadAllTextAsync("crm-profiles.json");
 await client.Index("profiles").AddDocumentsJsonAsync(jsonDocuments);

@@ -24,7 +24,7 @@ TaskInfo task = client.deleteDynamicSearchRule("black-friday");
 
 ```go Go
 uid := "black-friday"
-client.DeleteSearchRule(&uid)
+client.DeleteSearchRule(context.Background(), &uid)
 ```
 
 ```csharp C#

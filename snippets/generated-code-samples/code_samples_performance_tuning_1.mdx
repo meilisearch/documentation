@@ -162,6 +162,31 @@ client.index('products').update_settings(
 )
 ```
 
+```go Go
+client.Index("products").UpdateFilterableAttributes(context.Background(), &[]interface{}{
+  meilisearch.AttributeRule{
+    AttributePatterns: []string{"category", "brand"},
+    Features: meilisearch.AttributeFeatures{
+      FacetSearch: false,
+      Filter: meilisearch.FilterFeatures{
+        Equality:   true,
+        Comparison: false,
+      },
+    },
+  },
+  meilisearch.AttributeRule{
+    AttributePatterns: []string{"price"},
+    Features: meilisearch.AttributeFeatures{
+      FacetSearch: false,
+      Filter: meilisearch.FilterFeatures{
+        Equality:   false,
+        Comparison: true,
+      },
+    },
+  },
+})
+```
+
 ```csharp C#
 var settings = new Settings
 {

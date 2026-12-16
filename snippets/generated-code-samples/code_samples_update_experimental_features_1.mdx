@@ -29,7 +29,7 @@ client.update_experimental_features(metrics: true)
 ```
 
 ```go Go
-client.ExperimentalFeatures().SetMetrics(true).Update()
+client.ExperimentalFeatures().SetMetrics(true).Update(context.Background())
 ```
 
 ```rust Rust

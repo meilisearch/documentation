@@ -62,6 +62,15 @@ client.index('movies').search('batman', {
 })
 ```
 
+```go Go
+client.Index("movies").Search(context.Background(), "batman", &meilisearch.SearchRequest{
+  Hybrid: &meilisearch.SearchRequestHybrid{
+    SemanticRatio: meilisearch.FloatPtr(0.5),
+    Embedder:      "movies-text",
+  },
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

@@ -45,6 +45,12 @@ client.index('listings').update_settings(
 )
 ```
 
+```go Go
+client.Index("listings").UpdateSettings(context.Background(), &meilisearch.Settings{
+  FilterableAttributes: []string{"status", "expires_at"},
+})
+```
+
 ```csharp C#
 var settings = new Settings
 {

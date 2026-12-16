@@ -48,7 +48,7 @@ client.index('restaurants').update_filterable_attributes(['_geo'])
 filterableAttributes := []interface{}{
   "_geo",
 }
-client.Index("restaurants").UpdateFilterableAttributes(&filterableAttributes)
+client.Index("restaurants").UpdateFilterableAttributes(context.Background(), &filterableAttributes)
 ```
 
 ```csharp C#

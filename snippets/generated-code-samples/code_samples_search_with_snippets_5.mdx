@@ -77,6 +77,16 @@ client.index('movies').search('space adventure', {
 })
 ```
 
+```go Go
+client.Index("movies").Search(context.Background(), "space adventure", &meilisearch.SearchRequest{
+  AttributesToHighlight: []string{"title", "overview"},
+  AttributesToCrop:      []string{"overview"},
+  CropLength:            30,
+  HighlightPreTag:       "<mark>",
+  HighlightPostTag:      "</mark>",
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

@@ -363,8 +363,9 @@ settings := meilisearch.Settings{
     "words",
     "typo",
     "proximity",
-    "attribute",
+    "attributeRank",
     "sort",
+    "wordPosition",
     "exactness",
     "release_date:desc",
     "rank:desc",
@@ -395,7 +396,7 @@ settings := meilisearch.Settings{
     "logan":     []string{"wolverine"},
   },
   TypoTolerance: &meilisearch.TypoTolerance{
-    MinWordSizeForTypos: meilisearch.MinWordSizeForTypos{
+    MinWordSizeForTypos: &meilisearch.MinWordSizeForTypos{
       OneTypo:  8,
       TwoTypos: 10,
     },
@@ -409,7 +410,7 @@ settings := meilisearch.Settings{
   },
   SearchCutoffMs: 150,
 }
-client.Index("movies").UpdateSettings(&settings)
+client.Index("movies").UpdateSettings(context.Background(), &settings)
 ```
 
 ```csharp C#

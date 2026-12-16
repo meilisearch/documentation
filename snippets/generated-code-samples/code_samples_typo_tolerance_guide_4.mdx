@@ -70,8 +70,8 @@ client.index('books').update_typo_tolerance({
 ```
 
 ```go Go
-client.Index("movies").UpdateTypoTolerance(&meilisearch.TypoTolerance{
-  MinWordSizeForTypos: meilisearch.MinWordSizeForTypos{
+client.Index("movies").UpdateTypoTolerance(context.Background(), &meilisearch.TypoTolerance{
+  MinWordSizeForTypos: &meilisearch.MinWordSizeForTypos{
     OneTypo: 4,
     TwoTypos: 10,
   },

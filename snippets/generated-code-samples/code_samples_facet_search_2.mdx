@@ -52,10 +52,10 @@ client.index('books').update_faceting(
 ```
 
 ```go Go
-client.Index("books").UpdateFaceting(&meilisearch.Faceting{
-    SortFacetValuesBy: {
-       "genres": SortFacetTypeCount,
-    }
+client.Index("books").UpdateFaceting(context.Background(), &meilisearch.Faceting{
+  SortFacetValuesBy: map[string]meilisearch.SortFacetType{
+    "genres": meilisearch.SortFacetTypeCount,
+  },
 })
 ```
 
@@ -74,7 +74,7 @@ await client.Index("books").UpdateFacetingAsync(newFaceting);
 let mut facet_sort_setting = BTreeMap::new();
 facet_sort_setting.insert("genres".to_string(), FacetSortValue::Count);
 let faceting = FacetingSettings {
-  max_values_per_facet: 100,
+  max_values_per_facet: None,
   sort_facet_values_by: Some(facet_sort_setting),
 };
 

@@ -34,7 +34,7 @@ client.indexes(limit: 3)
 ```
 
 ```go Go
-client.GetIndexes(&meilisearch.IndexesQuery{
+client.ListIndexes(context.Background(), &meilisearch.IndexesQuery{
   Limit: 3,
 })
 ```

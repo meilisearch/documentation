@@ -49,6 +49,12 @@ client.index('restaurants').search('', {
 })
 ```
 
+```go Go
+client.Index("restaurants").Search(context.Background(), "", &meilisearch.SearchRequest{
+  Filter: "_geoBoundingBox([45.494181, 9.214024], [45.449484, 9.179175]) AND type = pizza",
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

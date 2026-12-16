@@ -37,4 +37,11 @@ client.index('movies').update_documents_by_function(
   filter: 'release_date < "2000-01-01"'
 )
 ```
+
+```go Go
+client.Index("movies").UpdateDocumentsByFunction(context.Background(), &meilisearch.UpdateDocumentByFunctionRequest{
+  Function: "doc.status = \"archived\"",
+  Filter:   "release_date < \"2000-01-01\"",
+})
+```
 </CodeGroup>

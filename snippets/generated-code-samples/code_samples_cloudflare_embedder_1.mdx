@@ -145,6 +145,28 @@ client.index('INDEX_NAME').update_settings(
 )
 ```
 
+```go Go
+client.Index("INDEX_NAME").UpdateSettings(context.Background(), &meilisearch.Settings{
+  Embedders: map[string]meilisearch.Embedder{
+    "cloudflare": {
+      Source:           meilisearch.RestEmbedderSource,
+      APIKey:           "<CLOUDFLARE_API_KEY>",
+      Dimensions:       384,
+      DocumentTemplate: "A product named '{{doc.name}}': {{doc.description}}",
+      URL:              "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/run/@cf/baai/bge-small-en-v1.5",
+      Request: map[string]interface{}{
+        "text": []string{"{{text}}", "{{..}}"},
+      },
+      Response: map[string]interface{}{
+        "result": map[string]interface{}{
+          "data": []string{"{{embedding}}", "{{..}}"},
+        },
+      },
+    },
+  },
+})
+```
+
 ```csharp C#
 var settings = new Settings
 {
@@ -177,7 +199,7 @@ await client.Index("INDEX_NAME").UpdateSettingsAsync(settings);
 let embedders = HashMap::from([(
   String::from("cloudflare"),
   Embedder {
-    source: EmbedderSource::Rest,
+    source: Some(EmbedderSource::Rest),
     api_key: Some(String::from("<CLOUDFLARE_API_KEY>")),
     dimensions: Some(384),
     document_template: Some(String::from("A product named '{{doc.name}}': {{doc.description}}")),

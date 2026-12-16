@@ -50,6 +50,12 @@ client.index('movies').search('the dark knight rises', {
 })
 ```
 
+```go Go
+client.Index("movies").Search(context.Background(), "the dark knight rises", &meilisearch.SearchRequest{
+  MatchingStrategy: meilisearch.Frequency,
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

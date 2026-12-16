@@ -56,4 +56,12 @@ client.index('products').search('running shoes', {
   }
 })
 ```
+
+```go Go
+client.Index("products").Search(context.Background(), "running shoes", &meilisearch.SearchRequest{
+  Personalize: &meilisearch.SearchRequestPersonalize{
+    UserContext: "Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week.",
+  },
+})
+```
 </CodeGroup>

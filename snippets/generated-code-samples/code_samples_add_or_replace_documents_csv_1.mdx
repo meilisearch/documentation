@@ -28,6 +28,11 @@ movies_csv = File.read('movies.csv')
 client.index('movies').add_documents_csv(movies_csv)
 ```
 
+```go Go
+csvFile, _ := os.ReadFile("movies.csv")
+client.Index("movies").AddDocumentsCsv(context.Background(), csvFile, nil)
+```
+
 ```csharp C#
 string csvDocuments = await File.ReadAllTextAsync("movies.csv");
 await client.Index("movies").AddDocumentsCsvAsync(csvDocuments);

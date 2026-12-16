@@ -113,6 +113,24 @@ client.multi_search(
 )
 ```
 
+```go Go
+client.MultiSearch(context.Background(), &meilisearch.MultiSearchRequest{
+  Federation: &meilisearch.MultiSearchFederation{},
+  Queries: []*meilisearch.SearchRequest{
+    {
+      IndexUID:          "products",
+      Query:             "wireless headphones",
+      FederationOptions: &meilisearch.SearchFederationOptions{Weight: 1.5},
+    },
+    {
+      IndexUID:          "blog_posts",
+      Query:             "wireless headphones",
+      FederationOptions: &meilisearch.SearchFederationOptions{Weight: 0.8},
+    },
+  },
+})
+```
+
 ```rust Rust
 let products = client.index("products");
 let blog_posts = client.index("blog_posts");

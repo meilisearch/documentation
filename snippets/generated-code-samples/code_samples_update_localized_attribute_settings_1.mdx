@@ -52,8 +52,8 @@ client.index('INDEX_NAME').update_localized_attributes([
 ```
 
 ```go Go
-client.index("INDEX_NAME").UpdateLocalizedAttributes([]*LocalizedAttributes{
-    { AttributePatterns: ["*_ja"], Locales: ["jpn"] },
+client.Index("INDEX_NAME").UpdateLocalizedAttributes(context.Background(), []*meilisearch.LocalizedAttributes{
+  {AttributePatterns: []string{"*_ja"}, Locales: []string{"jpn"}},
 })
 ```
 

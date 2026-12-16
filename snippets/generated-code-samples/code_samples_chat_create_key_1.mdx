@@ -72,6 +72,15 @@ client.create_key(
 )
 ```
 
+```go Go
+client.CreateKey(context.Background(), &meilisearch.Key{
+  Name:        "Chat API Key",
+  Description: "API key for chat completions",
+  Actions:     []string{"search", "chatCompletions"},
+  Indexes:     []string{"*"},
+})
+```
+
 ```rust Rust
 let mut key_options = KeyBuilder::new();
 key_options

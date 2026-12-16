@@ -51,7 +51,7 @@ filterableAttributes := []interface{}{
   "sku",
   "url",
 }
-client.Index("products").UpdateFilterableAttributes(&filterableAttributes)
+client.Index("products").UpdateFilterableAttributes(context.Background(), &filterableAttributes)
 ```
 
 ```csharp C#

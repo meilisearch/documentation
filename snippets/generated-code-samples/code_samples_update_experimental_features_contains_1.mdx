@@ -28,6 +28,10 @@ client.experimentalFeatures(Map.of("containsFilter", true));
 client.update_experimental_features(contains_filter: true)
 ```
 
+```go Go
+client.ExperimentalFeatures().SetContainsFilter(true).Update(context.Background())
+```
+
 ```rust Rust
 let mut features = ExperimentalFeatures::new(&client);
 features.set_contains_filter(true);

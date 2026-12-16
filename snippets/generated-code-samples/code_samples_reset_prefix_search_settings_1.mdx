@@ -30,7 +30,7 @@ client.index('INDEX_UID').reset_prefix_search
 ```
 
 ```go Go
-client.Index("books").ResetPrefixSearch()
+client.Index("books").ResetPrefixSearch(context.Background())
 ```
 
 ```csharp C#

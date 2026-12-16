@@ -31,4 +31,10 @@ client.index('contacts').update_documents_by_function(
   function: 'doc.full_name = `${doc.first_name} ${doc.last_name}`'
 )
 ```
+
+```go Go
+client.Index("contacts").UpdateDocumentsByFunction(context.Background(), &meilisearch.UpdateDocumentByFunctionRequest{
+  Function: "doc.full_name = `${doc.first_name} ${doc.last_name}`",
+})
+```
 </CodeGroup>

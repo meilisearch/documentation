@@ -28,6 +28,10 @@ client.experimentalFeatures(Map.of("dynamicSearchRules", true));
 client.update_experimental_features(dynamic_search_rules: true)
 ```
 
+```go Go
+client.ExperimentalFeatures().SetDynamicSearchRules(true).Update(context.Background())
+```
+
 ```csharp C#
 await client.EnableDynamicSearchRules();
 ```

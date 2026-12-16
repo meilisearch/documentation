@@ -43,13 +43,19 @@ client.index("books").updateFacetingSettings(newFaceting);
 client.index('books').update_faceting(max_values_per_facet: 20)
 ```
 
+```go Go
+client.Index("books").UpdateFaceting(context.Background(), &meilisearch.Faceting{
+  MaxValuesPerFacet: 20,
+})
+```
+
 ```csharp C#
 await client.Index("books").UpdateFacetingAsync(new Faceting { MaxValuesPerFacet = 20 });
 ```
 
 ```rust Rust
 let faceting = FacetingSettings {
-  max_values_per_facet: 20,
+  max_values_per_facet: Some(20),
   sort_facet_values_by: None,
 };
 

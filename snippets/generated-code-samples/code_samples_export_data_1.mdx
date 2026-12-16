@@ -39,4 +39,11 @@ ExportRequest request = ExportRequest.builder()
   .build();
 client.export(request);
 ```
+
+```go Go
+client.Export(context.Background(), &meilisearch.ExportParams{
+  URL:    "https://destination-instance.example.com",
+  APIKey: "destination-api-key",
+})
+```
 </CodeGroup>

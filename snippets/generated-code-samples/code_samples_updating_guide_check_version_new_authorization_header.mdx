@@ -35,6 +35,11 @@ client = Meilisearch::Client.new('http://<your-domain-name>', 'API_KEY')
 client.version
 ```
 
+```go Go
+client := meilisearch.New("http://<your-domain-name>", meilisearch.WithAPIKey("API_KEY"))
+client.Version(context.Background())
+```
+
 ```csharp C#
 MeilisearchClient client = new MeilisearchClient("http://<your-domain-name>", "API_KEY");
 await client.GetVersionAsync();

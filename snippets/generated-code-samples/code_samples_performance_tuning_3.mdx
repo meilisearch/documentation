@@ -47,6 +47,12 @@ client.index('products').update_typo_tolerance(
 )
 ```
 
+```go Go
+client.Index("products").UpdateTypoTolerance(context.Background(), &meilisearch.TypoTolerance{
+  DisableOnAttributes: []string{"sku", "product_code"},
+})
+```
+
 ```csharp C#
 var typoTolerance = new TypoTolerance
 {

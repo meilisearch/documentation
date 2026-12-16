@@ -37,7 +37,7 @@ client.index('books').update(primary_key: 'title')
 ```
 
 ```go Go
-client.Index("books").UpdateIndex(&meilisearch.UpdateIndexRequestParams{
+client.Index("books").UpdateIndex(context.Background(), &meilisearch.UpdateIndexRequestParams{
   PrimaryKey: "title",
 })
 ```

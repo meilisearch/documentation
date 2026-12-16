@@ -32,7 +32,7 @@ client.index('INDEX_UID').update_prefix_search('disabled')
 ```
 
 ```go Go
-client.Index("books").UpdatePrefixSearch("disabled")
+client.Index("books").UpdatePrefixSearch(context.Background(), "disabled")
 ```
 
 ```csharp C#

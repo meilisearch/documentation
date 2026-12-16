@@ -36,7 +36,7 @@ client.index('books').update_proximity_precision('byAttribute')
 ```
 
 ```go Go
-client.Index("books").UpdateProximityPrecision(ByAttribute)
+client.Index("books").UpdateProximityPrecision(context.Background(), meilisearch.ByAttribute)
 ```
 
 ```csharp C#

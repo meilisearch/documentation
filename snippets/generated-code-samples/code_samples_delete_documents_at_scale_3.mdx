@@ -35,6 +35,10 @@ client.index("products").deleteDocuments(Arrays.asList("id1", "id2", "id3", "id4
 client.index('products').delete_documents(['id1', 'id2', 'id3', 'id4', 'id5'])
 ```
 
+```go Go
+client.Index("products").DeleteDocuments(context.Background(), []string{"id1", "id2", "id3", "id4", "id5"}, nil)
+```
+
 ```csharp C#
 await client.Index("products").DeleteDocumentsAsync(new[] { "id1", "id2", "id3", "id4", "id5" });
 ```

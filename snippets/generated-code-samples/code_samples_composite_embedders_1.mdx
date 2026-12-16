@@ -157,18 +157,43 @@ client.index('movies').update_embedders(
 )
 ```
 
+```go Go
+client.Index("movies").UpdateEmbedders(context.Background(), map[string]meilisearch.Embedder{
+  "hybrid": {
+    Source: meilisearch.CompositeEmbedderSource,
+    SearchEmbedder: &meilisearch.Embedder{
+      Source: meilisearch.HuggingFaceEmbedderSource,
+      Model:  "BAAI/bge-base-en-v1.5",
+    },
+    IndexingEmbedder: &meilisearch.Embedder{
+      Source: meilisearch.RestEmbedderSource,
+      URL:    "https://your-embedding-api.example.com/embed",
+      Request: map[string]interface{}{
+        "input": "{{text}}",
+      },
+      Response: map[string]interface{}{
+        "data": []interface{}{
+          map[string]interface{}{"embedding": "{{embedding}}"},
+        },
+      },
+      Dimensions: 768,
+    },
+  },
+})
+```
+
 ```rust Rust
 let embedders = HashMap::from([(
   String::from("hybrid"),
   Embedder {
-    source: EmbedderSource::Composite,
+    source: Some(EmbedderSource::Composite),
     search_embedder: Some(Box::new(Embedder {
-      source: EmbedderSource::HuggingFace,
+      source: Some(EmbedderSource::HuggingFace),
       model: Some(String::from("BAAI/bge-base-en-v1.5")),
       ..Embedder::default()
     })),
     indexing_embedder: Some(Box::new(Embedder {
-      source: EmbedderSource::Rest,
+      source: Some(EmbedderSource::Rest),
       url: Some(String::from("https://your-embedding-api.example.com/embed")),
       request: Some(json!({
         "input": "{{text}}"

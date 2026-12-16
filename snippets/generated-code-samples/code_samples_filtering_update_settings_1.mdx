@@ -55,9 +55,11 @@ client.index('movies').update_filterable_attributes([
 ```
 
 ```go Go
-resp, err := client.Index("movies").UpdateFilterableAttributes(&[]interface{}{
-  "director",
+resp, err := client.Index("movie_ratings").UpdateFilterableAttributes(context.Background(), &[]interface{}{
   "genres",
+  "director",
+  "release_date",
+  "ratings",
 })
 ```
 

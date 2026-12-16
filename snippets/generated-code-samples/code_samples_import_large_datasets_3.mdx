@@ -45,6 +45,16 @@ client.getTasks(query);
 client.tasks(index_uids: ['products'], statuses: ['enqueued', 'processing'])
 ```
 
+```go Go
+client.GetTasks(context.Background(), &meilisearch.TasksQuery{
+  IndexUIDS: []string{"products"},
+  Statuses: []meilisearch.TaskStatus{
+    meilisearch.TaskStatusEnqueued,
+    meilisearch.TaskStatusProcessing,
+  },
+})
+```
+
 ```csharp C#
 await client.GetTasksAsync(new TasksQuery
 {

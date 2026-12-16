@@ -253,12 +253,52 @@ client.index('products').update_embedders(
 )
 ```
 
+```go Go
+client.Index("products").UpdateEmbedders(context.Background(), map[string]meilisearch.Embedder{
+  "text": {
+    Source: meilisearch.OpenaiEmbedderSource,
+    APIKey: "OPEN_AI_API_KEY",
+    Model:  "text-embedding-3-small",
+  },
+  "image": {
+    Source:     meilisearch.RestEmbedderSource,
+    URL:        "https://api.voyageai.com/v1/multimodalembeddings",
+    APIKey:     "VOYAGE_API_KEY",
+    Dimensions: 1024,
+    IndexingFragments: map[string]meilisearch.Fragment{
+      "poster": {Value: map[string]any{
+        "content": []map[string]any{
+          {"type": "image_url", "image_url": "{{doc.poster_url}}"},
+        },
+      }},
+    },
+    SearchFragments: map[string]meilisearch.Fragment{
+      "image": {Value: map[string]any{
+        "content": []map[string]any{
+          {"type": "image_url", "image_url": "{{media.image}}"},
+        },
+      }},
+    },
+    Request: map[string]interface{}{
+      "inputs": []string{"{{fragment}}", "{{..}}"},
+      "model":  "voyage-multimodal-3",
+    },
+    Response: map[string]interface{}{
+      "data": []interface{}{
+        map[string]interface{}{"embedding": "{{embedding}}"},
+        "{{..}}",
+      },
+    },
+  },
+})
+```
+
 ```rust Rust
 let embedders = HashMap::from([
   (
     String::from("text"),
     Embedder {
-      source: EmbedderSource::OpenAi,
+      source: Some(EmbedderSource::OpenAi),
       api_key: Some(String::from("OPEN_AI_API_KEY")),
       model: Some(String::from("text-embedding-3-small")),
       ..Embedder::default()
@@ -267,7 +307,7 @@ let embedders = HashMap::from([
   (
     String::from("image"),
     Embedder {
-      source: EmbedderSource::Rest,
+      source: Some(EmbedderSource::Rest),
       url: Some(String::from("https://api.voyageai.com/v1/multimodalembeddings")),
       api_key: Some(String::from("VOYAGE_API_KEY")),
       dimensions: Some(1024),

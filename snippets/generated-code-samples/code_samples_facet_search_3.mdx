@@ -47,10 +47,9 @@ client.index('books').facet_search('genres', 'c')
 ```
 
 ```go Go
-client.Index("books").FacetSearch(&meilisearch.FacetSearchRequest{
+client.Index("books").FacetSearch(context.Background(), &meilisearch.FacetSearchRequest{
   FacetQuery: "c",
   FacetName: "genres",
-  ExhaustiveFacetCount: true
 })
 ```
 

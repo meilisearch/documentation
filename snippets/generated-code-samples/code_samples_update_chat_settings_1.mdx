@@ -48,4 +48,14 @@ $client->index('INDEX_NAME')->updateChat([
   'documentTemplateMaxBytes' => 400
 ]);
 ```
+
+```go Go
+client.Index("INDEX_NAME").UpdateSettings(context.Background(), &meilisearch.Settings{
+  Chat: &meilisearch.Chat{
+    Description:              "An index of movies.",
+    DocumentTemplate:         "A movie titled '{{doc.title}}' released in {{ doc.release_date }}",
+    DocumentTemplateMaxBytes: 400,
+  },
+})
+```
 </CodeGroup>

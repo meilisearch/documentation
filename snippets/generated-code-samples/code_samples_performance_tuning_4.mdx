@@ -34,6 +34,10 @@ client.index("products").updateSearchCutoffMsSettings(500);
 client.index('products').update_search_cutoff_ms(500)
 ```
 
+```go Go
+client.Index("products").UpdateSearchCutoffMs(context.Background(), 500)
+```
+
 ```csharp C#
 await client.Index("products").UpdateSearchCutoffMsAsync(500);
 ```

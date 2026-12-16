@@ -45,7 +45,7 @@ client.index('restaurants').search('', { filter: ['_geoBoundingBox([45.494181, 9
 ```
 
 ```go Go
-client.Index("restaurants").Search("", &meilisearch.SearchRequest{
+client.Index("restaurants").Search(context.Background(), "", &meilisearch.SearchRequest{
   Filter: "_geoBoundingBox([45.494181, 9.214024], [45.449484, 9.179175])",
 })
 ```

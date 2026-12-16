@@ -44,9 +44,9 @@ client.index('INDEX_NAME').search_similar_documents('TARGET_DOCUMENT_ID', embedd
 
 ```go Go
 resp := new(meilisearch.SimilarDocumentResult)
-client.Index("INDEX_NAME").SearchSimilarDocuments(&meilisearch.SimilarDocumentQuery{
+client.Index("INDEX_NAME").SearchSimilarDocuments(context.Background(), &meilisearch.SimilarDocumentQuery{
   Id: "TARGET_DOCUMENT_ID",
-  Embedder: "default",
+  Embedder: "EMBEDDER_NAME",
 }, resp)
 ```
 

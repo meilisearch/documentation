@@ -41,6 +41,14 @@ client = Meilisearch::Client.new('MEILISEARCH_URL', 'DEFAULT_ADMIN_API_KEY')
 client.create_index('medical_records', primary_key: 'id')
 ```
 
+```go Go
+client := meilisearch.New("MEILISEARCH_URL", meilisearch.WithAPIKey("DEFAULT_ADMIN_API_KEY"))
+client.CreateIndex(context.Background(), &meilisearch.IndexConfig{
+  Uid:        "medical_records",
+  PrimaryKey: "id",
+})
+```
+
 ```csharp C#
 MeilisearchClient client = new MeilisearchClient("MEILISEARCH_URL", "DEFAULT_ADMIN_API_KEY");
 await client.CreateIndexAsync("medical_records", "id");

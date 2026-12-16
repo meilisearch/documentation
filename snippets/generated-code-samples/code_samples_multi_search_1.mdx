@@ -101,8 +101,8 @@ client.multi_search(
 ```
 
 ```go Go
-client.MultiSearch(&MultiSearchRequest{
-  Queries: []SearchRequest{
+client.MultiSearch(context.Background(), &meilisearch.MultiSearchRequest{
+  Queries: []*meilisearch.SearchRequest{
     {
       IndexUID: "movies",
       Query:    "pooh",

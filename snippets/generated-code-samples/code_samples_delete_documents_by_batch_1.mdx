@@ -47,12 +47,12 @@ client.index('movies').delete_documents([23488, 153738, 437035, 363869])
 ```
 
 ```go Go
-client.Index("movies").DeleteDocuments([]string{
+client.Index("movies").DeleteDocuments(context.Background(), []string{
   "23488",
   "153738",
   "437035",
   "363869",
-})
+}, nil)
 ```
 
 ```csharp C#

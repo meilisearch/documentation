@@ -65,6 +65,15 @@ client.index('products').update_typo_tolerance(
 )
 ```
 
+```go Go
+client.Index("products").UpdateTypoTolerance(context.Background(), &meilisearch.TypoTolerance{
+  MinWordSizeForTypos: &meilisearch.MinWordSizeForTypos{
+    OneTypo:  6,
+    TwoTypos: 12,
+  },
+})
+```
+
 ```csharp C#
 var typoTolerance = new TypoTolerance
 {

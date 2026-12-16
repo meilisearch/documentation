@@ -87,10 +87,11 @@ rankingRules := []string{
   "sort",
   "typo",
   "proximity",
-  "attribute",
+  "attributeRank",
+  "wordPosition",
   "exactness",
 }
-client.Index("books").UpdateRankingRules(&rankingRules)
+client.Index("books").UpdateRankingRules(context.Background(), &rankingRules)
 ```
 
 ```csharp C#

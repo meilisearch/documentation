@@ -33,4 +33,20 @@ client.add_or_update_networks({
   }
 })
 ```
+
+```go Go
+client.UpdateNetwork(context.Background(), &meilisearch.UpdateNetworkRequest{
+  Shards: meilisearch.NewOpt(map[string]meilisearch.Opt[meilisearch.UpdateRemoteShard]{
+    "shard-a": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{
+      Remotes: meilisearch.NewOpt([]string{"ms-00", "ms-01", "ms-03"}),
+    }),
+    "shard-b": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{
+      Remotes: meilisearch.NewOpt([]string{"ms-01", "ms-02"}),
+    }),
+    "shard-c": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{
+      Remotes: meilisearch.NewOpt([]string{"ms-02", "ms-03"}),
+    }),
+  }),
+})
+```
 </CodeGroup>

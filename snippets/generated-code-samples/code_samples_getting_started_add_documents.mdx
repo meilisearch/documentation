@@ -135,9 +135,10 @@ client.index('movies').add_documents(movies)
 package main
 
 import (
-  "os"
+  "context"
   "encoding/json"
   "io"
+  "os"
 
   "github.com/meilisearch/meilisearch-go"
 )
@@ -152,7 +153,9 @@ func main() {
   var movies []map[string]interface{}
   json.Unmarshal(byteValue, &movies)
 
-  _, err := client.Index("movies").AddDocuments(movies, nil)
+  _, err := client.Index("movies").AddDocuments(context.Background(), movies, &meilisearch.DocumentOptions{
+    PrimaryKey: meilisearch.StringPtr("id"),
+  })
   if err != nil {
       panic(err)
   }
@@ -204,7 +207,7 @@ namespace Meilisearch_demo
 ```text Rust
 // In your .toml file:
   [dependencies]
-  meilisearch-sdk = "0.33.0"
+  meilisearch-sdk = "0.33.1"
   # tokio: async runtime required by the Meilisearch SDK
   tokio = { version = "1", features = ["full"] }
   # serde: required if you are going to use documents

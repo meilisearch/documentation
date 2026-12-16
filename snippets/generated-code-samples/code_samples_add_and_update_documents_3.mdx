@@ -38,6 +38,13 @@ $client->index('movies')->getDocuments(
 client.index('movies').get_documents(ids: ['id1', 'id2', 'id3'])
 ```
 
+```go Go
+var result meilisearch.DocumentsResult
+client.Index("movies").GetDocuments(context.Background(), &meilisearch.DocumentsQuery{
+  Ids: []string{"id1", "id2", "id3"},
+}, &result)
+```
+
 ```rust Rust
 let index = client.index("movies");
 let documents: DocumentsResults<serde_json::Value> = DocumentsQuery::new(&index)

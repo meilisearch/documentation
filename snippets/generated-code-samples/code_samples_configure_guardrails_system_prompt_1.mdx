@@ -36,6 +36,14 @@ $client->chatWorkspace('WORKSPACE_NAME')->updateSettings([
 ]);
 ```
 
+```go Go
+client.UpdateChatWorkspace(context.Background(), "WORKSPACE_NAME", &meilisearch.ChatWorkspaceSettings{
+  Prompts: &meilisearch.ChatWorkspaceSettingsPrompts{
+    System: "Your system prompt goes here.",
+  },
+})
+```
+
 ```rust Rust
 let mut prompts = ChatPrompts::new();
 prompts.set_system("Your system prompt goes here.");

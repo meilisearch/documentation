@@ -57,6 +57,14 @@ client.index('products').update_faceting(
 )
 ```
 
+```go Go
+client.Index("products").UpdateFaceting(context.Background(), &meilisearch.Faceting{
+  SortFacetValuesBy: map[string]meilisearch.SortFacetType{
+    "brand": meilisearch.SortFacetTypeCount,
+  },
+})
+```
+
 ```csharp C#
 var faceting = new Faceting
 {
@@ -66,5 +74,20 @@ var faceting = new Faceting
     }
 };
 await client.Index("products").UpdateFacetingAsync(faceting);
+```
+
+```rust Rust
+let mut sort_facet_values_by = BTreeMap::new();
+sort_facet_values_by.insert(String::from("brand"), FacetSortValue::Count);
+let faceting = FacetingSettings {
+  max_values_per_facet: None,
+  sort_facet_values_by: Some(sort_facet_values_by),
+};
+
+let task: TaskInfo = client
+  .index("products")
+  .set_faceting(&faceting)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

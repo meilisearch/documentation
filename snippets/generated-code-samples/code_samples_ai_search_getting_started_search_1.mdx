@@ -59,10 +59,18 @@ client.index('kitchenware').search('kitchen utensils made of wood', {
 })
 ```
 
+```go Go
+client.Index("kitchenware").Search(context.Background(), "kitchen utensils made of wood", &meilisearch.SearchRequest{
+  Hybrid: &meilisearch.SearchRequestHybrid{
+    Embedder: "products-openai",
+  },
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {
-    Hybrid = new HybridSearch { Embedder = "products-openai", SemanticRatio = 0.5 }
+    Hybrid = new HybridSearch { Embedder = "products-openai" }
 };
 await client.Index("kitchenware").SearchAsync<Product>("kitchen utensils made of wood", searchQuery);
 ```

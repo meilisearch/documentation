@@ -41,10 +41,10 @@ client.tasks(limit: 2, from: 8)
 ```
 
 ```go Go
-client.GetTasks(&meilisearch.TasksQuery{
+client.GetTasks(context.Background(), &meilisearch.TasksQuery{
   Limit: 2,
   From: 8,
-});
+})
 ```
 
 ```csharp C#

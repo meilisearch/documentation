@@ -33,6 +33,15 @@ client.getTasks(query);
 client.tasks(statuses: ['failed', 'canceled'])
 ```
 
+```go Go
+client.GetTasks(context.Background(), &meilisearch.TasksQuery{
+  Statuses: []meilisearch.TaskStatus{
+    meilisearch.TaskStatusFailed,
+    meilisearch.TaskStatusCanceled,
+  },
+})
+```
+
 ```csharp C#
 await client.GetTasksAsync(new TasksQuery { Statuses = new List<TaskInfoStatus> { TaskInfoStatus.Failed, TaskInfoStatus.Canceled } });
 ```

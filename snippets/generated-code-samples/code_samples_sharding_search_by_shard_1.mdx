@@ -47,6 +47,12 @@ client.index('movies').search('batman', {
 })
 ```
 
+```go Go
+client.Index("movies").Search(context.Background(), "batman", &meilisearch.SearchRequest{
+  Filter: "_shard = \"shard-a\"",
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

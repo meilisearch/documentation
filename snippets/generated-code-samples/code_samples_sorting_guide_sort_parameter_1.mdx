@@ -44,7 +44,7 @@ client.index('books').search('science fiction', { sort: ['price:asc'] })
 ```
 
 ```go Go
-resp, err := client.Index("books").Search("science fiction", &meilisearch.SearchRequest{
+resp, err := client.Index("books").Search(context.Background(), "science fiction", &meilisearch.SearchRequest{
   Sort: []string{
     "price:asc",
   },

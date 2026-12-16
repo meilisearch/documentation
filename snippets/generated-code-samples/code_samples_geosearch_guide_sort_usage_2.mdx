@@ -53,7 +53,7 @@ client.index('restaurants').search('', { sort: ['_geoPoint(48.8561446, 2.2978204
 ```
 
 ```go Go
-resp, err := client.Index("restaurants").Search("", &meilisearch.SearchRequest{
+resp, err := client.Index("restaurants").Search(context.Background(), "", &meilisearch.SearchRequest{
   Sort: []string{
     "_geoPoint(48.8561446,2.2978204):asc",
     "rating:desc",

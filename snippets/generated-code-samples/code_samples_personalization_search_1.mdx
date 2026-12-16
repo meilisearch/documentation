@@ -56,4 +56,12 @@ client.index('INDEX_NAME').search('wireless keyboard', {
   }
 })
 ```
+
+```go Go
+client.Index("INDEX_NAME").Search(context.Background(), "wireless keyboard", &meilisearch.SearchRequest{
+  Personalize: &meilisearch.SearchRequestPersonalize{
+    UserContext: "The user prefers compact mechanical keyboards from Keychron or Logitech, with a mid-range budget and quiet keys for remote work.",
+  },
+})
+```
 </CodeGroup>

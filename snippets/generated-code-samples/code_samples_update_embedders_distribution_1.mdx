@@ -102,6 +102,21 @@ client.index('INDEX_NAME').update_settings(
 )
 ```
 
+```go Go
+client.Index("INDEX_NAME").UpdateSettings(context.Background(), &meilisearch.Settings{
+  Embedders: map[string]meilisearch.Embedder{
+    "default": {
+      Source: meilisearch.OpenaiEmbedderSource,
+      Model:  "text-embedding-3-small",
+      Distribution: &meilisearch.Distribution{
+        Mean:  0.7,
+        Sigma: 0.3,
+      },
+    },
+  },
+})
+```
+
 ```csharp C#
 var settings = new Settings
 {
@@ -124,7 +139,7 @@ await client.Index("INDEX_NAME").UpdateSettingsAsync(settings);
 let embedders = HashMap::from([(
   String::from("default"),
   Embedder {
-    source: EmbedderSource::OpenAi,
+    source: Some(EmbedderSource::OpenAi),
     model: Some(String::from("text-embedding-3-small")),
     distribution: Some(EmbedderDistribution {
       mean: 0.7,

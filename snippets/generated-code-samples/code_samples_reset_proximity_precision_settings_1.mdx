@@ -34,7 +34,7 @@ client.index('books').reset_proximity_precision
 ```
 
 ```go Go
-client.Index("books").ResetProximityPrecision()
+client.Index("books").ResetProximityPrecision(context.Background())
 ```
 
 ```csharp C#

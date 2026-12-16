@@ -61,6 +61,14 @@ client.index('products').update_settings(
 )
 ```
 
+```go Go
+client.Index("products").UpdateSettings(context.Background(), &meilisearch.Settings{
+  SearchableAttributes: []string{"title", "description"},
+  FilterableAttributes: []string{"category", "price"},
+  SortableAttributes:   []string{"price", "created_at"},
+})
+```
+
 ```csharp C#
 var settings = new Settings
 {

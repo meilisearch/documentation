@@ -67,6 +67,14 @@ client.create_key(
 )
 ```
 
+```go Go
+client.CreateKey(context.Background(), &meilisearch.Key{
+  Description: "Documents admin for products and reviews",
+  Actions:     []string{"documents.add", "documents.get", "documents.delete"},
+  Indexes:     []string{"products", "reviews"},
+})
+```
+
 ```csharp C#
 Key keyOptions = new Key
 {

@@ -27,4 +27,8 @@ client.experimentalFeatures(Map.of("compositeEmbedders", true));
 ```ruby Ruby
 client.update_experimental_features(composite_embedders: true)
 ```
+
+```go Go
+client.ExperimentalFeatures().SetCompositeEmbedders(true).Update(context.Background())
+```
 </CodeGroup>

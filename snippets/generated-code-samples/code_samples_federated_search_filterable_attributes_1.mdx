@@ -35,6 +35,12 @@ client.index("profiles").updateFilterableAttributesSettings(new String[] {"clien
 client.index('profiles').update_filterable_attributes(['client_name'])
 ```
 
+```go Go
+client.Index("profiles").UpdateFilterableAttributes(context.Background(), &[]interface{}{
+  "client_name",
+})
+```
+
 ```csharp C#
 await client.Index("profiles").UpdateFilterableAttributesAsync(new[] { "client_name" });
 ```

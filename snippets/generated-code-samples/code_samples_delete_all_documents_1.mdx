@@ -33,7 +33,7 @@ client.index('movies').delete_all_documents
 ```
 
 ```go Go
-client.Index("movies").DeleteAllDocuments()
+client.Index("movies").DeleteAllDocuments(context.Background(), nil)
 ```
 
 ```csharp C#

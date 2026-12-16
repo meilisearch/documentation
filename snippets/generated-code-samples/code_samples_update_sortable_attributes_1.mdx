@@ -56,7 +56,7 @@ sortableAttributes := []string{
   "price",
   "author",
 }
-client.Index("books").UpdateSortableAttributes(&sortableAttributes)
+client.Index("books").UpdateSortableAttributes(context.Background(), &sortableAttributes)
 ```
 
 ```csharp C#

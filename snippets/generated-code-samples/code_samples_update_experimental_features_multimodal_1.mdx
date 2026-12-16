@@ -28,6 +28,10 @@ client.experimentalFeatures(Map.of("multimodal", true));
 client.update_experimental_features(multimodal: true)
 ```
 
+```go Go
+client.ExperimentalFeatures().SetMultiModal(true).Update(context.Background())
+```
+
 ```rust Rust
 let mut features = ExperimentalFeatures::new(&client);
 features.set_multimodal(true);

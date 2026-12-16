@@ -45,13 +45,13 @@ client.createWebhook(webhookReq);
 ```
 
 ```go Go
-client.AddWebhook(&meilisearch.AddWebhookRequest{
+client.AddWebhook(context.Background(), &meilisearch.AddWebhookRequest{
   URL: "WEBHOOK_TARGET_URL",
   Headers: map[string]string{
     "authorization": "SECURITY_KEY",
-    "referer": "https://example.com"
+    "referer": "https://example.com",
   },
-});
+})
 ```
 
 ```rust Rust

@@ -115,6 +115,27 @@ client.multi_search(
 )
 ```
 
+```go Go
+client.MultiSearch(context.Background(), &meilisearch.MultiSearchRequest{
+  Federation: &meilisearch.MultiSearchFederation{},
+  Queries: []*meilisearch.SearchRequest{
+    {
+      IndexUID:          "products",
+      Query:             "running shoes",
+      FederationOptions: &meilisearch.SearchFederationOptions{Weight: 1.2},
+    },
+    {
+      IndexUID: "articles",
+      Query:    "running shoes",
+    },
+    {
+      IndexUID: "users",
+      Query:    "running shoes",
+    },
+  },
+})
+```
+
 ```rust Rust
 let products = client.index("products");
 let articles = client.index("articles");

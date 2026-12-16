@@ -79,12 +79,13 @@ client.index('books').update_faceting({
 ```
 
 ```go Go
-client.Index("books").UpdateFaceting(&meilisearch.Faceting{
-    MaxValuesPerFacet: 2,
-    SortFacetValuesBy: {
-       "*":      SortFacetTypeAlpha,
-       "genres": SortFacetTypeSampledCount,
-    }
+client.Index("books").UpdateFaceting(context.Background(), &meilisearch.Faceting{
+  MaxValuesPerFacet: 2,
+  SortFacetValuesBy: map[string]meilisearch.SortFacetType{
+    "*":        meilisearch.SortFacetTypeAlpha,
+    "genres":   meilisearch.SortFacetTypeCount,
+    "language": meilisearch.SortFacetTypeSampledCount,
+  },
 })
 ```
 
@@ -106,7 +107,7 @@ let mut facet_sort_setting = BTreeMap::new();
 facet_sort_setting.insert(String::from("*"), FacetSortValue::Alpha);
 facet_sort_setting.insert(String::from("genres"), FacetSortValue::Count);
 let mut faceting = FacetingSettings {
-  max_values_per_facet: 2,
+  max_values_per_facet: Some(2),
   sort_facet_values_by: Some(facet_sort_setting),
 };
 

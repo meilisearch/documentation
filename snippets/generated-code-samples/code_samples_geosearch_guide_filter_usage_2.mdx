@@ -43,7 +43,7 @@ client.index('restaurants').search('', { filter: '_geoRadius(45.472735, 9.184019
 ```
 
 ```go Go
-resp, err := client.Index("restaurants").Search("", &meilisearch.SearchRequest{
+resp, err := client.Index("restaurants").Search(context.Background(), "", &meilisearch.SearchRequest{
   Filter: "_geoRadius(45.472735, 9.184019, 2000) AND type = pizza",
 })
 ```

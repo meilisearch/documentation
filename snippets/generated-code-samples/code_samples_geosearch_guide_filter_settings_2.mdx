@@ -35,6 +35,12 @@ client.index("neighborhoods").updateFilterableAttributesSettings(new String[] {"
 client.index('neighborhoods').update_filterable_attributes(['_geojson'])
 ```
 
+```go Go
+client.Index("neighborhoods").UpdateFilterableAttributes(context.Background(), &[]interface{}{
+  "_geojson",
+})
+```
+
 ```csharp C#
 await client.Index("neighborhoods").UpdateFilterableAttributesAsync(new[] { "_geojson" });
 ```

@@ -41,7 +41,7 @@ client.index('movies').delete_documents(filter: 'genres = action OR genres = adv
 ```
 
 ```go Go
-client.Index("movies").DeleteDocumentsByFilter("genres=action OR genres=adventure")
+client.Index("movies").DeleteDocumentsByFilter(context.Background(), "genres = action OR genres = adventure", nil)
 ```
 
 ```csharp C#

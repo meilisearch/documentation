@@ -63,6 +63,15 @@ client.index('movies').search('feel-good adventure movie', {
 })
 ```
 
+```go Go
+client.Index("movies").Search(context.Background(), "feel-good adventure movie", &meilisearch.SearchRequest{
+  Hybrid: &meilisearch.SearchRequestHybrid{
+    SemanticRatio: meilisearch.FloatPtr(0.7),
+    Embedder:      "hybrid",
+  },
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

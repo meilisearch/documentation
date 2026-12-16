@@ -35,9 +35,7 @@ client.delete_index('movies')
 ```
 
 ```go Go
-client.DeleteIndex("movies")
-// OR
-client.Index("movies").Delete()
+client.DeleteIndex(context.Background(), "movies")
 ```
 
 ```csharp C#

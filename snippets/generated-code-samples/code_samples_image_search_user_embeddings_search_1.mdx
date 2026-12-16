@@ -54,11 +54,20 @@ client.index('INDEX_NAME').search('', {
 })
 ```
 
+```go Go
+client.Index("INDEX_NAME").Search(context.Background(), "", &meilisearch.SearchRequest{
+  Vector: VECTORIZED_QUERY,
+  Hybrid: &meilisearch.SearchRequestHybrid{
+    Embedder: "EMBEDDER_NAME",
+  },
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {
     Vector = VECTORIZED_QUERY,
-    Hybrid = new HybridSearch { Embedder = "EMBEDDER_NAME", SemanticRatio = 0.5 }
+    Hybrid = new HybridSearch { Embedder = "EMBEDDER_NAME" }
 };
 await client.Index("INDEX_NAME").SearchAsync<Movie>(null, searchQuery);
 ```

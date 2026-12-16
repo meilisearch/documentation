@@ -36,7 +36,7 @@ client.index('movies').update_search_cutoff_ms(150)
 ```
 
 ```go Go
-client.Index("movies").UpdateSearchCutoffMs(150)
+client.Index("movies").UpdateSearchCutoffMs(context.Background(), 150)
 ```
 
 ```csharp C#

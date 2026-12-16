@@ -57,16 +57,17 @@ client.index('movies').add_documents(movies)
 
 ```go Go
 import (
+  "context"
   "encoding/json"
   "os"
 )
 
 file, _ := os.ReadFile("movies.json")
 
-var movies interface{}
-json.Unmarshal([]byte(file), &movies)
+var movies []map[string]interface{}
+json.Unmarshal(file, &movies)
 
-client.Index("movies").AddDocuments(&movies, nil)
+client.Index("movies").AddDocuments(context.Background(), movies, nil)
 ```
 
 ```csharp C#

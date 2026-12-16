@@ -49,6 +49,12 @@ client.index('restaurants').search('', {
 })
 ```
 
+```go Go
+client.Index("restaurants").Search(context.Background(), "", &meilisearch.SearchRequest{
+  Filter: "_geoPolygon([45.490, 9.170], [45.490, 9.210], [45.450, 9.190])",
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

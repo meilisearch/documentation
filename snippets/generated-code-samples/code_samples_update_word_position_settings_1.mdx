@@ -19,7 +19,7 @@ $client->index('INDEX_NAME')->updateWordPosition(['enabled' => false]);
 ```
 
 ```go Go
-client.Index("books").UpdateWordPosition(&meilisearch.WordPosition{
+client.Index("books").UpdateWordPosition(context.Background(), &meilisearch.WordPosition{
   Enabled: meilisearch.BoolPtr(false),
 })
 ```

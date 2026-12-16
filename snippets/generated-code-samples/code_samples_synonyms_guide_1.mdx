@@ -58,7 +58,7 @@ synonyms := map[string][]string{
   "great":      []string{"fantastic"},
   "fantastic":  []string{"great"},
 }
-client.Index("movies").UpdateSynonyms(&synonyms)
+client.Index("movies").UpdateSynonyms(context.Background(), &synonyms)
 ```
 
 ```csharp C#

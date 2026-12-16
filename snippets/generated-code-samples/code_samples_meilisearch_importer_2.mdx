@@ -34,6 +34,10 @@ client.index("products").search("test");
 client.index('products').search('test')
 ```
 
+```go Go
+client.Index("products").Search(context.Background(), "test", &meilisearch.SearchRequest{})
+```
+
 ```csharp C#
 await client.Index("products").SearchAsync<Product>("test");
 ```

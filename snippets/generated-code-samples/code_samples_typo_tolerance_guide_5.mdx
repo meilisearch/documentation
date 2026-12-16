@@ -45,6 +45,12 @@ client.index("products").updateTypoToleranceSettings(typoTolerance);
 client.index('products').update_typo_tolerance(disable_on_numbers: true)
 ```
 
+```go Go
+client.Index("products").UpdateTypoTolerance(context.Background(), &meilisearch.TypoTolerance{
+  DisableOnNumbers: meilisearch.BoolPtr(true),
+})
+```
+
 ```csharp C#
 var typoTolerance = new TypoTolerance
 {

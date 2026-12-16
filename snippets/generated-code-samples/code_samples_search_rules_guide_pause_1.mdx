@@ -34,6 +34,12 @@ rule.setActive(false);
 client.updateDynamicSearchRule("summer-sale", rule);
 ```
 
+```go Go
+client.UpdateSearchRule(context.Background(), "summer-sale", &meilisearch.SearchRulesRequest{
+  Active: meilisearch.BoolPtr(false),
+})
+```
+
 ```csharp C#
 await client.CreateOrUpdateDynamicSearchRuleAsync("summer-sale", new PatchDynamicSearchRule { Active = false });
 ```

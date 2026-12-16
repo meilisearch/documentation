@@ -38,7 +38,7 @@ client.create_index('movies', primary_key: 'id')
 ```
 
 ```go Go
-client.CreateIndex(&meilisearch.IndexConfig{
+client.CreateIndex(context.Background(), &meilisearch.IndexConfig{
   Uid: "movies",
   PrimaryKey: "id",
 })

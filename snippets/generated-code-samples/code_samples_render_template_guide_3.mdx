@@ -57,4 +57,18 @@ RenderTemplateRequest request = new RenderTemplateRequest()
     "id", "2"));
 client.renderTemplate(request);
 ```
+
+```go Go
+client.RenderTemplate(context.Background(), &meilisearch.RenderTemplateParams{
+  Template: meilisearch.Template{
+    Kind:   meilisearch.InlineDocumentTemplate,
+    Inline: "A buggy template that refers to an unavailable field: {{doc.doesnotexist}}",
+  },
+  Input: &meilisearch.TempelateInput{
+    Kind:     meilisearch.IndexDocument,
+    IndexUID: meilisearch.StringPtr("movies"),
+    ID:       meilisearch.StringPtr("2"),
+  },
+})
+```
 </CodeGroup>

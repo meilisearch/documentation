@@ -48,7 +48,7 @@ client.index('movies_ratings').search('thriller', {
 ```
 
 ```go Go
-resp, err := client.Index("movie_ratings").Search("thriller", &meilisearch.SearchRequest{
+resp, err := client.Index("movie_ratings").Search(context.Background(), "thriller", &meilisearch.SearchRequest{
   Filter: "rating.users >= 90",
 })
 ```

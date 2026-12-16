@@ -59,10 +59,18 @@ client.index('INDEX_NAME').search('a mountain sunset with snow', {
 })
 ```
 
+```go Go
+client.Index("INDEX_NAME").Search(context.Background(), "a mountain sunset with snow", &meilisearch.SearchRequest{
+  Hybrid: &meilisearch.SearchRequestHybrid{
+    Embedder: "MULTIMODAL_EMBEDDER_NAME",
+  },
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {
-    Hybrid = new HybridSearch { Embedder = "MULTIMODAL_EMBEDDER_NAME", SemanticRatio = 0.5 }
+    Hybrid = new HybridSearch { Embedder = "MULTIMODAL_EMBEDDER_NAME" }
 };
 await client.Index("INDEX_NAME").SearchAsync<Movie>("a mountain sunset with snow", searchQuery);
 ```

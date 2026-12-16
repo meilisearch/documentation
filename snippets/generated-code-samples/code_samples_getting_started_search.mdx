@@ -35,7 +35,7 @@ client.index('movies').search('botman')
 ```
 
 ```go Go
-client.Index("movies").Search("botman", &meilisearch.SearchRequest{})
+client.Index("movies").Search(context.Background(), "botman", &meilisearch.SearchRequest{})
 ```
 
 ```csharp C#

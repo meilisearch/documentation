@@ -35,7 +35,7 @@ client.index('movies').update(primary_key: 'movie_id')
 ```
 
 ```go Go
-client.Index("movies").UpdateIndex(&meilisearch.UpdateIndexRequestParams{
+client.Index("movies").UpdateIndex(context.Background(), &meilisearch.UpdateIndexRequestParams{
   PrimaryKey: "id",
 })
 ```

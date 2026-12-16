@@ -53,7 +53,7 @@ client.index('books').search('classic', {
 ```
 
 ```go Go
-resp, err := client.Index("books").Search("classic", &meilisearch.SearchRequest{
+resp, err := client.Index("books").Search(context.Background(), "classic", &meilisearch.SearchRequest{
   Facets: []string{
     "genres",
     "rating",

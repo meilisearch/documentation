@@ -23,7 +23,7 @@ client.index('INDEX_UID').prefix_search
 ```
 
 ```go Go
-client.Index("books").GetPrefixSearch()
+client.Index("books").GetPrefixSearch(context.Background())
 ```
 
 ```csharp C#

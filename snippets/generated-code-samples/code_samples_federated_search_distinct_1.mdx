@@ -72,4 +72,17 @@ client.multi_search(
   ]
 )
 ```
+
+```go Go
+client.MultiSearch(context.Background(), &meilisearch.MultiSearchRequest{
+  Federation: &meilisearch.MultiSearchFederation{
+    Distinct: "client_name",
+  },
+  Queries: []*meilisearch.SearchRequest{
+    {IndexUID: "profiles", Query: "Nguyen"},
+    {IndexUID: "chats", Query: "Nguyen"},
+    {IndexUID: "tickets", Query: "Nguyen"},
+  },
+})
+```
 </CodeGroup>

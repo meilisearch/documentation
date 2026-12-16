@@ -162,6 +162,30 @@ client.index('INDEX_NAME').update_settings(
 )
 ```
 
+```go Go
+client.Index("INDEX_NAME").UpdateSettings(context.Background(), &meilisearch.Settings{
+  Embedders: map[string]meilisearch.Embedder{
+    "jina": {
+      Source:           meilisearch.RestEmbedderSource,
+      APIKey:           "<JINA_API_KEY>",
+      Dimensions:       1024,
+      DocumentTemplate: "A product named '{{doc.name}}': {{doc.description}}",
+      URL:              "https://api.jina.ai/v1/embeddings",
+      Request: map[string]interface{}{
+        "model": "jina-embeddings-v5-text-small",
+        "input": []string{"{{text}}", "{{..}}"},
+      },
+      Response: map[string]interface{}{
+        "data": []interface{}{
+          map[string]interface{}{"embedding": "{{embedding}}"},
+          "{{..}}",
+        },
+      },
+    },
+  },
+})
+```
+
 ```csharp C#
 var settings = new Settings
 {
@@ -195,7 +219,7 @@ await client.Index("INDEX_NAME").UpdateSettingsAsync(settings);
 let embedders = HashMap::from([(
   String::from("jina"),
   Embedder {
-    source: EmbedderSource::Rest,
+    source: Some(EmbedderSource::Rest),
     api_key: Some(String::from("<JINA_API_KEY>")),
     dimensions: Some(1024),
     document_template: Some(String::from("A product named '{{doc.name}}': {{doc.description}}")),

@@ -37,7 +37,7 @@ client.index('articles').update_separator_tokens(['|', '&hellip;'])
 ```
 
 ```go Go
-client.Index("articles").UpdateSeparatorTokens([]string{
+client.Index("articles").UpdateSeparatorTokens(context.Background(), []string{
   "|",
   "&hellip;",
 })

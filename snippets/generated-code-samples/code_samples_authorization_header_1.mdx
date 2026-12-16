@@ -38,7 +38,7 @@ client.keys
 
 ```go Go
 client := meilisearch.New("MEILISEARCH_URL", meilisearch.WithAPIKey("masterKey"))
-client.GetKeys(nil);
+client.GetKeys(context.Background(), nil)
 ```
 
 ```csharp C#

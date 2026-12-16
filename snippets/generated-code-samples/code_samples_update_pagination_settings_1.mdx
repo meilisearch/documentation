@@ -44,8 +44,8 @@ client.index('books').update_pagination({ max_total_hits: 100 })
 ```
 
 ```go Go
-client.Index("books").UpdatePagination(&meilisearch.Pagination{
-    MaxTotalHits: 100,
+client.Index("books").UpdatePagination(context.Background(), &meilisearch.Pagination{
+  MaxTotalHits: 100,
 })
 ```
 

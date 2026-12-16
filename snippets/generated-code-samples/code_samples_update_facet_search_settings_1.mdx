@@ -32,7 +32,7 @@ client.index('INDEX_UID').update_facet_search_setting(false)
 ```
 
 ```go Go
-client.Index("books").UpdateFacetSearch(false)
+client.Index("books").UpdateFacetSearch(context.Background(), false)
 ```
 
 ```csharp C#

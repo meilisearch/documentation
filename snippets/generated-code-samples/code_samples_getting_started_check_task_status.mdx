@@ -33,7 +33,7 @@ client.task(0)
 ```
 
 ```go Go
-client.GetTask(0)
+client.GetTask(context.Background(), 0)
 ```
 
 ```csharp C#
@@ -41,9 +41,8 @@ TaskResource task = await client.GetTaskAsync(0);
 ```
 
 ```rust Rust
-let tasks: TasksResults = TasksSearchQuery::new(&client)
-  .with_uids(&[0])
-  .execute()
+let task: Task = client
+  .get_task(0)
   .await
   .unwrap();
 ```

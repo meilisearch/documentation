@@ -63,6 +63,15 @@ client.index('movies').add_documents([
 ])
 ```
 
+```go Go
+documents := []map[string]interface{}{
+  {"id": 1, "title": "Movie One"},
+  {"id": 2, "title": "Movie Two"},
+  {"id": 3, "title": "Movie Three"},
+}
+client.Index("movies").AddDocuments(context.Background(), documents, nil)
+```
+
 ```csharp C#
 var movies = new[]
 {

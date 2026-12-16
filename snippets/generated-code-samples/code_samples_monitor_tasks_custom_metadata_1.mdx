@@ -49,4 +49,14 @@ client.index("movies").addDocuments("["
   + "{\"id\": 2, \"title\": \"Movie Two\"}"
   + "]", null, null, "batch-2026-03-daily-update");
 ```
+
+```go Go
+documents := []map[string]interface{}{
+  {"id": 1, "title": "Movie One"},
+  {"id": 2, "title": "Movie Two"},
+}
+client.Index("movies").AddDocuments(context.Background(), documents, &meilisearch.DocumentOptions{
+  TaskCustomMetadata: "batch-2026-03-daily-update",
+})
+```
 </CodeGroup>

@@ -36,7 +36,7 @@ client.index('shoes').update_distinct_attribute('skuid')
 ```
 
 ```go Go
-client.Index("shoes").UpdateDistinctAttribute("skuid")
+client.Index("shoes").UpdateDistinctAttribute(context.Background(), "skuid")
 ```
 
 ```csharp C#

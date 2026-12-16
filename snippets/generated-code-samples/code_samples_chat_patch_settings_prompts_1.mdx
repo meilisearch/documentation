@@ -34,6 +34,16 @@ $client->chatWorkspace('WORKSPACE_NAME')->updateSettings([
 ]);
 ```
 
+```go Go
+client.UpdateChatWorkspace(context.Background(), "WORKSPACE_NAME", &meilisearch.ChatWorkspaceSettings{
+  Prompts: &meilisearch.ChatWorkspaceSettingsPrompts{
+    SearchDescription:   "Search the outdoor gear catalog whenever the user asks about products, prices, availability, or specifications. Do not use it for generic small talk.",
+    SearchQParam:        "A short natural-language query capturing the user intent. Rewrite long questions into 3 to 8 keywords. Preserve product names and brand names verbatim.",
+    SearchIndexUidParam: "Choose between: \"products\" for physical gear, accessories, and apparel; \"guides\" for how-to articles and buying guides; \"reviews\" for customer reviews and ratings. Use \"products\" by default.",
+  },
+})
+```
+
 ```rust Rust
 let mut prompts = ChatPrompts::new();
 prompts

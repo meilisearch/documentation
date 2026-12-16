@@ -50,6 +50,12 @@ client.index('movies').search('adventure', {
 })
 ```
 
+```go Go
+client.Index("movies").Search(context.Background(), "adventure", &meilisearch.SearchRequest{
+  AttributesToSearchOn: []string{"title"},
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

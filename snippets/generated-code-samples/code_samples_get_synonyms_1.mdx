@@ -27,7 +27,7 @@ client.index('movies').synonyms
 ```
 
 ```go Go
-client.Index("movies").GetSynonyms()
+client.Index("movies").GetSynonyms(context.Background())
 ```
 
 ```csharp C#

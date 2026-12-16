@@ -63,6 +63,15 @@ client.index('products').search('comfortable running shoes', {
 })
 ```
 
+```go Go
+client.Index("products").Search(context.Background(), "comfortable running shoes", &meilisearch.SearchRequest{
+  Hybrid: &meilisearch.SearchRequestHybrid{
+    Embedder:      "text",
+    SemanticRatio: meilisearch.FloatPtr(0.5),
+  },
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

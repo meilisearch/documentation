@@ -57,4 +57,21 @@ $client->addRemote('ms-03', [
 ]);
 $client->addRemotesToShard('shard-a', ['ms-03']);
 ```
+
+```go Go
+client.UpdateNetwork(context.Background(), &meilisearch.UpdateNetworkRequest{
+  Remotes: meilisearch.NewOpt(map[string]meilisearch.Opt[meilisearch.UpdateRemote]{
+    "ms-03": meilisearch.NewOpt(meilisearch.UpdateRemote{
+      URL:          meilisearch.String("http://ms-03.example.com:7703"),
+      SearchAPIKey: meilisearch.String("SEARCH_KEY_03"),
+      WriteAPIKey:  meilisearch.String("WRITE_KEY_03"),
+    }),
+  }),
+  Shards: meilisearch.NewOpt(map[string]meilisearch.Opt[meilisearch.UpdateRemoteShard]{
+    "shard-a": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{
+      AddRemotes: meilisearch.NewOpt([]string{"ms-03"}),
+    }),
+  }),
+})
+```
 </CodeGroup>

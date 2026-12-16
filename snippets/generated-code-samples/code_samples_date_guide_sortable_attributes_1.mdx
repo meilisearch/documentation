@@ -40,8 +40,8 @@ client.index('games').update_sortable_attributes(['release_timestamp'])
 ```
 
 ```go Go
-sortableAttributes := []string{"release_timestamp","author"}
-client.Index("games").UpdateSortableAttributes(&sortableAttributes)
+sortableAttributes := []string{"release_timestamp"}
+client.Index("games").UpdateSortableAttributes(context.Background(), &sortableAttributes)
 ```
 
 ```csharp C#

@@ -41,4 +41,14 @@ $client->index('movies')->addDocuments([
   ['id' => 99999, 'title' => 'This document does not exist']
 ], skipCreation: true);
 ```
+
+```go Go
+documents := []map[string]interface{}{
+  {"id": 1, "title": "Updated Title"},
+  {"id": 99999, "title": "This document does not exist"},
+}
+client.Index("movies").AddDocuments(context.Background(), documents, &meilisearch.DocumentOptions{
+  SkipCreation: true,
+})
+```
 </CodeGroup>

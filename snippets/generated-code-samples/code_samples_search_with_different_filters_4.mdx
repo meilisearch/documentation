@@ -47,6 +47,12 @@ client.index('articles').update_settings(
 )
 ```
 
+```go Go
+client.Index("articles").UpdateSettings(context.Background(), &meilisearch.Settings{
+  FilterableAttributes: []string{"published_at", "topic"},
+})
+```
+
 ```csharp C#
 var settings = new Settings
 {

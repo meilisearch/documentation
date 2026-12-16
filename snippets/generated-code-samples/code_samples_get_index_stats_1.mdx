@@ -33,7 +33,7 @@ client.index('movies').stats
 ```
 
 ```go Go
-client.Index("movies").GetStats(nil)
+client.Index("movies").GetStats(context.Background(), nil)
 ```
 
 ```csharp C#

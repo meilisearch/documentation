@@ -34,9 +34,9 @@ client.cancel_tasks(uids: [1, 2])
 ```
 
 ```go Go
-client.CancelTasks(&meilisearch.CancelTasksQuery{
+client.CancelTasks(context.Background(), &meilisearch.CancelTasksQuery{
   UIDS: []int64{1, 2},
-});
+})
 ```
 
 ```csharp C#

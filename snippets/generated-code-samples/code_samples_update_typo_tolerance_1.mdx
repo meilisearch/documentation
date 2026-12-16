@@ -87,12 +87,12 @@ client.index('books').update_typo_tolerance({
 ```
 
 ```go Go
-client.Index("books").UpdateTypoTolerance(&meilisearch.TypoTolerance{
-  MinWordSizeForTypos: meilisearch.MinWordSizeForTypos{
-      OneTypo: 4,
-      TwoTypos: 10,
-    },
-    DisableOnAttributes: []string{"title"},
+client.Index("books").UpdateTypoTolerance(context.Background(), &meilisearch.TypoTolerance{
+  MinWordSizeForTypos: &meilisearch.MinWordSizeForTypos{
+    OneTypo: 4,
+    TwoTypos: 10,
+  },
+  DisableOnAttributes: []string{"title"},
 })
 ```
 

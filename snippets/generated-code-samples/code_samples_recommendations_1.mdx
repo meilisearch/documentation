@@ -84,6 +84,17 @@ client.index('movies').update_embedders(
 )
 ```
 
+```go Go
+client.Index("movies").UpdateEmbedders(context.Background(), map[string]meilisearch.Embedder{
+  "movies-text": {
+    Source:           meilisearch.OpenaiEmbedderSource,
+    APIKey:           "OPENAI_API_KEY",
+    Model:            "text-embedding-3-small",
+    DocumentTemplate: "A movie titled {{doc.title}} whose plot is: {{doc.overview}}",
+  },
+})
+```
+
 ```csharp C#
 var embedders = new Dictionary<string, Embedder>
 {
@@ -104,7 +115,7 @@ await client.Index("movies").UpdateEmbeddersAsync(embedders);
 let embedders = HashMap::from([(
   String::from("movies-text"),
   Embedder {
-    source: EmbedderSource::OpenAi,
+    source: Some(EmbedderSource::OpenAi),
     api_key: Some(String::from("OPENAI_API_KEY")),
     model: Some(String::from("text-embedding-3-small")),
     document_template: Some(String::from("A movie titled {{doc.title}} whose plot is: {{doc.overview}}")),

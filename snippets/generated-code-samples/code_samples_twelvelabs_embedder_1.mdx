@@ -358,4 +358,55 @@ client.index('INDEX_NAME').update_settings(
   }
 )
 ```
+
+```go Go
+client.Index("INDEX_NAME").UpdateSettings(context.Background(), &meilisearch.Settings{
+  Embedders: map[string]meilisearch.Embedder{
+    "marengo": {
+      Source: meilisearch.RestEmbedderSource,
+      URL:    "https://api.twelvelabs.io/v1.3/embed-v2",
+      Headers: map[string]string{
+        "x-api-key": "<TWELVELABS_API_KEY>",
+      },
+      Dimensions: 512,
+      IndexingFragments: map[string]meilisearch.Fragment{
+        "text": {Value: map[string]any{
+          "input_text": "A product named {{doc.name}}: {{doc.description}}",
+        }},
+        "image": {Value: map[string]any{
+          "media_sources": []map[string]any{
+            {"media_type": "image", "url": "{{doc.image_url}}"},
+          },
+        }},
+      },
+      SearchFragments: map[string]meilisearch.Fragment{
+        "text": {Value: map[string]any{
+          "input_text": "{{q}}",
+        }},
+        "image": {Value: map[string]any{
+          "media_sources": []map[string]any{
+            {"media_type": "image", "base64_string": "{{media.image.data}}"},
+          },
+        }},
+        "text_and_image": {Value: map[string]any{
+          "input_text": "{{media.composed.text}}",
+          "media_sources": []map[string]any{
+            {"media_type": "image", "base64_string": "{{media.composed.image}}"},
+          },
+        }},
+      },
+      Request: map[string]interface{}{
+        "input_type":  "multi_input",
+        "model_name":  "marengo3.5",
+        "multi_input": "{{fragment}}",
+      },
+      Response: map[string]interface{}{
+        "data": []interface{}{
+          map[string]interface{}{"embedding": "{{embedding}}"},
+        },
+      },
+    },
+  },
+})
+```
 </CodeGroup>

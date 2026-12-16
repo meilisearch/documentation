@@ -49,7 +49,7 @@ client.index('movie_ratings').search('Planet of the Apes', {
 ```
 
 ```go Go
-resp, err := client.Index("movie_ratings").Search("Planet of the Apes", &meilisearch.SearchRequest{
+resp, err := client.Index("movie_ratings").Search(context.Background(), "Planet of the Apes", &meilisearch.SearchRequest{
   Filter: "release_date > 1577884550 AND (NOT director = \"Tim Burton\")",
 })
 ```

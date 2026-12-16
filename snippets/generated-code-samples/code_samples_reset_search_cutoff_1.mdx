@@ -34,7 +34,7 @@ client.index('movies').reset_search_cutoff_ms
 ```
 
 ```go Go
-client.Index("books").ResetSearchCutoffMs()
+client.Index("movies").ResetSearchCutoffMs(context.Background())
 ```
 
 ```csharp C#

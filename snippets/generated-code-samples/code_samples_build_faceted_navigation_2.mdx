@@ -58,6 +58,13 @@ client.index('books').search('classic', {
 })
 ```
 
+```go Go
+client.Index("books").Search(context.Background(), "classic", &meilisearch.SearchRequest{
+  Filter: "genres = Classics AND language = English AND rating >= 4",
+  Facets: []string{"genres", "language", "rating"},
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

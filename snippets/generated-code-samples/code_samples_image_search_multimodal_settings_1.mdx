@@ -395,11 +395,58 @@ client.index('INDEX_NAME').update_settings(
 )
 ```
 
+```go Go
+client.Index("INDEX_NAME").UpdateSettings(context.Background(), &meilisearch.Settings{
+  Embedders: map[string]meilisearch.Embedder{
+    "MULTIMODAL_EMBEDDER_NAME": {
+      Source:     meilisearch.RestEmbedderSource,
+      URL:        "https://api.voyageai.com/v1/multimodalembeddings",
+      APIKey:     "VOYAGE_API_KEY",
+      Dimensions: 1024,
+      IndexingFragments: map[string]meilisearch.Fragment{
+        "TEXTUAL_FRAGMENT_NAME": {Value: map[string]any{
+          "content": []map[string]any{
+            {"type": "text", "text": "A document named {{doc.title}} described as {{doc.description}}"},
+          },
+        }},
+        "IMAGE_FRAGMENT_NAME": {Value: map[string]any{
+          "content": []map[string]any{
+            {"type": "image_url", "image_url": "{{doc.poster_url}}"},
+          },
+        }},
+      },
+      SearchFragments: map[string]meilisearch.Fragment{
+        "USER_TEXT_FRAGMENT": {Value: map[string]any{
+          "content": []map[string]any{
+            {"type": "text", "text": "{{q}}"},
+          },
+        }},
+        "USER_SUBMITTED_IMAGE_FRAGMENT": {Value: map[string]any{
+          "content": []map[string]any{
+            {"type": "image_base64", "image_base64": "data:{{media.image.mime}};base64,{{media.image.data}}"},
+          },
+        }},
+      },
+      Request: map[string]interface{}{
+        "inputs": []string{"{{fragment}}", "{{..}}"},
+        "model":  "voyage-multimodal-3",
+      },
+      Response: map[string]interface{}{
+        "data": []interface{}{
+          map[string]interface{}{"embedding": "{{embedding}}"},
+          "{{..}}",
+        },
+      },
+    },
+  },
+})
+```
+
 ```rust Rust
 let embedders = HashMap::from([(
   String::from("MULTIMODAL_EMBEDDER_NAME"),
   Embedder {
-    source: EmbedderSource::Rest,
+    source: Some(EmbedderSource::Rest),
     url: Some(String::from("https://api.voyageai.com/v1/multimodalembeddings")),
     api_key: Some(String::from("VOYAGE_API_KEY")),
     dimensions: Some(1024),

@@ -50,4 +50,14 @@ client.index('articles').update_documents_by_function(
   filter: 'category = "blog"'
 )
 ```
+
+```go Go
+client.Index("articles").UpdateDocumentsByFunction(context.Background(), &meilisearch.UpdateDocumentByFunctionRequest{
+  Function: "doc.tags = context.tags",
+  Context: map[string]interface{}{
+    "tags": []string{"featured", "2026"},
+  },
+  Filter: "category = \"blog\"",
+})
+```
 </CodeGroup>

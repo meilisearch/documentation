@@ -54,6 +54,17 @@ DynamicSearchRulesQuery query = new DynamicSearchRulesQuery()
 client.listDynamicSearchRules(query);
 ```
 
+```go Go
+client.ListSearchRules(context.Background(), &meilisearch.SearchRulesParams{
+  Offset: 0,
+  Limit:  20,
+  Filter: &meilisearch.SearchRulesFilter{
+    Query:  "summer",
+    Active: meilisearch.BoolPtr(true),
+  },
+})
+```
+
 ```csharp C#
 var query = new DynamicSearchRulesQuery
 {

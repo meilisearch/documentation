@@ -46,8 +46,8 @@ client.index('movie_ratings').search('Avengers', { filter: 'release_date > 79548
 ```
 
 ```go Go
-resp, err := client.Index("movie_ratings").Search("Avengers", &meilisearch.SearchRequest{
-  Filter: "release_date > \"795484800\"",
+resp, err := client.Index("movie_ratings").Search(context.Background(), "Avengers", &meilisearch.SearchRequest{
+  Filter: "release_date > 795484800",
 })
 ```
 

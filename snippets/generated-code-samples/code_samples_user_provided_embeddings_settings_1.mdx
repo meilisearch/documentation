@@ -80,6 +80,17 @@ client.index('INDEX_NAME').update_settings(
 )
 ```
 
+```go Go
+client.Index("INDEX_NAME").UpdateSettings(context.Background(), &meilisearch.Settings{
+  Embedders: map[string]meilisearch.Embedder{
+    "EMBEDDER_NAME": {
+      Source:     meilisearch.UserProvidedEmbedderSource,
+      Dimensions: MODEL_DIMENSIONS,
+    },
+  },
+})
+```
+
 ```csharp C#
 var settings = new Settings
 {
@@ -101,7 +112,7 @@ await client.Index("INDEX_NAME").UpdateSettingsAsync(settings);
 let embedders = HashMap::from([(
   String::from("EMBEDDER_NAME"),
   Embedder {
-    source: EmbedderSource::UserProvided,
+    source: Some(EmbedderSource::UserProvided),
     dimensions: Some(MODEL_DIMENSIONS),
     ..Embedder::default()
   }

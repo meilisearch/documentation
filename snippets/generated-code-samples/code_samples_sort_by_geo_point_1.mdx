@@ -56,6 +56,13 @@ client.index('restaurants').search('', {
 })
 ```
 
+```go Go
+client.Index("restaurants").Search(context.Background(), "", &meilisearch.SearchRequest{
+  Filter: "_geoRadius(45.472735, 9.184019, 5000)",
+  Sort:   []string{"_geoPoint(45.472735, 9.184019):asc"},
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

@@ -155,6 +155,29 @@ client.index('INDEX_NAME').update_settings(
 )
 ```
 
+```go Go
+client.Index("INDEX_NAME").UpdateSettings(context.Background(), &meilisearch.Settings{
+  Embedders: map[string]meilisearch.Embedder{
+    "voyage": {
+      Source:           meilisearch.RestEmbedderSource,
+      APIKey:           "<VOYAGE_API_KEY>",
+      DocumentTemplate: "A product named '{{doc.name}}': {{doc.description}}",
+      URL:              "https://api.voyageai.com/v1/embeddings",
+      Request: map[string]interface{}{
+        "model": "voyage-4-lite",
+        "input": []string{"{{text}}", "{{..}}"},
+      },
+      Response: map[string]interface{}{
+        "data": []interface{}{
+          map[string]interface{}{"embedding": "{{embedding}}"},
+          "{{..}}",
+        },
+      },
+    },
+  },
+})
+```
+
 ```csharp C#
 var settings = new Settings
 {
@@ -187,7 +210,7 @@ await client.Index("INDEX_NAME").UpdateSettingsAsync(settings);
 let embedders = HashMap::from([(
   String::from("voyage"),
   Embedder {
-    source: EmbedderSource::Rest,
+    source: Some(EmbedderSource::Rest),
     api_key: Some(String::from("<VOYAGE_API_KEY>")),
     document_template: Some(String::from("A product named '{{doc.name}}': {{doc.description}}")),
     url: Some(String::from("https://api.voyageai.com/v1/embeddings")),

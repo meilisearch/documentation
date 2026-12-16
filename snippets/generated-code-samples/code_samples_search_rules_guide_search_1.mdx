@@ -34,6 +34,10 @@ client.index("support").search("invoice settings");
 client.index('support').search('invoice settings')
 ```
 
+```go Go
+client.Index("support").Search(context.Background(), "invoice settings", &meilisearch.SearchRequest{})
+```
+
 ```csharp C#
 await client.Index("support").SearchAsync<Product>("invoice settings");
 ```

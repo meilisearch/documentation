@@ -167,6 +167,31 @@ client.multi_search(
 )
 ```
 
+```go Go
+client.MultiSearch(context.Background(), &meilisearch.MultiSearchRequest{
+  Queries: []*meilisearch.SearchRequest{
+    {
+      IndexUID:             "products",
+      Query:                "running shoes",
+      Limit:                4,
+      AttributesToRetrieve: []string{"id", "name", "price", "image_url"},
+    },
+    {
+      IndexUID:             "articles",
+      Query:                "running shoes",
+      Limit:                3,
+      AttributesToRetrieve: []string{"id", "title", "excerpt"},
+    },
+    {
+      IndexUID:             "users",
+      Query:                "running shoes",
+      Limit:                2,
+      AttributesToRetrieve: []string{"id", "username", "avatar_url"},
+    },
+  },
+})
+```
+
 ```csharp C#
 await client.MultiSearchAsync(new MultiSearchQuery
 {

@@ -72,6 +72,14 @@ client.index('INDEX_NAME').update_localized_attributes([
 ])
 ```
 
+```go Go
+client.Index("INDEX_NAME").UpdateLocalizedAttributes(context.Background(), []*meilisearch.LocalizedAttributes{
+  {AttributePatterns: []string{"*_en"}, Locales: []string{"eng"}},
+  {AttributePatterns: []string{"*_de"}, Locales: []string{"deu"}},
+  {AttributePatterns: []string{"*_fr"}, Locales: []string{"fra"}},
+})
+```
+
 ```rust Rust
 let localized_attributes = vec![
   LocalizedAttributes {

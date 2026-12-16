@@ -34,9 +34,9 @@ client.keys(limit: 3)
 ```
 
 ```go Go
-client.GetKeys(&meilisearch.KeysQuery{
-  Limit: 3
-});
+client.GetKeys(context.Background(), &meilisearch.KeysQuery{
+  Limit: 3,
+})
 ```
 
 ```csharp C#

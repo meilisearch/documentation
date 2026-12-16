@@ -112,6 +112,27 @@ client.multi_search(
 )
 ```
 
+```go Go
+client.MultiSearch(context.Background(), &meilisearch.MultiSearchRequest{
+  Federation: &meilisearch.MultiSearchFederation{},
+  Queries: []*meilisearch.SearchRequest{
+    {
+      IndexUID: "chats",
+      Query:    "rotondo",
+    },
+    {
+      IndexUID:          "profiles",
+      Query:             "rotondo",
+      FederationOptions: &meilisearch.SearchFederationOptions{Weight: 1.2},
+    },
+    {
+      IndexUID: "tickets",
+      Query:    "rotondo",
+    },
+  },
+})
+```
+
 ```rust Rust
 let chats = client.index("chats");
 let profiles = client.index("profiles");

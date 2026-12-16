@@ -54,6 +54,13 @@ client.index('movies').update_settings(
 )
 ```
 
+```go Go
+client.Index("movies").UpdateSettings(context.Background(), &meilisearch.Settings{
+  FilterableAttributes: []string{"genres", "release_date"},
+  SortableAttributes:   []string{"rating", "release_date"},
+})
+```
+
 ```csharp C#
 var settings = new Settings
 {

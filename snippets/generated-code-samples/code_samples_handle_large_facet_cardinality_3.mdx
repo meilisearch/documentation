@@ -51,6 +51,14 @@ client.index("products").facetSearch(fsr);
 client.index('products').facet_search('brand', 'ni', q: 'running shoes')
 ```
 
+```go Go
+client.Index("products").FacetSearch(context.Background(), &meilisearch.FacetSearchRequest{
+  FacetName:  "brand",
+  FacetQuery: "ni",
+  Q:          "running shoes",
+})
+```
+
 ```csharp C#
 var query = new FacetSearchQuery
 {

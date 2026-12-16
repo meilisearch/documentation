@@ -40,7 +40,7 @@ client.index('games').update_filterable_attributes(['release_timestamp'])
 
 ```go Go
 filterableAttributes := []interface{}{"release_timestamp"}
-client.Index("games").UpdateFilterableAttributes(&filterableAttributes)
+client.Index("games").UpdateFilterableAttributes(context.Background(), &filterableAttributes)
 ```
 
 ```csharp C#

@@ -56,6 +56,13 @@ client.index('movies').search('battle', {
 })
 ```
 
+```go Go
+client.Index("movies").Search(context.Background(), "battle", &meilisearch.SearchRequest{
+  AttributesToCrop: []string{"overview"},
+  CropLength:       20,
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

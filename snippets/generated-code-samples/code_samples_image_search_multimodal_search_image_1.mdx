@@ -84,6 +84,20 @@ client.index('INDEX_NAME').search('', {
 })
 ```
 
+```go Go
+client.Index("INDEX_NAME").Search(context.Background(), "", &meilisearch.SearchRequest{
+  Media: map[string]any{
+    "image": map[string]any{
+      "mime": "image/jpeg",
+      "data": "<BASE64_ENCODED_IMAGE>",
+    },
+  },
+  Hybrid: &meilisearch.SearchRequestHybrid{
+    Embedder: "MULTIMODAL_EMBEDDER_NAME",
+  },
+})
+```
+
 ```rust Rust
 let results: SearchResults<serde_json::Value> = client
   .index("INDEX_NAME")

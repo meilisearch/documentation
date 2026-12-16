@@ -137,6 +137,34 @@ client.multi_search(
 )
 ```
 
+```go Go
+client.MultiSearch(context.Background(), &meilisearch.MultiSearchRequest{
+  Federation: &meilisearch.MultiSearchFederation{},
+  Queries: []*meilisearch.SearchRequest{
+    {
+      IndexUID: "products",
+      Query:    "summer dress",
+      Hybrid: &meilisearch.SearchRequestHybrid{
+        Embedder:      "text",
+        SemanticRatio: meilisearch.FloatPtr(0.7),
+      },
+      FederationOptions: &meilisearch.SearchFederationOptions{Weight: 1.0},
+    },
+    {
+      IndexUID: "inspiration",
+      Media: map[string]any{
+        "image": "https://example.com/summer-outfit.jpg",
+      },
+      Hybrid: &meilisearch.SearchRequestHybrid{
+        Embedder:      "image",
+        SemanticRatio: meilisearch.FloatPtr(1.0),
+      },
+      FederationOptions: &meilisearch.SearchFederationOptions{Weight: 0.6},
+    },
+  },
+})
+```
+
 ```rust Rust
 let products = client.index("products");
 let inspiration = client.index("inspiration");

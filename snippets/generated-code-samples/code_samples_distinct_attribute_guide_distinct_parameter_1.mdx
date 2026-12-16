@@ -44,7 +44,7 @@ client.index('products').search('white shirt', {
 ```
 
 ```go Go
-client.Index("products").Search("white shirt", &meilisearch.SearchRequest{
+client.Index("products").Search(context.Background(), "white shirt", &meilisearch.SearchRequest{
   Distinct: "sku",
 })
 ```

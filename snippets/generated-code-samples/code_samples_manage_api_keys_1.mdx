@@ -68,6 +68,15 @@ client.create_key(
 )
 ```
 
+```go Go
+client.CreateKey(context.Background(), &meilisearch.Key{
+  Description: "Search-only key for products index",
+  Actions:     []string{"search"},
+  Indexes:     []string{"products"},
+  ExpiresAt:   time.Date(2030, time.December, 31, 0, 0, 0, 0, time.UTC),
+})
+```
+
 ```csharp C#
 Key keyOptions = new Key
 {

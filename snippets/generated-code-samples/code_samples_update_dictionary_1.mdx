@@ -39,7 +39,7 @@ client.index('books').update_dictionary(['J. R. R.', 'W. E. B.'])
 ```
 
 ```go Go
-client.Index("books").UpdateDictionary([]string{
+client.Index("books").UpdateDictionary(context.Background(), []string{
   "J. R. R.",
   "W. E. B.",
 })

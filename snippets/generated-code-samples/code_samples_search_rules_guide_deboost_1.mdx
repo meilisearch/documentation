@@ -78,6 +78,22 @@ rule.setActions(Map.of(
 client.updateDynamicSearchRule("out-of-stock-last", rule);
 ```
 
+```go Go
+client.UpdateSearchRule(context.Background(), "out-of-stock-last", &meilisearch.SearchRulesRequest{
+  Description: "Show the out-of-stock products after the others",
+  Active:      meilisearch.BoolPtr(true),
+  Actions: &meilisearch.Actions{
+    Scale: []meilisearch.Scale{
+      {
+        IndexUid: "products",
+        Filter:   "stock = 0",
+        Weight:   0.5,
+      },
+    },
+  },
+})
+```
+
 ```csharp C#
 var rule = new PatchDynamicSearchRule
 {

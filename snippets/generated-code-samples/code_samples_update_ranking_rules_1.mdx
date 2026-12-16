@@ -98,13 +98,14 @@ rankingRules := []string{
   "words",
   "typo",
   "proximity",
-  "attribute",
+  "attributeRank",
   "sort",
+  "wordPosition",
   "exactness",
   "release_date:asc",
   "rank:desc",
 }
-client.Index("movies").UpdateRankingRules(&rankingRules)
+client.Index("movies").UpdateRankingRules(context.Background(), &rankingRules)
 ```
 
 ```csharp C#

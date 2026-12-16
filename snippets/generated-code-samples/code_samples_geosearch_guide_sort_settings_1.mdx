@@ -45,7 +45,7 @@ client.index('restaurants').update_sortable_attributes(['_geo'])
 sortableAttributes := []string{
   "_geo",
 }
-client.Index("restaurants").UpdateSortableAttributes(&sortableAttributes)
+client.Index("restaurants").UpdateSortableAttributes(context.Background(), &sortableAttributes)
 ```
 
 ```csharp C#

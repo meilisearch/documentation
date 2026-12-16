@@ -43,4 +43,15 @@ client.index('movies').update_settings({
   ]
 })
 ```
+
+```go Go
+client.Index("movies").UpdateSettings(context.Background(), &meilisearch.Settings{
+  ForeignKeys: []meilisearch.ForeignKey{
+    {
+      FieldName:       "actors",
+      ForeignIndexUid: "actors",
+    },
+  },
+})
+```
 </CodeGroup>

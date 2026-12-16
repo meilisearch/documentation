@@ -57,6 +57,30 @@ $stream = $client->chatWorkspace('WORKSPACE_NAME')->streamCompletion([
 ]);
 ```
 
+```go Go
+stream, err := client.ChatCompletionStream(context.Background(), "WORKSPACE_NAME", &meilisearch.ChatCompletionQuery{
+  Model:  "PROVIDER_MODEL_UID",
+  Stream: true,
+  Messages: []*meilisearch.ChatCompletionMessage{
+    {
+      Role:    meilisearch.ChatRoleUser,
+      Content: "What movies are about artificial intelligence?",
+    },
+  },
+})
+if err != nil {
+  log.Fatal(err)
+}
+defer stream.Close()
+
+for stream.Next() {
+  chunk := stream.Current()
+  if len(chunk.Choices) > 0 && chunk.Choices[0].Delta.Content != nil {
+    fmt.Print(*chunk.Choices[0].Delta.Content)
+  }
+}
+```
+
 ```rust Rust
 let response = client
   .stream_chat_completion(

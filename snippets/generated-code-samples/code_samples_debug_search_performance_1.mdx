@@ -44,6 +44,12 @@ client.index("movies").search(searchRequest);
 client.index('movies').search('glass', { show_performance_details: true })
 ```
 
+```go Go
+client.Index("movies").Search(context.Background(), "glass", &meilisearch.SearchRequest{
+  ShowPerformanceDetails: true,
+})
+```
+
 ```rust Rust
 let results: SearchResults<Movie> = client
   .index("movies")

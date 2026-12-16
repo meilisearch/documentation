@@ -28,6 +28,11 @@ movies_ndjson = File.read('movies.ndjson')
 client.index('movies').add_documents_ndjson(movies_ndjson)
 ```
 
+```go Go
+ndjsonFile, _ := os.ReadFile("movies.ndjson")
+client.Index("movies").AddDocumentsNdjson(context.Background(), ndjsonFile, nil)
+```
+
 ```csharp C#
 string ndjsonDocuments = await File.ReadAllTextAsync("movies.ndjson");
 await client.Index("movies").AddDocumentsNdjsonAsync(ndjsonDocuments);

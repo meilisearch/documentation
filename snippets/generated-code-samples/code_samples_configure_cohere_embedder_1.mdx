@@ -152,6 +152,28 @@ client.index('INDEX_NAME').update_settings(
 )
 ```
 
+```go Go
+client.Index("INDEX_NAME").UpdateSettings(context.Background(), &meilisearch.Settings{
+  Embedders: map[string]meilisearch.Embedder{
+    "my-cohere": {
+      Source:           meilisearch.RestEmbedderSource,
+      URL:              "https://api.cohere.com/v1/embed",
+      APIKey:           "COHERE_API_KEY",
+      Dimensions:       1024,
+      DocumentTemplate: "A product named '{{doc.name}}' described as '{{doc.description}}'",
+      Request: map[string]interface{}{
+        "model":      "embed-english-v3.0",
+        "texts":      []string{"{{text}}", "{{..}}"},
+        "input_type": "search_document",
+      },
+      Response: map[string]interface{}{
+        "embeddings": []string{"{{embedding}}", "{{..}}"},
+      },
+    },
+  },
+})
+```
+
 ```csharp C#
 var settings = new Settings
 {
@@ -186,7 +208,7 @@ await client.Index("INDEX_NAME").UpdateSettingsAsync(settings);
 let embedders = HashMap::from([(
   String::from("my-cohere"),
   Embedder {
-    source: EmbedderSource::Rest,
+    source: Some(EmbedderSource::Rest),
     url: Some(String::from("https://api.cohere.com/v1/embed")),
     api_key: Some(String::from("COHERE_API_KEY")),
     dimensions: Some(1024),

@@ -26,6 +26,10 @@ client.index("movies").compact();
 client.index('movies').compact
 ```
 
+```go Go
+client.Index("movies").Compact(context.Background())
+```
+
 ```rust Rust
 let task: TaskInfo = client
   .index("movies")

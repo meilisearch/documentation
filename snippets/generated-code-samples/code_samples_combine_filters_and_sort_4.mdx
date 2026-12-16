@@ -57,6 +57,13 @@ client.index('restaurants').search('pizza', {
 })
 ```
 
+```go Go
+client.Index("restaurants").Search(context.Background(), "pizza", &meilisearch.SearchRequest{
+  Filter: "_geoRadius(45.472735, 9.184019, 2000)",
+  Sort:   []string{"rating:desc"},
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

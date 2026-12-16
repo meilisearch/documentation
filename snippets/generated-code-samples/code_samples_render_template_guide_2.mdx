@@ -72,4 +72,22 @@ RenderTemplateRequest request = new RenderTemplateRequest()
       "overview", "A nice overview for my new movie")));
 client.renderTemplate(request);
 ```
+
+```go Go
+client.RenderTemplate(context.Background(), &meilisearch.RenderTemplateParams{
+  Template: meilisearch.Template{
+    Kind:     meilisearch.DocumentTemplate,
+    IndexUID: meilisearch.StringPtr("movies"),
+    Embedder: meilisearch.StringPtr("OpenAI"),
+  },
+  Input: &meilisearch.TempelateInput{
+    Kind: meilisearch.InlineDocument,
+    Inline: map[string]any{
+      "id":       "some new docid",
+      "title":    "My New Movie",
+      "overview": "A nice overview for my new movie",
+    },
+  },
+})
+```
 </CodeGroup>

@@ -53,6 +53,15 @@ client.index("movies").searchSimilarDocuments(query);
 client.index('movies').search_similar_documents('143', embedder: 'EMBEDDER_NAME', show_performance_details: true)
 ```
 
+```go Go
+var result meilisearch.SimilarDocumentResult
+client.Index("movies").SearchSimilarDocuments(context.Background(), &meilisearch.SimilarDocumentQuery{
+  Id:                     "143",
+  Embedder:               "EMBEDDER_NAME",
+  ShowPerformanceDetails: true,
+}, &result)
+```
+
 ```rust Rust
 let results: SimilarResults<Movie> = client
   .index("movies")

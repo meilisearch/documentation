@@ -40,11 +40,11 @@ client.updateWebhook(UUID.fromString("WEBHOOK_UUID"), webhookReq);
 ```
 
 ```go Go
-client.UpdateWebhook("WEBHOOK_UUID", &meilisearch.UpdateWebhookRequest{
-  Header: map[string]string{
-    "referer": ""
+client.UpdateWebhook(context.Background(), "WEBHOOK_UUID", &meilisearch.UpdateWebhookRequest{
+  Headers: map[string]*string{
+    "referer": nil,
   },
-});
+})
 ```
 
 ```rust Rust

@@ -49,6 +49,12 @@ client.index('neighborhoods').search('', {
 })
 ```
 
+```go Go
+client.Index("neighborhoods").Search(context.Background(), "", &meilisearch.SearchRequest{
+  Filter: "_geoRadius(45.4700, 9.1880, 1000)",
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

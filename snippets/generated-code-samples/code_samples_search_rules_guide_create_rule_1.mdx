@@ -105,6 +105,28 @@ DynamicSearchRule rule = new DynamicSearchRule(
 client.updateDynamicSearchRule("invoice-help", rule);
 ```
 
+```go Go
+client.UpdateSearchRule(context.Background(), "invoice-help", &meilisearch.SearchRulesRequest{
+  Description: "Promote billing help for invoice searches",
+  Precedence:  meilisearch.IntPtr(0),
+  Active:      meilisearch.BoolPtr(true),
+  Conditions: &meilisearch.Conditions{
+    Query: &meilisearch.QueryCondition{
+      Words: "invoice",
+    },
+  },
+  Actions: &meilisearch.Actions{
+    Pin: []meilisearch.Pin{
+      {
+        IndexUid: "support",
+        ID:       "billing-workspace-overview",
+        Position: 0,
+      },
+    },
+  },
+})
+```
+
 ```csharp C#
 var rule = new PatchDynamicSearchRule
 {

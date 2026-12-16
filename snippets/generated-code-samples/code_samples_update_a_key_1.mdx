@@ -61,11 +61,9 @@ client.update_key(
 ```
 
 ```go Go
-client.UpdateKey("6062abda-a5aa-4414-ac91-ecd7944c0f8d", &meilisearch.Key{
+client.UpdateKey(context.Background(), "6062abda-a5aa-4414-ac91-ecd7944c0f8d", &meilisearch.Key{
+  Name: "Products/Reviews API key",
   Description: "Manage documents: Products/Reviews API key",
-  Actions: []string{"documents.add", "document.delete"},
-  Indexes: []string{"products", "reviews"},
-  ExpiresAt: time.Date(2042, time.April, 02, 0, 42, 42, 0, time.UTC),
 })
 ```
 

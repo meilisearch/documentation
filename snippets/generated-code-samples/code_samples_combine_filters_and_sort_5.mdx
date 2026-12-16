@@ -57,6 +57,13 @@ client.index('movies').search('', {
 })
 ```
 
+```go Go
+client.Index("movies").Search(context.Background(), "", &meilisearch.SearchRequest{
+  Filter: "genres = Action",
+  Sort:   []string{"rating:desc", "release_date:desc"},
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

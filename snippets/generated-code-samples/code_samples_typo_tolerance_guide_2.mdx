@@ -44,7 +44,7 @@ client.index('books').update_typo_tolerance({ disable_on_attributes: ['title'] }
 ```
 
 ```go Go
-client.Index("movies").UpdateTypoTolerance(&meilisearch.TypoTolerance{
+client.Index("movies").UpdateTypoTolerance(context.Background(), &meilisearch.TypoTolerance{
   DisableOnAttributes: []string{"title"},
 })
 ```

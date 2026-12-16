@@ -56,8 +56,8 @@ client.tasks(index_uids: ['movies'], types: ['documentAdditionOrUpdate', 'docume
 ```
 
 ```go Go
-client.GetTasks(&meilisearch.TasksQuery{
-  IndexUIDS: []string{"movie"},
+client.GetTasks(context.Background(), &meilisearch.TasksQuery{
+  IndexUIDS: []string{"movies"},
   Types:     []meilisearch.TaskType{
     meilisearch.TaskTypeDocumentAdditionOrUpdate,
     meilisearch.TaskTypeDocumentDeletion,

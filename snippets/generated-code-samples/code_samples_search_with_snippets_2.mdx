@@ -63,6 +63,14 @@ client.index('movies').search('american hero', {
 })
 ```
 
+```go Go
+client.Index("movies").Search(context.Background(), "american hero", &meilisearch.SearchRequest{
+  AttributesToHighlight: []string{"title", "overview"},
+  HighlightPreTag:       "<mark>",
+  HighlightPostTag:      "</mark>",
+})
+```
+
 ```csharp C#
 var searchQuery = new SearchQuery
 {

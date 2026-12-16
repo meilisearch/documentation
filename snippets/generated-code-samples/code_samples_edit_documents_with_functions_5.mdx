@@ -31,4 +31,10 @@ client.index('users').update_documents_by_function(
   function: 'doc.remove("temporary_field")'
 )
 ```
+
+```go Go
+client.Index("users").UpdateDocumentsByFunction(context.Background(), &meilisearch.UpdateDocumentByFunctionRequest{
+  Function: "doc.remove(\"temporary_field\")",
+})
+```
 </CodeGroup>

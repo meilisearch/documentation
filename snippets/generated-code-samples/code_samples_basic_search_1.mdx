@@ -36,6 +36,10 @@ client.index("movies").search("galaxy");
 client.index('movies').search('galaxy')
 ```
 
+```go Go
+client.Index("movies").Search(context.Background(), "galaxy", &meilisearch.SearchRequest{})
+```
+
 ```csharp C#
 await client.Index("movies").SearchAsync<Movie>("galaxy");
 ```

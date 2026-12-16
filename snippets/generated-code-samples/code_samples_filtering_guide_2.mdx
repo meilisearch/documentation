@@ -49,7 +49,7 @@ client.index('movie_ratings').search('Batman', {
 ```
 
 ```go Go
-resp, err := client.Index("movie_ratings").Search("Batman", &meilisearch.SearchRequest{
+resp, err := client.Index("movie_ratings").Search(context.Background(), "Batman", &meilisearch.SearchRequest{
   Filter: "release_date > 795484800 AND (director = \"Tim Burton\" OR director = \"Christopher Nolan\")",
 })
 ```

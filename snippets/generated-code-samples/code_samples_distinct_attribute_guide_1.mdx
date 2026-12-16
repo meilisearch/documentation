@@ -36,7 +36,7 @@ client.index('jackets').update_distinct_attribute('product_id')
 ```
 
 ```go Go
-client.Index("jackets").UpdateDistinctAttribute("product_id")
+client.Index("jackets").UpdateDistinctAttribute(context.Background(), "product_id")
 ```
 
 ```csharp C#

@@ -50,7 +50,7 @@ client.swap_indexes(['indexA', 'indexB'], ['indexX', 'indexY'])
 ```
 
 ```go Go
-client.SwapIndexes([]SwapIndexesParams{
+client.SwapIndexes(context.Background(), []*meilisearch.SwapIndexesParams{
   {Indexes: []string{"indexA", "indexB"}},
   {Indexes: []string{"indexX", "indexY"}},
 })

@@ -52,7 +52,7 @@ filterableAttributes := []interface{}{
   "rating",
   "language",
 }
-client.Index("movie_ratings").UpdateFilterableAttributes(&filterableAttributes)
+client.Index("books").UpdateFilterableAttributes(context.Background(), &filterableAttributes)
 ```
 
 ```csharp C#

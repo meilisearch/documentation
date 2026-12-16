@@ -143,6 +143,27 @@ client.index('INDEX_NAME').update_embedders(
 )
 ```
 
+```go Go
+client.Index("INDEX_NAME").UpdateEmbedders(context.Background(), map[string]meilisearch.Embedder{
+  "EMBEDDER_NAME": {
+    Source: meilisearch.RestEmbedderSource,
+    URL:    "PROVIDER_URL",
+    Request: map[string]interface{}{
+      "model": "MODEL_NAME",
+      "input": []string{"{{text}}", "{{..}}"},
+    },
+    Response: map[string]interface{}{
+      "data": []interface{}{
+        map[string]interface{}{"embedding": "{{embedding}}"},
+        "{{..}}",
+      },
+    },
+    APIKey:           "PROVIDER_API_KEY",
+    DocumentTemplate: "SHORT_AND_RELEVANT_DOCUMENT_TEMPLATE",
+  },
+})
+```
+
 ```csharp C#
 var embedders = new Dictionary<string, Embedder>
 {
@@ -172,7 +193,7 @@ await client.Index("INDEX_NAME").UpdateEmbeddersAsync(embedders);
 let embedders = HashMap::from([(
   String::from("EMBEDDER_NAME"),
   Embedder {
-    source: EmbedderSource::Rest,
+    source: Some(EmbedderSource::Rest),
     url: Some(String::from("PROVIDER_URL")),
     request: Some(json!({
       "model": "MODEL_NAME",

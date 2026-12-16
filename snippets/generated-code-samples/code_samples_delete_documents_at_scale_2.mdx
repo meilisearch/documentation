@@ -39,6 +39,10 @@ client.index("products").deleteDocumentsByFilter("status = 'archived'");
 client.index('products').delete_documents(filter: "status = 'archived'")
 ```
 
+```go Go
+client.Index("products").DeleteDocumentsByFilter(context.Background(), "status = 'archived'", nil)
+```
+
 ```csharp C#
 await client.Index("products").DeleteDocumentsAsync(new DeleteDocumentsQuery { Filter = "status = 'archived'" });
 ```

@@ -46,6 +46,14 @@ $client->index('books')->facetSearch(
 client.index('books').facet_search('genres', 'c', exhaustive_facet_count: true)
 ```
 
+```go Go
+client.Index("books").FacetSearch(context.Background(), &meilisearch.FacetSearchRequest{
+  FacetName:            "genres",
+  FacetQuery:           "c",
+  ExhaustiveFacetCount: true,
+})
+```
+
 ```csharp C#
 var query = new FacetSearchQuery
 {

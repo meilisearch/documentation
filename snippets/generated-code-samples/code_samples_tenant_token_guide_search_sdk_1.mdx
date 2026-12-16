@@ -27,8 +27,8 @@ front_end_client.index('patient_medical_records').search('blood test')
 ```
 
 ```go Go
-client := meilisearch.New("MEILISEARCH_URL", meilisearch.WithAPIKey("masterKey"))
-client.Index("patient_medical_records").Search("blood test", &meilisearch.SearchRequest{});
+frontEndClient := meilisearch.New("MEILISEARCH_URL", meilisearch.WithAPIKey(token))
+frontEndClient.Index("patient_medical_records").Search(context.Background(), "blood test", &meilisearch.SearchRequest{})
 ```
 
 ```csharp C#

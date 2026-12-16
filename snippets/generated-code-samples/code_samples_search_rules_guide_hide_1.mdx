@@ -78,6 +78,22 @@ rule.setActions(Map.of(
 client.updateDynamicSearchRule("hide-discontinued", rule);
 ```
 
+```go Go
+client.UpdateSearchRule(context.Background(), "hide-discontinued", &meilisearch.SearchRulesRequest{
+  Description: "Keep the discontinued products out of the results",
+  Active:      meilisearch.BoolPtr(true),
+  Actions: &meilisearch.Actions{
+    Scale: []meilisearch.Scale{
+      {
+        IndexUid: "products",
+        Filter:   "status = Discontinued",
+        Weight:   0,
+      },
+    },
+  },
+})
+```
+
 ```csharp C#
 var rule = new PatchDynamicSearchRule
 {

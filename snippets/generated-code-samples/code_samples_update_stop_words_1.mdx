@@ -40,8 +40,8 @@ client.index('movies').update_stop_words(['of', 'the', 'to'])
 ```
 
 ```go Go
-stopWords := []string{"of", "the", "to"}
-client.Index("movies").UpdateStopWords(&stopWords)
+stopWords := []string{"the", "of", "to"}
+client.Index("movies").UpdateStopWords(context.Background(), &stopWords)
 ```
 
 ```csharp C#

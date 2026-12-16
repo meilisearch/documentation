@@ -118,4 +118,39 @@ $client->initializeNetwork([
   ]
 ]);
 ```
+
+```go Go
+client.UpdateNetwork(context.Background(), &meilisearch.UpdateNetworkRequest{
+  Leader: meilisearch.String("ms-00"),
+  Self:   meilisearch.String("ms-00"),
+  Remotes: meilisearch.NewOpt(map[string]meilisearch.Opt[meilisearch.UpdateRemote]{
+    "ms-00": meilisearch.NewOpt(meilisearch.UpdateRemote{
+      URL:          meilisearch.String("http://ms-00.example.com:7700"),
+      SearchAPIKey: meilisearch.String("SEARCH_KEY_00"),
+      WriteAPIKey:  meilisearch.String("WRITE_KEY_00"),
+    }),
+    "ms-01": meilisearch.NewOpt(meilisearch.UpdateRemote{
+      URL:          meilisearch.String("http://ms-01.example.com:7701"),
+      SearchAPIKey: meilisearch.String("SEARCH_KEY_01"),
+      WriteAPIKey:  meilisearch.String("WRITE_KEY_01"),
+    }),
+    "ms-02": meilisearch.NewOpt(meilisearch.UpdateRemote{
+      URL:          meilisearch.String("http://ms-02.example.com:7702"),
+      SearchAPIKey: meilisearch.String("SEARCH_KEY_02"),
+      WriteAPIKey:  meilisearch.String("WRITE_KEY_02"),
+    }),
+  }),
+  Shards: meilisearch.NewOpt(map[string]meilisearch.Opt[meilisearch.UpdateRemoteShard]{
+    "shard-a": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{
+      Remotes: meilisearch.NewOpt([]string{"ms-00"}),
+    }),
+    "shard-b": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{
+      Remotes: meilisearch.NewOpt([]string{"ms-01"}),
+    }),
+    "shard-c": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{
+      Remotes: meilisearch.NewOpt([]string{"ms-02"}),
+    }),
+  }),
+})
+```
 </CodeGroup>

@@ -34,9 +34,9 @@ client.delete_tasks(uids: [1, 2])
 ```
 
 ```go Go
-client.DeleteTaks(&meilisearch.DeleteTasksQuery{
+client.DeleteTasks(context.Background(), &meilisearch.DeleteTasksQuery{
   UIDS: []int64{1, 2},
-});
+})
 ```
 
 ```csharp C#

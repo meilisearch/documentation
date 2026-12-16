@@ -57,4 +57,18 @@ RenderTemplateRequest request = new RenderTemplateRequest()
     "id", "2"));
 client.renderTemplate(request);
 ```
+
+```go Go
+client.RenderTemplate(context.Background(), &meilisearch.RenderTemplateParams{
+  Template: meilisearch.Template{
+    Kind:   meilisearch.InlineDocumentTemplate,
+    Inline: "A movie called {{doc.title}} whose description starts with: {{doc.overview|truncatewords:10}}",
+  },
+  Input: &meilisearch.TempelateInput{
+    Kind:     meilisearch.IndexDocument,
+    IndexUID: meilisearch.StringPtr("movies"),
+    ID:       meilisearch.StringPtr("2"),
+  },
+})
+```
 </CodeGroup>

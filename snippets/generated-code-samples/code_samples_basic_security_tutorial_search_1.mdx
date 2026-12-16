@@ -38,6 +38,11 @@ client = Meilisearch::Client.new('MEILISEARCH_URL', 'DEFAULT_SEARCH_API_KEY')
 client.index('medical_records').search('appointments')
 ```
 
+```go Go
+client := meilisearch.New("MEILISEARCH_URL", meilisearch.WithAPIKey("DEFAULT_SEARCH_API_KEY"))
+client.Index("medical_records").Search(context.Background(), "appointments", &meilisearch.SearchRequest{})
+```
+
 ```csharp C#
 MeilisearchClient client = new MeilisearchClient("MEILISEARCH_URL", "DEFAULT_SEARCH_API_KEY");
 await client.Index("medical_records").SearchAsync<Patient>("appointments");

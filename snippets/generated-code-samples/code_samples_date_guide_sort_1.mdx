@@ -44,7 +44,7 @@ client.index('games').search('', sort: ['release_timestamp:desc'])
 ```
 
 ```go Go
-client.Index("games").Search("", &meilisearch.SearchRequest{
+client.Index("games").Search(context.Background(), "", &meilisearch.SearchRequest{
   Sort: []string{
     "release_timestamp:desc",
   },

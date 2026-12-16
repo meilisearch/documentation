@@ -57,9 +57,13 @@ client.index('books').update_foreign_keys([
 ```
 
 ```go Go
-client.Index("books").UpdateForeignKeys([]meilisearch.ForeignKey{
+client.Index("books").UpdateForeignKeys(context.Background(), []meilisearch.ForeignKey{
   {
     FieldName: "author",
+    ForeignIndexUid: "authors",
+  },
+  {
+    FieldName: "related_authors",
     ForeignIndexUid: "authors",
   },
 })

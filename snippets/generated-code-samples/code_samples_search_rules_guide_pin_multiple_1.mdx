@@ -113,6 +113,32 @@ rule.setActions(Map.of(
 client.updateDynamicSearchRule("coffee-top-picks", rule);
 ```
 
+```go Go
+client.UpdateSearchRule(context.Background(), "coffee-top-picks", &meilisearch.SearchRulesRequest{
+  Description: "Show our two coffee picks first for coffee searches",
+  Active:      meilisearch.BoolPtr(true),
+  Conditions: &meilisearch.Conditions{
+    Query: &meilisearch.QueryCondition{
+      Words: "coffee",
+    },
+  },
+  Actions: &meilisearch.Actions{
+    Pin: []meilisearch.Pin{
+      {
+        IndexUid: "products",
+        ID:       "5",
+        Position: 0,
+      },
+      {
+        IndexUid: "products",
+        ID:       "3",
+        Position: 1,
+      },
+    },
+  },
+})
+```
+
 ```csharp C#
 var rule = new PatchDynamicSearchRule
 {

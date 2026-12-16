@@ -44,6 +44,13 @@ client.index("movies").getDocuments(query, TargetClassName.class);
 client.index('movies').get_documents(filter: 'genres = Action AND rating > 8')
 ```
 
+```go Go
+var result meilisearch.DocumentsResult
+client.Index("movies").GetDocuments(context.Background(), &meilisearch.DocumentsQuery{
+  Filter: "genres = Action AND rating > 8",
+}, &result)
+```
+
 ```csharp C#
 await client.Index("movies").GetDocumentsAsync<Movie>(new DocumentsQuery { Filter = "genres = Action AND rating > 8" });
 ```

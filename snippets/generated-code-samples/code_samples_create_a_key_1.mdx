@@ -72,7 +72,7 @@ client.create_key(
 ```
 
 ```go Go
-client.CreateKey(&meilisearch.Key{
+client.CreateKey(context.Background(), &meilisearch.Key{
   Description: "Add documents: Products API key",
   Actions: []string{"documents.add"},
   Indexes: []string{"products"},

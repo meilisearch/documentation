@@ -63,6 +63,15 @@ client.index('actors').add_documents([
 ])
 ```
 
+```go Go
+documents := []map[string]interface{}{
+  {"id": 1, "name": "Tom Hanks", "born": 1956},
+  {"id": 2, "name": "Robin Wright", "born": 1966},
+  {"id": 3, "name": "Gary Sinise", "born": 1955},
+}
+client.Index("actors").AddDocuments(context.Background(), documents, nil)
+```
+
 ```csharp C#
 var actors = new[]
 {

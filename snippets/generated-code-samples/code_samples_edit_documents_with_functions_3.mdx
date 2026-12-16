@@ -53,4 +53,14 @@ client.index('products').update_documents_by_function(
   filter: 'category = "electronics"'
 )
 ```
+
+```go Go
+client.Index("products").UpdateDocumentsByFunction(context.Background(), &meilisearch.UpdateDocumentByFunctionRequest{
+  Function: "if context.discounted_ids.contains(doc.id) { doc.price = doc.price * 0.8 }",
+  Context: map[string]interface{}{
+    "discounted_ids": []int{1, 42, 99, 120},
+  },
+  Filter: "category = \"electronics\"",
+})
+```
 </CodeGroup>

@@ -46,6 +46,14 @@ client.index("movies").searchSimilarDocuments(query);
 client.index('movies').search_similar_documents(192, embedder: 'movies-text')
 ```
 
+```go Go
+var result meilisearch.SimilarDocumentResult
+client.Index("movies").SearchSimilarDocuments(context.Background(), &meilisearch.SimilarDocumentQuery{
+  Id:       192,
+  Embedder: "movies-text",
+}, &result)
+```
+
 ```csharp C#
 var query = new SimilarDocumentsQuery("192")
 {

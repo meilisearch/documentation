@@ -56,4 +56,12 @@ client.index('products').search('headphones', {
   }
 })
 ```
+
+```go Go
+client.Index("products").Search(context.Background(), "headphones", &meilisearch.SearchRequest{
+  Personalize: &meilisearch.SearchRequestPersonalize{
+    UserContext: "Frequently buys electronics. Prefers Samsung, Sony. Budget-conscious shopper. Recently searched for wireless earbuds, portable speakers.",
+  },
+})
+```
 </CodeGroup>

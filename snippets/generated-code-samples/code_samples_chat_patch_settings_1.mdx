@@ -24,6 +24,12 @@ $client->chatWorkspace('WORKSPACE_NAME')->updateSettings([
 ]);
 ```
 
+```go Go
+client.UpdateChatWorkspace(context.Background(), "WORKSPACE_NAME", &meilisearch.ChatWorkspaceSettings{
+  ApiKey: "your-valid-api-key",
+})
+```
+
 ```rust Rust
 let mut settings = ChatWorkspaceSettings::new();
 settings.set_api_key("your-valid-api-key");

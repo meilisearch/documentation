@@ -34,10 +34,9 @@ client.tasks(statuses: ['failed', 'canceled'])
 ```
 
 ```go Go
-client.GetTasks(&meilisearch.TasksQuery{
+client.GetTasks(context.Background(), &meilisearch.TasksQuery{
   Statuses: []meilisearch.TaskStatus{
     meilisearch.TaskStatusFailed,
-    meilisearch.TaskStatusCanceled,
   },
 })
 ```

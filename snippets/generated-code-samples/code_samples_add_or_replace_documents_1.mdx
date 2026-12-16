@@ -96,8 +96,7 @@ documents := []map[string]interface{}{
     "release_date": "2019-03-23",
   },
 }
-options := &meilisearch.DocumentOptions{SkipCreation: false}
-client.Index("movies").AddDocuments(documents, options)
+client.Index("movies").AddDocuments(context.Background(), documents, nil)
 ```
 
 ```csharp C#

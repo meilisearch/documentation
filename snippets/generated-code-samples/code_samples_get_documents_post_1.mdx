@@ -66,9 +66,10 @@ client.index('books').get_documents(
 ```go Go
 var result meilisearch.DocumentsResult
 
-client.Index("books").GetDocuments(&meilisearch.DocumentsQuery{
+client.Index("books").GetDocuments(context.Background(), &meilisearch.DocumentsQuery{
   Fields: []string{"title", "genres", "rating", "language"},
   Filter: "(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English",
+  Limit: 3,
 }, &result)
 ```
 

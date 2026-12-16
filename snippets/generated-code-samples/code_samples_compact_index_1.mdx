@@ -27,7 +27,7 @@ client.index('INDEX_UID').compact
 ```
 
 ```go Go
-client.Index("INDEX_UID").Compact();
+client.Index("INDEX_UID").Compact(context.Background())
 ```
 
 ```rust Rust

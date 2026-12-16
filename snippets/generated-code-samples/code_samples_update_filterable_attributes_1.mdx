@@ -108,28 +108,18 @@ client.index('movies').update_filterable_attributes([
 filterableAttributes := []interface{}{
   "genres",
   "director",
-  AttributeRule{
-    AttributePatterns: []string{"tag"}
-    Features: AttributeFeatures{
+  meilisearch.AttributeRule{
+    AttributePatterns: []string{"*_ratings"},
+    Features: meilisearch.AttributeFeatures{
       FacetSearch: false,
-      Filter: FilterFeatures{
+      Filter: meilisearch.FilterFeatures{
         Equality:   true,
         Comparison: false,
-      }
-    }
+      },
+    },
   },
-  map[string]interface{}{
-    "attributePatterns": []interface{}{"year"}
-    "features": map[string]interface{}{
-      "facetSearch": false,
-      "filter": map[string]interface{}{
-        "equality":   true,
-        "comparison": true,
-      }
-    }
-  }
 }
-client.Index("movies").UpdateFilterableAttributes(&filterableAttributes)
+client.Index("movies").UpdateFilterableAttributes(context.Background(), &filterableAttributes)
 ```
 
 ```csharp C#

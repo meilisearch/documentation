@@ -32,6 +32,10 @@ client.index("products").getStats();
 client.index('products').stats
 ```
 
+```go Go
+client.Index("products").GetStats(context.Background(), nil)
+```
+
 ```csharp C#
 await client.Index("products").GetStatsAsync();
 ```

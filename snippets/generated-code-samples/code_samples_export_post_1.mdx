@@ -49,6 +49,15 @@ ExportRequest request = ExportRequest.builder().url("TARGET_INSTANCE_URL").index
 client.export(request);
 ```
 
+```go Go
+client.Export(context.Background(), &meilisearch.ExportParams{
+  URL: "TARGET_INSTANCE_URL",
+  Indexes: map[string]meilisearch.IndexExportOptions{
+    "*": {OverrideSettings: true},
+  },
+})
+```
+
 ```dart Dart
 await client.export(
   ExportQuery(

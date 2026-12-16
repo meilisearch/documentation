@@ -49,7 +49,7 @@ client.index('games').search('', {
 ```
 
 ```go Go
-client.Index("games").Search("", &meilisearch.SearchRequest{
+client.Index("games").Search(context.Background(), "", &meilisearch.SearchRequest{
   Filter: "release_timestamp >= 1514761200 AND release_timestamp < 1672527600",
 })
 ```
