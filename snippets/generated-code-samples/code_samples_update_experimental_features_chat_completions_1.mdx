@@ -9,4 +9,22 @@ curl \
     "chatCompletions": true
   }'
 ```
+
+```javascript JS
+client.updateExperimentalFeatures({
+  chatCompletions: true
+})
+```
+
+```python Python
+client.update_experimental_features({'chatCompletions': True})
+```
+
+```java Java
+client.experimentalFeatures(Map.of("chatCompletions", true));
+```
+
+```ruby Ruby
+client.update_experimental_features(chat_completions: true)
+```
 </CodeGroup>

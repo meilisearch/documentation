@@ -50,9 +50,11 @@ await client.Index("movies").DeleteDocumentsAsync(new DeleteDocumentsQuery() { F
 
 ```rust Rust
 let index = client.index("movies");
-let task = DocumentDeletionQuery::new(&index)
-  .with_filter("genres = action OR genres = adventure")
-  .execute()
+let task: TaskInfo = index
+  .delete_documents_with(
+    DocumentDeletionQuery::new(&index)
+      .with_filter("genres = action OR genres = adventure"),
+  )
   .await
   .unwrap();
 ```

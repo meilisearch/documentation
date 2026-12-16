@@ -49,6 +49,48 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').updateSettings({
+  filterableAttributes: [
+    {
+      attributePatterns: ['category', 'brand'],
+      features: {
+        facetSearch: false,
+        filter: { equality: true, comparison: false }
+      }
+    },
+    {
+      attributePatterns: ['price'],
+      features: {
+        facetSearch: false,
+        filter: { equality: false, comparison: true }
+      }
+    }
+  ]
+})
+```
+
+```python Python
+client.index('products').update_settings({
+  'filterableAttributes': [
+    {
+      'attributePatterns': ['category', 'brand'],
+      'features': {
+        'facetSearch': False,
+        'filter': {'equality': True, 'comparison': False}
+      }
+    },
+    {
+      'attributePatterns': ['price'],
+      'features': {
+        'facetSearch': False,
+        'filter': {'equality': False, 'comparison': True}
+      }
+    }
+  ]
+})
+```
+
 ```php PHP
 $client->index('products')->updateSettings([
   'filterableAttributes' => [
@@ -68,5 +110,109 @@ $client->index('products')->updateSettings([
     ]
   ]
 ]);
+```
+
+```java Java
+FilterableAttributesFilter equalityOnly = new FilterableAttributesFilter();
+equalityOnly.setEquality(true);
+equalityOnly.setComparison(false);
+
+FilterableAttributesFeatures categoryFeatures = new FilterableAttributesFeatures();
+categoryFeatures.setFacetSearch(false);
+categoryFeatures.setFilter(equalityOnly);
+
+FilterableAttributesConfig category = new FilterableAttributesConfig();
+category.setAttributePatterns(new String[] {"category", "brand"});
+category.setFeatures(categoryFeatures);
+
+FilterableAttributesFilter comparisonOnly = new FilterableAttributesFilter();
+comparisonOnly.setEquality(false);
+comparisonOnly.setComparison(true);
+
+FilterableAttributesFeatures priceFeatures = new FilterableAttributesFeatures();
+priceFeatures.setFacetSearch(false);
+priceFeatures.setFilter(comparisonOnly);
+
+FilterableAttributesConfig price = new FilterableAttributesConfig();
+price.setAttributePatterns(new String[] {"price"});
+price.setFeatures(priceFeatures);
+
+client.index("products").updateGranularFilterableAttributesSettings(
+  new FilterableAttributesConfig[] {category, price});
+```
+
+```ruby Ruby
+client.index('products').update_settings(
+  filterable_attributes: [
+    {
+      attributePatterns: ['category', 'brand'],
+      features: {
+        facetSearch: false,
+        filter: { equality: true, comparison: false }
+      }
+    },
+    {
+      attributePatterns: ['price'],
+      features: {
+        facetSearch: false,
+        filter: { equality: false, comparison: true }
+      }
+    }
+  ]
+)
+```
+
+```csharp C#
+var settings = new Settings
+{
+    FilterableAttributes = new FilterableAttribute[]
+    {
+        new FilterableAttribute
+        {
+            AttributePatterns = new[] { "category", "brand" },
+            Features = new FilterableAttributeFeatures
+            {
+                FacetSearch = false,
+                Filter = new FilterableAttributeFilterFeatures { Equality = true, Comparison = false }
+            }
+        },
+        new FilterableAttribute
+        {
+            AttributePatterns = new[] { "price" },
+            Features = new FilterableAttributeFeatures
+            {
+                FacetSearch = false,
+                Filter = new FilterableAttributeFilterFeatures { Equality = false, Comparison = true }
+            }
+        }
+    }
+};
+await client.Index("products").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let filterable_attributes = [
+  FilterableAttribute::Settings(FilterableAttributesSettings {
+    attribute_patterns: vec!["category".to_string(), "brand".to_string()],
+    features: FilterFeatures {
+      facet_search: false,
+      filter: FilterFeatureModes { equality: true, comparison: false },
+    },
+  }),
+  FilterableAttribute::Settings(FilterableAttributesSettings {
+    attribute_patterns: vec!["price".to_string()],
+    features: FilterFeatures {
+      facet_search: false,
+      filter: FilterFeatureModes { equality: false, comparison: true },
+    },
+  }),
+];
+let settings = Settings::new().with_filterable_attributes_advanced(filterable_attributes);
+
+let task: TaskInfo = client
+  .index("products")
+  .set_settings(&settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

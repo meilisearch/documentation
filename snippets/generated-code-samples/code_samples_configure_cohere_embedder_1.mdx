@@ -47,6 +47,50 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').updateSettings({
+  embedders: {
+    'my-cohere': {
+      source: 'rest',
+      url: 'https://api.cohere.com/v1/embed',
+      apiKey: 'COHERE_API_KEY',
+      dimensions: 1024,
+      documentTemplate: "A product named '{{doc.name}}' described as '{{doc.description}}'",
+      request: {
+        model: 'embed-english-v3.0',
+        texts: ['{{text}}', '{{..}}'],
+        input_type: 'search_document'
+      },
+      response: {
+        embeddings: ['{{embedding}}', '{{..}}']
+      }
+    }
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').update_settings({
+  'embedders': {
+    'my-cohere': {
+      'source': 'rest',
+      'url': 'https://api.cohere.com/v1/embed',
+      'apiKey': 'COHERE_API_KEY',
+      'dimensions': 1024,
+      'documentTemplate': "A product named '{{doc.name}}' described as '{{doc.description}}'",
+      'request': {
+        'model': 'embed-english-v3.0',
+        'texts': ['{{text}}', '{{..}}'],
+        'input_type': 'search_document'
+      },
+      'response': {
+        'embeddings': ['{{embedding}}', '{{..}}']
+      }
+    }
+  }
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->updateEmbedders([
   'my-cohere' => [
@@ -65,5 +109,105 @@ $client->index('INDEX_NAME')->updateEmbedders([
     ]
   ]
 ]);
+```
+
+```java Java
+HashMap<String, Embedder> embedders = new HashMap<>();
+embedders.put("my-cohere", Embedder.builder()
+  .source(EmbedderSource.REST)
+  .url("https://api.cohere.com/v1/embed")
+  .apiKey("COHERE_API_KEY")
+  .dimensions(1024)
+  .documentTemplate("A product named '{{doc.name}}' described as '{{doc.description}}'")
+  .request(Map.of(
+    "model", "embed-english-v3.0",
+    "texts", List.of("{{text}}", "{{..}}"),
+    "input_type", "search_document"))
+  .response(Map.of("embeddings", List.of("{{embedding}}", "{{..}}")))
+  .build());
+Settings settings = new Settings();
+settings.setEmbedders(embedders);
+client.index("INDEX_NAME").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').update_settings(
+  embedders: {
+    'my-cohere': {
+      source: 'rest',
+      url: 'https://api.cohere.com/v1/embed',
+      api_key: 'COHERE_API_KEY',
+      dimensions: 1024,
+      document_template: "A product named '{{doc.name}}' described as '{{doc.description}}'",
+      request: {
+        model: 'embed-english-v3.0',
+        texts: ['{{text}}', '{{..}}'],
+        input_type: 'search_document'
+      },
+      response: {
+        embeddings: ['{{embedding}}', '{{..}}']
+      }
+    }
+  }
+)
+```
+
+```csharp C#
+var settings = new Settings
+{
+    Embedders = new Dictionary<string, Embedder>
+    {
+        {
+            "my-cohere", new Embedder
+            {
+                Source = EmbedderSource.Rest,
+                Url = "https://api.cohere.com/v1/embed",
+                ApiKey = "COHERE_API_KEY",
+                Dimensions = 1024,
+                DocumentTemplate = "A product named '{{doc.name}}' described as '{{doc.description}}'",
+                Request = new Dictionary<string, object>
+                {
+                    { "model", "embed-english-v3.0" },
+                    { "texts", new[] { "{{text}}", "{{..}}" } },
+                    { "input_type", "search_document" }
+                },
+                Response = new Dictionary<string, object>
+                {
+                    { "embeddings", new[] { "{{embedding}}", "{{..}}" } }
+                }
+            }
+        }
+    }
+};
+await client.Index("INDEX_NAME").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("my-cohere"),
+  Embedder {
+    source: EmbedderSource::Rest,
+    url: Some(String::from("https://api.cohere.com/v1/embed")),
+    api_key: Some(String::from("COHERE_API_KEY")),
+    dimensions: Some(1024),
+    document_template: Some(String::from("A product named '{{doc.name}}' described as '{{doc.description}}'")),
+    request: Some(json!({
+      "model": "embed-english-v3.0",
+      "texts": ["{{text}}", "{{..}}"],
+      "input_type": "search_document"
+    })),
+    response: Some(json!({
+      "embeddings": ["{{embedding}}", "{{..}}"]
+    })),
+    ..Embedder::default()
+  }
+)]);
+let settings = Settings::new().with_embedders(embedders);
+
+let task: TaskInfo = client
+  .index("INDEX_NAME")
+  .set_settings(&settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

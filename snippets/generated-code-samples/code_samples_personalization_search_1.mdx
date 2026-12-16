@@ -25,11 +25,35 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').search('wireless keyboard', {
+  personalize: {
+    userContext: 'The user prefers compact mechanical keyboards from Keychron or Logitech, with a mid-range budget and quiet keys for remote work.'
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').search('wireless keyboard', {
+  'personalize': {
+    'userContext': 'The user prefers compact mechanical keyboards from Keychron or Logitech, with a mid-range budget and quiet keys for remote work.'
+  }
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->search('wireless keyboard', [
   'personalize' => [
     'userContext' => 'The user prefers compact mechanical keyboards from Keychron or Logitech, with a mid-range budget and quiet keys for remote work.'
   ]
 ]);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').search('wireless keyboard', {
+  personalize: {
+    userContext: 'The user prefers compact mechanical keyboards from Keychron or Logitech, with a mid-range budget and quiet keys for remote work.'
+  }
+})
 ```
 </CodeGroup>

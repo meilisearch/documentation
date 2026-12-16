@@ -56,10 +56,10 @@ await client.Index("movies").GetDocumentsAsync<Movie>(new DocumentsQuery() { Lim
 
 ```rust Rust
 let index = client.index("movies");
-let documents: DocumentsResults = DocumentsQuery::new(&index)
+let documents: DocumentsResults<Movie> = DocumentsQuery::new(&index)
   .with_filter("genres = action")
   .with_limit(2)
-  .execute::<Movies>()
+  .execute()
   .await
   .unwrap();
 ```

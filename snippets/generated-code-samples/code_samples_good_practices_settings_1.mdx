@@ -21,11 +21,66 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').updateSettings({
+  searchableAttributes: ['title', 'overview'],
+  filterableAttributes: ['genre', 'release_year'],
+  sortableAttributes: ['release_year', 'rating']
+})
+```
+
+```python Python
+client.index('movies').update_settings({
+  'searchableAttributes': ['title', 'overview'],
+  'filterableAttributes': ['genre', 'release_year'],
+  'sortableAttributes': ['release_year', 'rating']
+})
+```
+
 ```php PHP
 $client->index('movies')->updateSettings([
   'searchableAttributes' => ['title', 'overview'],
   'filterableAttributes' => ['genre', 'release_year'],
   'sortableAttributes' => ['release_year', 'rating']
 ]);
+```
+
+```java Java
+Settings settings = new Settings();
+settings.setSearchableAttributes(new String[] {"title", "overview"});
+settings.setFilterableAttributes(new String[] {"genre", "release_year"});
+settings.setSortableAttributes(new String[] {"release_year", "rating"});
+client.index("movies").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('movies').update_settings(
+  searchable_attributes: ['title', 'overview'],
+  filterable_attributes: ['genre', 'release_year'],
+  sortable_attributes: ['release_year', 'rating']
+)
+```
+
+```csharp C#
+var settings = new Settings
+{
+    SearchableAttributes = new[] { "title", "overview" },
+    FilterableAttributes = new FilterableAttribute[] { "genre", "release_year" },
+    SortableAttributes = new[] { "release_year", "rating" }
+};
+await client.Index("movies").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let settings = Settings::new()
+  .with_searchable_attributes(["title", "overview"])
+  .with_filterable_attributes(["genre", "release_year"])
+  .with_sortable_attributes(["release_year", "rating"]);
+
+let task: TaskInfo = client
+  .index("movies")
+  .set_settings(&settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

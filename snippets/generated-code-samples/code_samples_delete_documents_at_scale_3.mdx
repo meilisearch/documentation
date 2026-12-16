@@ -15,7 +15,35 @@ curl \
   --data-binary '["id1", "id2", "id3", "id4", "id5"]'
 ```
 
+```javascript JS
+client.index('products').deleteDocuments(['id1', 'id2', 'id3', 'id4', 'id5'])
+```
+
+```python Python
+client.index('products').delete_documents(['id1', 'id2', 'id3', 'id4', 'id5'])
+```
+
 ```php PHP
 $client->index('products')->deleteDocumentsByIds(['id1', 'id2', 'id3', 'id4', 'id5']);
+```
+
+```java Java
+client.index("products").deleteDocuments(Arrays.asList("id1", "id2", "id3", "id4", "id5"));
+```
+
+```ruby Ruby
+client.index('products').delete_documents(['id1', 'id2', 'id3', 'id4', 'id5'])
+```
+
+```csharp C#
+await client.Index("products").DeleteDocumentsAsync(new[] { "id1", "id2", "id3", "id4", "id5" });
+```
+
+```rust Rust
+let task: TaskInfo = client
+  .index("products")
+  .delete_documents(&["id1", "id2", "id3", "id4", "id5"])
+  .await
+  .unwrap();
 ```
 </CodeGroup>

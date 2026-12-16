@@ -32,6 +32,36 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').updateSettings({
+  embedders: {
+    default: {
+      source: 'openAi',
+      model: 'text-embedding-3-small',
+      distribution: {
+        mean: 0.7,
+        sigma: 0.3
+      }
+    }
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').update_settings({
+  'embedders': {
+    'default': {
+      'source': 'openAi',
+      'model': 'text-embedding-3-small',
+      'distribution': {
+        'mean': 0.7,
+        'sigma': 0.3
+      }
+    }
+  }
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->updateEmbedders([
   'default' => [
@@ -43,5 +73,72 @@ $client->index('INDEX_NAME')->updateEmbedders([
     ]
   ]
 ]);
+```
+
+```java Java
+HashMap<String, Embedder> embedders = new HashMap<>();
+embedders.put("default", Embedder.builder()
+  .source(EmbedderSource.OPEN_AI)
+  .model("text-embedding-3-small")
+  .distribution(EmbedderDistribution.custom(0.7, 0.3))
+  .build());
+Settings settings = new Settings();
+settings.setEmbedders(embedders);
+client.index("INDEX_NAME").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').update_settings(
+  embedders: {
+    default: {
+      source: 'openAi',
+      model: 'text-embedding-3-small',
+      distribution: {
+        mean: 0.7,
+        sigma: 0.3
+      }
+    }
+  }
+)
+```
+
+```csharp C#
+var settings = new Settings
+{
+    Embedders = new Dictionary<string, Embedder>
+    {
+        {
+            "default", new Embedder
+            {
+                Source = EmbedderSource.OpenAi,
+                Model = "text-embedding-3-small",
+                Distribution = new EmbedderDistribution(0.7, 0.3)
+            }
+        }
+    }
+};
+await client.Index("INDEX_NAME").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("default"),
+  Embedder {
+    source: EmbedderSource::OpenAi,
+    model: Some(String::from("text-embedding-3-small")),
+    distribution: Some(EmbedderDistribution {
+      mean: 0.7,
+      sigma: 0.3,
+    }),
+    ..Embedder::default()
+  }
+)]);
+let settings = Settings::new().with_embedders(embedders);
+
+let task: TaskInfo = client
+  .index("INDEX_NAME")
+  .set_settings(&settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

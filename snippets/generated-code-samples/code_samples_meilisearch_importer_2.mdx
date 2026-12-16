@@ -14,7 +14,37 @@ curl \
   --data-binary '{"q": "test"}'
 ```
 
+```javascript JS
+client.index('products').search('test')
+```
+
+```python Python
+client.index('products').search('test')
+```
+
 ```php PHP
 $client->index('products')->search('test');
+```
+
+```java Java
+client.index("products").search("test");
+```
+
+```ruby Ruby
+client.index('products').search('test')
+```
+
+```csharp C#
+await client.Index("products").SearchAsync<Product>("test");
+```
+
+```rust Rust
+let results: SearchResults<serde_json::Value> = client
+  .index("products")
+  .search()
+  .with_query("test")
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

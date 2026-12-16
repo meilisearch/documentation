@@ -32,7 +32,7 @@ client.index("INDEX_NAME").GetLocalizedAttributes()
 
 ```rust Rust
 let localized_attributes: Option<Vec<LocalizedAttributes>> = client
-  .index("books")
+  .index("INDEX_NAME")
   .get_localized_attributes()
   .await
   .unwrap();

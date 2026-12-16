@@ -25,7 +25,7 @@ client.index('INDEX_NAME').updateLocalizedAttributes([
 
 ```python Python
 client.index('INDEX_NAME').update_localized_attributes([
-  {'attribute_patterns': ['*_ja'], 'locales': ['jpn']}
+  {'attributePatterns': ['*_ja'], 'locales': ['jpn']}
 ])
 ```
 
@@ -37,11 +37,11 @@ $client->index('INDEX_NAME')->updateLocalizedAttributes([
 
 ```java Java
 LocalizedAttribute attribute = new LocalizedAttribute();
-attribute.setAttributePatterns(new String[] {"jpn"});
-attribute.setLocales(new String[] {"*_ja"});
+attribute.setAttributePatterns(new String[] {"*_ja"});
+attribute.setLocales(new String[] {"jpn"});
 
 client.index("INDEX_NAME").updateLocalizedAttributesSettings(
-  new LocalizedAttributes[] {attribute}
+  new LocalizedAttribute[] {attribute}
 );
 ```
 
@@ -59,12 +59,13 @@ client.index("INDEX_NAME").UpdateLocalizedAttributes([]*LocalizedAttributes{
 
 ```rust Rust
 let localized_attributes = vec![LocalizedAttributes {
-    locales: vec!["jpn".to_string()],
-    attribute_patterns: vec!["*_ja".to_string()],
+  locales: vec!["jpn".to_string()],
+  attribute_patterns: vec!["*_ja".to_string()],
 }];
+
 let task: TaskInfo = client
-  .index("books")
-  .set_localized_attributes(&localizced_attributes)
+  .index("INDEX_NAME")
+  .set_localized_attributes(&localized_attributes)
   .await
   .unwrap();
 ```

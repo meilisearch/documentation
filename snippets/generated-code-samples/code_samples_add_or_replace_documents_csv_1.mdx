@@ -8,7 +8,37 @@ curl \
   --data-binary @movies.csv
 ```
 
+```javascript JS
+const fs = require('fs')
+const movies = fs.readFileSync('./movies.csv', 'utf-8')
+client.index('movies').addDocumentsFromString(movies, 'text/csv')
+```
+
+```python Python
+csv_file = open('movies.csv', 'rb')
+client.index('movies').add_documents_csv(csv_file.read())
+```
+
 ```php PHP
 $client->index('movies')->addDocumentsCsv(file_get_contents('movies.csv'));
+```
+
+```ruby Ruby
+movies_csv = File.read('movies.csv')
+client.index('movies').add_documents_csv(movies_csv)
+```
+
+```csharp C#
+string csvDocuments = await File.ReadAllTextAsync("movies.csv");
+await client.Index("movies").AddDocumentsCsvAsync(csvDocuments);
+```
+
+```rust Rust
+let file = File::open("movies.csv").unwrap();
+let task: TaskInfo = client
+  .index("movies")
+  .add_documents_csv(futures::io::AllowStdIo::new(file), None)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

@@ -12,11 +12,39 @@ curl \
   }'
 ```
 
+```javascript JS
+client.chat('WORKSPACE_NAME').update({
+  prompts: {
+    system: 'Your system prompt goes here.'
+  }
+})
+```
+
+```python Python
+client.update_chat_workspace_settings('WORKSPACE_NAME', {
+  'prompts': {
+    'system': 'Your system prompt goes here.'
+  }
+})
+```
+
 ```php PHP
 $client->chatWorkspace('WORKSPACE_NAME')->updateSettings([
   'prompts' => [
     'system' => 'Your system prompt goes here.'
   ]
 ]);
+```
+
+```rust Rust
+let mut prompts = ChatPrompts::new();
+prompts.set_system("Your system prompt goes here.");
+let mut settings = ChatWorkspaceSettings::new();
+settings.set_prompts(prompts);
+
+let updated: ChatWorkspaceSettings = client
+  .update_chat_workspace_settings("WORKSPACE_NAME", &settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

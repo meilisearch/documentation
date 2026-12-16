@@ -20,6 +20,24 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').updateTypoTolerance({
+  minWordSizeForTypos: {
+    oneTypo: 6,
+    twoTypos: 12
+  }
+})
+```
+
+```python Python
+client.index('products').update_typo_tolerance({
+  'minWordSizeForTypos': {
+    'oneTypo': 6,
+    'twoTypos': 12
+  }
+})
+```
+
 ```php PHP
 $client->index('products')->updateTypoTolerance([
   'minWordSizeForTypos' => [
@@ -27,5 +45,51 @@ $client->index('products')->updateTypoTolerance([
     'twoTypos' => 12
   ]
 ]);
+```
+
+```java Java
+TypoTolerance typoTolerance = new TypoTolerance();
+HashMap<String, Integer> minWordSizeTypos = new HashMap<>();
+minWordSizeTypos.put("oneTypo", 6);
+minWordSizeTypos.put("twoTypos", 12);
+typoTolerance.setMinWordSizeForTypos(minWordSizeTypos);
+client.index("products").updateTypoToleranceSettings(typoTolerance);
+```
+
+```ruby Ruby
+client.index('products').update_typo_tolerance(
+  min_word_size_for_typos: {
+    oneTypo: 6,
+    twoTypos: 12
+  }
+)
+```
+
+```csharp C#
+var typoTolerance = new TypoTolerance
+{
+    MinWordSizeForTypos = new TypoTolerance.TypoSize
+    {
+        OneTypo = 6,
+        TwoTypos = 12
+    }
+};
+await client.Index("products").UpdateTypoToleranceAsync(typoTolerance);
+```
+
+```rust Rust
+let typo_tolerance = TypoToleranceSettings {
+  min_word_size_for_typos: Some(MinWordSizeForTypos {
+    one_typo: Some(6),
+    two_typos: Some(12),
+  }),
+  ..TypoToleranceSettings::default()
+};
+
+let task: TaskInfo = client
+  .index("products")
+  .set_typo_tolerance(&typo_tolerance)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

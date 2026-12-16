@@ -53,6 +53,58 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').updateEmbedders({
+  hybrid: {
+    source: 'composite',
+    searchEmbedder: {
+      source: 'huggingFace',
+      model: 'BAAI/bge-base-en-v1.5'
+    },
+    indexingEmbedder: {
+      source: 'rest',
+      url: 'https://your-embedding-api.example.com/embed',
+      request: {
+        input: '{{text}}'
+      },
+      response: {
+        data: [
+          {
+            embedding: '{{embedding}}'
+          }
+        ]
+      },
+      dimensions: 768
+    }
+  }
+})
+```
+
+```python Python
+client.index('movies').update_embedders({
+  'hybrid': {
+    'source': 'composite',
+    'searchEmbedder': {
+      'source': 'huggingFace',
+      'model': 'BAAI/bge-base-en-v1.5'
+    },
+    'indexingEmbedder': {
+      'source': 'rest',
+      'url': 'https://your-embedding-api.example.com/embed',
+      'request': {
+        'input': '{{text}}'
+      },
+      'response': {
+        'data': [
+          {'embedding': '{{embedding}}'}
+        ]
+      },
+      'dimensions': 768
+    }
+  }
+})
+```
+
 ```php PHP
 $client->index('movies')->updateEmbedders([
   'hybrid' => [
@@ -78,5 +130,66 @@ $client->index('movies')->updateEmbedders([
     ]
   ]
 ]);
+```
+
+```ruby Ruby
+client.index('movies').update_embedders(
+  hybrid: {
+    source: 'composite',
+    search_embedder: {
+      source: 'huggingFace',
+      model: 'BAAI/bge-base-en-v1.5'
+    },
+    indexing_embedder: {
+      source: 'rest',
+      url: 'https://your-embedding-api.example.com/embed',
+      request: {
+        input: '{{text}}'
+      },
+      response: {
+        data: [
+          { embedding: '{{embedding}}' }
+        ]
+      },
+      dimensions: 768
+    }
+  }
+)
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("hybrid"),
+  Embedder {
+    source: EmbedderSource::Composite,
+    search_embedder: Some(Box::new(Embedder {
+      source: EmbedderSource::HuggingFace,
+      model: Some(String::from("BAAI/bge-base-en-v1.5")),
+      ..Embedder::default()
+    })),
+    indexing_embedder: Some(Box::new(Embedder {
+      source: EmbedderSource::Rest,
+      url: Some(String::from("https://your-embedding-api.example.com/embed")),
+      request: Some(json!({
+        "input": "{{text}}"
+      })),
+      response: Some(json!({
+        "data": [
+          {
+            "embedding": "{{embedding}}"
+          }
+        ]
+      })),
+      dimensions: Some(768),
+      ..Embedder::default()
+    })),
+    ..Embedder::default()
+  }
+)]);
+let task: TaskInfo = client
+  .index("movies")
+  .set_embedders(&embedders)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

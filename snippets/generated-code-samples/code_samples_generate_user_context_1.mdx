@@ -25,11 +25,35 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').search('running shoes', {
+  personalize: {
+    userContext: 'Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week.'
+  }
+})
+```
+
+```python Python
+client.index('products').search('running shoes', {
+  'personalize': {
+    'userContext': 'Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week.'
+  }
+})
+```
+
 ```php PHP
 $client->index('products')->search('running shoes', [
   'personalize' => [
     'userContext' => 'Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week.'
   ]
 ]);
+```
+
+```ruby Ruby
+client.index('products').search('running shoes', {
+  personalize: {
+    userContext: 'Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week.'
+  }
+})
 ```
 </CodeGroup>

@@ -29,6 +29,28 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').updateEmbedders({
+  'movies-text': {
+    source: 'openAi',
+    apiKey: 'OPENAI_API_KEY',
+    model: 'text-embedding-3-small',
+    documentTemplate: 'A movie titled {{doc.title}} whose plot is: {{doc.overview}}'
+  }
+})
+```
+
+```python Python
+client.index('movies').update_embedders({
+  'movies-text': {
+    'source': 'openAi',
+    'apiKey': 'OPENAI_API_KEY',
+    'model': 'text-embedding-3-small',
+    'documentTemplate': 'A movie titled {{doc.title}} whose plot is: {{doc.overview}}'
+  }
+})
+```
+
 ```php PHP
 $client->index('movies')->updateEmbedders([
   'movies-text' => [
@@ -38,5 +60,61 @@ $client->index('movies')->updateEmbedders([
     'documentTemplate' => 'A movie titled {{doc.title}} whose plot is: {{doc.overview}}'
   ]
 ]);
+```
+
+```java Java
+Map<String, Embedder> embedders = new HashMap<>();
+embedders.put("movies-text", Embedder.builder()
+  .source(EmbedderSource.OPEN_AI)
+  .apiKey("OPENAI_API_KEY")
+  .model("text-embedding-3-small")
+  .documentTemplate("A movie titled {{doc.title}} whose plot is: {{doc.overview}}")
+  .build());
+client.index("movies").updateEmbeddersSettings(embedders);
+```
+
+```ruby Ruby
+client.index('movies').update_embedders(
+  'movies-text': {
+    source: 'openAi',
+    api_key: 'OPENAI_API_KEY',
+    model: 'text-embedding-3-small',
+    document_template: 'A movie titled {{doc.title}} whose plot is: {{doc.overview}}'
+  }
+)
+```
+
+```csharp C#
+var embedders = new Dictionary<string, Embedder>
+{
+    {
+        "movies-text", new Embedder
+        {
+            Source = EmbedderSource.OpenAi,
+            ApiKey = "OPENAI_API_KEY",
+            Model = "text-embedding-3-small",
+            DocumentTemplate = "A movie titled {{doc.title}} whose plot is: {{doc.overview}}"
+        }
+    }
+};
+await client.Index("movies").UpdateEmbeddersAsync(embedders);
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("movies-text"),
+  Embedder {
+    source: EmbedderSource::OpenAi,
+    api_key: Some(String::from("OPENAI_API_KEY")),
+    model: Some(String::from("text-embedding-3-small")),
+    document_template: Some(String::from("A movie titled {{doc.title}} whose plot is: {{doc.overview}}")),
+    ..Embedder::default()
+  }
+)]);
+let task: TaskInfo = client
+  .index("movies")
+  .set_embedders(&embedders)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

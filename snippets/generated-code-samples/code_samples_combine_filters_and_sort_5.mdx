@@ -20,10 +20,61 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').search('', {
+  filter: 'genres = Action',
+  sort: ['rating:desc', 'release_date:desc']
+})
+```
+
+```python Python
+client.index('movies').search('', {
+  'filter': 'genres = Action',
+  'sort': ['rating:desc', 'release_date:desc']
+})
+```
+
 ```php PHP
 $client->index('movies')->search('', [
   'filter' => 'genres = Action',
   'sort' => ['rating:desc', 'release_date:desc']
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("")
+  .filter(new String[] {"genres = Action"})
+  .sort(new String[] {"rating:desc", "release_date:desc"})
+  .build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('', {
+  filter: 'genres = Action',
+  sort: ['rating:desc', 'release_date:desc']
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Filter = "genres = Action",
+    Sort = new[] { "rating:desc", "release_date:desc" }
+};
+await client.Index("movies").SearchAsync<Movie>("", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("")
+  .with_filter("genres = Action")
+  .with_sort(&["rating:desc", "release_date:desc"])
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

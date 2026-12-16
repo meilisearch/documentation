@@ -40,6 +40,42 @@ curl \
   }'
 ```
 
+```javascript JS
+client.multiSearch({
+  federation: {},
+  queries: [
+    {
+      indexUid: 'products',
+      q: 'running shoes',
+      federationOptions: { weight: 1.2 }
+    },
+    {
+      indexUid: 'articles',
+      q: 'running shoes'
+    },
+    {
+      indexUid: 'users',
+      q: 'running shoes'
+    }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {
+      'indexUid': 'products',
+      'q': 'running shoes',
+      'federationOptions': {'weight': 1.2}
+    },
+    {'indexUid': 'articles', 'q': 'running shoes'},
+    {'indexUid': 'users', 'q': 'running shoes'}
+  ],
+  federation={}
+)
+```
+
 ```php PHP
 $client->multiSearch([
     (new MultiSearchQuery())
@@ -55,5 +91,44 @@ $client->multiSearch([
   ],
   new MultiSearchFederation()
 );
+```
+
+```java Java
+MultiSearchRequest multiSearchRequest = new MultiSearchRequest();
+multiSearchRequest.addQuery(new IndexSearchRequest("products")
+  .setQuery("running shoes")
+  .setFederationOptions(new FederationOptions().setWeight(1.2)));
+multiSearchRequest.addQuery(new IndexSearchRequest("articles").setQuery("running shoes"));
+multiSearchRequest.addQuery(new IndexSearchRequest("users").setQuery("running shoes"));
+
+client.multiSearch(multiSearchRequest, new MultiSearchFederation());
+```
+
+```ruby Ruby
+client.multi_search(
+  federation: {},
+  queries: [
+    { index_uid: 'products', q: 'running shoes', federation_options: { weight: 1.2 } },
+    { index_uid: 'articles', q: 'running shoes' },
+    { index_uid: 'users', q: 'running shoes' }
+  ]
+)
+```
+
+```rust Rust
+let products = client.index("products");
+let articles = client.index("articles");
+let users = client.index("users");
+
+let mut multi_search = client.multi_search();
+multi_search
+  .with_search_query_and_weight(products.search().with_query("running shoes").build(), 1.2)
+  .with_search_query(articles.search().with_query("running shoes").build())
+  .with_search_query(users.search().with_query("running shoes").build());
+let response = multi_search
+  .with_federation(FederationOptions::default())
+  .execute::<serde_json::Value>()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

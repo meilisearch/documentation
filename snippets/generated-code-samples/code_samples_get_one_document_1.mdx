@@ -30,8 +30,9 @@ $client->index('movies')->getDocument(25684, ['id', 'title', 'poster', 'release_
 ```
 
 ```java Java
-DocumentQuery query = new DocumentQuery().setFields(new String[] {"id", "title", "poster", "release_date"});
-client.index("movies").getDocument("25684", query);
+DocumentQuery query = new DocumentQuery();
+query.setFields(new String[] {"id", "title", "poster", "release_date"});
+client.index("movies").getDocument("25684", query, TargetClassName.class);
 ```
 
 ```ruby Ruby

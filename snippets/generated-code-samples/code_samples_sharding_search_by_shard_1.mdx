@@ -18,9 +18,51 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').search('batman', {
+  filter: '_shard = "shard-a"'
+})
+```
+
+```python Python
+client.index('movies').search('batman', {
+  'filter': '_shard = "shard-a"'
+})
+```
+
 ```php PHP
 $client->index('movies')->search('batman', [
   'filter' => '_shard = "shard-a"'
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder().q("batman").filter(new String[] {"_shard = \"shard-a\""}).build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('batman', {
+  filter: '_shard = "shard-a"'
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Filter = "_shard = \"shard-a\""
+};
+await client.Index("movies").SearchAsync<Movie>("batman", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("batman")
+  .with_filter(r#"_shard = "shard-a""#)
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

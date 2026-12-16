@@ -18,9 +18,54 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').search('adventure', {
+  attributesToSearchOn: ['title']
+})
+```
+
+```python Python
+client.index('movies').search('adventure', {
+  'attributesToSearchOn': ['title']
+})
+```
+
 ```php PHP
 $client->index('movies')->search('adventure', [
   'attributesToSearchOn' => ['title']
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("adventure")
+  .attributesToSearchOn(new String[] {"title"})
+  .build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('adventure', {
+  attributes_to_search_on: ['title']
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    AttributesToSearchOn = new[] { "title" }
+};
+await client.Index("movies").SearchAsync<Movie>("adventure", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("adventure")
+  .with_attributes_to_search_on(&["title"])
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

@@ -49,8 +49,8 @@ await client.Index("movies").UpdateSeparatorTokensAsync(new[] { "|", "&hellip;" 
 
 ```rust Rust
 let task: TaskInfo = client
-  .index('articles')
-  .set_separator_tokens(&vec!['|'.to_string(), '&hellip;'.to_string()])
+  .index("articles")
+  .set_separator_tokens(&vec!["|".to_string(), "&hellip;".to_string()])
   .await
   .unwrap();
 ```

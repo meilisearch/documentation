@@ -43,6 +43,50 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').updateSettings({
+  embedders: {
+    cloudflare: {
+      source: 'rest',
+      apiKey: '<CLOUDFLARE_API_KEY>',
+      dimensions: 384,
+      documentTemplate: "A product named '{{doc.name}}': {{doc.description}}",
+      url: 'https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/run/@cf/baai/bge-small-en-v1.5',
+      request: {
+        text: ['{{text}}', '{{..}}']
+      },
+      response: {
+        result: {
+          data: ['{{embedding}}', '{{..}}']
+        }
+      }
+    }
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').update_settings({
+  'embedders': {
+    'cloudflare': {
+      'source': 'rest',
+      'apiKey': '<CLOUDFLARE_API_KEY>',
+      'dimensions': 384,
+      'documentTemplate': "A product named '{{doc.name}}': {{doc.description}}",
+      'url': 'https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/run/@cf/baai/bge-small-en-v1.5',
+      'request': {
+        'text': ['{{text}}', '{{..}}']
+      },
+      'response': {
+        'result': {
+          'data': ['{{embedding}}', '{{..}}']
+        }
+      }
+    }
+  }
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->updateEmbedders([
   'cloudflare' => [
@@ -61,5 +105,100 @@ $client->index('INDEX_NAME')->updateEmbedders([
     ]
   ]
 ]);
+```
+
+```java Java
+HashMap<String, Embedder> embedders = new HashMap<>();
+embedders.put("cloudflare", Embedder.builder()
+  .source(EmbedderSource.REST)
+  .apiKey("<CLOUDFLARE_API_KEY>")
+  .dimensions(384)
+  .documentTemplate("A product named '{{doc.name}}': {{doc.description}}")
+  .url("https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/run/@cf/baai/bge-small-en-v1.5")
+  .request(Map.of("text", List.of("{{text}}", "{{..}}")))
+  .response(Map.of("result", Map.of("data", List.of("{{embedding}}", "{{..}}"))))
+  .build());
+Settings settings = new Settings();
+settings.setEmbedders(embedders);
+client.index("INDEX_NAME").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').update_settings(
+  embedders: {
+    cloudflare: {
+      source: 'rest',
+      api_key: '<CLOUDFLARE_API_KEY>',
+      dimensions: 384,
+      document_template: "A product named '{{doc.name}}': {{doc.description}}",
+      url: 'https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/run/@cf/baai/bge-small-en-v1.5',
+      request: {
+        text: ['{{text}}', '{{..}}']
+      },
+      response: {
+        result: {
+          data: ['{{embedding}}', '{{..}}']
+        }
+      }
+    }
+  }
+)
+```
+
+```csharp C#
+var settings = new Settings
+{
+    Embedders = new Dictionary<string, Embedder>
+    {
+        {
+            "cloudflare", new Embedder
+            {
+                Source = EmbedderSource.Rest,
+                ApiKey = "<CLOUDFLARE_API_KEY>",
+                Dimensions = 384,
+                DocumentTemplate = "A product named '{{doc.name}}': {{doc.description}}",
+                Url = "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/run/@cf/baai/bge-small-en-v1.5",
+                Request = new Dictionary<string, object>
+                {
+                    { "text", new[] { "{{text}}", "{{..}}" } }
+                },
+                Response = new Dictionary<string, object>
+                {
+                    { "result", new { data = new[] { "{{embedding}}", "{{..}}" } } }
+                }
+            }
+        }
+    }
+};
+await client.Index("INDEX_NAME").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("cloudflare"),
+  Embedder {
+    source: EmbedderSource::Rest,
+    api_key: Some(String::from("<CLOUDFLARE_API_KEY>")),
+    dimensions: Some(384),
+    document_template: Some(String::from("A product named '{{doc.name}}': {{doc.description}}")),
+    url: Some(String::from("https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/run/@cf/baai/bge-small-en-v1.5")),
+    request: Some(json!({
+      "text": ["{{text}}", "{{..}}"]
+    })),
+    response: Some(json!({
+      "result": {
+        "data": ["{{embedding}}", "{{..}}"]
+      }
+    })),
+    ..Embedder::default()
+  }
+)]);
+let settings = Settings::new().with_embedders(embedders);
+
+let task: TaskInfo = client
+  .index("INDEX_NAME")
+  .set_settings(&settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

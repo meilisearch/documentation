@@ -14,6 +14,26 @@ curl \
   }'
 ```
 
+```javascript JS
+client.chat('WORKSPACE_NAME').update({
+  source: 'openAi',
+  apiKey: 'PROVIDER_API_KEY',
+  prompts: {
+    system: 'You are a helpful assistant. Answer questions based only on the provided context.'
+  }
+})
+```
+
+```python Python
+client.update_chat_workspace_settings('WORKSPACE_NAME', {
+  'source': 'openAi',
+  'apiKey': 'PROVIDER_API_KEY',
+  'prompts': {
+    'system': 'You are a helpful assistant. Answer questions based only on the provided context.'
+  }
+})
+```
+
 ```php PHP
 $client->chatWorkspace('WORKSPACE_NAME')->updateSettings([
   'source' => 'openAi',
@@ -22,5 +42,20 @@ $client->chatWorkspace('WORKSPACE_NAME')->updateSettings([
     'system' => 'You are a helpful assistant. Answer questions based only on the provided context.'
   ]
 ]);
+```
+
+```rust Rust
+let mut prompts = ChatPrompts::new();
+prompts.set_system("You are a helpful assistant. Answer questions based only on the provided context.");
+let mut settings = ChatWorkspaceSettings::new();
+settings
+  .set_source("openAi")
+  .set_api_key("PROVIDER_API_KEY")
+  .set_prompts(prompts);
+
+let updated: ChatWorkspaceSettings = client
+  .update_chat_workspace_settings("WORKSPACE_NAME", &settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

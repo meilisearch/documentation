@@ -10,8 +10,18 @@ curl \
   }'
 ```
 
+```javascript JS
+client.updateExperimentalFeatures({
+  metrics: true
+})
+```
+
 ```python Python
 client.update_experimental_features({"metrics": True})
+```
+
+```java Java
+client.experimentalFeatures(Map.of("metrics", true));
 ```
 
 ```ruby Ruby
@@ -23,9 +33,9 @@ client.ExperimentalFeatures().SetMetrics(true).Update()
 ```
 
 ```rust Rust
-let client = Client::new("MEILISEARCH_URL", Some("apiKey"));
-let features = ExperimentalFeatures::new(&client);
-features.set_metrics(true)
+let client = Client::new("MEILISEARCH_URL", Some("apiKey")).unwrap();
+let mut features = ExperimentalFeatures::new(&client);
+features.set_metrics(true);
 let res = features
   .update()
   .await

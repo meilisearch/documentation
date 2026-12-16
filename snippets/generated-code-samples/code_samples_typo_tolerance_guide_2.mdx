@@ -40,7 +40,7 @@ client.index("movies").updateTypoToleranceSettings(typoTolerance);
 ```
 
 ```ruby Ruby
-index('books').update_typo_tolerance({ disable_on_attributes: ['title'] })
+client.index('books').update_typo_tolerance({ disable_on_attributes: ['title'] })
 ```
 
 ```go Go
@@ -57,16 +57,11 @@ await client.Index("movies").UpdateTypoToleranceAsync(typoTolerance);
 ```
 
 ```rust Rust
-let min_word_size_for_typos = MinWordSizeForTypos {
-  one_typo: Some(5),
-  two_typos: Some(12)
-}
 let typo_tolerance = TypoToleranceSettings {
-  enabled: Some(true),
   disable_on_attributes: Some(vec!["title".to_string()]),
-  disable_on_words: None,
-  min_word_size_for_typos: None,
+  ..TypoToleranceSettings::default()
 };
+
 let task: TaskInfo = client
   .index("movies")
   .set_typo_tolerance(&typo_tolerance)

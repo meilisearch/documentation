@@ -48,7 +48,7 @@ $client->index('movies')->updateDocuments([
 ```
 
 ```java Java
-client.index("movies").updateDocuments("[{
+client.index("movies").updateDocuments("[{"
   + "\"id\": 287947,"
   + "\"title\": \"Shazam ⚡️\","
   + "\"genres\": \"comedy\""
@@ -81,9 +81,9 @@ client.Index("movies").UpdateDocuments(documents, options)
 ```csharp C#
 var movie = new[]
 {
-    new Movie { Id = "287947", Title = "Shazam ⚡️", Genres = "comedy" }
+    new { id = 287947, title = "Shazam ⚡️", genres = "comedy" }
 };
-await index.UpdateDocumentsAsync(movie);
+await client.Index("movies").UpdateDocumentsAsync(movie);
 ```
 
 ```rust Rust

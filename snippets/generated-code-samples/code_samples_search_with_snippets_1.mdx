@@ -18,9 +18,54 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').search('american hero', {
+  attributesToHighlight: ['title', 'overview']
+})
+```
+
+```python Python
+client.index('movies').search('american hero', {
+  'attributesToHighlight': ['title', 'overview']
+})
+```
+
 ```php PHP
 $client->index('movies')->search('american hero', [
   'attributesToHighlight' => ['title', 'overview']
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("american hero")
+  .attributesToHighlight(new String[] {"title", "overview"})
+  .build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('american hero', {
+  attributes_to_highlight: ['title', 'overview']
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    AttributesToHighlight = new[] { "title", "overview" }
+};
+await client.Index("movies").SearchAsync<Movie>("american hero", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("american hero")
+  .with_attributes_to_highlight(Selectors::Some(&["title", "overview"]))
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

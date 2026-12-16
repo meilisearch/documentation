@@ -55,8 +55,7 @@ resp, err := client.Index("movie_ratings").Search("Batman", &meilisearch.SearchR
 ```
 
 ```csharp C#
-SearchQuery filters = new SearchQuery() { Filter = "release_date > 795484800 AND (director =
-\"Tim Burton\" OR director = \"Christopher Nolan\")" };
+SearchQuery filters = new SearchQuery() { Filter = "release_date > 795484800 AND (director = \"Tim Burton\" OR director = \"Christopher Nolan\")" };
 var movies = await client.Index("movie_ratings").SearchAsync<Movie>("Batman", filters);
 ```
 

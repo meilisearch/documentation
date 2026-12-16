@@ -117,6 +117,128 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').updateSettings({
+  embedders: {
+    marengo: {
+      source: 'rest',
+      url: 'https://api.twelvelabs.io/v1.3/embed-v2',
+      headers: {
+        'x-api-key': '<TWELVELABS_API_KEY>'
+      },
+      dimensions: 512,
+      indexingFragments: {
+        text: {
+          value: {
+            input_text: 'A product named {{doc.name}}: {{doc.description}}'
+          }
+        },
+        image: {
+          value: {
+            media_sources: [
+              { media_type: 'image', url: '{{doc.image_url}}' }
+            ]
+          }
+        }
+      },
+      searchFragments: {
+        text: {
+          value: {
+            input_text: '{{q}}'
+          }
+        },
+        image: {
+          value: {
+            media_sources: [
+              { media_type: 'image', base64_string: '{{media.image.data}}' }
+            ]
+          }
+        },
+        text_and_image: {
+          value: {
+            input_text: '{{media.composed.text}}',
+            media_sources: [
+              { media_type: 'image', base64_string: '{{media.composed.image}}' }
+            ]
+          }
+        }
+      },
+      request: {
+        input_type: 'multi_input',
+        model_name: 'marengo3.5',
+        multi_input: '{{fragment}}'
+      },
+      response: {
+        data: [
+          { embedding: '{{embedding}}' }
+        ]
+      }
+    }
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').update_settings({
+  'embedders': {
+    'marengo': {
+      'source': 'rest',
+      'url': 'https://api.twelvelabs.io/v1.3/embed-v2',
+      'headers': {
+        'x-api-key': '<TWELVELABS_API_KEY>'
+      },
+      'dimensions': 512,
+      'indexingFragments': {
+        'text': {
+          'value': {
+            'input_text': 'A product named {{doc.name}}: {{doc.description}}'
+          }
+        },
+        'image': {
+          'value': {
+            'media_sources': [
+              {'media_type': 'image', 'url': '{{doc.image_url}}'}
+            ]
+          }
+        }
+      },
+      'searchFragments': {
+        'text': {
+          'value': {
+            'input_text': '{{q}}'
+          }
+        },
+        'image': {
+          'value': {
+            'media_sources': [
+              {'media_type': 'image', 'base64_string': '{{media.image.data}}'}
+            ]
+          }
+        },
+        'text_and_image': {
+          'value': {
+            'input_text': '{{media.composed.text}}',
+            'media_sources': [
+              {'media_type': 'image', 'base64_string': '{{media.composed.image}}'}
+            ]
+          }
+        }
+      },
+      'request': {
+        'input_type': 'multi_input',
+        'model_name': 'marengo3.5',
+        'multi_input': '{{fragment}}'
+      },
+      'response': {
+        'data': [
+          {'embedding': '{{embedding}}'}
+        ]
+      }
+    }
+  }
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->updateEmbedders([
   'marengo' => [
@@ -174,5 +296,66 @@ $client->index('INDEX_NAME')->updateEmbedders([
     ]
   ]
 ]);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').update_settings(
+  embedders: {
+    marengo: {
+      source: 'rest',
+      url: 'https://api.twelvelabs.io/v1.3/embed-v2',
+      headers: {
+        'x-api-key': '<TWELVELABS_API_KEY>'
+      },
+      dimensions: 512,
+      indexing_fragments: {
+        text: {
+          value: {
+            input_text: 'A product named {{doc.name}}: {{doc.description}}'
+          }
+        },
+        image: {
+          value: {
+            media_sources: [
+              { media_type: 'image', url: '{{doc.image_url}}' }
+            ]
+          }
+        }
+      },
+      search_fragments: {
+        text: {
+          value: {
+            input_text: '{{q}}'
+          }
+        },
+        image: {
+          value: {
+            media_sources: [
+              { media_type: 'image', base64_string: '{{media.image.data}}' }
+            ]
+          }
+        },
+        text_and_image: {
+          value: {
+            input_text: '{{media.composed.text}}',
+            media_sources: [
+              { media_type: 'image', base64_string: '{{media.composed.image}}' }
+            ]
+          }
+        }
+      },
+      request: {
+        input_type: 'multi_input',
+        model_name: 'marengo3.5',
+        multi_input: '{{fragment}}'
+      },
+      response: {
+        data: [
+          { embedding: '{{embedding}}' }
+        ]
+      }
+    }
+  }
+)
 ```
 </CodeGroup>

@@ -52,7 +52,7 @@ client.getTasks(query);
 ```
 
 ```ruby Ruby
-client.get_tasks(index_uids: ['movies'], types: ['documentAdditionOrUpdate', 'documentDeletion'], statuses: ['processing'])
+client.tasks(index_uids: ['movies'], types: ['documentAdditionOrUpdate', 'documentDeletion'], statuses: ['processing'])
 ```
 
 ```go Go
@@ -69,16 +69,16 @@ client.GetTasks(&meilisearch.TasksQuery{
 ```
 
 ```csharp C#
-var query = new TasksQuery { IndexUids = new List<string> { "movies" }, Types = new List<TaskInfo> { TaskInfo.DocumentAdditionOrUpdate, TaskInfo.DocumentDeletion }, Statuses = new List<TaskInfoStatus> { TaskInfoStatus.Processing } };
+var query = new TasksQuery { IndexUids = new List<string> { "movies" }, Types = new List<TaskInfoType> { TaskInfoType.DocumentAdditionOrUpdate, TaskInfoType.DocumentDeletion }, Statuses = new List<TaskInfoStatus> { TaskInfoStatus.Processing } };
 
 await client.GetTasksAsync(query);
 ```
 
 ```rust Rust
-let mut query = TasksQuery::new(&client);
+let mut query = TasksSearchQuery::new(&client);
 let tasks = query
   .with_index_uids(["movies"])
-  .with_types(["documentAdditionOrUpdate","documentDeletion"])
+  .with_types(["documentAdditionOrUpdate", "documentDeletion"])
   .with_statuses(["processing"])
   .execute()
   .await

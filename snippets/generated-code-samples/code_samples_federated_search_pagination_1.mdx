@@ -28,4 +28,40 @@ curl \
     ]
   }'
 ```
+
+```javascript JS
+client.multiSearch({
+  federation: {
+    page: 2,
+    hitsPerPage: 10
+  },
+  queries: [
+    { indexUid: 'profiles', q: 'Nguyen' },
+    { indexUid: 'chats', q: 'Nguyen' },
+    { indexUid: 'tickets', q: 'Nguyen' }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {'indexUid': 'profiles', 'q': 'Nguyen'},
+    {'indexUid': 'chats', 'q': 'Nguyen'},
+    {'indexUid': 'tickets', 'q': 'Nguyen'}
+  ],
+  federation={'page': 2, 'hitsPerPage': 10}
+)
+```
+
+```ruby Ruby
+client.multi_search(
+  federation: { page: 2, hits_per_page: 10 },
+  queries: [
+    { index_uid: 'profiles', q: 'Nguyen' },
+    { index_uid: 'chats', q: 'Nguyen' },
+    { index_uid: 'tickets', q: 'Nguyen' }
+  ]
+)
+```
 </CodeGroup>

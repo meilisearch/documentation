@@ -19,11 +19,66 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').updateEmbedders({
+  default: {
+    source: 'huggingFace'
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').update_embedders({
+  'default': {
+    'source': 'huggingFace'
+  }
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->updateEmbedders([
   'default' => [
     'source' => 'huggingFace'
   ]
 ]);
+```
+
+```java Java
+Map<String, Embedder> embedders = new HashMap<>();
+embedders.put("default", Embedder.builder()
+  .source(EmbedderSource.HUGGING_FACE)
+  .build());
+client.index("INDEX_NAME").updateEmbeddersSettings(embedders);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').update_embedders(
+  default: {
+    source: 'huggingFace'
+  }
+)
+```
+
+```csharp C#
+var embedders = new Dictionary<string, Embedder>
+{
+    { "default", new Embedder { Source = EmbedderSource.HuggingFace } }
+};
+await client.Index("INDEX_NAME").UpdateEmbeddersAsync(embedders);
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("default"),
+  Embedder {
+    source: EmbedderSource::HuggingFace,
+    ..Embedder::default()
+  }
+)]);
+let task: TaskInfo = client
+  .index("INDEX_NAME")
+  .set_embedders(&embedders)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

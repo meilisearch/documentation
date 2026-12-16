@@ -19,10 +19,59 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').updateSettings({
+  filterableAttributes: ['category', 'brand', 'price'],
+  sortableAttributes: ['price']
+})
+```
+
+```python Python
+client.index('products').update_settings({
+  'filterableAttributes': ['category', 'brand', 'price'],
+  'sortableAttributes': ['price']
+})
+```
+
 ```php PHP
 $client->index('products')->updateSettings([
   'filterableAttributes' => ['category', 'brand', 'price'],
   'sortableAttributes' => ['price']
 ]);
+```
+
+```java Java
+Settings settings = new Settings();
+settings.setFilterableAttributes(new String[] {"category", "brand", "price"});
+settings.setSortableAttributes(new String[] {"price"});
+client.index("products").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('products').update_settings(
+  filterable_attributes: ['category', 'brand', 'price'],
+  sortable_attributes: ['price']
+)
+```
+
+```csharp C#
+var settings = new Settings
+{
+    FilterableAttributes = new FilterableAttribute[] { "category", "brand", "price" },
+    SortableAttributes = new[] { "price" }
+};
+await client.Index("products").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let settings = Settings::new()
+  .with_filterable_attributes(["category", "brand", "price"])
+  .with_sortable_attributes(["price"]);
+
+let task: TaskInfo = client
+  .index("products")
+  .set_settings(&settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

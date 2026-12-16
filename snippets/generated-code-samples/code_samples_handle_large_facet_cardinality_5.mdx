@@ -19,9 +19,52 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').updateFaceting({
+  sortFacetValuesBy: {
+    brand: 'count'
+  }
+})
+```
+
+```python Python
+client.index('products').update_faceting_settings({
+  'sortFacetValuesBy': {
+    'brand': 'count'
+  }
+})
+```
+
 ```php PHP
 $client->index('products')->updateFaceting([
   'sortFacetValuesBy' => ['brand' => 'count']
 ]);
+```
+
+```java Java
+Faceting newFaceting = new Faceting();
+HashMap<String, FacetSortValue> facetSortValues = new HashMap<>();
+facetSortValues.put("brand", FacetSortValue.COUNT);
+newFaceting.setSortFacetValuesBy(facetSortValues);
+client.index("products").updateFacetingSettings(newFaceting);
+```
+
+```ruby Ruby
+client.index('products').update_faceting(
+  sort_facet_values_by: {
+    brand: 'count'
+  }
+)
+```
+
+```csharp C#
+var faceting = new Faceting
+{
+    SortFacetValuesBy = new Dictionary<string, SortFacetValuesByType>
+    {
+        ["brand"] = SortFacetValuesByType.Count
+    }
+};
+await client.Index("products").UpdateFacetingAsync(faceting);
 ```
 </CodeGroup>

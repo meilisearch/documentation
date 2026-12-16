@@ -15,7 +15,35 @@ curl \
   --data-binary '["client_name"]'
 ```
 
+```javascript JS
+client.index('profiles').updateFilterableAttributes(['client_name'])
+```
+
+```python Python
+client.index('profiles').update_filterable_attributes(['client_name'])
+```
+
 ```php PHP
 $client->index('profiles')->updateFilterableAttributes(['client_name']);
+```
+
+```java Java
+client.index("profiles").updateFilterableAttributesSettings(new String[] {"client_name"});
+```
+
+```ruby Ruby
+client.index('profiles').update_filterable_attributes(['client_name'])
+```
+
+```csharp C#
+await client.Index("profiles").UpdateFilterableAttributesAsync(new[] { "client_name" });
+```
+
+```rust Rust
+let task: TaskInfo = client
+  .index("profiles")
+  .set_filterable_attributes(["client_name"])
+  .await
+  .unwrap();
 ```
 </CodeGroup>

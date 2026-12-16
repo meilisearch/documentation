@@ -36,6 +36,37 @@ curl \
   }'
 ```
 
+```javascript JS
+client.multiSearch({
+  federation: {},
+  queries: [
+    {
+      indexUid: 'chats',
+      q: 'natasha'
+    },
+    {
+      indexUid: 'profiles',
+      q: 'natasha'
+    },
+    {
+      indexUid: 'tickets',
+      q: 'natasha'
+    }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {'indexUid': 'chats', 'q': 'natasha'},
+    {'indexUid': 'profiles', 'q': 'natasha'},
+    {'indexUid': 'tickets', 'q': 'natasha'}
+  ],
+  federation={}
+)
+```
+
 ```php PHP
 $client->multiSearch([
     (new MultiSearchQuery())
@@ -50,5 +81,54 @@ $client->multiSearch([
   ],
   new MultiSearchFederation()
 );
+```
+
+```java Java
+MultiSearchRequest multiSearchRequest = new MultiSearchRequest();
+multiSearchRequest.addQuery(new IndexSearchRequest("chats").setQuery("natasha"));
+multiSearchRequest.addQuery(new IndexSearchRequest("profiles").setQuery("natasha"));
+multiSearchRequest.addQuery(new IndexSearchRequest("tickets").setQuery("natasha"));
+
+client.multiSearch(multiSearchRequest, new MultiSearchFederation());
+```
+
+```ruby Ruby
+client.multi_search(
+  federation: {},
+  queries: [
+    { index_uid: 'chats', q: 'natasha' },
+    { index_uid: 'profiles', q: 'natasha' },
+    { index_uid: 'tickets', q: 'natasha' }
+  ]
+)
+```
+
+```csharp C#
+await client.FederatedMultiSearchAsync<Dictionary<string, object>>(new FederatedMultiSearchQuery
+{
+    Queries = new List<FederatedSearchQuery>
+    {
+        new FederatedSearchQuery { IndexUid = "chats", Q = "natasha" },
+        new FederatedSearchQuery { IndexUid = "profiles", Q = "natasha" },
+        new FederatedSearchQuery { IndexUid = "tickets", Q = "natasha" }
+    }
+});
+```
+
+```rust Rust
+let chats = client.index("chats");
+let profiles = client.index("profiles");
+let tickets = client.index("tickets");
+
+let mut multi_search = client.multi_search();
+multi_search
+  .with_search_query(chats.search().with_query("natasha").build())
+  .with_search_query(profiles.search().with_query("natasha").build())
+  .with_search_query(tickets.search().with_query("natasha").build());
+let response = multi_search
+  .with_federation(FederationOptions::default())
+  .execute::<serde_json::Value>()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

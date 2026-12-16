@@ -8,7 +8,37 @@ curl \
   --data-binary @movies.ndjson
 ```
 
+```javascript JS
+const fs = require('fs')
+const movies = fs.readFileSync('./movies.ndjson', 'utf-8')
+client.index('movies').addDocumentsFromString(movies, 'application/x-ndjson')
+```
+
+```python Python
+ndjson_file = open('movies.ndjson', 'rb')
+client.index('movies').add_documents_ndjson(ndjson_file.read())
+```
+
 ```php PHP
 $client->index('movies')->addDocumentsNdjson(file_get_contents('movies.ndjson'));
+```
+
+```ruby Ruby
+movies_ndjson = File.read('movies.ndjson')
+client.index('movies').add_documents_ndjson(movies_ndjson)
+```
+
+```csharp C#
+string ndjsonDocuments = await File.ReadAllTextAsync("movies.ndjson");
+await client.Index("movies").AddDocumentsNdjsonAsync(ndjsonDocuments);
+```
+
+```rust Rust
+let file = File::open("movies.ndjson").unwrap();
+let task: TaskInfo = client
+  .index("movies")
+  .add_documents_ndjson(futures::io::AllowStdIo::new(file), None)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

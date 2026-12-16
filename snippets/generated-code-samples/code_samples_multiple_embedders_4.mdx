@@ -24,6 +24,30 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').search(null, {
+  media: {
+    image: 'https://example.com/shoe.jpg'
+  },
+  hybrid: {
+    embedder: 'image',
+    semanticRatio: 1
+  }
+})
+```
+
+```python Python
+client.index('products').search('', {
+  'media': {
+    'image': 'https://example.com/shoe.jpg'
+  },
+  'hybrid': {
+    'embedder': 'image',
+    'semanticRatio': 1.0
+  }
+})
+```
+
 ```php PHP
 $client->index('products')->search(null, [
   'media' => [
@@ -34,5 +58,23 @@ $client->index('products')->search(null, [
     'semanticRatio' => 1.0
   ]
 ]);
+```
+
+```ruby Ruby
+client.index('products').search('', {
+  media: { image: 'https://example.com/shoe.jpg' },
+  hybrid: { embedder: 'image', semanticRatio: 1.0 }
+})
+```
+
+```rust Rust
+let results: SearchResults<serde_json::Value> = client
+  .index("products")
+  .search()
+  .with_media(json!({ "image": "https://example.com/shoe.jpg" }))
+  .with_hybrid("image", 1.0)
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

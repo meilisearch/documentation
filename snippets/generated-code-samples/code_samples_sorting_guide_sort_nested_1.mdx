@@ -57,7 +57,7 @@ await client.Index("books").SearchAsync<Book>("science fiction", sort);
 ```
 
 ```rust Rust
-let results: SearchResults<Books> = client
+let results: SearchResults<Book> = client
   .index("books")
   .search()
   .with_query("science fiction")

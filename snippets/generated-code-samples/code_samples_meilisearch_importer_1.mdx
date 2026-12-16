@@ -12,7 +12,35 @@ curl \
   -H 'Authorization: Bearer API_KEY'
 ```
 
+```javascript JS
+client.index('products').getStats()
+```
+
+```python Python
+client.index('products').get_stats()
+```
+
 ```php PHP
 $client->index('products')->stats();
+```
+
+```java Java
+client.index("products").getStats();
+```
+
+```ruby Ruby
+client.index('products').stats
+```
+
+```csharp C#
+await client.Index("products").GetStatsAsync();
+```
+
+```rust Rust
+let stats: IndexStats = client
+  .index("products")
+  .get_stats()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

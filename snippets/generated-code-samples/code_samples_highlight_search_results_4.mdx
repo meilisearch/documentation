@@ -19,10 +19,61 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').search('battle', {
+  attributesToCrop: ['overview'],
+  cropLength: 20
+})
+```
+
+```python Python
+client.index('movies').search('battle', {
+  'attributesToCrop': ['overview'],
+  'cropLength': 20
+})
+```
+
 ```php PHP
 $client->index('movies')->search('battle', [
   'attributesToCrop' => ['overview'],
   'cropLength' => 20
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("battle")
+  .attributesToCrop(new String[] {"overview"})
+  .cropLength(20)
+  .build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('battle', {
+  attributes_to_crop: ['overview'],
+  crop_length: 20
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    AttributesToCrop = new[] { "overview" },
+    CropLength = 20
+};
+await client.Index("movies").SearchAsync<Movie>("battle", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("battle")
+  .with_attributes_to_crop(Selectors::Some(&[("overview", None)]))
+  .with_crop_length(20)
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

@@ -1,7 +1,7 @@
 <CodeGroup>
 
 ```javascript JS
-const frontEndClient = new MeiliSearch({ host: 'MEILISEARCH_URL', apiKey: token })
+const frontEndClient = new Meilisearch({ host: 'MEILISEARCH_URL', apiKey: token })
 frontEndClient.index('patient_medical_records').search('blood test')
 ```
 
@@ -21,7 +21,7 @@ frontEndClient.index("patient_medical_records").search("blood test");
 ```
 
 ```ruby Ruby
-front_end_client = MeiliSearch::Client.new('MEILISEARCH_URL', token)
+front_end_client = Meilisearch::Client.new('MEILISEARCH_URL', token)
 
 front_end_client.index('patient_medical_records').search('blood test')
 ```
@@ -32,12 +32,12 @@ client.Index("patient_medical_records").Search("blood test", &meilisearch.Search
 ```
 
 ```csharp C#
-frontEndClient = new MeilisearchClient("MEILISEARCH_URL", token);
+var frontEndClient = new MeilisearchClient("MEILISEARCH_URL", token);
 var searchResult = await frontEndClient.Index("patient_medical_records").SearchAsync<Patient>("blood test");
 ```
 
 ```rust Rust
-let front_end_client = Client::new("MEILISEARCH_URL", Some(token));
+let front_end_client = Client::new("MEILISEARCH_URL", Some(token)).unwrap();
 let results: SearchResults<Patient> = front_end_client
   .index("patient_medical_records")
   .search()

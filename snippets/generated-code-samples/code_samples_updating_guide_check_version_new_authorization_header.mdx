@@ -11,8 +11,40 @@ curl \
   -H 'Authorization: Bearer API_KEY'
 ```
 
+```javascript JS
+client.getVersion()
+```
+
+```python Python
+client = Client('http://<your-domain-name>', 'API_KEY')
+client.get_version()
+```
+
 ```php PHP
 $client = new Client('http://<your-domain-name>', 'API_KEY');
 $client->version();
+```
+
+```java Java
+Client client = new Client(new Config("http://<your-domain-name>", "API_KEY"));
+client.getVersion();
+```
+
+```ruby Ruby
+client = Meilisearch::Client.new('http://<your-domain-name>', 'API_KEY')
+client.version
+```
+
+```csharp C#
+MeilisearchClient client = new MeilisearchClient("http://<your-domain-name>", "API_KEY");
+await client.GetVersionAsync();
+```
+
+```rust Rust
+let client = Client::new("http://<your-domain-name>", Some("API_KEY")).unwrap();
+let version: Version = client
+  .get_version()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

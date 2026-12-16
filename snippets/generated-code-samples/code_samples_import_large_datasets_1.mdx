@@ -21,11 +21,66 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').updateSettings({
+  searchableAttributes: ['title', 'description'],
+  filterableAttributes: ['category', 'price'],
+  sortableAttributes: ['price', 'created_at']
+})
+```
+
+```python Python
+client.index('products').update_settings({
+  'searchableAttributes': ['title', 'description'],
+  'filterableAttributes': ['category', 'price'],
+  'sortableAttributes': ['price', 'created_at']
+})
+```
+
 ```php PHP
 $client->index('products')->updateSettings([
   'searchableAttributes' => ['title', 'description'],
   'filterableAttributes' => ['category', 'price'],
   'sortableAttributes' => ['price', 'created_at']
 ]);
+```
+
+```java Java
+Settings settings = new Settings();
+settings.setSearchableAttributes(new String[] {"title", "description"});
+settings.setFilterableAttributes(new String[] {"category", "price"});
+settings.setSortableAttributes(new String[] {"price", "created_at"});
+client.index("products").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('products').update_settings(
+  searchable_attributes: ['title', 'description'],
+  filterable_attributes: ['category', 'price'],
+  sortable_attributes: ['price', 'created_at']
+)
+```
+
+```csharp C#
+var settings = new Settings
+{
+    SearchableAttributes = new[] { "title", "description" },
+    FilterableAttributes = new FilterableAttribute[] { "category", "price" },
+    SortableAttributes = new[] { "price", "created_at" }
+};
+await client.Index("products").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let settings = Settings::new()
+  .with_searchable_attributes(["title", "description"])
+  .with_filterable_attributes(["category", "price"])
+  .with_sortable_attributes(["price", "created_at"]);
+
+let task: TaskInfo = client
+  .index("products")
+  .set_settings(&settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

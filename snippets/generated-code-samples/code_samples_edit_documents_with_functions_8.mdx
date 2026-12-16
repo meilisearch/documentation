@@ -14,6 +14,26 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('articles').updateDocumentsByFunction({
+  function: 'doc.tags = context.tags',
+  context: {
+    tags: ['featured', '2026']
+  },
+  filter: 'category = "blog"'
+})
+```
+
+```python Python
+client.update_documents_by_function('articles', {
+  'function': 'doc.tags = context.tags',
+  'context': {
+    'tags': ['featured', '2026']
+  },
+  'filter': 'category = "blog"'
+})
+```
+
 ```php PHP
 $client->index('articles')->updateDocumentsByFunction('doc.tags = context.tags', [
   'context' => [
@@ -21,5 +41,13 @@ $client->index('articles')->updateDocumentsByFunction('doc.tags = context.tags',
   ],
   'filter' => 'category = "blog"'
 ]);
+```
+
+```ruby Ruby
+client.index('articles').update_documents_by_function(
+  function: 'doc.tags = context.tags',
+  context: { tags: ['featured', '2026'] },
+  filter: 'category = "blog"'
+)
 ```
 </CodeGroup>

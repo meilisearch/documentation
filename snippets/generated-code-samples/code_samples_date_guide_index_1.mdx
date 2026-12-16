@@ -35,7 +35,7 @@ $client->index('games')->addDocuments($games);
 ```
 
 ```java Java
-import com.meilisearch.sdk;
+import com.meilisearch.sdk.*;
 import org.json.JSONArray;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -66,9 +66,7 @@ client.Index("games").AddDocuments(games, nil)
 
 ```csharp C#
 string jsonString = await File.ReadAllTextAsync("games.json");
-var games = JsonSerializer.Deserialize<IEnumerable<Movie>>(jsonString, options);
-var index = client.Index("games");
-await index.AddDocumentsAsync<Movie>(games);
+await client.Index("games").AddDocumentsJsonAsync(jsonString);
 ```
 
 ```rust Rust

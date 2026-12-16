@@ -19,10 +19,59 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').updateSettings({
+  filterableAttributes: ['category', 'price', 'status', '_geo'],
+  sortableAttributes: ['price', 'created_at', '_geo']
+})
+```
+
+```python Python
+client.index('INDEX_NAME').update_settings({
+  'filterableAttributes': ['category', 'price', 'status', '_geo'],
+  'sortableAttributes': ['price', 'created_at', '_geo']
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->updateSettings([
   'filterableAttributes' => ['category', 'price', 'status', '_geo'],
   'sortableAttributes' => ['price', 'created_at', '_geo']
 ]);
+```
+
+```java Java
+Settings settings = new Settings();
+settings.setFilterableAttributes(new String[] {"category", "price", "status", "_geo"});
+settings.setSortableAttributes(new String[] {"price", "created_at", "_geo"});
+client.index("INDEX_NAME").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').update_settings(
+  filterable_attributes: ['category', 'price', 'status', '_geo'],
+  sortable_attributes: ['price', 'created_at', '_geo']
+)
+```
+
+```csharp C#
+var settings = new Settings
+{
+    FilterableAttributes = new FilterableAttribute[] { "category", "price", "status", "_geo" },
+    SortableAttributes = new[] { "price", "created_at", "_geo" }
+};
+await client.Index("INDEX_NAME").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let settings = Settings::new()
+  .with_filterable_attributes(["category", "price", "status", "_geo"])
+  .with_sortable_attributes(["price", "created_at", "_geo"]);
+
+let task: TaskInfo = client
+  .index("INDEX_NAME")
+  .set_settings(&settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

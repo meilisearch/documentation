@@ -17,4 +17,44 @@ curl \
     }
   }'
 ```
+
+```javascript JS
+client.renderTemplate({
+  template: {
+    kind: 'inlineDocumentTemplate',
+    inline: 'A movie called {{doc.title}} whose description starts with: {{doc.overview|truncatewords:10}}'
+  },
+  input: {
+    kind: 'indexDocument',
+    indexUid: 'movies',
+    id: '2'
+  }
+})
+```
+
+```python Python
+client.render_template(
+  template={
+    'kind': 'inlineDocumentTemplate',
+    'inline': 'A movie called {{doc.title}} whose description starts with: {{doc.overview|truncatewords:10}}'
+  },
+  input={
+    'kind': 'indexDocument',
+    'indexUid': 'movies',
+    'id': '2'
+  }
+)
+```
+
+```java Java
+RenderTemplateRequest request = new RenderTemplateRequest()
+  .setTemplate(Map.of(
+    "kind", "inlineDocumentTemplate",
+    "inline", "A movie called {{doc.title}} whose description starts with: {{doc.overview|truncatewords:10}}"))
+  .setInput(Map.of(
+    "kind", "indexDocument",
+    "indexUid", "movies",
+    "id", "2"));
+client.renderTemplate(request);
+```
 </CodeGroup>

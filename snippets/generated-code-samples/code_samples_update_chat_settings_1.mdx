@@ -23,6 +23,24 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').updateChat({
+  description: 'An index of movies.',
+  documentTemplate: "A movie titled '{{doc.title}}' released in {{ doc.release_date }}",
+  documentTemplateMaxBytes: 400
+})
+```
+
+```python Python
+client.index('INDEX_NAME').update_settings({
+  'chat': {
+    'description': 'An index of movies.',
+    'documentTemplate': "A movie titled '{{doc.title}}' released in {{ doc.release_date }}",
+    'documentTemplateMaxBytes': 400
+  }
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->updateChat([
   'description' => 'An index of movies.',

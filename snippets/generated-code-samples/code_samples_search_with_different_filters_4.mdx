@@ -17,9 +17,52 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('articles').updateSettings({
+  filterableAttributes: ['published_at', 'topic']
+})
+```
+
+```python Python
+client.index('articles').update_settings({
+  'filterableAttributes': ['published_at', 'topic']
+})
+```
+
 ```php PHP
 $client->index('articles')->updateSettings([
   'filterableAttributes' => ['published_at', 'topic']
 ]);
+```
+
+```java Java
+Settings settings = new Settings();
+settings.setFilterableAttributes(new String[] {"published_at", "topic"});
+client.index("articles").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('articles').update_settings(
+  filterable_attributes: ['published_at', 'topic']
+)
+```
+
+```csharp C#
+var settings = new Settings
+{
+    FilterableAttributes = new FilterableAttribute[] { "published_at", "topic" }
+};
+await client.Index("articles").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let settings = Settings::new()
+  .with_filterable_attributes(["published_at", "topic"]);
+
+let task: TaskInfo = client
+  .index("articles")
+  .set_settings(&settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

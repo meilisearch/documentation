@@ -26,7 +26,7 @@ $client->deleteKey('6062abda-a5aa-4414-ac91-ecd7944c0f8d');
 ```
 
 ```java Java
-client.deleteKey("6062abda-a5aa-4414-ac91-ecd7944c0f8d")
+client.deleteKey("6062abda-a5aa-4414-ac91-ecd7944c0f8d");
 ```
 
 ```ruby Ruby
@@ -38,7 +38,7 @@ client.DeleteKey("6062abda-a5aa-4414-ac91-ecd7944c0f8d")
 ```
 
 ```csharp C#
-client.DeleteKeyAsync("6062abda-a5aa-4414-ac91-ecd7944c0f8d")
+await client.DeleteKeyAsync("6062abda-a5aa-4414-ac91-ecd7944c0f8d");
 ```
 
 ```rust Rust
@@ -48,7 +48,8 @@ let key = client
   .unwrap();
 client
   .delete_key(&key)
-  .await?;
+  .await
+  .unwrap();
 ```
 
 ```swift Swift

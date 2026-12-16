@@ -21,6 +21,22 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').searchForFacetValues({
+  facetName: 'brand',
+  facetQuery: 'ni',
+  q: 'running shoes',
+  filter: 'price < 200'
+})
+```
+
+```python Python
+client.index('products').facet_search('brand', 'ni', {
+  'q': 'running shoes',
+  'filter': 'price < 200'
+})
+```
+
 ```php PHP
 $client->index('products')->facetSearch(
   (new FacetSearchQuery())
@@ -29,5 +45,41 @@ $client->index('products')->facetSearch(
     ->setQuery('running shoes')
     ->setFilter(['price < 200'])
 );
+```
+
+```java Java
+FacetSearchRequest fsr = FacetSearchRequest.builder()
+  .facetName("brand")
+  .facetQuery("ni")
+  .q("running shoes")
+  .filter(new String[] {"price < 200"})
+  .build();
+client.index("products").facetSearch(fsr);
+```
+
+```ruby Ruby
+client.index('products').facet_search('brand', 'ni', q: 'running shoes', filter: 'price < 200')
+```
+
+```csharp C#
+var query = new FacetSearchQuery
+{
+    FacetQuery = "ni",
+    Query = "running shoes",
+    Filter = "price < 200"
+};
+await client.Index("products").FacetSearchAsync("brand", query);
+```
+
+```rust Rust
+let res = client
+  .index("products")
+  .facet_search("brand")
+  .with_facet_query("ni")
+  .with_search_query("running shoes")
+  .with_filter("price < 200")
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

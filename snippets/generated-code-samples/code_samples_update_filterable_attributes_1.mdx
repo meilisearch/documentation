@@ -135,17 +135,18 @@ client.Index("movies").UpdateFilterableAttributes(&filterableAttributes)
 ```csharp C#
 var attributes = new FilterableAttribute[]
 {
+    "genres",
     "director",
     new FilterableAttribute
     {
-        AttributePatterns = new[] { "genres" },
+        AttributePatterns = new[] { "*_ratings" },
         Features = new FilterableAttributeFeatures
         {
-            FacetSearch = true,
+            FacetSearch = false,
             Filter = new FilterableAttributeFilterFeatures
             {
                 Equality = true,
-                Comparison = true,
+                Comparison = false,
             },
         },
     },
@@ -161,15 +162,13 @@ use meilisearch_sdk::settings::{
   FilterFeatureModes,
 };
 
-// Mixed legacy + new syntax
 let filterable_attributes: Vec<FilterableAttribute> = vec![
-  // legacy: plain attribute name
-  "author".into(),
-  // new syntax: settings object
+  "genres".into(),
+  "director".into(),
   FilterableAttribute::Settings(FilterableAttributesSettings {
-    attribute_patterns: vec!["genre".to_string()],
+    attribute_patterns: vec!["*_ratings".to_string()],
     features: FilterFeatures {
-      facet_search: true,
+      facet_search: false,
       filter: FilterFeatureModes { equality: true, comparison: false },
     },
   }),

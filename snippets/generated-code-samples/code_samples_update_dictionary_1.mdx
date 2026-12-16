@@ -52,8 +52,8 @@ await client.Index("books").UpdateDictionaryAsync(newDictionary);
 
 ```rust Rust
 let task: TaskInfo = client
-  .index('books')
-  .set_dictionary(['J. R. R.', 'W. E. B.'])
+  .index("books")
+  .set_dictionary(["J. R. R.", "W. E. B."])
   .await
   .unwrap();
 ```

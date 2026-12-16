@@ -54,6 +54,56 @@ curl \
   }'
 ```
 
+```javascript JS
+client.multiSearch({
+  queries: [
+    {
+      indexUid: 'products',
+      q: 'running shoes',
+      limit: 4,
+      attributesToRetrieve: ['id', 'name', 'price', 'image_url']
+    },
+    {
+      indexUid: 'articles',
+      q: 'running shoes',
+      limit: 3,
+      attributesToRetrieve: ['id', 'title', 'excerpt']
+    },
+    {
+      indexUid: 'users',
+      q: 'running shoes',
+      limit: 2,
+      attributesToRetrieve: ['id', 'username', 'avatar_url']
+    }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {
+      'indexUid': 'products',
+      'q': 'running shoes',
+      'limit': 4,
+      'attributesToRetrieve': ['id', 'name', 'price', 'image_url']
+    },
+    {
+      'indexUid': 'articles',
+      'q': 'running shoes',
+      'limit': 3,
+      'attributesToRetrieve': ['id', 'title', 'excerpt']
+    },
+    {
+      'indexUid': 'users',
+      'q': 'running shoes',
+      'limit': 2,
+      'attributesToRetrieve': ['id', 'username', 'avatar_url']
+    }
+  ]
+)
+```
+
 ```php PHP
 $client->multiSearch([
   (new MultiSearchQuery())
@@ -72,5 +122,114 @@ $client->multiSearch([
     ->setLimit(2)
     ->setAttributesToRetrieve(['id', 'username', 'avatar_url'])
 ]);
+```
+
+```java Java
+MultiSearchRequest multiSearchRequest = new MultiSearchRequest();
+multiSearchRequest.addQuery(new IndexSearchRequest("products")
+  .setQuery("running shoes")
+  .setLimit(4)
+  .setAttributesToRetrieve(new String[] {"id", "name", "price", "image_url"}));
+multiSearchRequest.addQuery(new IndexSearchRequest("articles")
+  .setQuery("running shoes")
+  .setLimit(3)
+  .setAttributesToRetrieve(new String[] {"id", "title", "excerpt"}));
+multiSearchRequest.addQuery(new IndexSearchRequest("users")
+  .setQuery("running shoes")
+  .setLimit(2)
+  .setAttributesToRetrieve(new String[] {"id", "username", "avatar_url"}));
+
+client.multiSearch(multiSearchRequest);
+```
+
+```ruby Ruby
+client.multi_search(
+  queries: [
+    {
+      index_uid: 'products',
+      q: 'running shoes',
+      limit: 4,
+      attributes_to_retrieve: ['id', 'name', 'price', 'image_url']
+    },
+    {
+      index_uid: 'articles',
+      q: 'running shoes',
+      limit: 3,
+      attributes_to_retrieve: ['id', 'title', 'excerpt']
+    },
+    {
+      index_uid: 'users',
+      q: 'running shoes',
+      limit: 2,
+      attributes_to_retrieve: ['id', 'username', 'avatar_url']
+    }
+  ]
+)
+```
+
+```csharp C#
+await client.MultiSearchAsync(new MultiSearchQuery
+{
+    Queries = new List<SearchQuery>
+    {
+        new SearchQuery
+        {
+            IndexUid = "products",
+            Q = "running shoes",
+            Limit = 4,
+            AttributesToRetrieve = new[] { "id", "name", "price", "image_url" }
+        },
+        new SearchQuery
+        {
+            IndexUid = "articles",
+            Q = "running shoes",
+            Limit = 3,
+            AttributesToRetrieve = new[] { "id", "title", "excerpt" }
+        },
+        new SearchQuery
+        {
+            IndexUid = "users",
+            Q = "running shoes",
+            Limit = 2,
+            AttributesToRetrieve = new[] { "id", "username", "avatar_url" }
+        }
+    }
+});
+```
+
+```rust Rust
+let products = client.index("products");
+let articles = client.index("articles");
+let users = client.index("users");
+
+let response = client
+  .multi_search()
+  .with_search_query(
+    products
+      .search()
+      .with_query("running shoes")
+      .with_limit(4)
+      .with_attributes_to_retrieve(Selectors::Some(&["id", "name", "price", "image_url"]))
+      .build(),
+  )
+  .with_search_query(
+    articles
+      .search()
+      .with_query("running shoes")
+      .with_limit(3)
+      .with_attributes_to_retrieve(Selectors::Some(&["id", "title", "excerpt"]))
+      .build(),
+  )
+  .with_search_query(
+    users
+      .search()
+      .with_query("running shoes")
+      .with_limit(2)
+      .with_attributes_to_retrieve(Selectors::Some(&["id", "username", "avatar_url"]))
+      .build(),
+  )
+  .execute::<serde_json::Value>()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

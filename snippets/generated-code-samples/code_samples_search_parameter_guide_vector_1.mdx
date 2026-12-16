@@ -20,6 +20,15 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').search(null, {
+  vector: [0, 1, 2],
+  hybrid: {
+    embedder: 'EMBEDDER_NAME'
+  }
+})
+```
+
 ```python Python
 client.index('books').search('',{
   "vector": [0, 1, 2],
@@ -38,8 +47,32 @@ $client->index('INDEX_NAME')->search(null, [
 ]);
 ```
 
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .vector(new Double[] {0.0, 1.0, 2.0})
+  .hybrid(Hybrid.builder().embedder("EMBEDDER_NAME").build())
+  .build();
+client.index("INDEX_NAME").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').search('', {
+  vector: [0, 1, 2],
+  hybrid: { embedder: 'EMBEDDER_NAME' }
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Vector = new double[] { 0, 1, 2 },
+    Hybrid = new HybridSearch { Embedder = "EMBEDDER_NAME", SemanticRatio = 0.5 }
+};
+await client.Index("INDEX_NAME").SearchAsync<Movie>(null, searchQuery);
+```
+
 ```rust Rust
-let results = index
+let results: SearchResults<serde_json::Value> = index
   .search()
   .with_vector(&[0.0, 1.0, 2.0])
   .with_hybrid("EMBEDDER_NAME", 1.0)

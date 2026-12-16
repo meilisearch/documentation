@@ -21,6 +21,25 @@ curl \
   }'
 ```
 
+```javascript JS
+client.createKey({
+  description: 'Search-only key for products index',
+  actions: ['search'],
+  indexes: ['products'],
+  expiresAt: new Date('2030-12-31T00:00:00Z')
+})
+```
+
+```python Python
+client = Client('MEILISEARCH_URL', 'MASTER_KEY')
+client.create_key(options={
+  'description': 'Search-only key for products index',
+  'actions': ['search'],
+  'indexes': ['products'],
+  'expiresAt': '2030-12-31T00:00:00Z'
+})
+```
+
 ```php PHP
 $client->createKey(new CreateKeyQuery(
   actions: [KeyAction::Search],
@@ -28,5 +47,48 @@ $client->createKey(new CreateKeyQuery(
   description: 'Search-only key for products index',
   expiresAt: new DateTimeImmutable('2030-12-31T00:00:00Z')
 ));
+```
+
+```java Java
+Key keyInfo = new Key();
+keyInfo.setDescription("Search-only key for products index");
+keyInfo.setActions(new String[] {"search"});
+keyInfo.setIndexes(new String[] {"products"});
+keyInfo.setExpiresAt(Date.from(Instant.parse("2030-12-31T00:00:00Z")));
+
+client.createKey(keyInfo);
+```
+
+```ruby Ruby
+client.create_key(
+  description: 'Search-only key for products index',
+  actions: ['search'],
+  indexes: ['products'],
+  expires_at: '2030-12-31T00:00:00Z'
+)
+```
+
+```csharp C#
+Key keyOptions = new Key
+{
+    Description = "Search-only key for products index",
+    Actions = new KeyAction[] { KeyAction.Search },
+    Indexes = new string[] { "products" },
+    ExpiresAt = DateTime.Parse("2030-12-31T00:00:00Z")
+};
+await client.CreateKeyAsync(keyOptions);
+```
+
+```rust Rust
+let mut key_options = KeyBuilder::new();
+key_options
+  .with_description("Search-only key for products index")
+  .with_action(Action::Search)
+  .with_index("products")
+  .with_expires_at(time::macros::datetime!(2030 - 12 - 31 00:00:00 UTC));
+let key = client
+  .create_key(key_options)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

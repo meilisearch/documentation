@@ -15,7 +15,35 @@ curl \
   --data-binary '["_geojson"]'
 ```
 
+```javascript JS
+client.index('neighborhoods').updateFilterableAttributes(['_geojson'])
+```
+
+```python Python
+client.index('neighborhoods').update_filterable_attributes(['_geojson'])
+```
+
 ```php PHP
 $client->index('neighborhoods')->updateFilterableAttributes(['_geojson']);
+```
+
+```java Java
+client.index("neighborhoods").updateFilterableAttributesSettings(new String[] {"_geojson"});
+```
+
+```ruby Ruby
+client.index('neighborhoods').update_filterable_attributes(['_geojson'])
+```
+
+```csharp C#
+await client.Index("neighborhoods").UpdateFilterableAttributesAsync(new[] { "_geojson" });
+```
+
+```rust Rust
+let task: TaskInfo = client
+  .index("neighborhoods")
+  .set_filterable_attributes(["_geojson"])
+  .await
+  .unwrap();
 ```
 </CodeGroup>

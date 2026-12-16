@@ -37,11 +37,11 @@ $client->createWebhook(new \Meilisearch\Contracts\CreateWebhookQuery('WEBHOOK_TA
 
 ```java Java
 HashMap<String, Object> headers = new HashMap<>();
-headers.put("authorization", "MASTER_KEY");
-headers.put("referer", "http://example.com");
-CreateUpdateWebhookRequest webhookReq1 = new CreateUpdateWebhookRequest("http://webiste.com", headers);
+headers.put("authorization", "SECURITY_KEY");
+headers.put("referer", "https://example.com");
+CreateUpdateWebhookRequest webhookReq = new CreateUpdateWebhookRequest("WEBHOOK_TARGET_URL", headers);
 
-Webhook webhook = client.createWebhook();
+client.createWebhook(webhookReq);
 ```
 
 ```go Go

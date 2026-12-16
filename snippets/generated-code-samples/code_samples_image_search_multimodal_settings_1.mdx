@@ -129,6 +129,140 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').updateSettings({
+  embedders: {
+    MULTIMODAL_EMBEDDER_NAME: {
+      source: 'rest',
+      url: 'https://api.voyageai.com/v1/multimodalembeddings',
+      apiKey: 'VOYAGE_API_KEY',
+      dimensions: 1024,
+      indexingFragments: {
+        TEXTUAL_FRAGMENT_NAME: {
+          value: {
+            content: [
+              {
+                type: 'text',
+                text: 'A document named {{doc.title}} described as {{doc.description}}'
+              }
+            ]
+          }
+        },
+        IMAGE_FRAGMENT_NAME: {
+          value: {
+            content: [
+              {
+                type: 'image_url',
+                image_url: '{{doc.poster_url}}'
+              }
+            ]
+          }
+        }
+      },
+      searchFragments: {
+        USER_TEXT_FRAGMENT: {
+          value: {
+            content: [
+              {
+                type: 'text',
+                text: '{{q}}'
+              }
+            ]
+          }
+        },
+        USER_SUBMITTED_IMAGE_FRAGMENT: {
+          value: {
+            content: [
+              {
+                type: 'image_base64',
+                image_base64: 'data:{{media.image.mime}};base64,{{media.image.data}}'
+              }
+            ]
+          }
+        }
+      },
+      request: {
+        inputs: ['{{fragment}}', '{{..}}'],
+        model: 'voyage-multimodal-3'
+      },
+      response: {
+        data: [
+          { embedding: '{{embedding}}' },
+          '{{..}}'
+        ]
+      }
+    }
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').update_settings({
+  'embedders': {
+    'MULTIMODAL_EMBEDDER_NAME': {
+      'source': 'rest',
+      'url': 'https://api.voyageai.com/v1/multimodalembeddings',
+      'apiKey': 'VOYAGE_API_KEY',
+      'dimensions': 1024,
+      'indexingFragments': {
+        'TEXTUAL_FRAGMENT_NAME': {
+          'value': {
+            'content': [
+              {
+                'type': 'text',
+                'text': 'A document named {{doc.title}} described as {{doc.description}}'
+              }
+            ]
+          }
+        },
+        'IMAGE_FRAGMENT_NAME': {
+          'value': {
+            'content': [
+              {
+                'type': 'image_url',
+                'image_url': '{{doc.poster_url}}'
+              }
+            ]
+          }
+        }
+      },
+      'searchFragments': {
+        'USER_TEXT_FRAGMENT': {
+          'value': {
+            'content': [
+              {
+                'type': 'text',
+                'text': '{{q}}'
+              }
+            ]
+          }
+        },
+        'USER_SUBMITTED_IMAGE_FRAGMENT': {
+          'value': {
+            'content': [
+              {
+                'type': 'image_base64',
+                'image_base64': 'data:{{media.image.mime}};base64,{{media.image.data}}'
+              }
+            ]
+          }
+        }
+      },
+      'request': {
+        'inputs': ['{{fragment}}', '{{..}}'],
+        'model': 'voyage-multimodal-3'
+      },
+      'response': {
+        'data': [
+          {'embedding': '{{embedding}}'},
+          '{{..}}'
+        ]
+      }
+    }
+  }
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->updateEmbedders([
   'MULTIMODAL_EMBEDDER_NAME' => [
@@ -192,5 +326,158 @@ $client->index('INDEX_NAME')->updateEmbedders([
     ]
   ]
 ]);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').update_settings(
+  embedders: {
+    MULTIMODAL_EMBEDDER_NAME: {
+      source: 'rest',
+      url: 'https://api.voyageai.com/v1/multimodalembeddings',
+      api_key: 'VOYAGE_API_KEY',
+      dimensions: 1024,
+      indexing_fragments: {
+        TEXTUAL_FRAGMENT_NAME: {
+          value: {
+            content: [
+              {
+                type: 'text',
+                text: 'A document named {{doc.title}} described as {{doc.description}}'
+              }
+            ]
+          }
+        },
+        IMAGE_FRAGMENT_NAME: {
+          value: {
+            content: [
+              {
+                type: 'image_url',
+                image_url: '{{doc.poster_url}}'
+              }
+            ]
+          }
+        }
+      },
+      search_fragments: {
+        USER_TEXT_FRAGMENT: {
+          value: {
+            content: [
+              {
+                type: 'text',
+                text: '{{q}}'
+              }
+            ]
+          }
+        },
+        USER_SUBMITTED_IMAGE_FRAGMENT: {
+          value: {
+            content: [
+              {
+                type: 'image_base64',
+                image_base64: 'data:{{media.image.mime}};base64,{{media.image.data}}'
+              }
+            ]
+          }
+        }
+      },
+      request: {
+        inputs: ['{{fragment}}', '{{..}}'],
+        model: 'voyage-multimodal-3'
+      },
+      response: {
+        data: [
+          { embedding: '{{embedding}}' },
+          '{{..}}'
+        ]
+      }
+    }
+  }
+)
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("MULTIMODAL_EMBEDDER_NAME"),
+  Embedder {
+    source: EmbedderSource::Rest,
+    url: Some(String::from("https://api.voyageai.com/v1/multimodalembeddings")),
+    api_key: Some(String::from("VOYAGE_API_KEY")),
+    dimensions: Some(1024),
+    indexing_fragments: Some(HashMap::from([
+      (
+        String::from("TEXTUAL_FRAGMENT_NAME"),
+        EmbedderFragment {
+          value: json!({
+            "content": [
+              {
+                "type": "text",
+                "text": "A document named {{doc.title}} described as {{doc.description}}"
+              }
+            ]
+          }),
+        },
+      ),
+      (
+        String::from("IMAGE_FRAGMENT_NAME"),
+        EmbedderFragment {
+          value: json!({
+            "content": [
+              {
+                "type": "image_url",
+                "image_url": "{{doc.poster_url}}"
+              }
+            ]
+          }),
+        },
+      ),
+    ])),
+    search_fragments: Some(HashMap::from([
+      (
+        String::from("USER_TEXT_FRAGMENT"),
+        EmbedderFragment {
+          value: json!({
+            "content": [
+              {
+                "type": "text",
+                "text": "{{q}}"
+              }
+            ]
+          }),
+        },
+      ),
+      (
+        String::from("USER_SUBMITTED_IMAGE_FRAGMENT"),
+        EmbedderFragment {
+          value: json!({
+            "content": [
+              {
+                "type": "image_base64",
+                "image_base64": "data:{{media.image.mime}};base64,{{media.image.data}}"
+              }
+            ]
+          }),
+        },
+      ),
+    ])),
+    request: Some(json!({
+      "inputs": ["{{fragment}}", "{{..}}"],
+      "model": "voyage-multimodal-3"
+    })),
+    response: Some(json!({
+      "data": [
+        { "embedding": "{{embedding}}" },
+        "{{..}}"
+      ]
+    })),
+    ..Embedder::default()
+  }
+)]);
+let settings = Settings::new().with_embedders(embedders);
+
+let task: TaskInfo = client
+  .index("INDEX_NAME")
+  .set_settings(&settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

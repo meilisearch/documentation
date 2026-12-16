@@ -20,6 +20,38 @@ curl \
   }'
 ```
 
+```javascript JS
+client.updateDynamicSearchRule('out-of-stock-last', {
+  description: 'Show the out-of-stock products after the others',
+  active: true,
+  actions: {
+    scale: [
+      {
+        indexUid: 'products',
+        filter: 'stock = 0',
+        weight: 0.5
+      }
+    ]
+  }
+})
+```
+
+```python Python
+client.update_dynamic_search_rule('out-of-stock-last', {
+  'description': 'Show the out-of-stock products after the others',
+  'active': True,
+  'actions': {
+    'scale': [
+      {
+        'indexUid': 'products',
+        'filter': 'stock = 0',
+        'weight': 0.5
+      }
+    ]
+  }
+})
+```
+
 ```php PHP
 $client->updateDynamicSearchRule(
   (new UpdateDynamicSearchRuleQuery('out-of-stock-last'))
@@ -35,5 +67,30 @@ $client->updateDynamicSearchRule(
       ]
     ])
 );
+```
+
+```java Java
+DynamicSearchRule rule = new DynamicSearchRule();
+rule.setDescription("Show the out-of-stock products after the others");
+rule.setActive(true);
+rule.setActions(Map.of(
+    "scale", List.of(Map.of("indexUid", "products", "filter", "stock = 0", "weight", 0.5))));
+client.updateDynamicSearchRule("out-of-stock-last", rule);
+```
+
+```csharp C#
+var rule = new PatchDynamicSearchRule
+{
+    Description = "Show the out-of-stock products after the others",
+    Active = true,
+    Actions = new DSRActions
+    {
+        Scale = new[]
+        {
+            new DSRScale { IndexUid = "products", Filter = "stock = 0", Weight = 0.5 }
+        }
+    }
+};
+await client.CreateOrUpdateDynamicSearchRuleAsync("out-of-stock-last", rule);
 ```
 </CodeGroup>

@@ -15,4 +15,15 @@ curl \
     }
   }'
 ```
+
+```python Python
+client = Client('MEILISEARCH_URL', 'API_KEY', custom_headers={'Meili-Include-Metadata': 'true'})
+client.index('movies').search('action hero', {
+  'analyticsCustomFields': {
+    'page': 'homepage',
+    'abTestGroup': 'variant-b',
+    'platform': 'mobile'
+  }
+})
+```
 </CodeGroup>

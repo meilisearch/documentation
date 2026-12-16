@@ -10,7 +10,25 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').updateDocumentsByFunction({
+  function: 'doc.title_upper = doc.title.to_upper()'
+})
+```
+
+```python Python
+client.update_documents_by_function('movies', {
+  'function': 'doc.title_upper = doc.title.to_upper()'
+})
+```
+
 ```php PHP
 $client->index('movies')->updateDocumentsByFunction('doc.title_upper = doc.title.to_upper()');
+```
+
+```ruby Ruby
+client.index('movies').update_documents_by_function(
+  function: 'doc.title_upper = doc.title.to_upper()'
+)
 ```
 </CodeGroup>

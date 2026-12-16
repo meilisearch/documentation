@@ -34,7 +34,12 @@ $client->index('movie_ratings')->updateFilterableAttributes(['genres', 'rating',
 ```
 
 ```java Java
-client.index("movie_ratings").updateFilterableAttributesSettings(new String[] { "genres", "director", "language" });
+client.index("movie_ratings").updateFilterableAttributesSettings(new String[]
+{
+"genres",
+"director",
+"language"
+});
 ```
 
 ```ruby Ruby
@@ -52,12 +57,12 @@ client.Index("movie_ratings").UpdateFilterableAttributes(&filterableAttributes)
 
 ```csharp C#
 List<string> attributes = new() { "genres", "rating", "language" };
-TaskInfo result = await client.Index("movie_ratings").UpdateFilterableAttributesAsync(attributes);
+TaskInfo result = await client.Index("books").UpdateFilterableAttributesAsync(attributes);
 ```
 
 ```rust Rust
 let task: TaskInfo = client
-  .index("movie_ratings")
+  .index("books")
   .set_filterable_attributes(&["genres", "rating", "language"])
   .await
   .unwrap();

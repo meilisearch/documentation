@@ -25,7 +25,7 @@ $client->deleteTasks((new DeleteTasksQuery())->setUids([1, 2]));
 ```
 
 ```java Java
-DeleteTasksQuery query = new DeleteTasksQuery().setUids(new int[] {1, 2})
+DeleteTasksQuery query = new DeleteTasksQuery().setUids(new int[] {1, 2});
 client.deleteTasks(query);
 ```
 
@@ -45,7 +45,7 @@ await client.DeleteTasksAsync(new DeleteTasksQuery { Uids = new List<int> { 1, 2
 
 ```rust Rust
 let mut query = tasks::TasksDeleteQuery::new(&client);
-query.with_uids([1, 2]);
+query.with_uids(&[1, 2]);
 
 let res = client.delete_tasks_with(&query).await.unwrap();
 ```

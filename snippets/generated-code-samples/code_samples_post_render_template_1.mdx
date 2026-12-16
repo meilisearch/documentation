@@ -31,8 +31,6 @@ client.renderTemplate({
 ```
 
 ```python Python
-client.update_experimental_features({"renderRoute": True})
-
 client.render_template(
   template={
     'kind': 'inlineDocumentTemplate',
@@ -46,27 +44,13 @@ client.render_template(
 ```
 
 ```java Java
-Map<String, Boolean> features = new HashMap<>();
-features.put("renderRoute", true);
-client.experimentalFeatures(features);
-
-Map<String, Object> template = new HashMap<>();
-template.put("kind", "inlineDocumentTemplate");
-template.put("inline", "Product {{doc.name}} is a {{doc.color}} {{doc.category}}.");
-
-Map<String, Object> product = new HashMap<>();
-product.put("name", "Nike Air Max");
-product.put("color", "Black");
-product.put("category", "Shoes");
-
-Map<String, Object> input = new HashMap<>();
-input.put("kind", "inlineDocument");
-input.put("inline", product);
-
 RenderTemplateRequest request = new RenderTemplateRequest()
-    .setTemplate(template)
-    .setInput(input);
-
+  .setTemplate(Map.of(
+    "kind", "inlineDocumentTemplate",
+    "inline", "An inline document template rendered on {{doc.id}}"))
+  .setInput(Map.of(
+    "kind", "inlineDocument",
+    "inline", Map.of("id", "this document")));
 client.renderTemplate(request);
 ```
 

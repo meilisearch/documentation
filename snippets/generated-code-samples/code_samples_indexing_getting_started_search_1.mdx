@@ -14,7 +14,37 @@ curl \
   --data-binary '{ "q": "wonder" }'
 ```
 
+```javascript JS
+client.index('movies').search('wonder')
+```
+
+```python Python
+client.index('movies').search('wonder')
+```
+
 ```php PHP
 $client->index('movies')->search('wonder');
+```
+
+```java Java
+client.index("movies").search("wonder");
+```
+
+```ruby Ruby
+client.index('movies').search('wonder')
+```
+
+```csharp C#
+await client.Index("movies").SearchAsync<Movie>("wonder");
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("wonder")
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

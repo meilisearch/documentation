@@ -16,7 +16,37 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').search('galxy')
+```
+
+```python Python
+client.index('movies').search('galxy')
+```
+
 ```php PHP
 $client->index('movies')->search('galxy');
+```
+
+```java Java
+client.index("movies").search("galxy");
+```
+
+```ruby Ruby
+client.index('movies').search('galxy')
+```
+
+```csharp C#
+await client.Index("movies").SearchAsync<Movie>("galxy");
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("galxy")
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

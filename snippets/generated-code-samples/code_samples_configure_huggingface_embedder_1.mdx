@@ -29,6 +29,30 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').updateSettings({
+  embedders: {
+    'my-hf': {
+      source: 'huggingFace',
+      model: 'BAAI/bge-base-en-v1.5',
+      documentTemplate: "A product named '{{doc.name}}' described as '{{doc.description}}'"
+    }
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').update_settings({
+  'embedders': {
+    'my-hf': {
+      'source': 'huggingFace',
+      'model': 'BAAI/bge-base-en-v1.5',
+      'documentTemplate': "A product named '{{doc.name}}' described as '{{doc.description}}'"
+    }
+  }
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->updateEmbedders([
   'my-hf' => [
@@ -37,5 +61,66 @@ $client->index('INDEX_NAME')->updateEmbedders([
     'documentTemplate' => 'A product named \'{{doc.name}}\' described as \'{{doc.description}}\''
   ]
 ]);
+```
+
+```java Java
+HashMap<String, Embedder> embedders = new HashMap<>();
+embedders.put("my-hf", Embedder.builder()
+  .source(EmbedderSource.HUGGING_FACE)
+  .model("BAAI/bge-base-en-v1.5")
+  .documentTemplate("A product named '{{doc.name}}' described as '{{doc.description}}'")
+  .build());
+Settings settings = new Settings();
+settings.setEmbedders(embedders);
+client.index("INDEX_NAME").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').update_settings(
+  embedders: {
+    'my-hf': {
+      source: 'huggingFace',
+      model: 'BAAI/bge-base-en-v1.5',
+      document_template: "A product named '{{doc.name}}' described as '{{doc.description}}'"
+    }
+  }
+)
+```
+
+```csharp C#
+var settings = new Settings
+{
+    Embedders = new Dictionary<string, Embedder>
+    {
+        {
+            "my-hf", new Embedder
+            {
+                Source = EmbedderSource.HuggingFace,
+                Model = "BAAI/bge-base-en-v1.5",
+                DocumentTemplate = "A product named '{{doc.name}}' described as '{{doc.description}}'"
+            }
+        }
+    }
+};
+await client.Index("INDEX_NAME").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("my-hf"),
+  Embedder {
+    source: EmbedderSource::HuggingFace,
+    model: Some(String::from("BAAI/bge-base-en-v1.5")),
+    document_template: Some(String::from("A product named '{{doc.name}}' described as '{{doc.description}}'")),
+    ..Embedder::default()
+  }
+)]);
+let settings = Settings::new().with_embedders(embedders);
+
+let task: TaskInfo = client
+  .index("INDEX_NAME")
+  .set_settings(&settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

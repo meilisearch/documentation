@@ -28,6 +28,30 @@ curl \
   }'
 ```
 
+```javascript JS
+client.multiSearch({
+  federation: {
+    distinct: 'client_name'
+  },
+  queries: [
+    { indexUid: 'profiles', q: 'Nguyen' },
+    { indexUid: 'chats', q: 'Nguyen' },
+    { indexUid: 'tickets', q: 'Nguyen' }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {'indexUid': 'profiles', 'q': 'Nguyen'},
+    {'indexUid': 'chats', 'q': 'Nguyen'},
+    {'indexUid': 'tickets', 'q': 'Nguyen'}
+  ],
+  federation={'distinct': 'client_name'}
+)
+```
+
 ```php PHP
 $client->multiSearch([
     (new MultiSearchQuery())->setIndexUid('profiles')->setQuery('Nguyen'),
@@ -36,5 +60,16 @@ $client->multiSearch([
   ],
   (new MultiSearchFederation())->setDistinct('client_name')
 );
+```
+
+```ruby Ruby
+client.multi_search(
+  federation: { distinct: 'client_name' },
+  queries: [
+    { index_uid: 'profiles', q: 'Nguyen' },
+    { index_uid: 'chats', q: 'Nguyen' },
+    { index_uid: 'tickets', q: 'Nguyen' }
+  ]
+)
 ```
 </CodeGroup>

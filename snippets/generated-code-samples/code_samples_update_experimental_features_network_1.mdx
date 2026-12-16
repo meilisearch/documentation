@@ -9,4 +9,31 @@ curl \
     "network": true
   }'
 ```
+
+```javascript JS
+client.updateExperimentalFeatures({
+  network: true
+})
+```
+
+```python Python
+client.update_experimental_features({'network': True})
+```
+
+```java Java
+client.experimentalFeatures(Map.of("network", true));
+```
+
+```ruby Ruby
+client.update_experimental_features(network: true)
+```
+
+```rust Rust
+let mut features = ExperimentalFeatures::new(&client);
+features.set_network(true);
+let res = features
+  .update()
+  .await
+  .unwrap();
+```
 </CodeGroup>

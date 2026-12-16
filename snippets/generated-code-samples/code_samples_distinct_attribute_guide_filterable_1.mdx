@@ -62,9 +62,7 @@ TaskInfo result = await client.Index("products").UpdateFilterableAttributesAsync
 ```rust Rust
 let task: TaskInfo = client
   .index("products")
-  .settings()
   .set_filterable_attributes(["product_id", "sku", "url"])
-  .execute()
   .await
   .unwrap();
 ```

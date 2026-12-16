@@ -21,6 +21,20 @@ curl \
   ]'
 ```
 
+```javascript JS
+client.index('movies').addDocuments([
+  { id: 1, title: 'Updated Title' },
+  { id: 99999, title: 'This document does not exist' }
+], { skipCreation: true })
+```
+
+```python Python
+client.index('movies').add_documents([
+  {'id': 1, 'title': 'Updated Title'},
+  {'id': 99999, 'title': 'This document does not exist'}
+], skip_creation=True)
+```
+
 ```php PHP
 $client->index('movies')->addDocuments([
   ['id' => 1, 'title' => 'Updated Title'],

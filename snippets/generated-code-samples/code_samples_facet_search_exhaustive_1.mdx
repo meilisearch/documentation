@@ -19,6 +19,20 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('books').searchForFacetValues({
+  facetName: 'genres',
+  facetQuery: 'c',
+  exhaustiveFacetCount: true
+})
+```
+
+```python Python
+client.index('books').facet_search('genres', 'c', {
+  'exhaustiveFacetCount': True
+})
+```
+
 ```php PHP
 $client->index('books')->facetSearch(
   (new FacetSearchQuery())
@@ -26,5 +40,29 @@ $client->index('books')->facetSearch(
     ->setFacetQuery('c')
     ->setExhaustiveFacetsCount(true)
 );
+```
+
+```ruby Ruby
+client.index('books').facet_search('genres', 'c', exhaustive_facet_count: true)
+```
+
+```csharp C#
+var query = new FacetSearchQuery
+{
+    FacetQuery = "c",
+    ExhaustiveFacetCount = true
+};
+await client.Index("books").FacetSearchAsync("genres", query);
+```
+
+```rust Rust
+let res = client
+  .index("books")
+  .facet_search("genres")
+  .with_facet_query("c")
+  .with_exhaustive_facet_count(true)
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

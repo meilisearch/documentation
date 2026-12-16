@@ -21,10 +21,59 @@ curl \
   ]'
 ```
 
+```javascript JS
+client.index('movies').addDocuments([
+  { id: 1, title: 'Forrest Gump', actors: [1, 2, 3] },
+  { id: 2, title: 'Cast Away', actors: [1] }
+])
+```
+
+```python Python
+client.index('movies').add_documents([
+  {'id': 1, 'title': 'Forrest Gump', 'actors': [1, 2, 3]},
+  {'id': 2, 'title': 'Cast Away', 'actors': [1]}
+])
+```
+
 ```php PHP
 $client->index('movies')->addDocuments([
   ['id' => 1, 'title' => 'Forrest Gump', 'actors' => [1, 2, 3]],
   ['id' => 2, 'title' => 'Cast Away', 'actors' => [1]]
 ]);
+```
+
+```java Java
+client.index("movies").addDocuments("["
+  + "{\"id\": 1, \"title\": \"Forrest Gump\", \"actors\": [1, 2, 3]},"
+  + "{\"id\": 2, \"title\": \"Cast Away\", \"actors\": [1]}"
+  + "]");
+```
+
+```ruby Ruby
+client.index('movies').add_documents([
+  { id: 1, title: 'Forrest Gump', actors: [1, 2, 3] },
+  { id: 2, title: 'Cast Away', actors: [1] }
+])
+```
+
+```csharp C#
+var movies = new[]
+{
+    new { id = 1, title = "Forrest Gump", actors = new[] { 1, 2, 3 } },
+    new { id = 2, title = "Cast Away", actors = new[] { 1 } }
+};
+await client.Index("movies").AddDocumentsAsync(movies);
+```
+
+```rust Rust
+let movies = vec![
+  json!({ "id": 1, "title": "Forrest Gump", "actors": [1, 2, 3] }),
+  json!({ "id": 2, "title": "Cast Away", "actors": [1] }),
+];
+let task: TaskInfo = client
+  .index("movies")
+  .add_documents(&movies, None)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

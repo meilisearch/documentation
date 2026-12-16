@@ -14,7 +14,37 @@ curl \
   --data-binary '{ "q": "forrest" }'
 ```
 
+```javascript JS
+client.index('movies').search('forrest')
+```
+
+```python Python
+client.index('movies').search('forrest')
+```
+
 ```php PHP
 $client->index('movies')->search('forrest');
+```
+
+```java Java
+client.index("movies").search("forrest");
+```
+
+```ruby Ruby
+client.index('movies').search('forrest')
+```
+
+```csharp C#
+await client.Index("movies").SearchAsync<Movie>("forrest");
+```
+
+```rust Rust
+let results: SearchResults<serde_json::Value> = client
+  .index("movies")
+  .search()
+  .with_query("forrest")
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

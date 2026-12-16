@@ -52,6 +52,54 @@ curl \
   }'
 ```
 
+```javascript JS
+client.multiSearch({
+  federation: {},
+  queries: [
+    {
+      indexUid: 'products',
+      q: 'comfortable running shoes',
+      hybrid: {
+        embedder: 'text',
+        semanticRatio: 0.8
+      },
+      federationOptions: { weight: 1 }
+    },
+    {
+      indexUid: 'products',
+      media: {
+        image: 'https://example.com/red-sneaker.jpg'
+      },
+      hybrid: {
+        embedder: 'image',
+        semanticRatio: 1
+      },
+      federationOptions: { weight: 0.5 }
+    }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {
+      'indexUid': 'products',
+      'q': 'comfortable running shoes',
+      'hybrid': {'embedder': 'text', 'semanticRatio': 0.8},
+      'federationOptions': {'weight': 1.0}
+    },
+    {
+      'indexUid': 'products',
+      'media': {'image': 'https://example.com/red-sneaker.jpg'},
+      'hybrid': {'embedder': 'image', 'semanticRatio': 1.0},
+      'federationOptions': {'weight': 0.5}
+    }
+  ],
+  federation={}
+)
+```
+
 ```php PHP
 $client->multiSearch([
     (new MultiSearchQuery())
@@ -67,5 +115,53 @@ $client->multiSearch([
   ],
   new MultiSearchFederation()
 );
+```
+
+```ruby Ruby
+client.multi_search(
+  federation: {},
+  queries: [
+    {
+      index_uid: 'products',
+      q: 'comfortable running shoes',
+      hybrid: { embedder: 'text', semanticRatio: 0.8 },
+      federation_options: { weight: 1.0 }
+    },
+    {
+      index_uid: 'products',
+      media: { image: 'https://example.com/red-sneaker.jpg' },
+      hybrid: { embedder: 'image', semanticRatio: 1.0 },
+      federation_options: { weight: 0.5 }
+    }
+  ]
+)
+```
+
+```rust Rust
+let products = client.index("products");
+
+let mut multi_search = client.multi_search();
+multi_search
+  .with_search_query_and_weight(
+    products
+      .search()
+      .with_query("comfortable running shoes")
+      .with_hybrid("text", 0.8)
+      .build(),
+    1.0,
+  )
+  .with_search_query_and_weight(
+    products
+      .search()
+      .with_media(json!({ "image": "https://example.com/red-sneaker.jpg" }))
+      .with_hybrid("image", 1.0)
+      .build(),
+    0.5,
+  );
+let response = multi_search
+  .with_federation(FederationOptions::default())
+  .execute::<serde_json::Value>()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

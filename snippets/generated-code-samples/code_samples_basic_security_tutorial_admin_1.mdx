@@ -17,13 +17,37 @@ curl \
   }'
 ```
 
+```javascript JS
+client.createIndex('medical_records', { primaryKey: 'id' })
+```
+
+```python Python
+client = Client('MEILISEARCH_URL', 'DEFAULT_ADMIN_API_KEY')
+client.create_index('medical_records', {'primaryKey': 'id'})
+```
+
 ```php PHP
 $client = new Client('MEILISEARCH_URL', 'DEFAULT_ADMIN_API_KEY');
 $client->createIndex('medical_records', ['primaryKey' => 'id']);
 ```
 
+```java Java
+Client client = new Client(new Config("MEILISEARCH_URL", "DEFAULT_ADMIN_API_KEY"));
+client.createIndex("medical_records", "id");
+```
+
+```ruby Ruby
+client = Meilisearch::Client.new('MEILISEARCH_URL', 'DEFAULT_ADMIN_API_KEY')
+client.create_index('medical_records', primary_key: 'id')
+```
+
+```csharp C#
+MeilisearchClient client = new MeilisearchClient("MEILISEARCH_URL", "DEFAULT_ADMIN_API_KEY");
+await client.CreateIndexAsync("medical_records", "id");
+```
+
 ```rust Rust
-let client = Client::new("MEILISEARCH_URL", Some("DEFAULT_ADMIN_API_KEY"));
+let client = Client::new("MEILISEARCH_URL", Some("DEFAULT_ADMIN_API_KEY")).unwrap();
 let task = client
   .create_index("medical_records", Some("id"))
   .await

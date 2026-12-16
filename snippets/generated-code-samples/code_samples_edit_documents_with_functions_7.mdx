@@ -10,9 +10,27 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').updateDocumentsByFunction({
+  function: 'if doc.stock == 0 { doc.availability = "out_of_stock" } else { doc.availability = "in_stock" }'
+})
+```
+
+```python Python
+client.update_documents_by_function('products', {
+  'function': 'if doc.stock == 0 { doc.availability = "out_of_stock" } else { doc.availability = "in_stock" }'
+})
+```
+
 ```php PHP
 $client->index('products')->updateDocumentsByFunction(
   'if doc.stock == 0 { doc.availability = "out_of_stock" } else { doc.availability = "in_stock" }'
 );
+```
+
+```ruby Ruby
+client.index('products').update_documents_by_function(
+  function: 'if doc.stock == 0 { doc.availability = "out_of_stock" } else { doc.availability = "in_stock" }'
+)
 ```
 </CodeGroup>

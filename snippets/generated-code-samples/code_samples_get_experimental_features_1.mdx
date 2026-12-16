@@ -19,7 +19,7 @@ client.ExperimentalFeatures().Get()
 ```
 
 ```rust Rust
-let client = Client::new("MEILISEARCH_URL", Some("apiKey"));
+let client = Client::new("MEILISEARCH_URL", Some("apiKey")).unwrap();
 let features = ExperimentalFeatures::new(&client);
 let res = features
   .get()

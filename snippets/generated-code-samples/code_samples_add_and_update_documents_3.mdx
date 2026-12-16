@@ -16,9 +16,34 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').getDocuments({
+  ids: ['id1', 'id2', 'id3']
+})
+```
+
+```python Python
+client.index('movies').get_documents({
+  'ids': ['id1', 'id2', 'id3']
+})
+```
+
 ```php PHP
 $client->index('movies')->getDocuments(
   (new DocumentsQuery())->setIds(['id1', 'id2', 'id3'])
 );
+```
+
+```ruby Ruby
+client.index('movies').get_documents(ids: ['id1', 'id2', 'id3'])
+```
+
+```rust Rust
+let index = client.index("movies");
+let documents: DocumentsResults<serde_json::Value> = DocumentsQuery::new(&index)
+  .with_ids(["id1", "id2", "id3"])
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

@@ -26,6 +26,50 @@ curl \
   }'
 ```
 
+```javascript JS
+client.updateDynamicSearchRule('summer-sale', {
+  description: 'Boost the products on sale during the summer sale',
+  active: true,
+  conditions: {
+    time: {
+      start: '2026-06-01T00:00:00Z',
+      end: '2026-06-30T23:59:59Z'
+    }
+  },
+  actions: {
+    scale: [
+      {
+        indexUid: 'products',
+        filter: 'on_sale = true',
+        weight: 1.5
+      }
+    ]
+  }
+})
+```
+
+```python Python
+client.update_dynamic_search_rule('summer-sale', {
+  'description': 'Boost the products on sale during the summer sale',
+  'active': True,
+  'conditions': {
+    'time': {
+      'start': '2026-06-01T00:00:00Z',
+      'end': '2026-06-30T23:59:59Z'
+    }
+  },
+  'actions': {
+    'scale': [
+      {
+        'indexUid': 'products',
+        'filter': 'on_sale = true',
+        'weight': 1.5
+      }
+    ]
+  }
+})
+```
+
 ```php PHP
 $client->updateDynamicSearchRule(
   (new UpdateDynamicSearchRuleQuery('summer-sale'))
@@ -47,5 +91,40 @@ $client->updateDynamicSearchRule(
       ]
     ])
 );
+```
+
+```java Java
+DynamicSearchRule rule = new DynamicSearchRule();
+rule.setDescription("Boost the products on sale during the summer sale");
+rule.setActive(true);
+rule.setConditions(Map.of(
+    "time", Map.of("start", "2026-06-01T00:00:00Z", "end", "2026-06-30T23:59:59Z")));
+rule.setActions(Map.of(
+    "scale", List.of(Map.of("indexUid", "products", "filter", "on_sale = true", "weight", 1.5))));
+client.updateDynamicSearchRule("summer-sale", rule);
+```
+
+```csharp C#
+var rule = new PatchDynamicSearchRule
+{
+    Description = "Boost the products on sale during the summer sale",
+    Active = true,
+    Conditions = new DynamicSearchRuleConditions
+    {
+        Time = new TimeCondition
+        {
+            Start = DateTimeOffset.Parse("2026-06-01T00:00:00Z"),
+            End = DateTimeOffset.Parse("2026-06-30T23:59:59Z")
+        }
+    },
+    Actions = new DSRActions
+    {
+        Scale = new[]
+        {
+            new DSRScale { IndexUid = "products", Filter = "on_sale = true", Weight = 1.5 }
+        }
+    }
+};
+await client.CreateOrUpdateDynamicSearchRuleAsync("summer-sale", rule);
 ```
 </CodeGroup>

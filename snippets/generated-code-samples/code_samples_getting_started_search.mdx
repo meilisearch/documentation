@@ -51,7 +51,7 @@ foreach (var movie in movies.Hits)
 
 ```rust Rust
 // You can build a `SearchQuery` and execute it later:
-let query: SearchQuery = SearchQuery::new(&movies)
+let query = SearchQuery::new(&movies)
   .with_query("botman")
   .build();
 

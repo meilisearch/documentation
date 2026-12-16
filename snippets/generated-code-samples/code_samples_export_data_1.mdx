@@ -18,10 +18,25 @@ curl \
   }'
 ```
 
+```python Python
+client.export(
+  url='https://destination-instance.example.com',
+  api_key='destination-api-key'
+)
+```
+
 ```php PHP
 $client->export(
   (new ExportQuery('https://destination-instance.example.com'))
     ->setApiKey('destination-api-key')
 );
+```
+
+```java Java
+ExportRequest request = ExportRequest.builder()
+  .url("https://destination-instance.example.com")
+  .apiKey("destination-api-key")
+  .build();
+client.export(request);
 ```
 </CodeGroup>

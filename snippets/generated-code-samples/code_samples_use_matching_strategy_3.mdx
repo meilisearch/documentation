@@ -18,9 +18,54 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').search('the dark knight rises', {
+  matchingStrategy: 'frequency'
+})
+```
+
+```python Python
+client.index('movies').search('the dark knight rises', {
+  'matchingStrategy': 'frequency'
+})
+```
+
 ```php PHP
 $client->index('movies')->search('the dark knight rises', [
   'matchingStrategy' => 'frequency'
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("the dark knight rises")
+  .matchingStrategy(MatchingStrategy.FREQUENCY)
+  .build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('the dark knight rises', {
+  matching_strategy: 'frequency'
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    MatchingStrategy = "frequency"
+};
+await client.Index("movies").SearchAsync<Movie>("the dark knight rises", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("the dark knight rises")
+  .with_matching_strategy(MatchingStrategies::FREQUENCY)
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

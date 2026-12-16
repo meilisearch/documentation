@@ -10,9 +10,31 @@ curl \
   }'
 ```
 
+```javascript JS
+client.updateDynamicSearchRule('summer-sale', {
+  active: false
+})
+```
+
+```python Python
+client.update_dynamic_search_rule('summer-sale', {
+  'active': False
+})
+```
+
 ```php PHP
 $client->updateDynamicSearchRule(
   (new UpdateDynamicSearchRuleQuery('summer-sale'))->setActive(false)
 );
+```
+
+```java Java
+DynamicSearchRule rule = new DynamicSearchRule();
+rule.setActive(false);
+client.updateDynamicSearchRule("summer-sale", rule);
+```
+
+```csharp C#
+await client.CreateOrUpdateDynamicSearchRuleAsync("summer-sale", new PatchDynamicSearchRule { Active = false });
 ```
 </CodeGroup>

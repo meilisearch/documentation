@@ -35,7 +35,7 @@ var searchCutoff = await client.Index("movies").GetSearchCutoffMsAsync();
 ```
 
 ```rust Rust
-let search_cutoff_ms: String = client
+let search_cutoff_ms: Option<u64> = client
   .index("movies")
   .get_search_cutoff_ms()
   .await

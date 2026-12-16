@@ -84,10 +84,8 @@ Map<String, Object> conditions = Map.of(
     "query", Map.of("isEmpty", true),
     "time", Map.of("start", "2025-11-28T00:00:00Z", "end", "2025-11-28T23:59:59Z"));
 
-List<Map<String, Object>> actions = List.of(
-    Map.of(
-        "selector", Map.of("indexUid", "products", "id", "123"),
-        "action", Map.of("type", "pin", "position", 1)));
+Map<String, Object> actions = Map.of(
+    "pin", List.of(Map.of("indexUid", "products", "id", "123", "position", 1)));
 
 DynamicSearchRule rule = new DynamicSearchRule(
     "black-friday", "Black Friday 2025 rules", 10, true, conditions, actions);
@@ -131,21 +129,26 @@ client.UpdateSearchRule("black-friday", &meilisearch.SearchRulesRequest{
 ```csharp C#
 var patchQuery = new PatchDynamicSearchRule
 {
-  Description = "Promote billing help for invoice searches",
-  Precedence = 1,
+  Description = "Black Friday 2025 rules",
+  Precedence = 10,
   Active = true,
   Conditions = new DynamicSearchRuleConditions
   {
-    Query = new QueryCondition { Words = "invoice" }
+    Query = new QueryCondition { IsEmpty = true },
+    Time = new TimeCondition
+    {
+      Start = DateTimeOffset.Parse("2025-11-28T00:00:00Z"),
+      End = DateTimeOffset.Parse("2025-11-28T23:59:59Z")
+    }
   },
   Actions = new DSRActions
   {
     Pin = new[]
     {
-      new DSRPin { Id = "299537", Position = 0, IndexUid = "movies" }
+      new DSRPin { IndexUid = "products", Id = "123", Position = 1 }
     }
   }
 };
-await client.CreateOrUpdateDynamicSearchRuleAsync("RULE_UID", patchQuery);
+await client.CreateOrUpdateDynamicSearchRuleAsync("black-friday", patchQuery);
 ```
 </CodeGroup>

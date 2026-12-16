@@ -53,7 +53,7 @@ client.Index("restaurants").UpdateFilterableAttributes(&filterableAttributes)
 
 ```csharp C#
 List<string> attributes = new() { "_geo" };
-TaskInfo result = await client.Index("movies").UpdateFilterableAttributesAsync(attributes);
+TaskInfo result = await client.Index("restaurants").UpdateFilterableAttributesAsync(attributes);
 ```
 
 ```rust Rust

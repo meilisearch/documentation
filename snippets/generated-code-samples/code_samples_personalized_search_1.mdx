@@ -33,4 +33,49 @@ curl \
     ]
   }'
 ```
+
+```javascript JS
+client.multiSearch({
+  federation: {
+    limit: 20,
+    personalize: {
+      userContext: 'Enjoys hiking and camping, recently bought a two-person tent'
+    }
+  },
+  queries: [
+    { indexUid: 'products', q: 'sleeping bag' },
+    { indexUid: 'guides', q: 'sleeping bag' }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {'indexUid': 'products', 'q': 'sleeping bag'},
+    {'indexUid': 'guides', 'q': 'sleeping bag'}
+  ],
+  federation={
+    'limit': 20,
+    'personalize': {
+      'userContext': 'Enjoys hiking and camping, recently bought a two-person tent'
+    }
+  }
+)
+```
+
+```ruby Ruby
+client.multi_search(
+  federation: {
+    limit: 20,
+    personalize: {
+      userContext: 'Enjoys hiking and camping, recently bought a two-person tent'
+    }
+  },
+  queries: [
+    { index_uid: 'products', q: 'sleeping bag' },
+    { index_uid: 'guides', q: 'sleeping bag' }
+  ]
+)
+```
 </CodeGroup>

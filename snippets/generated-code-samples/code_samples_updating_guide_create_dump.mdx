@@ -6,8 +6,39 @@ curl \
   -H 'Authorization: Bearer API_KEY'
 ```
 
+```javascript JS
+client.createDump()
+```
+
+```python Python
+client = Client('http://<your-domain-name>', 'API_KEY')
+client.create_dump()
+```
+
 ```php PHP
 $client = new Client('http://<your-domain-name>', 'API_KEY');
 $client->createDump();
+```
+
+```java Java
+Client client = new Client(new Config("http://<your-domain-name>", "API_KEY"));
+client.createDump();
+```
+
+```ruby Ruby
+client = Meilisearch::Client.new('http://<your-domain-name>', 'API_KEY')
+client.create_dump
+```
+
+```csharp C#
+MeilisearchClient client = new MeilisearchClient("http://<your-domain-name>", "API_KEY");
+await client.CreateDumpAsync();
+```
+
+```rust Rust
+let task: TaskInfo = client
+  .create_dump()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

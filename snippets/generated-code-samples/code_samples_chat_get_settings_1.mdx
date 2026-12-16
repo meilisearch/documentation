@@ -6,7 +6,22 @@ curl \
   -H "Authorization: Bearer MEILISEARCH_KEY"
 ```
 
+```javascript JS
+client.chat('WORKSPACE_NAME').get()
+```
+
+```python Python
+client.get_chat_workspace_settings('WORKSPACE_NAME')
+```
+
 ```php PHP
 $client->chatWorkspace('WORKSPACE_NAME')->getSettings();
+```
+
+```rust Rust
+let settings: ChatWorkspaceSettings = client
+  .get_chat_workspace_settings("WORKSPACE_NAME")
+  .await
+  .unwrap();
 ```
 </CodeGroup>

@@ -30,6 +30,32 @@ curl \
   }'
 ```
 
+```javascript JS
+client.multiSearch({
+  queries: [
+    {
+      indexUid: 'movies',
+      q: 'glass',
+      showPerformanceDetails: true
+    },
+    {
+      indexUid: 'actors',
+      q: 'samuel',
+      showPerformanceDetails: true
+    }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {'indexUid': 'movies', 'q': 'glass', 'showPerformanceDetails': True},
+    {'indexUid': 'actors', 'q': 'samuel', 'showPerformanceDetails': True}
+  ]
+)
+```
+
 ```php PHP
 $client->multiSearch([
   (new MultiSearchQuery())
@@ -41,5 +67,39 @@ $client->multiSearch([
     ->setQuery('samuel')
     ->setShowPerformanceDetails(true)
 ]);
+```
+
+```ruby Ruby
+client.multi_search(
+  queries: [
+    { index_uid: 'movies', q: 'glass', show_performance_details: true },
+    { index_uid: 'actors', q: 'samuel', show_performance_details: true }
+  ]
+)
+```
+
+```rust Rust
+let movies = client.index("movies");
+let actors = client.index("actors");
+
+let response = client
+  .multi_search()
+  .with_search_query(
+    movies
+      .search()
+      .with_query("glass")
+      .with_show_performance_details(true)
+      .build(),
+  )
+  .with_search_query(
+    actors
+      .search()
+      .with_query("samuel")
+      .with_show_performance_details(true)
+      .build(),
+  )
+  .execute::<serde_json::Value>()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

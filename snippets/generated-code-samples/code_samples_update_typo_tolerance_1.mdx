@@ -77,10 +77,10 @@ client.index("books").updateTypoToleranceSettings(typoTolerance);
 ```
 
 ```ruby Ruby
-index('books').update_typo_tolerance({
+client.index('books').update_typo_tolerance({
   min_word_size_for_typos: {
-    one_typo: 4,
-    two_typos: 10
+    oneTypo: 4,
+    twoTypos: 10
   },
   disable_on_attributes: ['title']
 })
@@ -99,7 +99,7 @@ client.Index("books").UpdateTypoTolerance(&meilisearch.TypoTolerance{
 ```csharp C#
 var typoTolerance = new TypoTolerance {
   DisableOnAttributes = new string[] { "title" },
-  MinWordSizeTypos = new TypoTolerance.TypoSize {
+  MinWordSizeForTypos = new TypoTolerance.TypoSize {
       OneTypo = 4,
       TwoTypos = 10
   }
@@ -110,10 +110,12 @@ await client.Index("books").UpdateTypoToleranceAsync(typoTolerance);
 
 ```rust Rust
 let typo_tolerance = TypoToleranceSettings {
-  enabled: Some(false),
-  disable_on_attributes: None,
-  disable_on_words: None,
-  min_word_size_for_typos: None,
+  min_word_size_for_typos: Some(MinWordSizeForTypos {
+    one_typo: Some(4),
+    two_typos: Some(10),
+  }),
+  disable_on_attributes: Some(vec!["title".to_string()]),
+  ..TypoToleranceSettings::default()
 };
 
 let task: TaskInfo = client

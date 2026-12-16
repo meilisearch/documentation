@@ -17,7 +17,49 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').searchSimilarDocuments({
+  id: 192,
+  embedder: 'movies-text'
+})
+```
+
+```python Python
+client.index('movies').get_similar_documents({
+  'id': 192,
+  'embedder': 'movies-text'
+})
+```
+
 ```php PHP
 $client->index('movies')->searchSimilarDocuments(new SimilarDocumentsQuery(192, 'movies-text'));
+```
+
+```java Java
+SimilarDocumentRequest query = new SimilarDocumentRequest()
+  .setId("192")
+  .setEmbedder("movies-text");
+client.index("movies").searchSimilarDocuments(query);
+```
+
+```ruby Ruby
+client.index('movies').search_similar_documents(192, embedder: 'movies-text')
+```
+
+```csharp C#
+var query = new SimilarDocumentsQuery("192")
+{
+    Embedder = "movies-text"
+};
+await client.Index("movies").SearchSimilarDocumentsAsync<Movie>(query);
+```
+
+```rust Rust
+let results: SimilarResults<Movie> = client
+  .index("movies")
+  .similar_search("192", "movies-text")
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

@@ -12,11 +12,39 @@ curl \
   }'
 ```
 
+```javascript JS
+client.chat('WORKSPACE_NAME').update({
+  prompts: {
+    system: 'You are a search assistant. When the user asks a question, provide a single concise answer based only on the search results. Keep your response to 2-3 sentences maximum. Do not ask follow-up questions. Do not use your general knowledge. If the search results do not contain enough information, say so briefly.'
+  }
+})
+```
+
+```python Python
+client.update_chat_workspace_settings('WORKSPACE_NAME', {
+  'prompts': {
+    'system': 'You are a search assistant. When the user asks a question, provide a single concise answer based only on the search results. Keep your response to 2-3 sentences maximum. Do not ask follow-up questions. Do not use your general knowledge. If the search results do not contain enough information, say so briefly.'
+  }
+})
+```
+
 ```php PHP
 $client->chatWorkspace('WORKSPACE_NAME')->updateSettings([
   'prompts' => [
     'system' => 'You are a search assistant. When the user asks a question, provide a single concise answer based only on the search results. Keep your response to 2-3 sentences maximum. Do not ask follow-up questions. Do not use your general knowledge. If the search results do not contain enough information, say so briefly.'
   ]
 ]);
+```
+
+```rust Rust
+let mut prompts = ChatPrompts::new();
+prompts.set_system("You are a search assistant. When the user asks a question, provide a single concise answer based only on the search results. Keep your response to 2-3 sentences maximum. Do not ask follow-up questions. Do not use your general knowledge. If the search results do not contain enough information, say so briefly.");
+let mut settings = ChatWorkspaceSettings::new();
+settings.set_prompts(prompts);
+
+let updated: ChatWorkspaceSettings = client
+  .update_chat_workspace_settings("WORKSPACE_NAME", &settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

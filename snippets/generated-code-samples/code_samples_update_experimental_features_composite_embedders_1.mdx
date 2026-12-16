@@ -9,4 +9,22 @@ curl \
     "compositeEmbedders": true
   }'
 ```
+
+```javascript JS
+client.updateExperimentalFeatures({
+  compositeEmbedders: true
+})
+```
+
+```python Python
+client.update_experimental_features({'compositeEmbedders': True})
+```
+
+```java Java
+client.experimentalFeatures(Map.of("compositeEmbedders", true));
+```
+
+```ruby Ruby
+client.update_experimental_features(composite_embedders: true)
+```
 </CodeGroup>

@@ -35,8 +35,8 @@ await client.Index("movies").GetNonSeparatorTokensAsync();
 ```
 
 ```rust Rust
-let task: TaskInfo = client
-  .index('articles')
+let non_separator_tokens: Vec<String> = client
+  .index("articles")
   .get_non_separator_tokens()
   .await
   .unwrap();

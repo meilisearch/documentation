@@ -27,6 +27,28 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').search('space adventure', {
+  attributesToHighlight: ['title', 'overview'],
+  attributesToCrop: ['overview'],
+  cropLength: 25,
+  highlightPreTag: '<mark>',
+  highlightPostTag: '</mark>',
+  cropMarker: '...'
+})
+```
+
+```python Python
+client.index('movies').search('space adventure', {
+  'attributesToHighlight': ['title', 'overview'],
+  'attributesToCrop': ['overview'],
+  'cropLength': 25,
+  'highlightPreTag': '<mark>',
+  'highlightPostTag': '</mark>',
+  'cropMarker': '...'
+})
+```
+
 ```php PHP
 $client->index('movies')->search('space adventure', [
   'attributesToHighlight' => ['title', 'overview'],
@@ -36,5 +58,58 @@ $client->index('movies')->search('space adventure', [
   'highlightPostTag' => '</mark>',
   'cropMarker' => '...'
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("space adventure")
+  .attributesToHighlight(new String[] {"title", "overview"})
+  .attributesToCrop(new String[] {"overview"})
+  .cropLength(25)
+  .highlightPreTag("<mark>")
+  .highlightPostTag("</mark>")
+  .cropMarker("...")
+  .build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('space adventure', {
+  attributes_to_highlight: ['title', 'overview'],
+  attributes_to_crop: ['overview'],
+  crop_length: 25,
+  highlight_pre_tag: '<mark>',
+  highlight_post_tag: '</mark>',
+  crop_marker: '...'
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    AttributesToHighlight = new[] { "title", "overview" },
+    AttributesToCrop = new[] { "overview" },
+    CropLength = 25,
+    HighlightPreTag = "<mark>",
+    HighlightPostTag = "</mark>",
+    CropMarker = "..."
+};
+await client.Index("movies").SearchAsync<Movie>("space adventure", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("space adventure")
+  .with_attributes_to_highlight(Selectors::Some(&["title", "overview"]))
+  .with_attributes_to_crop(Selectors::Some(&[("overview", None)]))
+  .with_crop_length(25)
+  .with_highlight_pre_tag("<mark>")
+  .with_highlight_post_tag("</mark>")
+  .with_crop_marker("...")
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

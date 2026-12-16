@@ -41,9 +41,9 @@ $client->index('restaurants')->search('', [
 ```
 
 ```java Java
-SearchRequest searchRequest = SearchRequest.builder().q()("").sort(new String[] {
+SearchRequest searchRequest = SearchRequest.builder().q("").sort(new String[] {
     "_geoPoint(48.8561446,2.2978204):asc",
-    "rating:desc",
+    "rating:desc"
   }).build();
 client.index("restaurants").search(searchRequest);
 ```
@@ -70,7 +70,7 @@ SearchQuery filters = new SearchQuery()
     }
 };
 
-var restaurants = await client.Index("restaurants").SearchAsync<Restaurant>("restaurants", filters);
+var restaurants = await client.Index("restaurants").SearchAsync<Restaurant>("", filters);
 ```
 
 ```rust Rust

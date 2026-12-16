@@ -18,9 +18,52 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('neighborhoods').search('', {
+  filter: '_geoRadius(45.4700, 9.1880, 1000)'
+})
+```
+
+```python Python
+client.index('neighborhoods').search('', {
+  'filter': '_geoRadius(45.4700, 9.1880, 1000)'
+})
+```
+
 ```php PHP
 $client->index('neighborhoods')->search('', [
   'filter' => '_geoRadius(45.4700, 9.1880, 1000)'
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .filter(new String[] {"_geoRadius(45.4700, 9.1880, 1000)"})
+  .build();
+client.index("neighborhoods").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('neighborhoods').search('', {
+  filter: '_geoRadius(45.4700, 9.1880, 1000)'
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Filter = "_geoRadius(45.4700, 9.1880, 1000)"
+};
+await client.Index("neighborhoods").SearchAsync<Neighborhood>("", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<serde_json::Value> = client
+  .index("neighborhoods")
+  .search()
+  .with_filter("_geoRadius(45.4700, 9.1880, 1000)")
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

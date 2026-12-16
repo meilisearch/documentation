@@ -19,9 +19,47 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').searchSimilarDocuments({
+  id: '143',
+  embedder: 'EMBEDDER_NAME',
+  showPerformanceDetails: true
+})
+```
+
+```python Python
+client.index('movies').get_similar_documents({
+  'id': '143',
+  'embedder': 'EMBEDDER_NAME',
+  'showPerformanceDetails': True
+})
+```
+
 ```php PHP
 $client->index('movies')->searchSimilarDocuments(
   (new SimilarDocumentsQuery('143', 'EMBEDDER_NAME'))->setShowPerformanceDetails(true)
 );
+```
+
+```java Java
+SimilarDocumentRequest query = new SimilarDocumentRequest()
+  .setId("143")
+  .setEmbedder("EMBEDDER_NAME")
+  .setShowPerformanceDetails(true);
+client.index("movies").searchSimilarDocuments(query);
+```
+
+```ruby Ruby
+client.index('movies').search_similar_documents('143', embedder: 'EMBEDDER_NAME', show_performance_details: true)
+```
+
+```rust Rust
+let results: SimilarResults<Movie> = client
+  .index("movies")
+  .similar_search("143", "EMBEDDER_NAME")
+  .with_show_performance_details(true)
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

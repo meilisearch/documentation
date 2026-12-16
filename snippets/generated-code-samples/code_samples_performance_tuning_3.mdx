@@ -17,9 +17,54 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').updateTypoTolerance({
+  disableOnAttributes: ['sku', 'product_code']
+})
+```
+
+```python Python
+client.index('products').update_typo_tolerance({
+  'disableOnAttributes': ['sku', 'product_code']
+})
+```
+
 ```php PHP
 $client->index('products')->updateTypoTolerance([
   'disableOnAttributes' => ['sku', 'product_code']
 ]);
+```
+
+```java Java
+TypoTolerance typoTolerance = new TypoTolerance();
+typoTolerance.setDisableOnAttributes(new String[] {"sku", "product_code"});
+client.index("products").updateTypoToleranceSettings(typoTolerance);
+```
+
+```ruby Ruby
+client.index('products').update_typo_tolerance(
+  disable_on_attributes: ['sku', 'product_code']
+)
+```
+
+```csharp C#
+var typoTolerance = new TypoTolerance
+{
+    DisableOnAttributes = new[] { "sku", "product_code" }
+};
+await client.Index("products").UpdateTypoToleranceAsync(typoTolerance);
+```
+
+```rust Rust
+let typo_tolerance = TypoToleranceSettings {
+  disable_on_attributes: Some(vec!["sku".to_string(), "product_code".to_string()]),
+  ..TypoToleranceSettings::default()
+};
+
+let task: TaskInfo = client
+  .index("products")
+  .set_typo_tolerance(&typo_tolerance)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

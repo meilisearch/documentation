@@ -26,6 +26,50 @@ curl \
   }'
 ```
 
+```javascript JS
+client.updateDynamicSearchRule('invoice-help', {
+  description: 'Promote billing help for invoice searches',
+  precedence: 0,
+  active: true,
+  conditions: {
+    query: {
+      words: 'invoice'
+    }
+  },
+  actions: {
+    pin: [
+      {
+        indexUid: 'support',
+        id: 'billing-workspace-overview',
+        position: 0
+      }
+    ]
+  }
+})
+```
+
+```python Python
+client.update_dynamic_search_rule('invoice-help', {
+  'description': 'Promote billing help for invoice searches',
+  'precedence': 0,
+  'active': True,
+  'conditions': {
+    'query': {
+      'words': 'invoice'
+    }
+  },
+  'actions': {
+    'pin': [
+      {
+        'indexUid': 'support',
+        'id': 'billing-workspace-overview',
+        'position': 0
+      }
+    ]
+  }
+})
+```
+
 ```php PHP
 $client->updateDynamicSearchRule(
   (new UpdateDynamicSearchRuleQuery('invoice-help'))
@@ -47,5 +91,38 @@ $client->updateDynamicSearchRule(
       ]
     ])
 );
+```
+
+```java Java
+Map<String, Object> conditions = Map.of("query", Map.of("words", "invoice"));
+
+Map<String, Object> actions = Map.of(
+    "pin", List.of(Map.of("indexUid", "support", "id", "billing-workspace-overview", "position", 0)));
+
+DynamicSearchRule rule = new DynamicSearchRule(
+    "invoice-help", "Promote billing help for invoice searches", 0, true, conditions, actions);
+
+client.updateDynamicSearchRule("invoice-help", rule);
+```
+
+```csharp C#
+var rule = new PatchDynamicSearchRule
+{
+    Description = "Promote billing help for invoice searches",
+    Precedence = 0,
+    Active = true,
+    Conditions = new DynamicSearchRuleConditions
+    {
+        Query = new QueryCondition { Words = "invoice" }
+    },
+    Actions = new DSRActions
+    {
+        Pin = new[]
+        {
+            new DSRPin { IndexUid = "support", Id = "billing-workspace-overview", Position = 0 }
+        }
+    }
+};
+await client.CreateOrUpdateDynamicSearchRuleAsync("invoice-help", rule);
 ```
 </CodeGroup>

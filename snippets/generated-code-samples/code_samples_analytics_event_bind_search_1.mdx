@@ -8,4 +8,15 @@ curl \
   -H 'X-MS-USER-ID: MEILISEARCH_USER_ID' \
   --data-binary '{}'
 ```
+
+```javascript JS
+client.index('INDEX_NAME').search('', {}, {
+  headers: { 'X-MS-USER-ID': 'MEILISEARCH_USER_ID' }
+})
+```
+
+```python Python
+client = Client('MEILISEARCH_URL', 'DEFAULT_SEARCH_API_KEY', custom_headers={'X-MS-USER-ID': 'MEILISEARCH_USER_ID'})
+client.index('INDEX_NAME').search('')
+```
 </CodeGroup>

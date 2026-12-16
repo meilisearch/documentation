@@ -17,6 +17,33 @@ curl -N \
   }'
 ```
 
+```javascript JS
+const stream = await client.chat('WORKSPACE_NAME').streamCompletion({
+  model: 'PROVIDER_MODEL_UID',
+  stream: true,
+  messages: [
+    {
+      role: 'user',
+      content: 'What movies are about artificial intelligence?'
+    }
+  ]
+})
+```
+
+```python Python
+for chunk in client.create_chat_completion(
+  'WORKSPACE_NAME',
+  messages=[
+    {
+      'role': 'user',
+      'content': 'What movies are about artificial intelligence?'
+    }
+  ],
+  model='PROVIDER_MODEL_UID'
+):
+  print(chunk)
+```
+
 ```php PHP
 $stream = $client->chatWorkspace('WORKSPACE_NAME')->streamCompletion([
   'model' => 'PROVIDER_MODEL_UID',
@@ -28,5 +55,24 @@ $stream = $client->chatWorkspace('WORKSPACE_NAME')->streamCompletion([
     ]
   ]
 ]);
+```
+
+```rust Rust
+let response = client
+  .stream_chat_completion(
+    "WORKSPACE_NAME",
+    &json!({
+      "model": "PROVIDER_MODEL_UID",
+      "stream": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What movies are about artificial intelligence?"
+        }
+      ]
+    }),
+  )
+  .await
+  .unwrap();
 ```
 </CodeGroup>

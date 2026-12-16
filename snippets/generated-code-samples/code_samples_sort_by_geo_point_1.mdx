@@ -20,10 +20,59 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('restaurants').search('', {
+  filter: '_geoRadius(45.472735, 9.184019, 5000)',
+  sort: ['_geoPoint(45.472735, 9.184019):asc']
+})
+```
+
+```python Python
+client.index('restaurants').search('', {
+  'filter': '_geoRadius(45.472735, 9.184019, 5000)',
+  'sort': ['_geoPoint(45.472735, 9.184019):asc']
+})
+```
+
 ```php PHP
 $client->index('restaurants')->search('', [
   'filter' => '_geoRadius(45.472735, 9.184019, 5000)',
   'sort' => ['_geoPoint(45.472735, 9.184019):asc']
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .filter(new String[] {"_geoRadius(45.472735, 9.184019, 5000)"})
+  .sort(new String[] {"_geoPoint(45.472735, 9.184019):asc"})
+  .build();
+client.index("restaurants").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('restaurants').search('', {
+  filter: '_geoRadius(45.472735, 9.184019, 5000)',
+  sort: ['_geoPoint(45.472735, 9.184019):asc']
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Filter = "_geoRadius(45.472735, 9.184019, 5000)",
+    Sort = new[] { "_geoPoint(45.472735, 9.184019):asc" }
+};
+await client.Index("restaurants").SearchAsync<Restaurant>("", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Restaurant> = client
+  .index("restaurants")
+  .search()
+  .with_filter("_geoRadius(45.472735, 9.184019, 5000)")
+  .with_sort(&["_geoPoint(45.472735, 9.184019):asc"])
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

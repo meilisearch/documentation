@@ -24,7 +24,7 @@ curl \
       "source":  "openAi",
       "apiKey": "OPEN_AI_API_KEY",
       "model": "text-embedding-3-small",
-      "documentTemplate": "A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}"
+      "documentTemplate": "A document titled '\''{{doc.title}}'\'' whose description starts with {{doc.overview|truncatewords: 20}}"
     }
   }'
 ```
@@ -35,7 +35,7 @@ client.index('INDEX_NAME').updateEmbedders({
     source: 'openAi',
     apiKey: 'OPEN_AI_API_KEY',
     model: 'text-embedding-3-small',
-    documentTemplate: 'A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}'
+    documentTemplate: "A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}"
   }
 });
 ```
@@ -62,15 +62,42 @@ $client->index('INDEX_NAME')->updateEmbedders([
 ]);
 ```
 
+```java Java
+Map<String, Embedder> embedders = new HashMap<>();
+embedders.put("default", Embedder.builder()
+  .source(EmbedderSource.OPEN_AI)
+  .apiKey("OPEN_AI_API_KEY")
+  .model("text-embedding-3-small")
+  .documentTemplate("A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}")
+  .build());
+client.index("INDEX_NAME").updateEmbeddersSettings(embedders);
+```
+
 ```ruby Ruby
 client.index('INDEX_NAME').update_embedders(
   default: {
-    source:  'openAi',
+    source: 'openAi',
     api_key: 'OPEN_AI_API_KEY',
     model: 'text-embedding-3-small',
     document_template: "A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}"
   }
 )
+```
+
+```csharp C#
+var embedders = new Dictionary<string, Embedder>
+{
+    {
+        "default", new Embedder
+        {
+            Source = EmbedderSource.OpenAi,
+            ApiKey = "OPEN_AI_API_KEY",
+            Model = "text-embedding-3-small",
+            DocumentTemplate = "A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}"
+        }
+    }
+};
+await client.Index("INDEX_NAME").UpdateEmbeddersAsync(embedders);
 ```
 
 ```rust Rust

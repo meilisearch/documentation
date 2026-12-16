@@ -9,4 +9,22 @@ curl \
     "foreignKeys": true
   }'
 ```
+
+```javascript JS
+client.updateExperimentalFeatures({
+  foreignKeys: true
+})
+```
+
+```python Python
+client.update_experimental_features({'foreignKeys': True})
+```
+
+```java Java
+client.experimentalFeatures(Map.of("foreignKeys", true));
+```
+
+```ruby Ruby
+client.update_experimental_features(foreign_keys: true)
+```
 </CodeGroup>

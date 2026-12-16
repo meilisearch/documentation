@@ -12,12 +12,33 @@ curl \
   -H 'Authorization: Bearer API_KEY'
 ```
 
+```javascript JS
+client.tasks.getTasks({ statuses: ['failed', 'canceled'] })
+```
+
+```python Python
+client.get_tasks({'statuses': ['failed', 'canceled']})
+```
+
 ```php PHP
 $client->getTasks((new TasksQuery())->setStatuses(['failed', 'canceled']));
 ```
 
+```java Java
+TasksQuery query = new TasksQuery().setStatuses(new String[] {"failed", "canceled"});
+client.getTasks(query);
+```
+
+```ruby Ruby
+client.tasks(statuses: ['failed', 'canceled'])
+```
+
+```csharp C#
+await client.GetTasksAsync(new TasksQuery { Statuses = new List<TaskInfoStatus> { TaskInfoStatus.Failed, TaskInfoStatus.Canceled } });
+```
+
 ```rust Rust
-let mut query = TasksQuery::new(&client);
+let mut query = TasksSearchQuery::new(&client);
 let tasks = query
   .with_statuses(["failed", "canceled"])
   .execute()

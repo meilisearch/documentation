@@ -20,6 +20,38 @@ curl \
   }'
 ```
 
+```javascript JS
+client.updateDynamicSearchRule('hide-discontinued', {
+  description: 'Keep the discontinued products out of the results',
+  active: true,
+  actions: {
+    scale: [
+      {
+        indexUid: 'products',
+        filter: 'status = Discontinued',
+        weight: 0
+      }
+    ]
+  }
+})
+```
+
+```python Python
+client.update_dynamic_search_rule('hide-discontinued', {
+  'description': 'Keep the discontinued products out of the results',
+  'active': True,
+  'actions': {
+    'scale': [
+      {
+        'indexUid': 'products',
+        'filter': 'status = Discontinued',
+        'weight': 0
+      }
+    ]
+  }
+})
+```
+
 ```php PHP
 $client->updateDynamicSearchRule(
   (new UpdateDynamicSearchRuleQuery('hide-discontinued'))
@@ -35,5 +67,30 @@ $client->updateDynamicSearchRule(
       ]
     ])
 );
+```
+
+```java Java
+DynamicSearchRule rule = new DynamicSearchRule();
+rule.setDescription("Keep the discontinued products out of the results");
+rule.setActive(true);
+rule.setActions(Map.of(
+    "scale", List.of(Map.of("indexUid", "products", "filter", "status = Discontinued", "weight", 0))));
+client.updateDynamicSearchRule("hide-discontinued", rule);
+```
+
+```csharp C#
+var rule = new PatchDynamicSearchRule
+{
+    Description = "Keep the discontinued products out of the results",
+    Active = true,
+    Actions = new DSRActions
+    {
+        Scale = new[]
+        {
+            new DSRScale { IndexUid = "products", Filter = "status = Discontinued", Weight = 0 }
+        }
+    }
+};
+await client.CreateOrUpdateDynamicSearchRuleAsync("hide-discontinued", rule);
 ```
 </CodeGroup>

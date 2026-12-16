@@ -11,4 +11,35 @@ curl \
   -X POST 'MEILISEARCH_URL/indexes/patient_medical_records/search' \
   -H 'Authorization: Bearer TENANT_TOKEN'
 ```
+
+```javascript JS
+const client = new Meilisearch({ host: 'MEILISEARCH_URL', apiKey: 'TENANT_TOKEN' })
+client.index('patient_medical_records').search()
+```
+
+```java Java
+Client client = new Client(new Config("MEILISEARCH_URL", "TENANT_TOKEN"));
+client.index("patient_medical_records").search("");
+```
+
+```ruby Ruby
+front_end_client = Meilisearch::Client.new('MEILISEARCH_URL', 'TENANT_TOKEN')
+
+front_end_client.index('patient_medical_records').search('')
+```
+
+```csharp C#
+MeilisearchClient client = new MeilisearchClient("MEILISEARCH_URL", "TENANT_TOKEN");
+await client.Index("patient_medical_records").SearchAsync<Patient>("");
+```
+
+```rust Rust
+let client = Client::new("MEILISEARCH_URL", Some("TENANT_TOKEN")).unwrap();
+let results: SearchResults<Patient> = client
+  .index("patient_medical_records")
+  .search()
+  .execute()
+  .await
+  .unwrap();
+```
 </CodeGroup>

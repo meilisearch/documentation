@@ -62,13 +62,13 @@ resp, err := client.Index("movies").UpdateFilterableAttributes(&[]interface{}{
 ```
 
 ```csharp C#
-await client.Index("movies").UpdateFilterableAttributesAsync(new [] { "director", "genres" });
+await client.Index("movie_ratings").UpdateFilterableAttributesAsync(new [] { "genres", "director", "release_date", "ratings" });
 ```
 
 ```rust Rust
 let task: TaskInfo = client
-  .index("movies")
-  .set_filterable_attributes(["director", "genres"])
+  .index("movie_ratings")
+  .set_filterable_attributes(["genres", "director", "release_date", "ratings"])
   .await
   .unwrap();
 ```

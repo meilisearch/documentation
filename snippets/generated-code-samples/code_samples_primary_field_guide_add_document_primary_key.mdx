@@ -107,14 +107,14 @@ client.Index("books").AddDocuments(documents, &refrenceNumber)
 ```
 
 ```csharp C#
-await index.AddDocumentsAsync(
+await client.Index("books").AddDocumentsAsync(
   new[] {
-      new Book {
-          ReferenceNumber = 287947,
-          Title = "Diary of a Wimpy Kid",
-          Author = "Jeff Kinney",
-          Genres = new string[] { "comedy", "humor" },
-          Price = 5.00
+      new {
+          reference_number = 287947,
+          title = "Diary of a Wimpy Kid",
+          author = "Jeff Kinney",
+          genres = new string[] { "comedy", "humor" },
+          price = 5.00
       }
   },
   "reference_number");

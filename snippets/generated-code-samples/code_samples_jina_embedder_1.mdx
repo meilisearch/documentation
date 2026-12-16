@@ -50,6 +50,54 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').updateSettings({
+  embedders: {
+    jina: {
+      source: 'rest',
+      apiKey: '<JINA_API_KEY>',
+      dimensions: 1024,
+      documentTemplate: "A product named '{{doc.name}}': {{doc.description}}",
+      url: 'https://api.jina.ai/v1/embeddings',
+      request: {
+        model: 'jina-embeddings-v5-text-small',
+        input: ['{{text}}', '{{..}}']
+      },
+      response: {
+        data: [
+          { embedding: '{{embedding}}' },
+          '{{..}}'
+        ]
+      }
+    }
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').update_settings({
+  'embedders': {
+    'jina': {
+      'source': 'rest',
+      'apiKey': '<JINA_API_KEY>',
+      'dimensions': 1024,
+      'documentTemplate': "A product named '{{doc.name}}': {{doc.description}}",
+      'url': 'https://api.jina.ai/v1/embeddings',
+      'request': {
+        'model': 'jina-embeddings-v5-text-small',
+        'input': ['{{text}}', '{{..}}']
+      },
+      'response': {
+        'data': [
+          {'embedding': '{{embedding}}'},
+          '{{..}}'
+        ]
+      }
+    }
+  }
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->updateEmbedders([
   'jina' => [
@@ -70,5 +118,107 @@ $client->index('INDEX_NAME')->updateEmbedders([
     ]
   ]
 ]);
+```
+
+```java Java
+HashMap<String, Embedder> embedders = new HashMap<>();
+embedders.put("jina", Embedder.builder()
+  .source(EmbedderSource.REST)
+  .apiKey("<JINA_API_KEY>")
+  .dimensions(1024)
+  .documentTemplate("A product named '{{doc.name}}': {{doc.description}}")
+  .url("https://api.jina.ai/v1/embeddings")
+  .request(Map.of(
+    "model", "jina-embeddings-v5-text-small",
+    "input", List.of("{{text}}", "{{..}}")))
+  .response(Map.of("data", List.of(Map.of("embedding", "{{embedding}}"), "{{..}}")))
+  .build());
+Settings settings = new Settings();
+settings.setEmbedders(embedders);
+client.index("INDEX_NAME").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').update_settings(
+  embedders: {
+    jina: {
+      source: 'rest',
+      api_key: '<JINA_API_KEY>',
+      dimensions: 1024,
+      document_template: "A product named '{{doc.name}}': {{doc.description}}",
+      url: 'https://api.jina.ai/v1/embeddings',
+      request: {
+        model: 'jina-embeddings-v5-text-small',
+        input: ['{{text}}', '{{..}}']
+      },
+      response: {
+        data: [
+          { embedding: '{{embedding}}' },
+          '{{..}}'
+        ]
+      }
+    }
+  }
+)
+```
+
+```csharp C#
+var settings = new Settings
+{
+    Embedders = new Dictionary<string, Embedder>
+    {
+        {
+            "jina", new Embedder
+            {
+                Source = EmbedderSource.Rest,
+                ApiKey = "<JINA_API_KEY>",
+                Dimensions = 1024,
+                DocumentTemplate = "A product named '{{doc.name}}': {{doc.description}}",
+                Url = "https://api.jina.ai/v1/embeddings",
+                Request = new Dictionary<string, object>
+                {
+                    { "model", "jina-embeddings-v5-text-small" },
+                    { "input", new[] { "{{text}}", "{{..}}" } }
+                },
+                Response = new Dictionary<string, object>
+                {
+                    { "data", new object[] { new { embedding = "{{embedding}}" }, "{{..}}" } }
+                }
+            }
+        }
+    }
+};
+await client.Index("INDEX_NAME").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("jina"),
+  Embedder {
+    source: EmbedderSource::Rest,
+    api_key: Some(String::from("<JINA_API_KEY>")),
+    dimensions: Some(1024),
+    document_template: Some(String::from("A product named '{{doc.name}}': {{doc.description}}")),
+    url: Some(String::from("https://api.jina.ai/v1/embeddings")),
+    request: Some(json!({
+      "model": "jina-embeddings-v5-text-small",
+      "input": ["{{text}}", "{{..}}"]
+    })),
+    response: Some(json!({
+      "data": [
+        { "embedding": "{{embedding}}" },
+        "{{..}}"
+      ]
+    })),
+    ..Embedder::default()
+  }
+)]);
+let settings = Settings::new().with_embedders(embedders);
+
+let task: TaskInfo = client
+  .index("INDEX_NAME")
+  .set_settings(&settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

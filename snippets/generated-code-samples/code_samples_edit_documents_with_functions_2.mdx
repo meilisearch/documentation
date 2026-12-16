@@ -11,9 +11,30 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').updateDocumentsByFunction({
+  function: 'doc.status = "archived"',
+  filter: 'release_date < "2000-01-01"'
+})
+```
+
+```python Python
+client.update_documents_by_function('movies', {
+  'function': 'doc.status = "archived"',
+  'filter': 'release_date < "2000-01-01"'
+})
+```
+
 ```php PHP
 $client->index('movies')->updateDocumentsByFunction('doc.status = "archived"', [
   'filter' => 'release_date < "2000-01-01"'
 ]);
+```
+
+```ruby Ruby
+client.index('movies').update_documents_by_function(
+  function: 'doc.status = "archived"',
+  filter: 'release_date < "2000-01-01"'
+)
 ```
 </CodeGroup>

@@ -23,11 +23,75 @@ curl \
   ]'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').updateLocalizedAttributes([
+  { attributePatterns: ['*_en'], locales: ['eng'] },
+  { attributePatterns: ['*_de'], locales: ['deu'] },
+  { attributePatterns: ['*_fr'], locales: ['fra'] }
+])
+```
+
+```python Python
+client.index('INDEX_NAME').update_localized_attributes([
+  {'attributePatterns': ['*_en'], 'locales': ['eng']},
+  {'attributePatterns': ['*_de'], 'locales': ['deu']},
+  {'attributePatterns': ['*_fr'], 'locales': ['fra']}
+])
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->updateLocalizedAttributes([
   ['attributePatterns' => ['*_en'], 'locales' => ['eng']],
   ['attributePatterns' => ['*_de'], 'locales' => ['deu']],
   ['attributePatterns' => ['*_fr'], 'locales' => ['fra']]
 ]);
+```
+
+```java Java
+LocalizedAttribute english = new LocalizedAttribute();
+english.setAttributePatterns(new String[] {"*_en"});
+english.setLocales(new String[] {"eng"});
+
+LocalizedAttribute german = new LocalizedAttribute();
+german.setAttributePatterns(new String[] {"*_de"});
+german.setLocales(new String[] {"deu"});
+
+LocalizedAttribute french = new LocalizedAttribute();
+french.setAttributePatterns(new String[] {"*_fr"});
+french.setLocales(new String[] {"fra"});
+
+client.index("INDEX_NAME").updateLocalizedAttributesSettings(
+  new LocalizedAttribute[] {english, german, french});
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').update_localized_attributes([
+  { attribute_patterns: ['*_en'], locales: ['eng'] },
+  { attribute_patterns: ['*_de'], locales: ['deu'] },
+  { attribute_patterns: ['*_fr'], locales: ['fra'] }
+])
+```
+
+```rust Rust
+let localized_attributes = vec![
+  LocalizedAttributes {
+    attribute_patterns: vec!["*_en".to_string()],
+    locales: vec!["eng".to_string()],
+  },
+  LocalizedAttributes {
+    attribute_patterns: vec!["*_de".to_string()],
+    locales: vec!["deu".to_string()],
+  },
+  LocalizedAttributes {
+    attribute_patterns: vec!["*_fr".to_string()],
+    locales: vec!["fra".to_string()],
+  },
+];
+
+let task: TaskInfo = client
+  .index("INDEX_NAME")
+  .set_localized_attributes(&localized_attributes)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

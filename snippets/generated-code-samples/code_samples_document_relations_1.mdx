@@ -23,11 +23,66 @@ curl \
   ]'
 ```
 
+```javascript JS
+client.index('actors').addDocuments([
+  { id: 1, name: 'Tom Hanks', born: 1956 },
+  { id: 2, name: 'Robin Wright', born: 1966 },
+  { id: 3, name: 'Gary Sinise', born: 1955 }
+])
+```
+
+```python Python
+client.index('actors').add_documents([
+  {'id': 1, 'name': 'Tom Hanks', 'born': 1956},
+  {'id': 2, 'name': 'Robin Wright', 'born': 1966},
+  {'id': 3, 'name': 'Gary Sinise', 'born': 1955}
+])
+```
+
 ```php PHP
 $client->index('actors')->addDocuments([
   ['id' => 1, 'name' => 'Tom Hanks', 'born' => 1956],
   ['id' => 2, 'name' => 'Robin Wright', 'born' => 1966],
   ['id' => 3, 'name' => 'Gary Sinise', 'born' => 1955]
 ]);
+```
+
+```java Java
+client.index("actors").addDocuments("["
+  + "{\"id\": 1, \"name\": \"Tom Hanks\", \"born\": 1956},"
+  + "{\"id\": 2, \"name\": \"Robin Wright\", \"born\": 1966},"
+  + "{\"id\": 3, \"name\": \"Gary Sinise\", \"born\": 1955}"
+  + "]");
+```
+
+```ruby Ruby
+client.index('actors').add_documents([
+  { id: 1, name: 'Tom Hanks', born: 1956 },
+  { id: 2, name: 'Robin Wright', born: 1966 },
+  { id: 3, name: 'Gary Sinise', born: 1955 }
+])
+```
+
+```csharp C#
+var actors = new[]
+{
+    new { id = 1, name = "Tom Hanks", born = 1956 },
+    new { id = 2, name = "Robin Wright", born = 1966 },
+    new { id = 3, name = "Gary Sinise", born = 1955 }
+};
+await client.Index("actors").AddDocumentsAsync(actors);
+```
+
+```rust Rust
+let actors = vec![
+  json!({ "id": 1, "name": "Tom Hanks", "born": 1956 }),
+  json!({ "id": 2, "name": "Robin Wright", "born": 1966 }),
+  json!({ "id": 3, "name": "Gary Sinise", "born": 1955 }),
+];
+let task: TaskInfo = client
+  .index("actors")
+  .add_documents(&actors, None)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

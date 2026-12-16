@@ -9,4 +9,26 @@ curl \
     "dynamicSearchRules": true
   }'
 ```
+
+```javascript JS
+client.updateExperimentalFeatures({
+  dynamicSearchRules: true
+})
+```
+
+```python Python
+client.update_experimental_features({'dynamicSearchRules': True})
+```
+
+```java Java
+client.experimentalFeatures(Map.of("dynamicSearchRules", true));
+```
+
+```ruby Ruby
+client.update_experimental_features(dynamic_search_rules: true)
+```
+
+```csharp C#
+await client.EnableDynamicSearchRules();
+```
 </CodeGroup>

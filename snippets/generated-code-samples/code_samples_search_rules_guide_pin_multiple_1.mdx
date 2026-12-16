@@ -30,6 +30,50 @@ curl \
   }'
 ```
 
+```javascript JS
+client.updateDynamicSearchRule('coffee-top-picks', {
+  description: 'Show our two coffee picks first for coffee searches',
+  active: true,
+  conditions: {
+    query: {
+      words: 'coffee'
+    }
+  },
+  actions: {
+    pin: [
+      {
+        indexUid: 'products',
+        id: '5',
+        position: 0
+      },
+      {
+        indexUid: 'products',
+        id: '3',
+        position: 1
+      }
+    ]
+  }
+})
+```
+
+```python Python
+client.update_dynamic_search_rule('coffee-top-picks', {
+  'description': 'Show our two coffee picks first for coffee searches',
+  'active': True,
+  'conditions': {
+    'query': {
+      'words': 'coffee'
+    }
+  },
+  'actions': {
+    'pin': [
+      {'indexUid': 'products', 'id': '5', 'position': 0},
+      {'indexUid': 'products', 'id': '3', 'position': 1}
+    ]
+  }
+})
+```
+
 ```php PHP
 $client->updateDynamicSearchRule(
   (new UpdateDynamicSearchRuleQuery('coffee-top-picks'))
@@ -55,5 +99,38 @@ $client->updateDynamicSearchRule(
       ]
     ])
 );
+```
+
+```java Java
+DynamicSearchRule rule = new DynamicSearchRule();
+rule.setDescription("Show our two coffee picks first for coffee searches");
+rule.setActive(true);
+rule.setConditions(Map.of("query", Map.of("words", "coffee")));
+rule.setActions(Map.of(
+    "pin", List.of(
+        Map.of("indexUid", "products", "id", "5", "position", 0),
+        Map.of("indexUid", "products", "id", "3", "position", 1))));
+client.updateDynamicSearchRule("coffee-top-picks", rule);
+```
+
+```csharp C#
+var rule = new PatchDynamicSearchRule
+{
+    Description = "Show our two coffee picks first for coffee searches",
+    Active = true,
+    Conditions = new DynamicSearchRuleConditions
+    {
+        Query = new QueryCondition { Words = "coffee" }
+    },
+    Actions = new DSRActions
+    {
+        Pin = new[]
+        {
+            new DSRPin { IndexUid = "products", Id = "5", Position = 0 },
+            new DSRPin { IndexUid = "products", Id = "3", Position = 1 }
+        }
+    }
+};
+await client.CreateOrUpdateDynamicSearchRuleAsync("coffee-top-picks", rule);
 ```
 </CodeGroup>

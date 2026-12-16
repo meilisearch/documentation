@@ -8,7 +8,7 @@ meili task list \
 
 ```bash cURL
 curl \
-  -X GET 'MEILISEARCH_URL/tasks?limit=2&from=10 \
+  -X GET 'MEILISEARCH_URL/tasks?limit=2&from=10' \
   -H 'Authorization: Bearer API_KEY'
 ```
 
@@ -48,16 +48,16 @@ client.GetTasks(&meilisearch.TasksQuery{
 ```
 
 ```csharp C#
-ResourceResults<TaskInfo> taskResult = await client.GetTasksAsync(new TasksQuery { Limit = 2, From = 10 });
+var taskResult = await client.GetTasksAsync(new TasksQuery { Limit = 2, From = 10 });
 ```
 
 ```rust Rust
-let mut query = TasksSearchQuery::new(&client)
-    .with_limit(2)
-    .with_from(10)
-    .execute()
-    .await
-    .unwrap();
+let tasks: TasksResults = TasksSearchQuery::new(&client)
+  .with_limit(2)
+  .with_from(10)
+  .execute()
+  .await
+  .unwrap();
 ```
 
 ```swift Swift

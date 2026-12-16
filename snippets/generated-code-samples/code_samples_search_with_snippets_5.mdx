@@ -25,6 +25,26 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').search('space adventure', {
+  attributesToHighlight: ['title', 'overview'],
+  attributesToCrop: ['overview'],
+  cropLength: 30,
+  highlightPreTag: '<mark>',
+  highlightPostTag: '</mark>'
+})
+```
+
+```python Python
+client.index('movies').search('space adventure', {
+  'attributesToHighlight': ['title', 'overview'],
+  'attributesToCrop': ['overview'],
+  'cropLength': 30,
+  'highlightPreTag': '<mark>',
+  'highlightPostTag': '</mark>'
+})
+```
+
 ```php PHP
 $client->index('movies')->search('space adventure', [
   'attributesToHighlight' => ['title', 'overview'],
@@ -33,5 +53,54 @@ $client->index('movies')->search('space adventure', [
   'highlightPreTag' => '<mark>',
   'highlightPostTag' => '</mark>'
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("space adventure")
+  .attributesToHighlight(new String[] {"title", "overview"})
+  .attributesToCrop(new String[] {"overview"})
+  .cropLength(30)
+  .highlightPreTag("<mark>")
+  .highlightPostTag("</mark>")
+  .build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('space adventure', {
+  attributes_to_highlight: ['title', 'overview'],
+  attributes_to_crop: ['overview'],
+  crop_length: 30,
+  highlight_pre_tag: '<mark>',
+  highlight_post_tag: '</mark>'
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    AttributesToHighlight = new[] { "title", "overview" },
+    AttributesToCrop = new[] { "overview" },
+    CropLength = 30,
+    HighlightPreTag = "<mark>",
+    HighlightPostTag = "</mark>"
+};
+await client.Index("movies").SearchAsync<Movie>("space adventure", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("space adventure")
+  .with_attributes_to_highlight(Selectors::Some(&["title", "overview"]))
+  .with_attributes_to_crop(Selectors::Some(&[("overview", None)]))
+  .with_crop_length(30)
+  .with_highlight_pre_tag("<mark>")
+  .with_highlight_post_tag("</mark>")
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

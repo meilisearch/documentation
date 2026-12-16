@@ -17,7 +17,40 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').deleteDocuments({
+  filter: "status = 'archived'"
+})
+```
+
+```python Python
+client.index('products').delete_documents(filter="status = 'archived'")
+```
+
 ```php PHP
 $client->index('products')->deleteDocumentsByFilter('status = \'archived\'');
+```
+
+```java Java
+client.index("products").deleteDocumentsByFilter("status = 'archived'");
+```
+
+```ruby Ruby
+client.index('products').delete_documents(filter: "status = 'archived'")
+```
+
+```csharp C#
+await client.Index("products").DeleteDocumentsAsync(new DeleteDocumentsQuery { Filter = "status = 'archived'" });
+```
+
+```rust Rust
+let index = client.index("products");
+let task: TaskInfo = index
+  .delete_documents_with(
+    DocumentDeletionQuery::new(&index)
+      .with_filter("status = 'archived'"),
+  )
+  .await
+  .unwrap();
 ```
 </CodeGroup>

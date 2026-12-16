@@ -46,7 +46,7 @@ TaskInfo task = await client.UpdateIndexAsync("movies", "id");
 
 ```rust Rust
 let task = IndexUpdater::new("movies", &client)
-  .with_primary_key("movie_review_id")
+  .with_primary_key("id")
   .execute()
   .await
   .unwrap();

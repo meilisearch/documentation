@@ -83,20 +83,21 @@ $client->multiSearch([
 
 ```java Java
 MultiSearchRequest multiSearchRequest = new MultiSearchRequest();
-multiIndexSearch.addQuery(new IndexSearchRequest("movies").setQuery("pooh").setLimit(5));
-multiIndexSearch.addQuery(new IndexSearchRequest("movies").setQuery("nemo").setLimit(5));
-multiIndexSearch.addQuery(new IndexSearchRequest("movie_ratings").setQuery("us"));
+multiSearchRequest.addQuery(new IndexSearchRequest("movies").setQuery("pooh").setLimit(5));
+multiSearchRequest.addQuery(new IndexSearchRequest("movies").setQuery("nemo").setLimit(5));
+multiSearchRequest.addQuery(new IndexSearchRequest("movie_ratings").setQuery("us"));
 
 client.multiSearch(multiSearchRequest);
 ```
 
 ```ruby Ruby
-client.multi_search([
-  { index_uid: 'books', q: 'prince' },
-  { index_uid: 'movies', q: 'pooh', limit: 5 }
-  { index_uid: 'movies', q: 'nemo', limit: 5 }
-  { index_uid: 'movie_ratings', q: 'us' }
-])
+client.multi_search(
+  queries: [
+    { index_uid: 'movies', q: 'pooh', limit: 5 },
+    { index_uid: 'movies', q: 'nemo', limit: 5 },
+    { index_uid: 'movie_ratings', q: 'us' }
+  ]
+)
 ```
 
 ```go Go
@@ -127,7 +128,7 @@ await client.MultiSearchAsync(new MultiSearchQuery()
     {
         new SearchQuery() {
           IndexUid = "movies",
-          Q = "booh",
+          Q = "pooh",
           Limit = 5
         },
         new SearchQuery() {

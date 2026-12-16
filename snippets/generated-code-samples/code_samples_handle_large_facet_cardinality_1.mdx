@@ -17,7 +17,46 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').updateFaceting({
+  maxValuesPerFacet: 200
+})
+```
+
+```python Python
+client.index('products').update_faceting_settings({
+  'maxValuesPerFacet': 200
+})
+```
+
 ```php PHP
 $client->index('products')->updateFaceting(['maxValuesPerFacet' => 200]);
+```
+
+```java Java
+Faceting newFaceting = new Faceting();
+newFaceting.setMaxValuesPerFacet(200);
+client.index("products").updateFacetingSettings(newFaceting);
+```
+
+```ruby Ruby
+client.index('products').update_faceting(max_values_per_facet: 200)
+```
+
+```csharp C#
+await client.Index("products").UpdateFacetingAsync(new Faceting { MaxValuesPerFacet = 200 });
+```
+
+```rust Rust
+let faceting = FacetingSettings {
+  max_values_per_facet: 200,
+  sort_facet_values_by: None,
+};
+
+let task: TaskInfo = client
+  .index("products")
+  .set_faceting(&faceting)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

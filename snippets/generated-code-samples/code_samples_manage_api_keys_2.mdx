@@ -21,11 +21,72 @@ curl \
   }'
 ```
 
+```javascript JS
+client.createKey({
+  description: 'Documents admin for products and reviews',
+  actions: ['documents.add', 'documents.get', 'documents.delete'],
+  indexes: ['products', 'reviews'],
+  expiresAt: null
+})
+```
+
+```python Python
+client = Client('MEILISEARCH_URL', 'MASTER_KEY')
+client.create_key(options={
+  'description': 'Documents admin for products and reviews',
+  'actions': ['documents.add', 'documents.get', 'documents.delete'],
+  'indexes': ['products', 'reviews'],
+  'expiresAt': None
+})
+```
+
 ```php PHP
 $client->createKey(new CreateKeyQuery(
   actions: [KeyAction::DocumentsAdd, KeyAction::DocumentsGet, KeyAction::DocumentsDelete],
   indexes: ['products', 'reviews'],
   description: 'Documents admin for products and reviews'
 ));
+```
+
+```java Java
+Key keyInfo = new Key();
+keyInfo.setDescription("Documents admin for products and reviews");
+keyInfo.setActions(new String[] {"documents.add", "documents.get", "documents.delete"});
+keyInfo.setIndexes(new String[] {"products", "reviews"});
+keyInfo.setExpiresAt(null);
+
+client.createKey(keyInfo);
+```
+
+```ruby Ruby
+client.create_key(
+  description: 'Documents admin for products and reviews',
+  actions: ['documents.add', 'documents.get', 'documents.delete'],
+  indexes: ['products', 'reviews'],
+  expires_at: nil
+)
+```
+
+```csharp C#
+Key keyOptions = new Key
+{
+    Description = "Documents admin for products and reviews",
+    Actions = new KeyAction[] { KeyAction.DocumentsAdd, KeyAction.DocumentsGet, KeyAction.DocumentsDelete },
+    Indexes = new string[] { "products", "reviews" },
+    ExpiresAt = null
+};
+await client.CreateKeyAsync(keyOptions);
+```
+
+```rust Rust
+let mut key_options = KeyBuilder::new();
+key_options
+  .with_description("Documents admin for products and reviews")
+  .with_actions([Action::DocumentsAdd, Action::DocumentsGet, Action::DocumentsDelete])
+  .with_indexes(["products", "reviews"]);
+let key = client
+  .create_key(key_options)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

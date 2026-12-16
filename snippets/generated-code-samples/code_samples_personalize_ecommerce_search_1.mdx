@@ -25,11 +25,35 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').search('headphones', {
+  personalize: {
+    userContext: 'Frequently buys electronics. Prefers Samsung, Sony. Budget-conscious shopper. Recently searched for wireless earbuds, portable speakers.'
+  }
+})
+```
+
+```python Python
+client.index('products').search('headphones', {
+  'personalize': {
+    'userContext': 'Frequently buys electronics. Prefers Samsung, Sony. Budget-conscious shopper. Recently searched for wireless earbuds, portable speakers.'
+  }
+})
+```
+
 ```php PHP
 $client->index('products')->search('headphones', [
   'personalize' => [
     'userContext' => 'Frequently buys electronics. Prefers Samsung, Sony. Budget-conscious shopper. Recently searched for wireless earbuds, portable speakers.'
   ]
 ]);
+```
+
+```ruby Ruby
+client.index('products').search('headphones', {
+  personalize: {
+    userContext: 'Frequently buys electronics. Prefers Samsung, Sony. Budget-conscious shopper. Recently searched for wireless earbuds, portable speakers.'
+  }
+})
 ```
 </CodeGroup>

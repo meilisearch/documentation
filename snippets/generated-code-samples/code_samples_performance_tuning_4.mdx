@@ -14,7 +14,35 @@ curl \
   --data-binary '500'
 ```
 
+```javascript JS
+client.index('products').updateSearchCutoffMs(500)
+```
+
+```python Python
+client.index('products').update_search_cutoff_ms(500)
+```
+
 ```php PHP
 $client->index('products')->updateSearchCutoffMs(500);
+```
+
+```java Java
+client.index("products").updateSearchCutoffMsSettings(500);
+```
+
+```ruby Ruby
+client.index('products').update_search_cutoff_ms(500)
+```
+
+```csharp C#
+await client.Index("products").UpdateSearchCutoffMsAsync(500);
+```
+
+```rust Rust
+let task: TaskInfo = client
+  .index("products")
+  .set_search_cutoff_ms(Some(500))
+  .await
+  .unwrap();
 ```
 </CodeGroup>

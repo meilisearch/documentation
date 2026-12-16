@@ -29,6 +29,28 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').updateEmbedders({
+  default: {
+    source: 'openAi',
+    apiKey: 'OPEN_AI_API_KEY',
+    model: 'text-embedding-3-large',
+    binaryQuantized: true
+  }
+})
+```
+
+```python Python
+client.index('products').update_embedders({
+  'default': {
+    'source': 'openAi',
+    'apiKey': 'OPEN_AI_API_KEY',
+    'model': 'text-embedding-3-large',
+    'binaryQuantized': True
+  }
+})
+```
+
 ```php PHP
 $client->index('products')->updateEmbedders([
   'default' => [
@@ -38,5 +60,61 @@ $client->index('products')->updateEmbedders([
     'binaryQuantized' => true
   ]
 ]);
+```
+
+```java Java
+Map<String, Embedder> embedders = new HashMap<>();
+embedders.put("default", Embedder.builder()
+  .source(EmbedderSource.OPEN_AI)
+  .apiKey("OPEN_AI_API_KEY")
+  .model("text-embedding-3-large")
+  .binaryQuantized(true)
+  .build());
+client.index("products").updateEmbeddersSettings(embedders);
+```
+
+```ruby Ruby
+client.index('products').update_embedders(
+  default: {
+    source: 'openAi',
+    api_key: 'OPEN_AI_API_KEY',
+    model: 'text-embedding-3-large',
+    binary_quantized: true
+  }
+)
+```
+
+```csharp C#
+var embedders = new Dictionary<string, Embedder>
+{
+    {
+        "default", new Embedder
+        {
+            Source = EmbedderSource.OpenAi,
+            ApiKey = "OPEN_AI_API_KEY",
+            Model = "text-embedding-3-large",
+            BinaryQuantized = true
+        }
+    }
+};
+await client.Index("products").UpdateEmbeddersAsync(embedders);
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("default"),
+  Embedder {
+    source: EmbedderSource::OpenAi,
+    api_key: Some(String::from("OPEN_AI_API_KEY")),
+    model: Some(String::from("text-embedding-3-large")),
+    binary_quantized: Some(true),
+    ..Embedder::default()
+  }
+)]);
+let task: TaskInfo = client
+  .index("products")
+  .set_embedders(&embedders)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

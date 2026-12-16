@@ -40,7 +40,7 @@ client.index("books").updatePaginationSettings(newPagination);
 ```
 
 ```ruby Ruby
-index('books').update_pagination({ max_total_hits: 100 })
+client.index('books').update_pagination({ max_total_hits: 100 })
 ```
 
 ```go Go
@@ -51,9 +51,9 @@ client.Index("books").UpdatePagination(&meilisearch.Pagination{
 
 ```csharp C#
 var pagination = new Pagination {
-  MaxTotalHits = 20
+  MaxTotalHits = 100
 };
-await client.Index("movies").UpdatePaginationAsync(pagination);
+await client.Index("books").UpdatePaginationAsync(pagination);
 ```
 
 ```rust Rust

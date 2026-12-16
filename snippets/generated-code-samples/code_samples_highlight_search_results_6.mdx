@@ -19,10 +19,61 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').search('mystery', {
+  attributesToCrop: ['overview'],
+  cropMarker: ' [...]'
+})
+```
+
+```python Python
+client.index('movies').search('mystery', {
+  'attributesToCrop': ['overview'],
+  'cropMarker': ' [...]'
+})
+```
+
 ```php PHP
 $client->index('movies')->search('mystery', [
   'attributesToCrop' => ['overview'],
   'cropMarker' => ' [...]'
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("mystery")
+  .attributesToCrop(new String[] {"overview"})
+  .cropMarker(" [...]")
+  .build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('mystery', {
+  attributes_to_crop: ['overview'],
+  crop_marker: ' [...]'
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    AttributesToCrop = new[] { "overview" },
+    CropMarker = " [...]"
+};
+await client.Index("movies").SearchAsync<Movie>("mystery", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("mystery")
+  .with_attributes_to_crop(Selectors::Some(&[("overview", None)]))
+  .with_crop_marker(" [...]")
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

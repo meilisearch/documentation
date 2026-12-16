@@ -21,4 +21,26 @@ curl \
     ]
   }'
 ```
+
+```javascript JS
+client.index('movies').updateSettings({
+  foreignKeys: [
+    {
+      fieldName: 'actors',
+      foreignIndexUid: 'actors'
+    }
+  ]
+})
+```
+
+```python Python
+client.index('movies').update_settings({
+  'foreignKeys': [
+    {
+      'fieldName': 'actors',
+      'foreignIndexUid': 'actors'
+    }
+  ]
+})
+```
 </CodeGroup>

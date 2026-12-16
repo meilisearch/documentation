@@ -19,10 +19,59 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').updateSettings({
+  filterableAttributes: ['genres', 'release_date'],
+  sortableAttributes: ['rating', 'release_date']
+})
+```
+
+```python Python
+client.index('movies').update_settings({
+  'filterableAttributes': ['genres', 'release_date'],
+  'sortableAttributes': ['rating', 'release_date']
+})
+```
+
 ```php PHP
 $client->index('movies')->updateSettings([
   'filterableAttributes' => ['genres', 'release_date'],
   'sortableAttributes' => ['rating', 'release_date']
 ]);
+```
+
+```java Java
+Settings settings = new Settings();
+settings.setFilterableAttributes(new String[] {"genres", "release_date"});
+settings.setSortableAttributes(new String[] {"rating", "release_date"});
+client.index("movies").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('movies').update_settings(
+  filterable_attributes: ['genres', 'release_date'],
+  sortable_attributes: ['rating', 'release_date']
+)
+```
+
+```csharp C#
+var settings = new Settings
+{
+    FilterableAttributes = new FilterableAttribute[] { "genres", "release_date" },
+    SortableAttributes = new[] { "rating", "release_date" }
+};
+await client.Index("movies").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let settings = Settings::new()
+  .with_filterable_attributes(["genres", "release_date"])
+  .with_sortable_attributes(["rating", "release_date"]);
+
+let task: TaskInfo = client
+  .index("movies")
+  .set_settings(&settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

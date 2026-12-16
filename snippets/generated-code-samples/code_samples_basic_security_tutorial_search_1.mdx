@@ -14,13 +14,37 @@ curl \
   --data-binary '{ "q": "appointments" }'
 ```
 
+```javascript JS
+client.index('medical_records').search('appointments')
+```
+
+```python Python
+client = Client('MEILISEARCH_URL', 'DEFAULT_SEARCH_API_KEY')
+client.index('medical_records').search('appointments')
+```
+
 ```php PHP
 $client = new Client('MEILISEARCH_URL', 'DEFAULT_SEARCH_API_KEY');
 $client->index('medical_records')->search('appointments');
 ```
 
+```java Java
+Client client = new Client(new Config("MEILISEARCH_URL", "DEFAULT_SEARCH_API_KEY"));
+client.index("medical_records").search("appointments");
+```
+
+```ruby Ruby
+client = Meilisearch::Client.new('MEILISEARCH_URL', 'DEFAULT_SEARCH_API_KEY')
+client.index('medical_records').search('appointments')
+```
+
+```csharp C#
+MeilisearchClient client = new MeilisearchClient("MEILISEARCH_URL", "DEFAULT_SEARCH_API_KEY");
+await client.Index("medical_records").SearchAsync<Patient>("appointments");
+```
+
 ```rust Rust
-let client = Client::new("MEILISEARCH_URL", Some("DEFAULT_SEARCH_API_KEY"));
+let client = Client::new("MEILISEARCH_URL", Some("DEFAULT_SEARCH_API_KEY")).unwrap();
 let index = client.index("medical_records");
 index
   .search()

@@ -23,6 +23,28 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').search('', {
+  vector: [0, 1, 2],
+  filter: 'price < 10',
+  sort: ['price:asc'],
+  hybrid: {
+    embedder: 'EMBEDDER_NAME'
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').search('', {
+  'vector': [0, 1, 2],
+  'filter': 'price < 10',
+  'sort': ['price:asc'],
+  'hybrid': {
+    'embedder': 'EMBEDDER_NAME'
+  }
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->search(null, [
   'vector' => [0, 1, 2],
@@ -32,5 +54,48 @@ $client->index('INDEX_NAME')->search(null, [
     'embedder' => 'EMBEDDER_NAME'
   ]
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .vector(new Double[] {0.0, 1.0, 2.0})
+  .filter(new String[] {"price < 10"})
+  .sort(new String[] {"price:asc"})
+  .hybrid(Hybrid.builder().embedder("EMBEDDER_NAME").build())
+  .build();
+client.index("INDEX_NAME").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').search('', {
+  vector: [0, 1, 2],
+  filter: 'price < 10',
+  sort: ['price:asc'],
+  hybrid: { embedder: 'EMBEDDER_NAME' }
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Vector = new double[] { 0, 1, 2 },
+    Filter = "price < 10",
+    Sort = new[] { "price:asc" },
+    Hybrid = new HybridSearch { Embedder = "EMBEDDER_NAME", SemanticRatio = 0.5 }
+};
+await client.Index("INDEX_NAME").SearchAsync<Product>(null, searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<serde_json::Value> = client
+  .index("INDEX_NAME")
+  .search()
+  .with_vector(&[0.0, 1.0, 2.0])
+  .with_filter("price < 10")
+  .with_sort(&["price:asc"])
+  .with_hybrid("EMBEDDER_NAME", 0.5)
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

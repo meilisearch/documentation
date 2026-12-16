@@ -60,7 +60,7 @@ await client.Index("games").SearchAsync<Game>("", sort);
 let results: SearchResults<Game> = client
   .index("games")
   .search()
-  .with_sort(["release_timestamp:desc"])
+  .with_sort(&["release_timestamp:desc"])
   .execute()
   .await
   .unwrap();

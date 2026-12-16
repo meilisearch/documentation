@@ -25,7 +25,7 @@ $client->cancelTasks((new CancelTasksQuery())->setUids([1, 2]));
 ```
 
 ```java Java
-CancelTasksQuery query = new CancelTasksQuery().setUids(new int[] {1, 2})
+CancelTasksQuery query = new CancelTasksQuery().setUids(new int[] {1, 2});
 client.cancelTasks(query);
 ```
 
@@ -45,9 +45,9 @@ await client.CancelTasksAsync(new CancelTasksQuery { Uids = new List<int> { 1, 2
 
 ```rust Rust
 let mut query = tasks::TasksCancelQuery::new(&client);
-query.with_uids([1, 2]);
+query.with_uids(&[1, 2]);
 
-let res = client.cancel_task_with(&query).await.unwrap();
+let res = client.cancel_tasks_with(&query).await.unwrap();
 ```
 
 ```swift Swift

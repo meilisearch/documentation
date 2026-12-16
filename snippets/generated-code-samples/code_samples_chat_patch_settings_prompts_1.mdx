@@ -14,6 +14,16 @@ curl \
   }'
 ```
 
+```python Python
+client.update_chat_workspace_settings('WORKSPACE_NAME', {
+  'prompts': {
+    'searchDescription': 'Search the outdoor gear catalog whenever the user asks about products, prices, availability, or specifications. Do not use it for generic small talk.',
+    'searchQParam': 'A short natural-language query capturing the user intent. Rewrite long questions into 3 to 8 keywords. Preserve product names and brand names verbatim.',
+    'searchIndexUidParam': 'Choose between: "products" for physical gear, accessories, and apparel; "guides" for how-to articles and buying guides; "reviews" for customer reviews and ratings. Use "products" by default.'
+  }
+})
+```
+
 ```php PHP
 $client->chatWorkspace('WORKSPACE_NAME')->updateSettings([
   'prompts' => [
@@ -22,5 +32,20 @@ $client->chatWorkspace('WORKSPACE_NAME')->updateSettings([
     'searchIndexUidParam' => 'Choose between: "products" for physical gear, accessories, and apparel; "guides" for how-to articles and buying guides; "reviews" for customer reviews and ratings. Use "products" by default.'
   ]
 ]);
+```
+
+```rust Rust
+let mut prompts = ChatPrompts::new();
+prompts
+  .set_search_description("Search the outdoor gear catalog whenever the user asks about products, prices, availability, or specifications. Do not use it for generic small talk.")
+  .set_search_q_param("A short natural-language query capturing the user intent. Rewrite long questions into 3 to 8 keywords. Preserve product names and brand names verbatim.")
+  .set_search_index_uid_param(r#"Choose between: "products" for physical gear, accessories, and apparel; "guides" for how-to articles and buying guides; "reviews" for customer reviews and ratings. Use "products" by default."#);
+let mut settings = ChatWorkspaceSettings::new();
+settings.set_prompts(prompts);
+
+let updated: ChatWorkspaceSettings = client
+  .update_chat_workspace_settings("WORKSPACE_NAME", &settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

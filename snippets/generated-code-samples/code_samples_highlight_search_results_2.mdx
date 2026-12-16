@@ -18,9 +18,54 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').search('knight', {
+  attributesToHighlight: ['*']
+})
+```
+
+```python Python
+client.index('movies').search('knight', {
+  'attributesToHighlight': ['*']
+})
+```
+
 ```php PHP
 $client->index('movies')->search('knight', [
   'attributesToHighlight' => ['*']
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("knight")
+  .attributesToHighlight(new String[] {"*"})
+  .build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('knight', {
+  attributes_to_highlight: ['*']
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    AttributesToHighlight = new[] { "*" }
+};
+await client.Index("movies").SearchAsync<Movie>("knight", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("knight")
+  .with_attributes_to_highlight(Selectors::All)
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

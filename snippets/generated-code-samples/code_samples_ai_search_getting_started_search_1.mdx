@@ -21,11 +21,60 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('kitchenware').search('kitchen utensils made of wood', {
+  hybrid: {
+    embedder: 'products-openai'
+  }
+})
+```
+
+```python Python
+client.index('kitchenware').search('kitchen utensils made of wood', {
+  'hybrid': {
+    'embedder': 'products-openai'
+  }
+})
+```
+
 ```php PHP
 $client->index('kitchenware')->search('kitchen utensils made of wood', [
   'hybrid' => [
     'embedder' => 'products-openai'
   ]
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("kitchen utensils made of wood")
+  .hybrid(Hybrid.builder().embedder("products-openai").build())
+  .build();
+client.index("kitchenware").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('kitchenware').search('kitchen utensils made of wood', {
+  hybrid: { embedder: 'products-openai' }
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Hybrid = new HybridSearch { Embedder = "products-openai", SemanticRatio = 0.5 }
+};
+await client.Index("kitchenware").SearchAsync<Product>("kitchen utensils made of wood", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<serde_json::Value> = client
+  .index("kitchenware")
+  .search()
+  .with_query("kitchen utensils made of wood")
+  .with_hybrid("products-openai", 0.5)
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

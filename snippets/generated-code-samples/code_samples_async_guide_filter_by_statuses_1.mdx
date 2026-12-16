@@ -30,7 +30,7 @@ client.getTasks(query);
 ```
 
 ```ruby Ruby
-client.get_tasks(statuses: ['failed', 'canceled'])
+client.tasks(statuses: ['failed', 'canceled'])
 ```
 
 ```go Go
@@ -43,11 +43,11 @@ client.GetTasks(&meilisearch.TasksQuery{
 ```
 
 ```csharp C#
-await client.GetTasksAsync(new TasksQuery { Statuses = new List<TaskInfoStatus> { TaskInfoStatus.Failed, TaskInfoStatus.Canceled } });
+await client.GetTasksAsync(new TasksQuery { Statuses = new List<TaskInfoStatus> { TaskInfoStatus.Failed } });
 ```
 
 ```rust Rust
-let mut query = TasksQuery::new(&client);
+let mut query = TasksSearchQuery::new(&client);
 let tasks = query
   .with_statuses(["failed"])
   .execute()

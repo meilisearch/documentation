@@ -19,6 +19,36 @@ curl \
   }'
 ```
 
+```javascript JS
+client.updateNetwork({
+  remotes: {
+    'ms-03': {
+      url: 'http://ms-03.example.com:7703',
+      searchApiKey: 'SEARCH_KEY_03',
+      writeApiKey: 'WRITE_KEY_03'
+    }
+  },
+  shards: {
+    'shard-a': { addRemotes: ['ms-03'] }
+  }
+})
+```
+
+```python Python
+client.add_or_update_networks({
+  'remotes': {
+    'ms-03': {
+      'url': 'http://ms-03.example.com:7703',
+      'searchApiKey': 'SEARCH_KEY_03',
+      'writeApiKey': 'WRITE_KEY_03'
+    }
+  },
+  'shards': {
+    'shard-a': {'addRemotes': ['ms-03']}
+  }
+})
+```
+
 ```php PHP
 $client->addRemote('ms-03', [
   'url' => 'http://ms-03.example.com:7703',

@@ -21,11 +21,68 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').search('american hero', {
+  attributesToHighlight: ['title', 'overview'],
+  highlightPreTag: '<mark>',
+  highlightPostTag: '</mark>'
+})
+```
+
+```python Python
+client.index('movies').search('american hero', {
+  'attributesToHighlight': ['title', 'overview'],
+  'highlightPreTag': '<mark>',
+  'highlightPostTag': '</mark>'
+})
+```
+
 ```php PHP
 $client->index('movies')->search('american hero', [
   'attributesToHighlight' => ['title', 'overview'],
   'highlightPreTag' => '<mark>',
   'highlightPostTag' => '</mark>'
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("american hero")
+  .attributesToHighlight(new String[] {"title", "overview"})
+  .highlightPreTag("<mark>")
+  .highlightPostTag("</mark>")
+  .build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('american hero', {
+  attributes_to_highlight: ['title', 'overview'],
+  highlight_pre_tag: '<mark>',
+  highlight_post_tag: '</mark>'
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    AttributesToHighlight = new[] { "title", "overview" },
+    HighlightPreTag = "<mark>",
+    HighlightPostTag = "</mark>"
+};
+await client.Index("movies").SearchAsync<Movie>("american hero", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("american hero")
+  .with_attributes_to_highlight(Selectors::Some(&["title", "overview"]))
+  .with_highlight_pre_tag("<mark>")
+  .with_highlight_post_tag("</mark>")
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

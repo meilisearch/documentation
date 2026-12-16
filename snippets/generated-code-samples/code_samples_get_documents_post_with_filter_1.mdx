@@ -17,9 +17,43 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').getDocuments({
+  filter: 'genres = Action AND rating > 8'
+})
+```
+
+```python Python
+client.index('movies').get_documents({
+  'filter': 'genres = Action AND rating > 8'
+})
+```
+
 ```php PHP
 $client->index('movies')->getDocuments(
   (new DocumentsQuery())->setFilter(['genres = Action AND rating > 8'])
 );
+```
+
+```java Java
+DocumentsQuery query = new DocumentsQuery().setFilter(new String[] {"genres = Action AND rating > 8"});
+client.index("movies").getDocuments(query, TargetClassName.class);
+```
+
+```ruby Ruby
+client.index('movies').get_documents(filter: 'genres = Action AND rating > 8')
+```
+
+```csharp C#
+await client.Index("movies").GetDocumentsAsync<Movie>(new DocumentsQuery { Filter = "genres = Action AND rating > 8" });
+```
+
+```rust Rust
+let index = client.index("movies");
+let documents: DocumentsResults<Movie> = DocumentsQuery::new(&index)
+  .with_filter("genres = Action AND rating > 8")
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

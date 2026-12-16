@@ -8,9 +8,29 @@ curl \
   --data-binary '{ "apiKey": "your-valid-api-key" }'
 ```
 
+```javascript JS
+client.chat('WORKSPACE_NAME').update({ apiKey: 'your-valid-api-key' })
+```
+
+```python Python
+client.update_chat_workspace_settings('WORKSPACE_NAME', {
+  'apiKey': 'your-valid-api-key'
+})
+```
+
 ```php PHP
 $client->chatWorkspace('WORKSPACE_NAME')->updateSettings([
   'apiKey' => 'your-valid-api-key'
 ]);
+```
+
+```rust Rust
+let mut settings = ChatWorkspaceSettings::new();
+settings.set_api_key("your-valid-api-key");
+
+let updated: ChatWorkspaceSettings = client
+  .update_chat_workspace_settings("WORKSPACE_NAME", &settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

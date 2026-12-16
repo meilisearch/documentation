@@ -19,11 +19,33 @@ curl \
   }'
 ```
 
+```python Python
+client.index('products').update_embedders({
+  'default': {
+    'binaryQuantized': True
+  }
+})
+```
+
 ```php PHP
 $client->index('products')->updateEmbedders([
   'default' => [
     'binaryQuantized' => true
   ]
 ]);
+```
+
+```java Java
+Map<String, Embedder> embedders = new HashMap<>();
+embedders.put("default", Embedder.builder().binaryQuantized(true).build());
+client.index("products").updateEmbeddersSettings(embedders);
+```
+
+```ruby Ruby
+client.index('products').update_embedders(
+  default: {
+    binary_quantized: true
+  }
+)
 ```
 </CodeGroup>

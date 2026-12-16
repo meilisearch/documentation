@@ -51,10 +51,10 @@ resp, err := client.Index("restaurants").Search("", &meilisearch.SearchRequest{
 ```csharp C#
 SearchQuery filters = new SearchQuery()
 {
-    Filter = new string[] { "_geoRadius(45.472735, 9.184019, 2000) AND type = pizza" }
+    Filter = "_geoRadius(45.472735, 9.184019, 2000) AND type = pizza"
 };
 
-var restaurants = await client.Index("restaurants").SearchAsync<Restaurant>("restaurants", filters);
+var restaurants = await client.Index("restaurants").SearchAsync<Restaurant>("", filters);
 ```
 
 ```rust Rust

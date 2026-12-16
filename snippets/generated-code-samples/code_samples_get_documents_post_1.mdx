@@ -73,20 +73,20 @@ client.Index("books").GetDocuments(&meilisearch.DocumentsQuery{
 ```
 
 ```csharp C#
-await client.Index("movies").GetDocumentsAsync<Movie>(new DocumentsQuery() {
+await client.Index("books").GetDocumentsAsync<Book>(new DocumentsQuery() {
     Limit = 3,
-    Fields = new List<string> { "title", "genres", "rating", "language"},
-    Filter = "(rating > 3 AND (genres=Adventure OR genres=Fiction)) AND language=English"
+    Fields = new List<string> { "title", "genres", "rating", "language" },
+    Filter = "(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English"
 });
 ```
 
 ```rust Rust
 let index = client.index("books");
-let documents: DocumentsResults = DocumentsQuery::new(&index)
+let documents: DocumentsResults<Book> = DocumentsQuery::new(&index)
   .with_filter("(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English")
   .with_fields(["title", "genres", "rating", "language"])
-  .with_limit(2)
-  .execute::<Movies>()
+  .with_limit(3)
+  .execute()
   .await
   .unwrap();
 ```

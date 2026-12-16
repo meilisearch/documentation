@@ -14,7 +14,37 @@ curl \
   --data-binary '{ "q": "invoice settings" }'
 ```
 
+```javascript JS
+client.index('support').search('invoice settings')
+```
+
+```python Python
+client.index('support').search('invoice settings')
+```
+
 ```php PHP
 $client->index('support')->search('invoice settings');
+```
+
+```java Java
+client.index("support").search("invoice settings");
+```
+
+```ruby Ruby
+client.index('support').search('invoice settings')
+```
+
+```csharp C#
+await client.Index("support").SearchAsync<Product>("invoice settings");
+```
+
+```rust Rust
+let results: SearchResults<serde_json::Value> = client
+  .index("support")
+  .search()
+  .with_query("invoice settings")
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

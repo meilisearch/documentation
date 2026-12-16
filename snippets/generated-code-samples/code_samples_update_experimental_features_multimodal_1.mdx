@@ -9,4 +9,31 @@ curl \
     "multimodal": true
   }'
 ```
+
+```javascript JS
+client.updateExperimentalFeatures({
+  multimodal: true
+})
+```
+
+```python Python
+client.update_experimental_features({'multimodal': True})
+```
+
+```java Java
+client.experimentalFeatures(Map.of("multimodal", true));
+```
+
+```ruby Ruby
+client.update_experimental_features(multimodal: true)
+```
+
+```rust Rust
+let mut features = ExperimentalFeatures::new(&client);
+features.set_multimodal(true);
+let res = features
+  .update()
+  .await
+  .unwrap();
+```
 </CodeGroup>

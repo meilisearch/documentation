@@ -12,6 +12,18 @@ curl \
   }'
 ```
 
+```javascript JS
+client.removeRemotesFromShard('shard-a', ['ms-03'])
+```
+
+```python Python
+client.add_or_update_networks({
+  'shards': {
+    'shard-a': {'removeRemotes': ['ms-03']}
+  }
+})
+```
+
 ```php PHP
 $client->removeRemotesFromShard('shard-a', ['ms-03']);
 ```

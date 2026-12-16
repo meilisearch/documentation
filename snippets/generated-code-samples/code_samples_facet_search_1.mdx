@@ -22,7 +22,7 @@ curl \
 ```javascript JS
 client.index('books').searchForFacetValues({
   facetQuery: 'fiction',
-  facetName: 'genres'
+  facetName: 'genres',
   filter: 'rating > 3'
 })
 ```
@@ -60,7 +60,7 @@ client.Index("books").FacetSearch(&meilisearch.FacetSearchRequest{
 ```
 
 ```csharp C#
-var query = new SearchFacetsQuery()
+var query = new FacetSearchQuery()
 {
   FacetQuery = "fiction",
   Filter = "rating > 3"

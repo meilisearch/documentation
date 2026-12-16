@@ -17,9 +17,52 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').updateTypoTolerance({
+  disableOnNumbers: true
+})
+```
+
+```python Python
+client.index('products').update_typo_tolerance({
+  'disableOnNumbers': True
+})
+```
+
 ```php PHP
 $client->index('products')->updateTypoTolerance([
   'disableOnNumbers' => true
 ]);
+```
+
+```java Java
+TypoTolerance typoTolerance = new TypoTolerance();
+typoTolerance.setDisableOnNumbers(true);
+client.index("products").updateTypoToleranceSettings(typoTolerance);
+```
+
+```ruby Ruby
+client.index('products').update_typo_tolerance(disable_on_numbers: true)
+```
+
+```csharp C#
+var typoTolerance = new TypoTolerance
+{
+    DisableOnNumbers = true
+};
+await client.Index("products").UpdateTypoToleranceAsync(typoTolerance);
+```
+
+```rust Rust
+let typo_tolerance = TypoToleranceSettings {
+  disable_on_numbers: Some(true),
+  ..TypoToleranceSettings::default()
+};
+
+let task: TaskInfo = client
+  .index("products")
+  .set_typo_tolerance(&typo_tolerance)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

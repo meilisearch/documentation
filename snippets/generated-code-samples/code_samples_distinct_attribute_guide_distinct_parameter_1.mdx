@@ -23,7 +23,7 @@ client.index('products').search('white shirt', { distinct: 'sku' })
 ```
 
 ```python Python
-client.index('products').search('white shirt', { distinct: 'sku' })
+client.index('products').search('white shirt', {'distinct': 'sku'})
 ```
 
 ```php PHP
@@ -50,15 +50,15 @@ client.Index("products").Search("white shirt", &meilisearch.SearchRequest{
 ```
 
 ```csharp C#
-var params = new SearchQuery()
+var searchParams = new SearchQuery()
 {
   Distinct = "sku"
 };
-await client.Index("products").SearchAsync<Product>("white shirt", params);
+await client.Index("products").SearchAsync<Product>("white shirt", searchParams);
 ```
 
 ```rust Rust
-let res = client
+let results: SearchResults<serde_json::Value> = client
   .index("products")
   .search()
   .with_query("white shirt")

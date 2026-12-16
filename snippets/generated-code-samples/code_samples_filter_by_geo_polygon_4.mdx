@@ -18,9 +18,52 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('restaurants').search('', {
+  filter: '_geoPolygon([45.490, 9.170], [45.490, 9.210], [45.450, 9.190]) AND _geoRadius(45.472735, 9.184019, 1000)'
+})
+```
+
+```python Python
+client.index('restaurants').search('', {
+  'filter': '_geoPolygon([45.490, 9.170], [45.490, 9.210], [45.450, 9.190]) AND _geoRadius(45.472735, 9.184019, 1000)'
+})
+```
+
 ```php PHP
 $client->index('restaurants')->search('', [
   'filter' => '_geoPolygon([45.490, 9.170], [45.490, 9.210], [45.450, 9.190]) AND _geoRadius(45.472735, 9.184019, 1000)'
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .filter(new String[] {"_geoPolygon([45.490, 9.170], [45.490, 9.210], [45.450, 9.190]) AND _geoRadius(45.472735, 9.184019, 1000)"})
+  .build();
+client.index("restaurants").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('restaurants').search('', {
+  filter: '_geoPolygon([45.490, 9.170], [45.490, 9.210], [45.450, 9.190]) AND _geoRadius(45.472735, 9.184019, 1000)'
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Filter = "_geoPolygon([45.490, 9.170], [45.490, 9.210], [45.450, 9.190]) AND _geoRadius(45.472735, 9.184019, 1000)"
+};
+await client.Index("restaurants").SearchAsync<Restaurant>("", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Restaurant> = client
+  .index("restaurants")
+  .search()
+  .with_filter("_geoPolygon([45.490, 9.170], [45.490, 9.210], [45.450, 9.190]) AND _geoRadius(45.472735, 9.184019, 1000)")
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

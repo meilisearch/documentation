@@ -18,9 +18,54 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').search('mystery', {
+  attributesToCrop: ['overview:40', 'tagline:10']
+})
+```
+
+```python Python
+client.index('movies').search('mystery', {
+  'attributesToCrop': ['overview:40', 'tagline:10']
+})
+```
+
 ```php PHP
 $client->index('movies')->search('mystery', [
   'attributesToCrop' => ['overview:40', 'tagline:10']
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("mystery")
+  .attributesToCrop(new String[] {"overview:40", "tagline:10"})
+  .build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('mystery', {
+  attributes_to_crop: ['overview:40', 'tagline:10']
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    AttributesToCrop = new[] { "overview:40", "tagline:10" }
+};
+await client.Index("movies").SearchAsync<Movie>("mystery", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("mystery")
+  .with_attributes_to_crop(Selectors::Some(&[("overview", Some(40)), ("tagline", Some(10))]))
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

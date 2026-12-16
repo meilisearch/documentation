@@ -25,4 +25,62 @@ curl \
     ]
   }'
 ```
+
+```javascript JS
+client.multiSearch({
+  federation: {
+    showPerformanceDetails: true
+  },
+  queries: [
+    { indexUid: 'movies', q: 'glass' },
+    { indexUid: 'books', q: 'glass' }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {'indexUid': 'movies', 'q': 'glass'},
+    {'indexUid': 'books', 'q': 'glass'}
+  ],
+  federation={'showPerformanceDetails': True}
+)
+```
+
+```java Java
+MultiSearchRequest multiSearchRequest = new MultiSearchRequest();
+multiSearchRequest.addQuery(new IndexSearchRequest("movies").setQuery("glass"));
+multiSearchRequest.addQuery(new IndexSearchRequest("books").setQuery("glass"));
+
+client.multiSearch(multiSearchRequest, new MultiSearchFederation().setShowPerformanceDetails(true));
+```
+
+```ruby Ruby
+client.multi_search(
+  federation: { show_performance_details: true },
+  queries: [
+    { index_uid: 'movies', q: 'glass' },
+    { index_uid: 'books', q: 'glass' }
+  ]
+)
+```
+
+```rust Rust
+let movies = client.index("movies");
+let books = client.index("books");
+
+let mut multi_search = client.multi_search();
+multi_search
+  .with_search_query(movies.search().with_query("glass").build())
+  .with_search_query(books.search().with_query("glass").build());
+let response = multi_search
+  .with_federation(FederationOptions {
+    show_performance_details: Some(true),
+    ..FederationOptions::default()
+  })
+  .execute::<serde_json::Value>()
+  .await
+  .unwrap();
+```
 </CodeGroup>

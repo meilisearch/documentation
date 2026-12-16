@@ -19,6 +19,20 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').searchForFacetValues({
+  facetName: 'brand',
+  facetQuery: 'ni',
+  q: 'running shoes'
+})
+```
+
+```python Python
+client.index('products').facet_search('brand', 'ni', {
+  'q': 'running shoes'
+})
+```
+
 ```php PHP
 $client->index('products')->facetSearch(
   (new FacetSearchQuery())
@@ -26,5 +40,34 @@ $client->index('products')->facetSearch(
     ->setFacetQuery('ni')
     ->setQuery('running shoes')
 );
+```
+
+```java Java
+FacetSearchRequest fsr = FacetSearchRequest.builder().facetName("brand").facetQuery("ni").q("running shoes").build();
+client.index("products").facetSearch(fsr);
+```
+
+```ruby Ruby
+client.index('products').facet_search('brand', 'ni', q: 'running shoes')
+```
+
+```csharp C#
+var query = new FacetSearchQuery
+{
+    FacetQuery = "ni",
+    Query = "running shoes"
+};
+await client.Index("products").FacetSearchAsync("brand", query);
+```
+
+```rust Rust
+let res = client
+  .index("products")
+  .facet_search("brand")
+  .with_facet_query("ni")
+  .with_search_query("running shoes")
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

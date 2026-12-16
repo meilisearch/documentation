@@ -30,6 +30,34 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').search(null, {
+  media: {
+    image: {
+      mime: 'image/jpeg',
+      data: '<BASE64_ENCODED_IMAGE>'
+    }
+  },
+  hybrid: {
+    embedder: 'MULTIMODAL_EMBEDDER_NAME'
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').search('', {
+  'media': {
+    'image': {
+      'mime': 'image/jpeg',
+      'data': '<BASE64_ENCODED_IMAGE>'
+    }
+  },
+  'hybrid': {
+    'embedder': 'MULTIMODAL_EMBEDDER_NAME'
+  }
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->search(null, [
   'media' => [
@@ -42,5 +70,33 @@ $client->index('INDEX_NAME')->search(null, [
     'embedder' => 'MULTIMODAL_EMBEDDER_NAME'
   ]
 ]);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').search('', {
+  media: {
+    image: {
+      mime: 'image/jpeg',
+      data: '<BASE64_ENCODED_IMAGE>'
+    }
+  },
+  hybrid: { embedder: 'MULTIMODAL_EMBEDDER_NAME' }
+})
+```
+
+```rust Rust
+let results: SearchResults<serde_json::Value> = client
+  .index("INDEX_NAME")
+  .search()
+  .with_media(json!({
+    "image": {
+      "mime": "image/jpeg",
+      "data": "<BASE64_ENCODED_IMAGE>"
+    }
+  }))
+  .with_hybrid("MULTIMODAL_EMBEDDER_NAME", 0.5)
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

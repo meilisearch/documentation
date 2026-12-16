@@ -6,7 +6,31 @@ curl \
   -H 'Authorization: Bearer API_KEY'
 ```
 
+```javascript JS
+client.index('movies').compact()
+```
+
+```python Python
+client.index('movies').compact()
+```
+
 ```php PHP
 $client->index('movies')->compact();
+```
+
+```java Java
+client.index("movies").compact();
+```
+
+```ruby Ruby
+client.index('movies').compact
+```
+
+```rust Rust
+let task: TaskInfo = client
+  .index("movies")
+  .compact()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

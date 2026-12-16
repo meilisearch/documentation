@@ -43,6 +43,48 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').updateEmbedders({
+  EMBEDDER_NAME: {
+    source: 'rest',
+    url: 'PROVIDER_URL',
+    request: {
+      model: 'MODEL_NAME',
+      input: ['{{text}}', '{{..}}']
+    },
+    response: {
+      data: [
+        { embedding: '{{embedding}}' },
+        '{{..}}'
+      ]
+    },
+    apiKey: 'PROVIDER_API_KEY',
+    documentTemplate: 'SHORT_AND_RELEVANT_DOCUMENT_TEMPLATE'
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').update_embedders({
+  'EMBEDDER_NAME': {
+    'source': 'rest',
+    'url': 'PROVIDER_URL',
+    'request': {
+      'model': 'MODEL_NAME',
+      'input': ['{{text}}', '{{..}}']
+    },
+    'response': {
+      'data': [
+        {'embedding': '{{embedding}}'},
+        '{{..}}'
+      ]
+    },
+    'apiKey': 'PROVIDER_API_KEY',
+    'documentTemplate': 'SHORT_AND_RELEVANT_DOCUMENT_TEMPLATE'
+  }
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->updateEmbedders([
   'EMBEDDER_NAME' => [
@@ -62,5 +104,95 @@ $client->index('INDEX_NAME')->updateEmbedders([
     'documentTemplate' => 'SHORT_AND_RELEVANT_DOCUMENT_TEMPLATE'
   ]
 ]);
+```
+
+```java Java
+Map<String, Embedder> embedders = new HashMap<>();
+embedders.put("EMBEDDER_NAME", Embedder.builder()
+  .source(EmbedderSource.REST)
+  .url("PROVIDER_URL")
+  .request(Map.of(
+    "model", "MODEL_NAME",
+    "input", List.of("{{text}}", "{{..}}")))
+  .response(Map.of(
+    "data", List.of(Map.of("embedding", "{{embedding}}"), "{{..}}")))
+  .apiKey("PROVIDER_API_KEY")
+  .documentTemplate("SHORT_AND_RELEVANT_DOCUMENT_TEMPLATE")
+  .build());
+client.index("INDEX_NAME").updateEmbeddersSettings(embedders);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').update_embedders(
+  EMBEDDER_NAME: {
+    source: 'rest',
+    url: 'PROVIDER_URL',
+    request: {
+      model: 'MODEL_NAME',
+      input: ['{{text}}', '{{..}}']
+    },
+    response: {
+      data: [
+        { embedding: '{{embedding}}' },
+        '{{..}}'
+      ]
+    },
+    api_key: 'PROVIDER_API_KEY',
+    document_template: 'SHORT_AND_RELEVANT_DOCUMENT_TEMPLATE'
+  }
+)
+```
+
+```csharp C#
+var embedders = new Dictionary<string, Embedder>
+{
+    {
+        "EMBEDDER_NAME", new Embedder
+        {
+            Source = EmbedderSource.Rest,
+            Url = "PROVIDER_URL",
+            Request = new Dictionary<string, object>
+            {
+                { "model", "MODEL_NAME" },
+                { "input", new[] { "{{text}}", "{{..}}" } }
+            },
+            Response = new Dictionary<string, object>
+            {
+                { "data", new object[] { new { embedding = "{{embedding}}" }, "{{..}}" } }
+            },
+            ApiKey = "PROVIDER_API_KEY",
+            DocumentTemplate = "SHORT_AND_RELEVANT_DOCUMENT_TEMPLATE"
+        }
+    }
+};
+await client.Index("INDEX_NAME").UpdateEmbeddersAsync(embedders);
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("EMBEDDER_NAME"),
+  Embedder {
+    source: EmbedderSource::Rest,
+    url: Some(String::from("PROVIDER_URL")),
+    request: Some(json!({
+      "model": "MODEL_NAME",
+      "input": ["{{text}}", "{{..}}"]
+    })),
+    response: Some(json!({
+      "data": [
+        { "embedding": "{{embedding}}" },
+        "{{..}}"
+      ]
+    })),
+    api_key: Some(String::from("PROVIDER_API_KEY")),
+    document_template: Some(String::from("SHORT_AND_RELEVANT_DOCUMENT_TEMPLATE")),
+    ..Embedder::default()
+  }
+)]);
+let task: TaskInfo = client
+  .index("INDEX_NAME")
+  .set_embedders(&embedders)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

@@ -18,9 +18,54 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').search('batman dark knight', {
+  matchingStrategy: 'last'
+})
+```
+
+```python Python
+client.index('movies').search('batman dark knight', {
+  'matchingStrategy': 'last'
+})
+```
+
 ```php PHP
 $client->index('movies')->search('batman dark knight', [
   'matchingStrategy' => 'last'
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("batman dark knight")
+  .matchingStrategy(MatchingStrategy.LAST)
+  .build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('batman dark knight', {
+  matching_strategy: 'last'
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    MatchingStrategy = "last"
+};
+await client.Index("movies").SearchAsync<Movie>("batman dark knight", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("batman dark knight")
+  .with_matching_strategy(MatchingStrategies::LAST)
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

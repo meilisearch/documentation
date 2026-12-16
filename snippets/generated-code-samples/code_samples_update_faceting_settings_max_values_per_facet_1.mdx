@@ -17,7 +17,46 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('books').updateFaceting({
+  maxValuesPerFacet: 20
+})
+```
+
+```python Python
+client.index('books').update_faceting_settings({
+  'maxValuesPerFacet': 20
+})
+```
+
 ```php PHP
 $client->index('books')->updateFaceting(['maxValuesPerFacet' => 20]);
+```
+
+```java Java
+Faceting newFaceting = new Faceting();
+newFaceting.setMaxValuesPerFacet(20);
+client.index("books").updateFacetingSettings(newFaceting);
+```
+
+```ruby Ruby
+client.index('books').update_faceting(max_values_per_facet: 20)
+```
+
+```csharp C#
+await client.Index("books").UpdateFacetingAsync(new Faceting { MaxValuesPerFacet = 20 });
+```
+
+```rust Rust
+let faceting = FacetingSettings {
+  max_values_per_facet: 20,
+  sort_facet_values_by: None,
+};
+
+let task: TaskInfo = client
+  .index("books")
+  .set_faceting(&faceting)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

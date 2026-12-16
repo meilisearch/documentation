@@ -21,4 +21,55 @@ curl \
     }
   }'
 ```
+
+```javascript JS
+client.renderTemplate({
+  template: {
+    kind: 'documentTemplate',
+    indexUid: 'movies',
+    embedder: 'OpenAI'
+  },
+  input: {
+    kind: 'inlineDocument',
+    inline: {
+      id: 'some new docid',
+      title: 'My New Movie',
+      overview: 'A nice overview for my new movie'
+    }
+  }
+})
+```
+
+```python Python
+client.render_template(
+  template={
+    'kind': 'documentTemplate',
+    'indexUid': 'movies',
+    'embedder': 'OpenAI'
+  },
+  input={
+    'kind': 'inlineDocument',
+    'inline': {
+      'id': 'some new docid',
+      'title': 'My New Movie',
+      'overview': 'A nice overview for my new movie'
+    }
+  }
+)
+```
+
+```java Java
+RenderTemplateRequest request = new RenderTemplateRequest()
+  .setTemplate(Map.of(
+    "kind", "documentTemplate",
+    "indexUid", "movies",
+    "embedder", "OpenAI"))
+  .setInput(Map.of(
+    "kind", "inlineDocument",
+    "inline", Map.of(
+      "id", "some new docid",
+      "title", "My New Movie",
+      "overview", "A nice overview for my new movie")));
+client.renderTemplate(request);
+```
 </CodeGroup>

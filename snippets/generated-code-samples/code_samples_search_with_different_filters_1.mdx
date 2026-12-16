@@ -50,6 +50,56 @@ curl \
   }'
 ```
 
+```javascript JS
+client.multiSearch({
+  queries: [
+    {
+      indexUid: 'products',
+      q: 'keyboard',
+      filter: 'category = electronics AND in_stock = true',
+      sort: ['price:asc'],
+      limit: 5
+    },
+    {
+      indexUid: 'articles',
+      q: 'keyboard',
+      filter: 'published_at > 1704067200',
+      limit: 3
+    },
+    {
+      indexUid: 'users',
+      q: 'keyboard',
+      limit: 3
+    }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {
+      'indexUid': 'products',
+      'q': 'keyboard',
+      'filter': 'category = electronics AND in_stock = true',
+      'sort': ['price:asc'],
+      'limit': 5
+    },
+    {
+      'indexUid': 'articles',
+      'q': 'keyboard',
+      'filter': 'published_at > 1704067200',
+      'limit': 3
+    },
+    {
+      'indexUid': 'users',
+      'q': 'keyboard',
+      'limit': 3
+    }
+  ]
+)
+```
+
 ```php PHP
 $client->multiSearch([
   (new MultiSearchQuery())
@@ -68,5 +118,114 @@ $client->multiSearch([
     ->setQuery('keyboard')
     ->setLimit(3)
 ]);
+```
+
+```java Java
+MultiSearchRequest multiSearchRequest = new MultiSearchRequest();
+multiSearchRequest.addQuery(new IndexSearchRequest("products")
+  .setQuery("keyboard")
+  .setFilter(new String[] {"category = electronics AND in_stock = true"})
+  .setSort(new String[] {"price:asc"})
+  .setLimit(5));
+multiSearchRequest.addQuery(new IndexSearchRequest("articles")
+  .setQuery("keyboard")
+  .setFilter(new String[] {"published_at > 1704067200"})
+  .setLimit(3));
+multiSearchRequest.addQuery(new IndexSearchRequest("users")
+  .setQuery("keyboard")
+  .setLimit(3));
+
+client.multiSearch(multiSearchRequest);
+```
+
+```ruby Ruby
+client.multi_search(
+  queries: [
+    {
+      index_uid: 'products',
+      q: 'keyboard',
+      filter: 'category = electronics AND in_stock = true',
+      sort: ['price:asc'],
+      limit: 5
+    },
+    {
+      index_uid: 'articles',
+      q: 'keyboard',
+      filter: 'published_at > 1704067200',
+      limit: 3
+    },
+    {
+      index_uid: 'users',
+      q: 'keyboard',
+      limit: 3
+    }
+  ]
+)
+```
+
+```csharp C#
+await client.MultiSearchAsync(new MultiSearchQuery
+{
+    Queries = new List<SearchQuery>
+    {
+        new SearchQuery
+        {
+            IndexUid = "products",
+            Q = "keyboard",
+            Filter = "category = electronics AND in_stock = true",
+            Sort = new[] { "price:asc" },
+            Limit = 5
+        },
+        new SearchQuery
+        {
+            IndexUid = "articles",
+            Q = "keyboard",
+            Filter = "published_at > 1704067200",
+            Limit = 3
+        },
+        new SearchQuery
+        {
+            IndexUid = "users",
+            Q = "keyboard",
+            Limit = 3
+        }
+    }
+});
+```
+
+```rust Rust
+let products = client.index("products");
+let articles = client.index("articles");
+let users = client.index("users");
+
+let response = client
+  .multi_search()
+  .with_search_query(
+    products
+      .search()
+      .with_query("keyboard")
+      .with_filter("category = electronics AND in_stock = true")
+      .with_sort(&["price:asc"])
+      .with_limit(5)
+      .build(),
+  )
+  .with_search_query(
+    articles
+      .search()
+      .with_query("keyboard")
+      .with_filter("published_at > 1704067200")
+      .with_limit(3)
+      .build(),
+  )
+  .with_search_query(
+    users
+      .search()
+      .with_query("keyboard")
+      .with_limit(3)
+      .build(),
+  )
+  .execute::<serde_json::Value>()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

@@ -21,10 +21,61 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('books').search('classic', {
+  filter: 'genres = Classics AND language = English AND rating >= 4',
+  facets: ['genres', 'language', 'rating']
+})
+```
+
+```python Python
+client.index('books').search('classic', {
+  'filter': 'genres = Classics AND language = English AND rating >= 4',
+  'facets': ['genres', 'language', 'rating']
+})
+```
+
 ```php PHP
 $client->index('books')->search('classic', [
   'filter' => 'genres = Classics AND language = English AND rating >= 4',
   'facets' => ['genres', 'language', 'rating']
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("classic")
+  .filter(new String[] {"genres = Classics AND language = English AND rating >= 4"})
+  .facets(new String[] {"genres", "language", "rating"})
+  .build();
+client.index("books").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('books').search('classic', {
+  filter: 'genres = Classics AND language = English AND rating >= 4',
+  facets: ['genres', 'language', 'rating']
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Filter = "genres = Classics AND language = English AND rating >= 4",
+    Facets = new[] { "genres", "language", "rating" }
+};
+await client.Index("books").SearchAsync<Book>("classic", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Book> = client
+  .index("books")
+  .search()
+  .with_query("classic")
+  .with_filter("genres = Classics AND language = English AND rating >= 4")
+  .with_facets(Selectors::Some(&["genres", "language", "rating"]))
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

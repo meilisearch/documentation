@@ -14,8 +14,55 @@ curl \
   --data-binary @crm-profiles.json
 ```
 
+```javascript JS
+const profiles = require('./crm-profiles.json')
+client.index('profiles').addDocuments(profiles)
+```
+
+```python Python
+import json
+
+json_file = open('crm-profiles.json', encoding='utf-8')
+profiles = json.load(json_file)
+client.index('profiles').add_documents(profiles)
+```
+
 ```php PHP
 $profiles = json_decode(file_get_contents('crm-profiles.json'), true);
 $client->index('profiles')->addDocuments($profiles);
+```
+
+```java Java
+String profilesJson = Files.readString(Path.of("crm-profiles.json"));
+client.index("profiles").addDocuments(profilesJson);
+```
+
+```ruby Ruby
+require 'json'
+
+profiles = JSON.parse(File.read('crm-profiles.json'))
+client.index('profiles').add_documents(profiles)
+```
+
+```csharp C#
+string jsonDocuments = await File.ReadAllTextAsync("crm-profiles.json");
+await client.Index("profiles").AddDocumentsJsonAsync(jsonDocuments);
+```
+
+```rust Rust
+let mut file = File::open("crm-profiles.json")
+  .unwrap();
+let mut content = String::new();
+file
+  .read_to_string(&mut content)
+  .unwrap();
+let profiles: Vec<serde_json::Value> = serde_json::from_str(&content)
+  .unwrap();
+
+let task: TaskInfo = client
+  .index("profiles")
+  .add_documents(&profiles, None)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

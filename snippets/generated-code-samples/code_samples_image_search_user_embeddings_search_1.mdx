@@ -18,10 +18,59 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').search(null, {
+  vector: VECTORIZED_QUERY,
+  hybrid: { embedder: 'EMBEDDER_NAME' }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').search('', {
+  'vector': VECTORIZED_QUERY,
+  'hybrid': {'embedder': 'EMBEDDER_NAME'}
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->search(null, [
   'vector' => VECTORIZED_QUERY,
   'hybrid' => ['embedder' => 'EMBEDDER_NAME']
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .vector(VECTORIZED_QUERY)
+  .hybrid(Hybrid.builder().embedder("EMBEDDER_NAME").build())
+  .build();
+client.index("INDEX_NAME").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').search('', {
+  vector: VECTORIZED_QUERY,
+  hybrid: { embedder: 'EMBEDDER_NAME' }
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Vector = VECTORIZED_QUERY,
+    Hybrid = new HybridSearch { Embedder = "EMBEDDER_NAME", SemanticRatio = 0.5 }
+};
+await client.Index("INDEX_NAME").SearchAsync<Movie>(null, searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<serde_json::Value> = client
+  .index("INDEX_NAME")
+  .search()
+  .with_vector(&VECTORIZED_QUERY)
+  .with_hybrid("EMBEDDER_NAME", 0.5)
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

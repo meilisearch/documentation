@@ -13,4 +13,24 @@ curl \
     }
   }'
 ```
+
+```javascript JS
+client.updateNetwork({
+  shards: {
+    'shard-a': { remotes: ['ms-00', 'ms-01', 'ms-03'] },
+    'shard-b': { remotes: ['ms-01', 'ms-02'] },
+    'shard-c': { remotes: ['ms-02', 'ms-03'] }
+  }
+})
+```
+
+```python Python
+client.add_or_update_networks({
+  'shards': {
+    'shard-a': {'remotes': ['ms-00', 'ms-01', 'ms-03']},
+    'shard-b': {'remotes': ['ms-01', 'ms-02']},
+    'shard-c': {'remotes': ['ms-02', 'ms-03']}
+  }
+})
+```
 </CodeGroup>

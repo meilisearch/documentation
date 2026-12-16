@@ -18,9 +18,51 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('movies').search('', {
+  facets: ['genres', 'release_year']
+})
+```
+
+```python Python
+client.index('movies').search('', {
+  'facets': ['genres', 'release_year']
+})
+```
+
 ```php PHP
 $client->index('movies')->search('', [
   'facets' => ['genres', 'release_year']
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder().q("").facets(new String[] {"genres", "release_year"}).build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('', {
+  facets: ['genres', 'release_year']
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Facets = new[] { "genres", "release_year" }
+};
+await client.Index("movies").SearchAsync<Movie>("", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("")
+  .with_facets(Selectors::Some(&["genres", "release_year"]))
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

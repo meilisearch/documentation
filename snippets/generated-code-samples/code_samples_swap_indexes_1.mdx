@@ -23,8 +23,8 @@ curl \
 
 ```javascript JS
 client.swapIndexes([
-  { 'indexes': ['indexA', 'indexB'] },
-  { 'indexes': ['indexX', 'indexY'] }
+  { indexes: ['indexA', 'indexB'] },
+  { indexes: ['indexX', 'indexY'] }
 ])
 ```
 
@@ -57,22 +57,23 @@ client.SwapIndexes([]SwapIndexesParams{
 ```
 
 ```csharp C#
-await client.SwapIndexesAsync(new List<IndexSwap> { new IndexSwap("indexA", "indexB"), new IndexSwap("indexX", "indexY") } });
+await client.SwapIndexesAsync(new List<IndexSwap> { new IndexSwap("indexA", "indexB"), new IndexSwap("indexX", "indexY") });
 ```
 
 ```rust Rust
-client.swap_indexes([
-  &SwapIndexes {
-    indexes: (
-        "indexA".to_string(),
-        "indexB".to_string(),
-    ),
-  }, &SwapIndexes {
-    indexes: (
-        "indexX".to_string(),
-        "indexY".to_string(),
-    ),
-}])
+let task: TaskInfo = client
+  .swap_indexes([
+    &SwapIndexes {
+      indexes: ("indexA".to_string(), "indexB".to_string()),
+      rename: None,
+    },
+    &SwapIndexes {
+      indexes: ("indexX".to_string(), "indexY".to_string()),
+      rename: None,
+    },
+  ])
+  .await
+  .unwrap();
 ```
 
 ```swift Swift

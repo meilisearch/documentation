@@ -48,6 +48,52 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').updateSettings({
+  embedders: {
+    voyage: {
+      source: 'rest',
+      apiKey: '<VOYAGE_API_KEY>',
+      documentTemplate: "A product named '{{doc.name}}': {{doc.description}}",
+      url: 'https://api.voyageai.com/v1/embeddings',
+      request: {
+        model: 'voyage-4-lite',
+        input: ['{{text}}', '{{..}}']
+      },
+      response: {
+        data: [
+          { embedding: '{{embedding}}' },
+          '{{..}}'
+        ]
+      }
+    }
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').update_settings({
+  'embedders': {
+    'voyage': {
+      'source': 'rest',
+      'apiKey': '<VOYAGE_API_KEY>',
+      'documentTemplate': "A product named '{{doc.name}}': {{doc.description}}",
+      'url': 'https://api.voyageai.com/v1/embeddings',
+      'request': {
+        'model': 'voyage-4-lite',
+        'input': ['{{text}}', '{{..}}']
+      },
+      'response': {
+        'data': [
+          {'embedding': '{{embedding}}'},
+          '{{..}}'
+        ]
+      }
+    }
+  }
+})
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->updateEmbedders([
   'voyage' => [
@@ -67,5 +113,103 @@ $client->index('INDEX_NAME')->updateEmbedders([
     ]
   ]
 ]);
+```
+
+```java Java
+HashMap<String, Embedder> embedders = new HashMap<>();
+embedders.put("voyage", Embedder.builder()
+  .source(EmbedderSource.REST)
+  .apiKey("<VOYAGE_API_KEY>")
+  .documentTemplate("A product named '{{doc.name}}': {{doc.description}}")
+  .url("https://api.voyageai.com/v1/embeddings")
+  .request(Map.of(
+    "model", "voyage-4-lite",
+    "input", List.of("{{text}}", "{{..}}")))
+  .response(Map.of("data", List.of(Map.of("embedding", "{{embedding}}"), "{{..}}")))
+  .build());
+Settings settings = new Settings();
+settings.setEmbedders(embedders);
+client.index("INDEX_NAME").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').update_settings(
+  embedders: {
+    voyage: {
+      source: 'rest',
+      api_key: '<VOYAGE_API_KEY>',
+      document_template: "A product named '{{doc.name}}': {{doc.description}}",
+      url: 'https://api.voyageai.com/v1/embeddings',
+      request: {
+        model: 'voyage-4-lite',
+        input: ['{{text}}', '{{..}}']
+      },
+      response: {
+        data: [
+          { embedding: '{{embedding}}' },
+          '{{..}}'
+        ]
+      }
+    }
+  }
+)
+```
+
+```csharp C#
+var settings = new Settings
+{
+    Embedders = new Dictionary<string, Embedder>
+    {
+        {
+            "voyage", new Embedder
+            {
+                Source = EmbedderSource.Rest,
+                ApiKey = "<VOYAGE_API_KEY>",
+                DocumentTemplate = "A product named '{{doc.name}}': {{doc.description}}",
+                Url = "https://api.voyageai.com/v1/embeddings",
+                Request = new Dictionary<string, object>
+                {
+                    { "model", "voyage-4-lite" },
+                    { "input", new[] { "{{text}}", "{{..}}" } }
+                },
+                Response = new Dictionary<string, object>
+                {
+                    { "data", new object[] { new { embedding = "{{embedding}}" }, "{{..}}" } }
+                }
+            }
+        }
+    }
+};
+await client.Index("INDEX_NAME").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("voyage"),
+  Embedder {
+    source: EmbedderSource::Rest,
+    api_key: Some(String::from("<VOYAGE_API_KEY>")),
+    document_template: Some(String::from("A product named '{{doc.name}}': {{doc.description}}")),
+    url: Some(String::from("https://api.voyageai.com/v1/embeddings")),
+    request: Some(json!({
+      "model": "voyage-4-lite",
+      "input": ["{{text}}", "{{..}}"]
+    })),
+    response: Some(json!({
+      "data": [
+        { "embedding": "{{embedding}}" },
+        "{{..}}"
+      ]
+    })),
+    ..Embedder::default()
+  }
+)]);
+let settings = Settings::new().with_embedders(embedders);
+
+let task: TaskInfo = client
+  .index("INDEX_NAME")
+  .set_settings(&settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

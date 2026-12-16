@@ -22,6 +22,24 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').search('comfortable running shoes', {
+  hybrid: {
+    embedder: 'text',
+    semanticRatio: 0.5
+  }
+})
+```
+
+```python Python
+client.index('products').search('comfortable running shoes', {
+  'hybrid': {
+    'embedder': 'text',
+    'semanticRatio': 0.5
+  }
+})
+```
+
 ```php PHP
 $client->index('products')->search('comfortable running shoes', [
   'hybrid' => [
@@ -29,5 +47,38 @@ $client->index('products')->search('comfortable running shoes', [
     'semanticRatio' => 0.5
   ]
 ]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("comfortable running shoes")
+  .hybrid(Hybrid.builder().embedder("text").semanticRatio(0.5).build())
+  .build();
+client.index("products").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('products').search('comfortable running shoes', {
+  hybrid: { embedder: 'text', semanticRatio: 0.5 }
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Hybrid = new HybridSearch { Embedder = "text", SemanticRatio = 0.5 }
+};
+await client.Index("products").SearchAsync<Product>("comfortable running shoes", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<serde_json::Value> = client
+  .index("products")
+  .search()
+  .with_query("comfortable running shoes")
+  .with_hybrid("text", 0.5)
+  .execute()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

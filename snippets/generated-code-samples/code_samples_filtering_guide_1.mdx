@@ -52,7 +52,7 @@ resp, err := client.Index("movie_ratings").Search("Avengers", &meilisearch.Searc
 ```
 
 ```csharp C#
-SearchQuery filters = new SearchQuery() { Filter = "release_date > \"795484800\"" };
+SearchQuery filters = new SearchQuery() { Filter = "release_date > 795484800" };
 var movies = await client.Index("movie_ratings").SearchAsync<Movie>("Avengers", filters);
 ```
 

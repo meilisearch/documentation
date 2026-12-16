@@ -40,6 +40,34 @@ curl \
   }'
 ```
 
+```javascript JS
+client.multiSearch({
+  federation: {},
+  queries: [
+    {
+      indexUid: 'products',
+      q: 'keyboard',
+      filter: 'category = electronics'
+    },
+    {
+      indexUid: 'articles',
+      q: 'keyboard',
+      filter: 'published_at > 1704067200'
+    }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {'indexUid': 'products', 'q': 'keyboard', 'filter': 'category = electronics'},
+    {'indexUid': 'articles', 'q': 'keyboard', 'filter': 'published_at > 1704067200'}
+  ],
+  federation={}
+)
+```
+
 ```php PHP
 $client->multiSearch([
     (new MultiSearchQuery())
@@ -53,5 +81,75 @@ $client->multiSearch([
   ],
   new MultiSearchFederation()
 );
+```
+
+```java Java
+MultiSearchRequest multiSearchRequest = new MultiSearchRequest();
+multiSearchRequest.addQuery(new IndexSearchRequest("products")
+  .setQuery("keyboard")
+  .setFilter(new String[] {"category = electronics"}));
+multiSearchRequest.addQuery(new IndexSearchRequest("articles")
+  .setQuery("keyboard")
+  .setFilter(new String[] {"published_at > 1704067200"}));
+
+client.multiSearch(multiSearchRequest, new MultiSearchFederation());
+```
+
+```ruby Ruby
+client.multi_search(
+  federation: {},
+  queries: [
+    { index_uid: 'products', q: 'keyboard', filter: 'category = electronics' },
+    { index_uid: 'articles', q: 'keyboard', filter: 'published_at > 1704067200' }
+  ]
+)
+```
+
+```csharp C#
+await client.FederatedMultiSearchAsync<Dictionary<string, object>>(new FederatedMultiSearchQuery
+{
+    Queries = new List<FederatedSearchQuery>
+    {
+        new FederatedSearchQuery
+        {
+            IndexUid = "products",
+            Q = "keyboard",
+            Filter = "category = electronics"
+        },
+        new FederatedSearchQuery
+        {
+            IndexUid = "articles",
+            Q = "keyboard",
+            Filter = "published_at > 1704067200"
+        }
+    }
+});
+```
+
+```rust Rust
+let products = client.index("products");
+let articles = client.index("articles");
+
+let mut multi_search = client.multi_search();
+multi_search
+  .with_search_query(
+    products
+      .search()
+      .with_query("keyboard")
+      .with_filter("category = electronics")
+      .build(),
+  )
+  .with_search_query(
+    articles
+      .search()
+      .with_query("keyboard")
+      .with_filter("published_at > 1704067200")
+      .build(),
+  );
+let response = multi_search
+  .with_federation(FederationOptions::default())
+  .execute::<serde_json::Value>()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

@@ -49,8 +49,8 @@ await client.Index("movies").UpdateNonSeparatorTokensAsync(new[] { "@", "#" });
 
 ```rust Rust
 let task: TaskInfo = client
-  .index('articles')
-  .set_non_separator_tokens(&vec!['@'.to_string(), '#'.to_string()])
+  .index("articles")
+  .set_non_separator_tokens(&vec!["@".to_string(), "#".to_string()])
   .await
   .unwrap();
 ```

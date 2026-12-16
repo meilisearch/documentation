@@ -100,7 +100,8 @@ await client.Index("books").UpdateRankingRulesAsync(new[]
     "sort",
     "typo",
     "proximity",
-    "attribute",
+    "attributeRank",
+    "wordPosition",
     "exactness"
 });
 ```
@@ -111,7 +112,8 @@ let ranking_rules = [
   "sort",
   "typo",
   "proximity",
-  "attribute",
+  "attributeRank",
+  "wordPosition",
   "exactness"
 ];
 

@@ -89,6 +89,88 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').updateEmbedders({
+  text: {
+    source: 'openAi',
+    apiKey: 'OPEN_AI_API_KEY',
+    model: 'text-embedding-3-small'
+  },
+  image: {
+    source: 'rest',
+    url: 'https://api.voyageai.com/v1/multimodalembeddings',
+    apiKey: 'VOYAGE_API_KEY',
+    dimensions: 1024,
+    indexingFragments: {
+      poster: {
+        value: {
+          content: [
+            { type: 'image_url', image_url: '{{doc.poster_url}}' }
+          ]
+        }
+      }
+    },
+    searchFragments: {
+      image: {
+        value: {
+          content: [
+            { type: 'image_url', image_url: '{{media.image}}' }
+          ]
+        }
+      }
+    },
+    request: {
+      inputs: ['{{fragment}}', '{{..}}'],
+      model: 'voyage-multimodal-3'
+    },
+    response: {
+      data: [{ embedding: '{{embedding}}' }, '{{..}}']
+    }
+  }
+})
+```
+
+```python Python
+client.index('products').update_embedders({
+  'text': {
+    'source': 'openAi',
+    'apiKey': 'OPEN_AI_API_KEY',
+    'model': 'text-embedding-3-small'
+  },
+  'image': {
+    'source': 'rest',
+    'url': 'https://api.voyageai.com/v1/multimodalembeddings',
+    'apiKey': 'VOYAGE_API_KEY',
+    'dimensions': 1024,
+    'indexingFragments': {
+      'poster': {
+        'value': {
+          'content': [
+            {'type': 'image_url', 'image_url': '{{doc.poster_url}}'}
+          ]
+        }
+      }
+    },
+    'searchFragments': {
+      'image': {
+        'value': {
+          'content': [
+            {'type': 'image_url', 'image_url': '{{media.image}}'}
+          ]
+        }
+      }
+    },
+    'request': {
+      'inputs': ['{{fragment}}', '{{..}}'],
+      'model': 'voyage-multimodal-3'
+    },
+    'response': {
+      'data': [{'embedding': '{{embedding}}'}, '{{..}}']
+    }
+  }
+})
+```
+
 ```php PHP
 $client->index('products')->updateEmbedders([
   'text' => [
@@ -128,5 +210,102 @@ $client->index('products')->updateEmbedders([
     ]
   ]
 ]);
+```
+
+```ruby Ruby
+client.index('products').update_embedders(
+  text: {
+    source: 'openAi',
+    api_key: 'OPEN_AI_API_KEY',
+    model: 'text-embedding-3-small'
+  },
+  image: {
+    source: 'rest',
+    url: 'https://api.voyageai.com/v1/multimodalembeddings',
+    api_key: 'VOYAGE_API_KEY',
+    dimensions: 1024,
+    indexing_fragments: {
+      poster: {
+        value: {
+          content: [
+            { type: 'image_url', image_url: '{{doc.poster_url}}' }
+          ]
+        }
+      }
+    },
+    search_fragments: {
+      image: {
+        value: {
+          content: [
+            { type: 'image_url', image_url: '{{media.image}}' }
+          ]
+        }
+      }
+    },
+    request: {
+      inputs: ['{{fragment}}', '{{..}}'],
+      model: 'voyage-multimodal-3'
+    },
+    response: {
+      data: [{ embedding: '{{embedding}}' }, '{{..}}']
+    }
+  }
+)
+```
+
+```rust Rust
+let embedders = HashMap::from([
+  (
+    String::from("text"),
+    Embedder {
+      source: EmbedderSource::OpenAi,
+      api_key: Some(String::from("OPEN_AI_API_KEY")),
+      model: Some(String::from("text-embedding-3-small")),
+      ..Embedder::default()
+    },
+  ),
+  (
+    String::from("image"),
+    Embedder {
+      source: EmbedderSource::Rest,
+      url: Some(String::from("https://api.voyageai.com/v1/multimodalembeddings")),
+      api_key: Some(String::from("VOYAGE_API_KEY")),
+      dimensions: Some(1024),
+      indexing_fragments: Some(HashMap::from([(
+        String::from("poster"),
+        EmbedderFragment {
+          value: json!({
+            "content": [
+              { "type": "image_url", "image_url": "{{doc.poster_url}}" }
+            ]
+          }),
+        },
+      )])),
+      search_fragments: Some(HashMap::from([(
+        String::from("image"),
+        EmbedderFragment {
+          value: json!({
+            "content": [
+              { "type": "image_url", "image_url": "{{media.image}}" }
+            ]
+          }),
+        },
+      )])),
+      request: Some(json!({
+        "inputs": ["{{fragment}}", "{{..}}"],
+        "model": "voyage-multimodal-3"
+      })),
+      response: Some(json!({
+        "data": [{ "embedding": "{{embedding}}" }, "{{..}}"]
+      })),
+      ..Embedder::default()
+    },
+  ),
+]);
+let task: TaskInfo = client
+  .index("products")
+  .set_embedders(&embedders)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

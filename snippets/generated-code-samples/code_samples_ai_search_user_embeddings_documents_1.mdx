@@ -29,10 +29,59 @@ curl \
   ]'
 ```
 
+```javascript JS
+client.index('INDEX_NAME').addDocuments([
+  { id: 0, _vectors: { EMBEDDER_NAME: [0, 0.8, -0.2] }, text: 'frying pan' },
+  { id: 1, _vectors: { EMBEDDER_NAME: [1, -0.2, 0] }, text: 'baking dish' }
+])
+```
+
+```python Python
+client.index('INDEX_NAME').add_documents([
+  {'id': 0, '_vectors': {'EMBEDDER_NAME': [0, 0.8, -0.2]}, 'text': 'frying pan'},
+  {'id': 1, '_vectors': {'EMBEDDER_NAME': [1, -0.2, 0]}, 'text': 'baking dish'}
+])
+```
+
 ```php PHP
 $client->index('INDEX_NAME')->addDocuments([
   ['id' => 0, '_vectors' => ['EMBEDDER_NAME' => [0, 0.8, -0.2]], 'text' => 'frying pan'],
   ['id' => 1, '_vectors' => ['EMBEDDER_NAME' => [1, -0.2, 0]], 'text' => 'baking dish']
 ]);
+```
+
+```java Java
+client.index("INDEX_NAME").addDocuments("["
+  + "{\"id\": 0, \"_vectors\": {\"EMBEDDER_NAME\": [0, 0.8, -0.2]}, \"text\": \"frying pan\"},"
+  + "{\"id\": 1, \"_vectors\": {\"EMBEDDER_NAME\": [1, -0.2, 0]}, \"text\": \"baking dish\"}"
+  + "]");
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').add_documents([
+  { id: 0, _vectors: { EMBEDDER_NAME: [0, 0.8, -0.2] }, text: 'frying pan' },
+  { id: 1, _vectors: { EMBEDDER_NAME: [1, -0.2, 0] }, text: 'baking dish' }
+])
+```
+
+```csharp C#
+var documents = new[]
+{
+    new { id = 0, _vectors = new Dictionary<string, double[]> { { "EMBEDDER_NAME", new[] { 0, 0.8, -0.2 } } }, text = "frying pan" },
+    new { id = 1, _vectors = new Dictionary<string, double[]> { { "EMBEDDER_NAME", new[] { 1, -0.2, 0 } } }, text = "baking dish" }
+};
+await client.Index("INDEX_NAME").AddDocumentsAsync(documents);
+```
+
+```rust Rust
+let documents = vec![
+  json!({ "id": 0, "_vectors": { "EMBEDDER_NAME": [0, 0.8, -0.2] }, "text": "frying pan" }),
+  json!({ "id": 1, "_vectors": { "EMBEDDER_NAME": [1, -0.2, 0] }, "text": "baking dish" }),
+];
+let task: TaskInfo = client
+  .index("INDEX_NAME")
+  .add_documents(&documents, None)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

@@ -17,9 +17,50 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('listings').updateSettings({
+  filterableAttributes: ['status', 'expires_at']
+})
+```
+
+```python Python
+client.index('listings').update_settings({
+  'filterableAttributes': ['status', 'expires_at']
+})
+```
+
 ```php PHP
 $client->index('listings')->updateSettings([
   'filterableAttributes' => ['status', 'expires_at']
 ]);
+```
+
+```java Java
+client.index("listings").updateFilterableAttributesSettings(new String[] {"status", "expires_at"});
+```
+
+```ruby Ruby
+client.index('listings').update_settings(
+  filterable_attributes: ['status', 'expires_at']
+)
+```
+
+```csharp C#
+var settings = new Settings
+{
+    FilterableAttributes = new FilterableAttribute[] { "status", "expires_at" }
+};
+await client.Index("listings").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let settings = Settings::new()
+  .with_filterable_attributes(["status", "expires_at"]);
+
+let task: TaskInfo = client
+  .index("listings")
+  .set_settings(&settings)
+  .await
+  .unwrap();
 ```
 </CodeGroup>

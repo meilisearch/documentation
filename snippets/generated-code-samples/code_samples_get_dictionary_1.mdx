@@ -35,8 +35,8 @@ var indexDictionary = await client.Index("books").GetDictionaryAsync();
 ```
 
 ```rust Rust
-let task: TaskInfo = client
-  .index('books')
+let dictionary: Vec<String> = client
+  .index("books")
   .get_dictionary()
   .await
   .unwrap();
