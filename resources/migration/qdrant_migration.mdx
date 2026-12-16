@@ -633,7 +633,7 @@ If you prefer to keep your existing Qdrant vectors instead of re-embedding, you 
 
 <CodeSamplesUserProvidedEmbeddingsSettings1 />
 
-Replace `MODEL_DIMENSIONS` with the vector dimension used in your Qdrant collection. With this approach, you remain responsible for computing and providing vectors when adding or updating documents. You also need to compute query vectors client-side when searching.
+Replace `EMBEDDER_NAME` with `default`, the key the migration script writes to `_vectors`, and `MODEL_DIMENSIONS` with the vector dimension used in your Qdrant collection. With this approach, you remain responsible for computing and providing vectors when adding or updating documents. You also need to compute query vectors client-side when searching.
 
 If your Qdrant collection uses **named vectors**, create a separate embedder for each vector name. The embedder names in Meilisearch must match the keys used in the `_vectors` field of your documents.
 </Accordion>

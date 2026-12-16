@@ -4,8 +4,8 @@ description: Efficiently index millions of documents using batch sizing, payload
 ---
 
 import CodeSamplesAddOrReplaceDocumentsCsv1 from '/snippets/generated-code-samples/code_samples_add_or_replace_documents_csv_1.mdx';
-import CodeSamplesAddOrReplaceDocumentsNdjson1 from '/snippets/generated-code-samples/code_samples_add_or_replace_documents_ndjson_1.mdx';
-import CodeSamplesAsyncGuideMultipleFilters1 from '/snippets/generated-code-samples/code_samples_async_guide_multiple_filters_1.mdx';
+import CodeSamplesImportLargeDatasets2 from '/snippets/generated-code-samples/code_samples_import_large_datasets_2.mdx';
+import CodeSamplesImportLargeDatasets3 from '/snippets/generated-code-samples/code_samples_import_large_datasets_3.mdx';
 import CodeSamplesImportLargeDatasets1 from '/snippets/generated-code-samples/code_samples_import_large_datasets_1.mdx';
 
 When working with datasets containing hundreds of thousands or millions of documents, how you send data to Meilisearch matters. This guide covers batch sizing, supported formats, compression, progress monitoring, and error handling for large imports.
@@ -38,7 +38,7 @@ The ideal batch size depends on your document size. If each document is small (u
 
 For large imports, [NDJSON](https://jsonlines.org/) (Newline Delimited JSON) is more efficient than JSON arrays. NDJSON lets you stream documents line by line without loading the entire payload into memory:
 
-<CodeSamplesAddOrReplaceDocumentsNdjson1 />
+<CodeSamplesImportLargeDatasets2 />
 
 An NDJSON file has one JSON object per line:
 
@@ -124,7 +124,7 @@ The task response includes timing information:
 
 For batch imports, filter tasks by index to see all pending work:
 
-<CodeSamplesAsyncGuideMultipleFilters1 />
+<CodeSamplesImportLargeDatasets3 />
 
 ## Handle errors in batches
 

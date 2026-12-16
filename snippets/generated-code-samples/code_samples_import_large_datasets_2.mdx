@@ -1,0 +1,10 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/products/documents' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/x-ndjson' \
+  --data-binary @products.ndjson
+```
+</CodeGroup>

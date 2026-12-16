@@ -82,7 +82,7 @@ The response includes `_federation` metadata showing which remote each result ca
 
 ### Network search with multi-search
 
-Network search works with [multi-search](/capabilities/multi_search/getting_started/federated_search) and [federated search](/capabilities/multi_search/getting_started/federated_search). Add `useNetwork: true` to individual queries within a multi-search request:
+Network search works with [multi-search](/capabilities/multi_search/getting_started/federated_search) and [federated search](/capabilities/multi_search/getting_started/federated_search). `useNetwork` defaults to `true` for each query when a network is configured. Set it to `false` on a query to search only the local instance:
 
 <CodeSamplesMultiSearch1 />
 

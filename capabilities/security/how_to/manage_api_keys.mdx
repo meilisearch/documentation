@@ -5,7 +5,7 @@ description: Create, rotate, and scope API keys to control access to your Meilis
 ---
 
 import CodeSamplesDeleteAKey1 from '/snippets/generated-code-samples/code_samples_delete_a_key_1.mdx';
-import CodeSamplesGetAllKeys1 from '/snippets/generated-code-samples/code_samples_get_all_keys_1.mdx';
+import CodeSamplesAuthorizationHeader1 from '/snippets/generated-code-samples/code_samples_authorization_header_1.mdx';
 import CodeSamplesManageApiKeys1 from '/snippets/generated-code-samples/code_samples_manage_api_keys_1.mdx';
 import CodeSamplesManageApiKeys2 from '/snippets/generated-code-samples/code_samples_manage_api_keys_2.mdx';
 import CodeSamplesManageApiKeys3 from '/snippets/generated-code-samples/code_samples_manage_api_keys_3.mdx';
@@ -31,7 +31,7 @@ Never expose admin API keys in client-side code or public repositories. Use them
 
 Retrieve all existing API keys. This endpoint requires the admin API key.
 
-<CodeSamplesGetAllKeys1 />
+<CodeSamplesAuthorizationHeader1 />
 
 The response includes each key's `uid`, `key`, `actions`, `indexes`, `expiresAt`, and timestamps.
 
@@ -93,7 +93,7 @@ You can update a key's `name` and `description`. The `actions`, `indexes`, and `
 
 <CodeSamplesUpdateAKey1 />
 
-Replace `API_KEY_UID` with the key's `uid` value (not the key itself).
+The path parameter (`6062abda-a5aa-4414-ac91-ecd7944c0f8d` in the example) is the key's `uid`, not the `key` value itself.
 
 <Tip>
 Custom API keys are deterministic: `key` is a SHA256 hash of the `uid` and the master key. To reuse the exact same custom API keys on a new instance, launch that instance with the same master key and recreate each key with the same `uid`. This is useful when restoring from a backup, cloning an environment, or rotating instances without changing client code.

@@ -509,7 +509,7 @@ If you already have precomputed vectors stored alongside your MongoDB documents 
 
 <CodeSamplesUserProvidedEmbeddingsSettings1 />
 
-Replace `MODEL_DIMENSIONS` with the dimension of your vectors. With this approach, you remain responsible for computing and providing vectors when adding or updating documents. You also need to compute query vectors client-side when searching.
+Replace `EMBEDDER_NAME` with `default`, the key written to `_vectors` below, and `MODEL_DIMENSIONS` with the dimension of your vectors. With this approach, you remain responsible for computing and providing vectors when adding or updating documents. You also need to compute query vectors client-side when searching.
 
 To include vectors during migration, modify the `prepareDocuments` function to extract your vector field into `_vectors`:
 

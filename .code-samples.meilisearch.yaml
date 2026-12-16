@@ -126,7 +126,7 @@ get_all_tasks_1: |-
     -H 'Authorization: Bearer API_KEY'
 # get_tasks_stream
 get_tasks_stream_1: |-
-  curl \
+  curl -N \
     -X GET 'MEILISEARCH_URL/tasks/stream' \
     -H 'Authorization: Bearer API_KEY' \
     -H 'Accept: text/event-stream'
@@ -741,7 +741,7 @@ update_chat_settings_1: |-
     -H 'Content-Type: application/json' \
     --data-binary '{
       "description": "An index of movies.",
-      "documentTemplate": "A movie titled '{{doc.title}}' released in {{ doc.release_date }}",
+      "documentTemplate": "A movie titled '\''{{doc.title}}'\'' released in {{ doc.release_date }}",
       "documentTemplateMaxBytes": 400
     }'
 # delete_indexes_indexUid_settings_chat
@@ -4618,3 +4618,41 @@ indexing_performance_stats_1: |-
   curl \
     -X GET 'MEILISEARCH_URL/indexes/movies/stats?showInternalDatabaseSizes=true&sizeFormat=human' \
     -H 'Authorization: Bearer API_KEY'
+compact_an_index_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/movies/compact' \
+    -H 'Authorization: Bearer API_KEY'
+delete_documents_at_scale_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/products/documents/delete' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "filter": "status = '\''archived'\''"
+    }'
+delete_documents_at_scale_3: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/products/documents/delete-batch' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '["id1", "id2", "id3", "id4", "id5"]'
+import_large_datasets_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/products/documents' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/x-ndjson' \
+    --data-binary @products.ndjson
+import_large_datasets_3: |-
+  curl \
+    -X GET 'MEILISEARCH_URL/tasks?indexUids=products&statuses=enqueued,processing' \
+    -H 'Authorization: Bearer API_KEY'
+meilisearch_importer_1: |-
+  curl \
+    -X GET 'MEILISEARCH_URL/indexes/products/stats' \
+    -H 'Authorization: Bearer API_KEY'
+meilisearch_importer_2: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/products/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{"q": "test"}'

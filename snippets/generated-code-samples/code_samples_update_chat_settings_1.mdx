@@ -18,7 +18,7 @@ curl \
   -H 'Content-Type: application/json' \
   --data-binary '{
     "description": "An index of movies.",
-    "documentTemplate": "A movie titled '{{doc.title}}' released in {{ doc.release_date }}",
+    "documentTemplate": "A movie titled '\''{{doc.title}}'\'' released in {{ doc.release_date }}",
     "documentTemplateMaxBytes": 400
   }'
 ```
