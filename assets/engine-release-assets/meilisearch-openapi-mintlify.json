@@ -6351,7 +6351,7 @@
           {
             "lang": "cURL",
             "label": "HTTP request",
-            "source": "curl \\\n  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings/chat' \\\n  -H 'Authorization: Bearer API_KEY' \\\n  -H 'Content-Type: application/json' \\\n  --data-binary '{\n    \"description\": \"An index of movies.\",\n    \"documentTemplate\": \"A movie titled '{{doc.title}}' released in {{ doc.release_date }}\",\n    \"documentTemplateMaxBytes\": 400\n  }'"
+            "source": "curl \\\n  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings/chat' \\\n  -H 'Authorization: Bearer API_KEY' \\\n  -H 'Content-Type: application/json' \\\n  --data-binary '{\n    \"description\": \"An index of movies.\",\n    \"documentTemplate\": \"A movie titled '\\''{{doc.title}}'\\'' released in {{ doc.release_date }}\",\n    \"documentTemplateMaxBytes\": 400\n  }'"
           },
           {
             "lang": "cURL",
@@ -14806,6 +14806,10 @@
             "source": "client.index('INDEX_NAME').getWordPosition();"
           },
           {
+            "lang": "PHP",
+            "source": "$client->index('INDEX_NAME')->getWordPosition();"
+          },
+          {
             "lang": "Go",
             "source": "client.Index(\"books\").GetWordPosition()"
           }
@@ -14899,6 +14903,10 @@
           {
             "lang": "JS",
             "source": "client.index('INDEX_NAME').resetWordPosition();"
+          },
+          {
+            "lang": "PHP",
+            "source": "$client->index('INDEX_NAME')->resetWordPosition();"
           },
           {
             "lang": "Go",
@@ -15011,6 +15019,10 @@
           {
             "lang": "JS",
             "source": "client.index('INDEX_NAME').updateWordPosition({ enabled: false });"
+          },
+          {
+            "lang": "PHP",
+            "source": "$client->index('INDEX_NAME')->updateWordPosition(['enabled' => false]);"
           },
           {
             "lang": "Go",
@@ -18435,7 +18447,7 @@
           {
             "lang": "cURL",
             "label": "HTTP request",
-            "source": "curl \\\n  -X GET 'MEILISEARCH_URL/tasks/stream' \\\n  -H 'Authorization: Bearer API_KEY' \\\n  -H 'Accept: text/event-stream'"
+            "source": "curl -N \\\n  -X GET 'MEILISEARCH_URL/tasks/stream' \\\n  -H 'Authorization: Bearer API_KEY' \\\n  -H 'Accept: text/event-stream'"
           }
         ]
       }
