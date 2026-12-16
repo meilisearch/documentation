@@ -17,24 +17,31 @@ curl \
         "source": "rest",
         "url": "https://api.voyageai.com/v1/multimodalembeddings",
         "apiKey": "VOYAGE_API_KEY",
-        "request": {
-          "inputs": [
-            {
+        "dimensions": 1024,
+        "indexingFragments": {
+          "image": {
+            "value": {
+              "content": [
+                { "type": "image_url", "image_url": "{{doc.image_url}}" }
+              ]
+            }
+          }
+        },
+        "searchFragments": {
+          "image": {
+            "value": {
               "content": [
                 { "type": "image_url", "image_url": "{{media.image}}" }
               ]
             }
-          ],
+          }
+        },
+        "request": {
+          "inputs": ["{{fragment}}", "{{..}}"],
           "model": "voyage-multimodal-3"
         },
         "response": {
-          "data": [{ "embedding": "{{embedding}}" }]
-        },
-        "indexingFragments": {
-          "image": { "value": "{{doc.image_url}}" }
-        },
-        "searchFragments": {
-          "image": { "value": "{{media.image}}" }
+          "data": [{ "embedding": "{{embedding}}" }, "{{..}}"]
         }
       }
     }
