@@ -22,7 +22,7 @@ You may also enable multimodal in your Meilisearch Cloud project's general setti
 
 Much like other embedders, multimodal embedders must set their `source` to `rest` and explicitly declare their `url`. Depending on your chosen provider, you may also have to specify `apiKey`.
 
-All multimodal embedders must contain an `indexingFragments` field and a `searchFragments` field. Fragments are sets of embeddings built out of specific parts of document data.
+All multimodal embedders must contain an `indexingFragments` field and a `searchFragments` field. Fragments are sets of embeddings built out of specific parts of document data. Meilisearch cannot infer the size of the embeddings when an embedder uses fragments, so you must also set `dimensions` to the size of your model's embeddings.
 
 Fragments must follow the structure defined by the REST API of your chosen provider.
 

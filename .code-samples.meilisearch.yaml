@@ -2306,8 +2306,9 @@ image_search_multimodal_settings_1: |-
       "embedders": {
         "MULTIMODAL_EMBEDDER_NAME": {
           "source": "rest",
-          "url": "https://api.voyageai.com/v1/multimodal-embeddings",
+          "url": "https://api.voyageai.com/v1/multimodalembeddings",
           "apiKey": "VOYAGE_API_KEY",
+          "dimensions": 1024,
           "indexingFragments": {
             "TEXTUAL_FRAGMENT_NAME": {
               "value": {
@@ -3761,24 +3762,31 @@ combine_text_and_image_search_1: |-
           "source": "rest",
           "url": "https://api.voyageai.com/v1/multimodalembeddings",
           "apiKey": "VOYAGE_API_KEY",
-          "request": {
-            "inputs": [
-              {
+          "dimensions": 1024,
+          "indexingFragments": {
+            "image": {
+              "value": {
+                "content": [
+                  { "type": "image_url", "image_url": "{{doc.image_url}}" }
+                ]
+              }
+            }
+          },
+          "searchFragments": {
+            "image": {
+              "value": {
                 "content": [
                   { "type": "image_url", "image_url": "{{media.image}}" }
                 ]
               }
-            ],
+            }
+          },
+          "request": {
+            "inputs": ["{{fragment}}", "{{..}}"],
             "model": "voyage-multimodal-3"
           },
           "response": {
-            "data": [{ "embedding": "{{embedding}}" }]
-          },
-          "indexingFragments": {
-            "image": { "value": "{{doc.image_url}}" }
-          },
-          "searchFragments": {
-            "image": { "value": "{{media.image}}" }
+            "data": [{ "embedding": "{{embedding}}" }, "{{..}}"]
           }
         }
       }
@@ -4108,6 +4116,7 @@ multiple_embedders_1: |-
         "source": "rest",
         "url": "https://api.voyageai.com/v1/multimodalembeddings",
         "apiKey": "VOYAGE_API_KEY",
+        "dimensions": 1024,
         "indexingFragments": {
           "poster": {
             "value": {
@@ -4447,7 +4456,7 @@ manage_api_keys_1: |-
       "description": "Search-only key for products index",
       "actions": ["search"],
       "indexes": ["products"],
-      "expiresAt": "2026-12-31T00:00:00Z"
+      "expiresAt": "2030-12-31T00:00:00Z"
     }'
 manage_api_keys_2: |-
   curl \
@@ -4466,10 +4475,10 @@ manage_api_keys_3: |-
     -H 'Authorization: Bearer MASTER_KEY' \
     -H 'Content-Type: application/json' \
     --data-binary '{
-      "description": "Rotating search key - Q1 2026",
+      "description": "Rotating search key - Q1 2030",
       "actions": ["search"],
       "indexes": ["*"],
-      "expiresAt": "2026-04-01T00:00:00Z"
+      "expiresAt": "2030-04-01T00:00:00Z"
     }'
 analytics_search_with_metadata_1: |-
   curl \
