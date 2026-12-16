@@ -955,7 +955,7 @@ webhooks_patch_1: |-
     -H 'Authorization: Bearer API_KEY' \
     -H 'Content-Type: application/json' \
     --data-binary '{
-      "header": {
+      "headers": {
         "referer": null
       }
     }'
@@ -1310,7 +1310,7 @@ filtering_guide_3: |-
     --data-binary '{
       "q": "Planet of the Apes",
       "filter": "release_date > 1577884550 AND (NOT director = \"Tim Burton\")"
-    }' \
+    }'
 filtering_guide_nested_1: |-
   curl \
     -X POST 'MEILISEARCH_URL/indexes/movie_ratings/search' \
@@ -2959,6 +2959,7 @@ debug_search_performance_4: |-
     -H 'Content-Type: application/json' \
     --data-binary '{
       "id": "143",
+      "embedder": "EMBEDDER_NAME",
       "showPerformanceDetails": true
     }'
 performance_tuning_1: |-
