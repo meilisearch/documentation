@@ -142,11 +142,11 @@ get_task_documents_1: |-
     -H 'Authorization: Bearer API_KEY'
 get_all_tasks_paginating_1: |-
   curl \
-    -X GET 'MEILISEARCH_URL/tasks?limit=2&from=10 \
+    -X GET 'MEILISEARCH_URL/tasks?limit=2&from=10' \
     -H 'Authorization: Bearer API_KEY'
 get_all_tasks_paginating_2: |-
   curl \
-    -X GET 'MEILISEARCH_URL/tasks?limit=2&from=8 \
+    -X GET 'MEILISEARCH_URL/tasks?limit=2&from=8' \
     -H 'Authorization: Bearer API_KEY'
 # get_keys_key
 get_one_key_1: |-
@@ -703,7 +703,7 @@ update_embedders_1: |-
         "source":  "openAi",
         "apiKey": "OPEN_AI_API_KEY",
         "model": "text-embedding-3-small",
-        "documentTemplate": "A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}"
+        "documentTemplate": "A document titled '\''{{doc.title}}'\'' whose description starts with {{doc.overview|truncatewords: 20}}"
       }
     }'
 update_embedders_distribution_1: |-
@@ -996,9 +996,8 @@ experimental_post_logs_stream_1: |-
 # delete_logs_stream
 experimental_delete_logs_stream_1: |-
   curl \
-    -X DELETE MEILISEARCH_URL/logs/stream \
+    -X DELETE 'MEILISEARCH_URL/logs/stream' \
     -H 'Authorization: Bearer API_KEY'
-  }'
 # get_network
 get_network_1: |-
   curl \
