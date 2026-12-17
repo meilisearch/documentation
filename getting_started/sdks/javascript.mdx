@@ -1,25 +1,40 @@
 ---
 title: JavaScript quick start
 sidebarTitle: JavaScript
-description: Get started with Meilisearch using the JavaScript SDK in 5 minutes.
+description: Get started with Meilisearch using the JavaScript and TypeScript SDK.
 ---
 
-This guide walks you through setting up Meilisearch with JavaScript/Node.js.
+This guide walks you through setting up Meilisearch with the official `meilisearch` JavaScript and TypeScript SDK.
 
 ## Prerequisites
 
-- Node.js 14 or higher
+- Node.js 20.19 or above (see [Other runtimes](#other-runtimes) for browser, Deno, and React Native)
 - A Meilisearch instance. The fastest way to get one is a [Meilisearch Cloud project](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=docs&utm_medium=javascript-quick-start): free trial, no credit card required. From your terminal, `meili trial start` creates your account and a trial project in one command, see the [CLI quick start](/getting_started/cli#2-connect-to-meilisearch). You can also [run Meilisearch locally](/resources/self_hosting/getting_started/quick_start) for development
 
-## 1. Install the SDK
+## Install the SDK
 
-```bash
+<CodeGroup>
+
+```bash npm
 npm install meilisearch
-# or
+```
+
+```bash pnpm
+pnpm add meilisearch
+```
+
+```bash yarn
 yarn add meilisearch
 ```
 
-## 2. Connect to Meilisearch
+</CodeGroup>
+
+## Connect to Meilisearch
+
+```bash
+export MEILISEARCH_URL="https://your-instance.meilisearch.io"  # or http://localhost:7700 locally
+export MEILISEARCH_KEY="your_api_key"
+```
 
 ```javascript
 import { Meilisearch } from 'meilisearch'
@@ -30,16 +45,9 @@ const client = new Meilisearch({
 })
 ```
 
-<Note>
-**Set your environment variables:**
-```bash
-export MEILISEARCH_URL="https://your-instance.meilisearch.io"  # your Cloud project URL, or http://localhost:7700 when running locally
-export MEILISEARCH_KEY="your_api_key"
-```
-[Start a free trial on Meilisearch Cloud](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=docs&utm_medium=javascript-quick-start), no credit card required.
-</Note>
+## Add documents
 
-## 3. Add documents
+Write operations are [asynchronous](/capabilities/indexing/tasks_and_batches/async_operations). Chain `.waitTask()` to wait for completion, or call `client.tasks.waitForTask(taskUid)`.
 
 ```javascript
 const movies = [
@@ -48,14 +56,11 @@ const movies = [
   { id: 3, title: 'Interstellar', genres: ['Drama', 'Sci-Fi'], year: 2014 }
 ]
 
-// Add documents to the 'movies' index
-const task = await client.index('movies').addDocuments(movies)
-
-// Wait for indexing to complete
-await client.waitForTask(task.taskUid)
+// Add documents to the 'movies' index and wait for indexing to complete
+await client.index('movies').addDocuments(movies).waitTask()
 ```
 
-## 4. Search
+## Search
 
 ```javascript
 const results = await client.index('movies').search('matrix')
@@ -64,25 +69,23 @@ console.log(results.hits)
 // [{ id: 1, title: 'The Matrix', genres: ['Action', 'Sci-Fi'], year: 1999 }]
 ```
 
-## 5. Search with filters
-
-First, configure filterable attributes:
+## Search with filters
 
 ```javascript
-await client.index('movies').updateFilterableAttributes(['genres', 'year'])
-```
+// Configure filterable attributes and wait for the settings update
+await client.index('movies').updateFilterableAttributes(['genres', 'year']).waitTask()
 
-Then search with filters:
-
-```javascript
 const results = await client.index('movies').search('', {
   filter: 'genres = "Sci-Fi" AND year > 2000'
 })
+
+console.log(results.hits)
+// [{ id: 3, title: 'Interstellar', genres: ['Drama', 'Sci-Fi'], year: 2014 }]
 ```
 
 ## Full example
 
-```javascript
+```javascript index.mjs
 import { Meilisearch } from 'meilisearch'
 
 const client = new Meilisearch({
@@ -91,23 +94,72 @@ const client = new Meilisearch({
 })
 
 async function main() {
-  // Add documents
   const movies = [
     { id: 1, title: 'The Matrix', genres: ['Action', 'Sci-Fi'], year: 1999 },
     { id: 2, title: 'Inception', genres: ['Action', 'Thriller'], year: 2010 },
     { id: 3, title: 'Interstellar', genres: ['Drama', 'Sci-Fi'], year: 2014 }
   ]
 
-  const task = await client.index('movies').addDocuments(movies)
-  await client.waitForTask(task.taskUid)
+  await client.index('movies').addDocuments(movies).waitTask()
 
-  // Search
   const results = await client.index('movies').search('inter')
   console.log(results.hits)
 }
 
 main()
 ```
+
+Run with `node index.mjs`.
+
+## Other runtimes
+
+<CodeGroup>
+
+```javascript CommonJS
+const { Meilisearch } = require('meilisearch')
+
+const client = new Meilisearch({
+  host: process.env.MEILISEARCH_URL,
+  apiKey: process.env.MEILISEARCH_KEY
+})
+```
+
+```html Browser CDN
+<script type="module">
+  import { Meilisearch } from 'https://www.unpkg.com/meilisearch'
+
+  // Use a search-only API key in browser code
+  const client = new Meilisearch({
+    host: 'https://your-instance.meilisearch.io',
+    apiKey: 'your_search_api_key'
+  })
+</script>
+```
+
+```javascript Deno
+import { Meilisearch } from 'npm:meilisearch'
+
+const client = new Meilisearch({
+  host: Deno.env.get('MEILISEARCH_URL'),
+  apiKey: Deno.env.get('MEILISEARCH_KEY')
+})
+```
+
+```javascript React Native
+// npm install meilisearch react-native-url-polyfill
+import 'react-native-url-polyfill/auto'
+import { Meilisearch } from 'meilisearch'
+```
+
+</CodeGroup>
+
+For TypeScript projects, use TypeScript `5.0+` with a `moduleResolution` that supports `package.json` `exports` (such as `nodenext` or `bundler`).
+
+## Resources
+
+- [meilisearch-js on GitHub](https://github.com/meilisearch/meilisearch-js)
+- [SDK API reference (TypeDoc)](https://meilisearch.github.io/meilisearch-js/)
+- [instant-meilisearch](https://github.com/meilisearch/meilisearch-js-plugins/tree/main/packages/instant-meilisearch) – InstantSearch adapter
 
 ## Next steps
 
@@ -125,9 +177,3 @@ main()
     Explore all search parameters
   </Card>
 </CardGroup>
-
-## Resources
-
-- [meilisearch-js on GitHub](https://github.com/meilisearch/meilisearch-js)
-- [SDK documentation](https://github.com/meilisearch/meilisearch-js#readme)
-- [instant-meilisearch](https://github.com/meilisearch/meilisearch-js-plugins/tree/main/packages/instant-meilisearch) - InstantSearch adapter
