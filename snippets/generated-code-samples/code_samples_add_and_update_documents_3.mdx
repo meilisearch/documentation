@@ -53,4 +53,10 @@ let documents: DocumentsResults<serde_json::Value> = DocumentsQuery::new(&index)
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client
+    .index('movies')
+    .getDocuments(params: DocumentsQuery(ids: ['id1', 'id2', 'id3']));
+```
 </CodeGroup>

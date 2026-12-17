@@ -85,4 +85,16 @@ let results: SearchResults<serde_json::Value> = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('INDEX_NAME').search(
+      'a mountain sunset with snow',
+      SearchQuery(
+        hybrid: HybridSearch(
+          embedder: 'MULTIMODAL_EMBEDDER_NAME',
+          semanticRatio: 0.5,
+        ),
+      ),
+    );
+```
 </CodeGroup>

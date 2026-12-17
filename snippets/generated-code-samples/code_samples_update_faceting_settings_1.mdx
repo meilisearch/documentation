@@ -96,7 +96,8 @@ var faceting = new Faceting
     SortFacetValuesBy = new Dictionary<string, SortFacetValuesByType>
     {
         ["*"] = SortFacetValuesByType.Alpha,
-        ["genres"] = SortFacetValuesByType.Count
+        ["genres"] = SortFacetValuesByType.Count,
+        ["language"] = SortFacetValuesByType.SampledCount
     }
 };
 await client.Index("books").UpdateFacetingAsync(faceting);

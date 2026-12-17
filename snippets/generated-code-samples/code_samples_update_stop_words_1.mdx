@@ -58,7 +58,7 @@ let task: TaskInfo = client
 ```
 
 ```swift Swift
-let stopWords: [String] = ["of", "the", "to"]
+let stopWords: [String] = ["the", "of", "to"]
 client.index("movies").updateStopWords(stopWords) { (result) in
     switch result {
     case .success(let task):
@@ -70,6 +70,6 @@ client.index("movies").updateStopWords(stopWords) { (result) in
 ```
 
 ```dart Dart
-await client.index('movies').updateStopWords(['of', 'the', 'to']);
+await client.index('movies').updateStopWords(['the', 'of', 'to']);
 ```
 </CodeGroup>

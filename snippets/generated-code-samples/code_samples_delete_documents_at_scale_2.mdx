@@ -57,4 +57,12 @@ let task: TaskInfo = index
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('products').deleteDocuments(
+      DeleteDocumentsQuery(
+        filter: "status = 'archived'",
+      ),
+    );
+```
 </CodeGroup>

@@ -78,4 +78,14 @@ let res = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('products').facetSearch(
+      FacetSearchQuery(
+        facetName: 'brand',
+        facetQuery: 'ni',
+        q: 'running shoes',
+      ),
+    );
+```
 </CodeGroup>

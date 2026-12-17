@@ -72,4 +72,29 @@ let results: SearchResults<Restaurant> = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let searchParameters = SearchParameters(
+    query: nil,
+    filter: "_geoPolygon([45.495, 9.175], [45.495, 9.205], [45.475, 9.215], [45.450, 9.195], [45.460, 9.165])"
+)
+client.index("restaurants").search(searchParameters) { (result: Result<Searchable<Restaurant>, Swift.Error>) in
+    switch result {
+    case .success(let searchResult):
+        print(searchResult)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('restaurants').search(
+      '',
+      SearchQuery(
+        filter:
+            '_geoPolygon([45.495, 9.175], [45.495, 9.205], [45.475, 9.215], [45.450, 9.195], [45.460, 9.165])',
+      ),
+    );
+```
 </CodeGroup>

@@ -85,4 +85,17 @@ let results: SearchResults<serde_json::Value> = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('INDEX_NAME').search(
+      'QUERY',
+      SearchQuery(
+        vector: VECTORIZED_QUERY,
+        hybrid: HybridSearch(
+          embedder: 'EMBEDDER_NAME',
+          semanticRatio: 0.5,
+        ),
+      ),
+    );
+```
 </CodeGroup>

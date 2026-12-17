@@ -91,4 +91,30 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let settings = Setting(
+    searchableAttributes: ["title", "overview"],
+    filterableAttributes: ["genre", "release_year"],
+    sortableAttributes: ["release_year", "rating"]
+)
+client.index("movies").updateSettings(settings) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('movies').updateSettings(
+      IndexSettings(
+        searchableAttributes: ['title', 'overview'],
+        filterableAttributes: ['genre', 'release_year'],
+        sortableAttributes: ['release_year', 'rating'],
+      ),
+    );
+```
 </CodeGroup>

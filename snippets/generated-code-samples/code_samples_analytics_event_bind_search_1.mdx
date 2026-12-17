@@ -19,4 +19,21 @@ client.index('INDEX_NAME').search('', {}, {
 client = Client('MEILISEARCH_URL', 'DEFAULT_SEARCH_API_KEY', custom_headers={'X-MS-USER-ID': 'MEILISEARCH_USER_ID'})
 client.index('INDEX_NAME').search('')
 ```
+
+```swift Swift
+let client = try MeiliSearch(
+    host: "MEILISEARCH_URL",
+    apiKey: "DEFAULT_SEARCH_API_KEY",
+    headers: ["X-MS-USER-ID": "MEILISEARCH_USER_ID"]
+)
+let searchParameters = SearchParameters(query: nil)
+client.index("INDEX_NAME").search(searchParameters) { (result: Result<Searchable<Document>, Swift.Error>) in
+    switch result {
+    case .success(let searchResult):
+        print(searchResult)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
 </CodeGroup>

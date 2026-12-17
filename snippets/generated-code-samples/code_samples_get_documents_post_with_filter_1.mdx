@@ -63,4 +63,12 @@ let documents: DocumentsResults<Movie> = DocumentsQuery::new(&index)
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('movies').getDocuments(
+      params: DocumentsQuery(
+        filter: 'genres = Action AND rating > 8',
+      ),
+    );
+```
 </CodeGroup>

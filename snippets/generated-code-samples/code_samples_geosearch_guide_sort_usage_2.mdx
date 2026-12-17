@@ -85,7 +85,7 @@ let results: SearchResults<Restaurant> = client
 
 ```swift Swift
 let searchParameters = SearchParameters(
-    query: "",
+    query: nil,
     sort: ["_geoPoint(48.8561446, 2.2978204):asc", "rating:desc"]
 )
 client.index("restaurants").search(searchParameters) { (result: Result<Searchable<Restaurant>, Swift.Error>) in

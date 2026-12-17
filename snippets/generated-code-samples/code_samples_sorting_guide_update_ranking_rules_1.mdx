@@ -131,7 +131,8 @@ let rankingRules: [String] = [
   "sort",
   "typo",
   "proximity",
-  "attribute",
+  "attributeRank",
+  "wordPosition",
   "exactness"
 ]
 client.index("books").updateRankingRules(rankingRules) { (result) in
@@ -145,7 +146,14 @@ client.index("books").updateRankingRules(rankingRules) { (result) in
 ```
 
 ```dart Dart
-await client.index('books').updateRankingRules(
-    ['words', 'sort', 'typo', 'proximity', 'attribute', 'exactness']);
+await client.index('books').updateRankingRules([
+  'words',
+  'sort',
+  'typo',
+  'proximity',
+  'attributeRank',
+  'wordPosition',
+  'exactness'
+]);
 ```
 </CodeGroup>

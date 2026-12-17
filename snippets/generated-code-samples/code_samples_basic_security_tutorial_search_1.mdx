@@ -58,4 +58,23 @@ index
   .await
   .unwrap();
 ```
+
+```swift Swift
+let client = try MeiliSearch(host: "MEILISEARCH_URL", apiKey: "DEFAULT_SEARCH_API_KEY")
+let searchParameters = SearchParameters(query: "appointments")
+client.index("medical_records").search(searchParameters) { (result: Result<Searchable<Record>, Swift.Error>) in
+    switch result {
+    case .success(let searchResult):
+        print(searchResult)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+final client =
+    MeiliSearchClient('MEILISEARCH_URL', 'DEFAULT_SEARCH_API_KEY');
+await client.index('medical_records').search('appointments');
+```
 </CodeGroup>

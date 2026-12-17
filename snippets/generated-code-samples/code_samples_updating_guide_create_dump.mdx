@@ -46,4 +46,20 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let client = try MeiliSearch(host: "http://<your-domain-name>", apiKey: "API_KEY")
+client.createDump { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.createDump();
+```
 </CodeGroup>

@@ -31,4 +31,21 @@ client.Index("movies").Search(context.Background(), "action hero", &meilisearch.
   IncludeMetadata: true,
 })
 ```
+
+```swift Swift
+let client = try MeiliSearch(
+    host: "MEILISEARCH_URL",
+    apiKey: "API_KEY",
+    headers: ["Meili-Include-Metadata": "true"]
+)
+let searchParameters = SearchParameters(query: "action hero")
+client.index("movies").search(searchParameters) { (result: Result<Searchable<Movie>, Swift.Error>) in
+    switch result {
+    case .success(let searchResult):
+        print(searchResult)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
 </CodeGroup>

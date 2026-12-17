@@ -55,7 +55,7 @@ let keys = client
 ```
 
 ```swift Swift
-client = try MeiliSearch(host: "MEILISEARCH_URL", apiKey: "masterKey")
+let client = try MeiliSearch(host: "MEILISEARCH_URL", apiKey: "masterKey")
 client.getKeys { result in
     switch result {
     case .success(let keys):

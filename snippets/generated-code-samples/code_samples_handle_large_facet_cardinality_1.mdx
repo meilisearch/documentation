@@ -65,4 +65,10 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client
+    .index('products')
+    .updateFaceting(Faceting(maxValuesPerFacet: 200));
+```
 </CodeGroup>

@@ -70,6 +70,7 @@ let results: SearchResults<Restaurant> = client
 
 ```swift Swift
 let searchParameters = SearchParameters(
+    query: nil,
     filter: "_geoBoundingBox([45.494181, 9.214024], [45.449484, 9.179175])"
 )
 client.index("restaurants").search(searchParameters) { (result: Result<Searchable<Restaurant>, Swift.Error>) in

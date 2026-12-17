@@ -253,4 +253,27 @@ let response = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.multiSearch(MultiSearchQuery(queries: [
+  IndexSearchQuery(
+    indexUid: 'products',
+    query: 'keyboard',
+    filter: 'category = electronics AND in_stock = true',
+    sort: ['price:asc'],
+    limit: 5,
+  ),
+  IndexSearchQuery(
+    indexUid: 'articles',
+    query: 'keyboard',
+    filter: 'published_at > 1704067200',
+    limit: 3,
+  ),
+  IndexSearchQuery(
+    indexUid: 'users',
+    query: 'keyboard',
+    limit: 3,
+  ),
+]));
+```
 </CodeGroup>

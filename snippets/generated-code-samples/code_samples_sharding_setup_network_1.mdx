@@ -153,4 +153,35 @@ client.UpdateNetwork(context.Background(), &meilisearch.UpdateNetworkRequest{
   }),
 })
 ```
+
+```dart Dart
+await client.updateNetwork(
+  UpdateNetworkOptions(
+    leader: 'ms-00',
+    self: 'ms-00',
+    remotes: {
+      'ms-00': Remote(
+        url: 'http://ms-00.example.com:7700',
+        searchApiKey: 'SEARCH_KEY_00',
+        writeApiKey: 'WRITE_KEY_00',
+      ),
+      'ms-01': Remote(
+        url: 'http://ms-01.example.com:7701',
+        searchApiKey: 'SEARCH_KEY_01',
+        writeApiKey: 'WRITE_KEY_01',
+      ),
+      'ms-02': Remote(
+        url: 'http://ms-02.example.com:7702',
+        searchApiKey: 'SEARCH_KEY_02',
+        writeApiKey: 'WRITE_KEY_02',
+      ),
+    },
+    shards: {
+      'shard-a': Shard(remotes: ['ms-00']),
+      'shard-b': Shard(remotes: ['ms-01']),
+      'shard-c': Shard(remotes: ['ms-02']),
+    },
+  ),
+);
+```
 </CodeGroup>

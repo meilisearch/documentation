@@ -47,4 +47,19 @@ let stats: IndexStats = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+client.index("products").stats { (result) in
+    switch result {
+    case .success(let stats):
+        print(stats)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('products').getStats();
+```
 </CodeGroup>

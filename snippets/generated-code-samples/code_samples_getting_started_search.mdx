@@ -79,7 +79,7 @@ let results: SearchResults<Movie> = client
 ```
 
 ```swift Swift
-client.index("movies").search(SearchParameters(query: "botman")) { (result) in
+client.index("movies").search(SearchParameters(query: "botman")) { (result: Result<Searchable<Movie>, Swift.Error>) in
     switch result {
     case .success(let searchResult):
         print(searchResult)

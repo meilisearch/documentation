@@ -73,7 +73,8 @@ let results: SearchResults<Movie> = client
 ```swift Swift
 let searchParameters = SearchParameters(
     query: "Batman",
-    filter: "release_date > 795484800 AND (director = \"Tim Burton\" OR director = \"Christopher Nolan\"")
+    filter: "release_date > 795484800 AND (director = \"Tim Burton\" OR director = \"Christopher Nolan\")"
+)
 client.index("movie_ratings").search(searchParameters) { (result: Result<Searchable<Movie>, Swift.Error>) in
     switch result {
     case .success(let searchResult):

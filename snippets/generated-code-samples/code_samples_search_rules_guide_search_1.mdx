@@ -51,4 +51,20 @@ let results: SearchResults<serde_json::Value> = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let searchParameters = SearchParameters(query: "invoice settings")
+client.index("support").search(searchParameters) { (result: Result<Searchable<Article>, Swift.Error>) in
+    switch result {
+    case .success(let searchResult):
+        print(searchResult)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('support').search('invoice settings');
+```
 </CodeGroup>

@@ -156,4 +156,17 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('INDEX_NAME').updateSettings(
+      IndexSettings(
+        embedders: {
+          'default': OpenAiEmbedder(
+            model: 'text-embedding-3-small',
+            distribution: DistributionShift(mean: 0.7, sigma: 0.3),
+          ),
+        },
+      ),
+    );
+```
 </CodeGroup>

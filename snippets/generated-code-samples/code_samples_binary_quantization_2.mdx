@@ -128,4 +128,14 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('products').updateEmbedders({
+  'default': OpenAiEmbedder(
+    apiKey: 'OPEN_AI_API_KEY',
+    model: 'text-embedding-3-large',
+    binaryQuantized: true,
+  ),
+});
+```
 </CodeGroup>

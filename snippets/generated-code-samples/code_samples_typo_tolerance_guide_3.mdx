@@ -73,6 +73,18 @@ let task: TaskInfo = client
   .unwrap();
 ```
 
+```swift Swift
+let typoTolerance = TypoTolerance(disableOnWords: ["shrek"])
+client.index("movies").updateTypoTolerance(typoTolerance) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
 ```dart Dart
 final toUpdate = TypoTolerance(
   disableOnWords: ['shrek'],

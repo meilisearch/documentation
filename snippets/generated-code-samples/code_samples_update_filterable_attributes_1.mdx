@@ -172,7 +172,7 @@ let task: TaskInfo = client
 ```
 
 ```swift Swift
-client.index("movies").updateFilterableAttributes(["genre", "director"]) { (result) in
+client.index("movies").updateFilterableAttributes(["genres", "director"]) { (result) in
     switch result {
     case .success(let task):
         print(task)

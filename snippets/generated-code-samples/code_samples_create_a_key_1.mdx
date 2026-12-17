@@ -107,7 +107,7 @@ let new_key = client
 ```swift Swift
 let keyParams = KeyParams(
   description: "Add documents: Products API key",
-  actions: ["documents.add"],
+  actions: [.documentsAdd],
   indexes: ["products"],
   expiresAt: "2042-04-02T00:42:42Z"
 )
@@ -126,6 +126,6 @@ await client.createKey(
     description: 'Add documents: Products API key',
     actions: ['documents.add'],
     indexes: ['products'],
-    expiresAt: DateTime(2042, 04, 02));
+    expiresAt: DateTime.utc(2042, 04, 02, 0, 42, 42));
 ```
 </CodeGroup>

@@ -232,4 +232,28 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('INDEX_NAME').updateSettings(
+      IndexSettings(
+        embedders: {
+          'my-cohere': RestEmbedder(
+            url: 'https://api.cohere.com/v1/embed',
+            apiKey: 'COHERE_API_KEY',
+            dimensions: 1024,
+            documentTemplate:
+                "A product named '{{doc.name}}' described as '{{doc.description}}'",
+            request: {
+              'model': 'embed-english-v3.0',
+              'texts': ['{{text}}', '{{..}}'],
+              'input_type': 'search_document',
+            },
+            response: {
+              'embeddings': ['{{embedding}}', '{{..}}'],
+            },
+          ),
+        },
+      ),
+    );
+```
 </CodeGroup>

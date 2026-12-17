@@ -61,9 +61,10 @@ client.Export(context.Background(), &meilisearch.ExportParams{
 ```dart Dart
 await client.export(
   ExportQuery(
-    url: exportSinkUrl,
-    apiKey: 'new_instance_api_key',
-    payloadSize: "100 MiB",
+    url: 'TARGET_INSTANCE_URL',
+    indexes: {
+      '*': ExportIndexOptions(overrideSettings: true),
+    },
   ),
 );
 ```

@@ -52,4 +52,22 @@ let version: Version = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let client = try MeiliSearch(host: "http://<your-domain-name>", apiKey: "API_KEY")
+client.version { (result) in
+    switch result {
+    case .success(let version):
+        print(version)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+final client =
+    MeiliSearchClient('http://<your-domain-name>', 'API_KEY');
+await client.getVersion();
+```
 </CodeGroup>

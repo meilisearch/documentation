@@ -14,6 +14,16 @@ curl \
   }'
 ```
 
+```javascript JS
+client.chat('WORKSPACE_NAME').update({
+  prompts: {
+    searchDescription: 'Search the outdoor gear catalog whenever the user asks about products, prices, availability, or specifications. Do not use it for generic small talk.',
+    searchQParam: 'A short natural-language query capturing the user intent. Rewrite long questions into 3 to 8 keywords. Preserve product names and brand names verbatim.',
+    searchIndexUidParam: 'Choose between: "products" for physical gear, accessories, and apparel; "guides" for how-to articles and buying guides; "reviews" for customer reviews and ratings. Use "products" by default.'
+  }
+})
+```
+
 ```python Python
 client.update_chat_workspace_settings('WORKSPACE_NAME', {
   'prompts': {

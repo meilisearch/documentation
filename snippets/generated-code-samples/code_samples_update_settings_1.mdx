@@ -519,8 +519,9 @@ let settings = Setting(rankingRules: [
     "words",
     "typo",
     "proximity",
-    "attribute",
+    "attributeRank",
     "sort",
+    "wordPosition",
     "exactness",
     "release_date:desc",
     "rank:desc"
@@ -544,7 +545,11 @@ let settings = Setting(rankingRules: [
 sortableAttributes: [
     "title",
     "release_date"
-])
+], pagination: Pagination(maxTotalHits: 5000),
+typoTolerance: TypoTolerance(
+    minWordSizeForTypos: TypoTolerance.MinWordSize(oneTypo: 8, twoTypos: 10),
+    disableOnAttributes: ["title"]
+), searchCutoffMs: 150)
 client.index("movies").updateSettings(settings) { (result) in
     switch result {
     case .success(let task):
@@ -562,8 +567,9 @@ await client.index('movies').updateSettings(
           'words',
           'typo',
           'proximity',
-          'attribute',
+          'attributeRank',
           'sort',
+          'wordPosition',
           'exactness',
           'release_date:desc',
           'rank:desc'
@@ -582,6 +588,15 @@ await client.index('movies').updateSettings(
           'wolverine': ['xmen', 'logan'],
           'logan': ['wolverine'],
         },
+        typoTolerance: TypoTolerance(
+          minWordSizeForTypos: MinWordSizeForTypos(
+            oneTypo: 8,
+            twoTypos: 10,
+          ),
+          disableOnAttributes: ['title'],
+        ),
+        pagination: Pagination(maxTotalHits: 5000),
+        faceting: Faceting(maxValuesPerFacet: 200),
       ),
     );
 ```

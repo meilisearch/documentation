@@ -74,4 +74,24 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let path = Bundle.main.url(forResource: "crm-profiles", withExtension: "json")!
+let documents: Data = try Data(contentsOf: path)
+
+client.index("profiles").addDocuments(documents: documents) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+// import 'dart:io';
+final json = await File('crm-profiles.json').readAsString();
+await client.index('profiles').addDocumentsJson(json);
+```
 </CodeGroup>

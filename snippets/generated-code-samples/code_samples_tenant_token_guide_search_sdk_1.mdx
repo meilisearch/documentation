@@ -48,10 +48,10 @@ let results: SearchResults<Patient> = front_end_client
 ```
 
 ```swift Swift
-let frontEndClient = MeiliSearch(host: "MEILISEARCH_URL", apiKey: token)
+let frontEndClient = try MeiliSearch(host: "MEILISEARCH_URL", apiKey: token)
 
-client.index("patient_medical_records")
-  .search(parameters) { (result: Result<SearchResult<Record>, Swift.Error>) in
+frontEndClient.index("patient_medical_records")
+  .search(SearchParameters(query: "blood test")) { (result: Result<Searchable<Record>, Swift.Error>) in
     switch result {
     case .success(let searchResult):
       print(searchResult)

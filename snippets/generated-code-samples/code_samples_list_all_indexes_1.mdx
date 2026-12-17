@@ -52,7 +52,7 @@ let mut indexes = IndexesQuery::new(&client)
 ```
 
 ```swift Swift
-client.getIndexes { (result) in
+client.getIndexes(params: IndexesQuery(limit: 3)) { (result) in
     switch result {
     case .success(let indexes):
         print(indexes)

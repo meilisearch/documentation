@@ -89,4 +89,10 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('INDEX_NAME').updateEmbedders({
+  'default': HuggingFaceEmbedder(),
+});
+```
 </CodeGroup>

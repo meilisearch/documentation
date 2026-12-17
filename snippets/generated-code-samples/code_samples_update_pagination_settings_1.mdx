@@ -66,6 +66,17 @@ let task: TaskInfo = client
   .unwrap();
 ```
 
+```swift Swift
+client.index("books").updatePaginationSettings(Pagination(maxTotalHits: 100)) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
 ```dart Dart
 await client
     .index('books')

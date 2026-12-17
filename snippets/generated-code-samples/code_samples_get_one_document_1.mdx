@@ -61,7 +61,7 @@ let document = DocumentQuery::new(&index)
 ```
 
 ```swift Swift
-client.index("movies").getDocument(25684) { (result: Result<Movie, Swift.Error>) in
+client.index("movies").getDocument(25684, fields: ["id", "title", "poster", "release_date"]) { (result: Result<Movie, Swift.Error>) in
     switch result {
     case .success(let movie):
         print(movie)

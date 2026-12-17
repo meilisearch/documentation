@@ -50,4 +50,23 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+client.index("products").deleteBatchDocuments(["id1", "id2", "id3", "id4", "id5"]) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('products').deleteDocuments(
+      DeleteDocumentsQuery(
+        ids: ['id1', 'id2', 'id3', 'id4', 'id5'],
+      ),
+    );
+```
 </CodeGroup>

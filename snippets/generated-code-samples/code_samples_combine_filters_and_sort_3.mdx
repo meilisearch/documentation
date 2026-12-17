@@ -84,4 +84,30 @@ let results: SearchResults<Movie> = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let searchParameters = SearchParameters(
+    query: "hero",
+    filter: "genres = Action AND rating > 7.0",
+    sort: ["release_date:desc"]
+)
+client.index("movies").search(searchParameters) { (result: Result<Searchable<Movie>, Swift.Error>) in
+    switch result {
+    case .success(let searchResult):
+        print(searchResult)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('movies').search(
+      'hero',
+      SearchQuery(
+        filter: 'genres = Action AND rating > 7.0',
+        sort: ['release_date:desc'],
+      ),
+    );
+```
 </CodeGroup>

@@ -74,4 +74,21 @@ client.UpdateNetwork(context.Background(), &meilisearch.UpdateNetworkRequest{
   }),
 })
 ```
+
+```dart Dart
+await client.updateNetwork(
+  UpdateNetworkOptions(
+    remotes: {
+      'ms-03': Remote(
+        url: 'http://ms-03.example.com:7703',
+        searchApiKey: 'SEARCH_KEY_03',
+        writeApiKey: 'WRITE_KEY_03',
+      ),
+    },
+    shards: {
+      'shard-a': Shard(addRemotes: ['ms-03']),
+    },
+  ),
+);
+```
 </CodeGroup>

@@ -223,4 +223,29 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('INDEX_NAME').updateSettings(
+      IndexSettings(
+        embedders: {
+          'cloudflare': RestEmbedder(
+            apiKey: '<CLOUDFLARE_API_KEY>',
+            dimensions: 384,
+            documentTemplate:
+                "A product named '{{doc.name}}': {{doc.description}}",
+            url:
+                'https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/run/@cf/baai/bge-small-en-v1.5',
+            request: {
+              'text': ['{{text}}', '{{..}}'],
+            },
+            response: {
+              'result': {
+                'data': ['{{embedding}}', '{{..}}'],
+              },
+            },
+          ),
+        },
+      ),
+    );
+```
 </CodeGroup>

@@ -46,4 +46,13 @@ client.Export(context.Background(), &meilisearch.ExportParams{
   APIKey: "destination-api-key",
 })
 ```
+
+```dart Dart
+await client.export(
+  ExportQuery(
+    url: 'https://destination-instance.example.com',
+    apiKey: 'destination-api-key',
+  ),
+);
+```
 </CodeGroup>

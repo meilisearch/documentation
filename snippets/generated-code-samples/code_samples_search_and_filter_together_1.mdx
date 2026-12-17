@@ -81,4 +81,28 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let settings = Setting(
+    filterableAttributes: ["category", "brand", "price"],
+    sortableAttributes: ["price"]
+)
+client.index("products").updateSettings(settings) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('products').updateSettings(
+      IndexSettings(
+        filterableAttributes: ['category', 'brand', 'price'],
+        sortableAttributes: ['price'],
+      ),
+    );
+```
 </CodeGroup>

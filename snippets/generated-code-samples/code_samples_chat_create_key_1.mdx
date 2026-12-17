@@ -93,4 +93,22 @@ let key = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let keyParams = KeyParams(
+    description: "API key for chat completions",
+    name: "Chat API Key",
+    actions: [.search, KeyAction("chatCompletions")],
+    indexes: ["*"],
+    expiresAt: nil
+)
+client.createKey(keyParams) { (result) in
+    switch result {
+    case .success(let key):
+        print(key)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
 </CodeGroup>

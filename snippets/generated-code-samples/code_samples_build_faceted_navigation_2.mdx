@@ -85,4 +85,31 @@ let results: SearchResults<Book> = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let searchParameters = SearchParameters(
+    query: "classic",
+    filter: "genres = Classics AND language = English AND rating >= 4",
+    facets: ["genres", "language", "rating"]
+)
+client.index("books").search(searchParameters) { (result: Result<Searchable<Book>, Swift.Error>) in
+    switch result {
+    case .success(let searchResult):
+        print(searchResult)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('books').search(
+      'classic',
+      SearchQuery(
+        filter:
+            'genres = Classics AND language = English AND rating >= 4',
+        facets: ['genres', 'language', 'rating'],
+      ),
+    );
+```
 </CodeGroup>

@@ -89,4 +89,16 @@ let results: SearchResults<Movie> = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('movies').search(
+      'batman',
+      SearchQuery(
+        hybrid: HybridSearch(
+          embedder: 'movies-text',
+          semanticRatio: 0.5,
+        ),
+      ),
+    );
+```
 </CodeGroup>

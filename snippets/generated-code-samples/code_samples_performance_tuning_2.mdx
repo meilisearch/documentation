@@ -101,4 +101,29 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let typoTolerance = TypoTolerance(
+    minWordSizeForTypos: TypoTolerance.MinWordSize(oneTypo: 6, twoTypos: 12)
+)
+client.index("products").updateTypoTolerance(typoTolerance) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('products').updateTypoTolerance(
+      TypoTolerance(
+        minWordSizeForTypos: MinWordSizeForTypos(
+          oneTypo: 6,
+          twoTypos: 12,
+        ),
+      ),
+    );
+```
 </CodeGroup>

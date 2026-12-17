@@ -135,4 +135,18 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('INDEX_NAME').updateSettings(
+      IndexSettings(
+        embedders: {
+          'my-hf': HuggingFaceEmbedder(
+            model: 'BAAI/bge-base-en-v1.5',
+            documentTemplate:
+                "A product named '{{doc.name}}' described as '{{doc.description}}'",
+          ),
+        },
+      ),
+    );
+```
 </CodeGroup>

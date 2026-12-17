@@ -19,6 +19,14 @@ curl \
   }'
 ```
 
+```javascript JS
+client.index('products').updateEmbedders({
+  default: {
+    binaryQuantized: true
+  }
+})
+```
+
 ```python Python
 client.index('products').update_embedders({
   'default': {

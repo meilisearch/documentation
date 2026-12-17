@@ -65,6 +65,7 @@ let results: SearchResults<Restaurant> = client
 
 ```swift Swift
 let searchParameters = SearchParameters(
+    query: nil,
     filter: "_geoRadius(45.472735, 9.184019, 2000)"
 )
 client.index("restaurants").search(searchParameters) { (result: Result<Searchable<Restaurant>, Swift.Error>) in

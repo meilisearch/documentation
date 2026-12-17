@@ -72,4 +72,26 @@ let results: SearchResults<serde_json::Value> = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let searchParameters = SearchParameters(
+    query: nil,
+    filter: "_geoRadius(45.4700, 9.1880, 1000)"
+)
+client.index("neighborhoods").search(searchParameters) { (result: Result<Searchable<Neighborhood>, Swift.Error>) in
+    switch result {
+    case .success(let searchResult):
+        print(searchResult)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('neighborhoods').search(
+      '',
+      SearchQuery(filter: '_geoRadius(45.4700, 9.1880, 1000)'),
+    );
+```
 </CodeGroup>

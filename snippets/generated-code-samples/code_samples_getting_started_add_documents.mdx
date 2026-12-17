@@ -278,7 +278,7 @@ async fn main() {
 ```swift Swift
 // Add this to your `Package.swift`
 dependencies: [
-  .package(url: "https://github.com/meilisearch/meilisearch-swift.git", from: "0.17.0")
+  .package(url: "https://github.com/meilisearch/meilisearch-swift.git", from: "0.17.1")
 ]
 
 // In your .swift file:
@@ -286,7 +286,7 @@ let path = Bundle.main.url(forResource: "movies", withExtension: "json")!
 let documents: Data = try Data(contentsOf: path)
 let client = try MeiliSearch(host: "MEILISEARCH_URL", apiKey: "aSampleMasterKey")
 
-client.index("movies").addDocuments(documents: documents) { (result) in
+client.index("movies").addDocuments(documents: documents, primaryKey: "id") { (result) in
     switch result {
     case .success(let task):
         print(task)
@@ -305,6 +305,6 @@ import 'dart:io';
 import 'dart:convert';
 var client = MeiliSearchClient('MEILISEARCH_URL', 'aSampleMasterKey');
 final json = await File('movies.json').readAsString();
-await client.index('movies').addDocumentsJson(json);
+await client.index('movies').addDocumentsJson(json, primaryKey: 'id');
 ```
 </CodeGroup>

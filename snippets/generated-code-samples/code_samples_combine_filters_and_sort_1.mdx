@@ -4,7 +4,7 @@
 meili settings update \
   --project-url MEILISEARCH_URL --project-api-key API_KEY \
   --index movies \
-  --filterable-attributes genres,release_date \
+  --filterable-attributes genres,release_date,rating \
   --sortable-attributes rating,release_date
 ```
 
@@ -14,14 +14,14 @@ curl \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-Type: application/json' \
   --data-binary '{
-    "filterableAttributes": ["genres", "release_date"],
+    "filterableAttributes": ["genres", "release_date", "rating"],
     "sortableAttributes": ["rating", "release_date"]
   }'
 ```
 
 ```javascript JS
 client.index('movies').updateSettings({
-  filterableAttributes: ['genres', 'release_date'],
+  filterableAttributes: ['genres', 'release_date', 'rating'],
   sortableAttributes: ['rating', 'release_date']
 })
 ```
@@ -35,7 +35,7 @@ client.index('movies').update_settings({
 
 ```php PHP
 $client->index('movies')->updateSettings([
-  'filterableAttributes' => ['genres', 'release_date'],
+  'filterableAttributes' => ['genres', 'release_date', 'rating'],
   'sortableAttributes' => ['rating', 'release_date']
 ]);
 ```
@@ -80,5 +80,29 @@ let task: TaskInfo = client
   .set_settings(&settings)
   .await
   .unwrap();
+```
+
+```swift Swift
+let settings = Setting(
+    filterableAttributes: ["genres", "release_date", "rating"],
+    sortableAttributes: ["rating", "release_date"]
+)
+client.index("movies").updateSettings(settings) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('movies').updateSettings(
+      IndexSettings(
+        filterableAttributes: ['genres', 'release_date'],
+        sortableAttributes: ['rating', 'release_date'],
+      ),
+    );
 ```
 </CodeGroup>

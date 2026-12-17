@@ -86,7 +86,7 @@ let tasks = query
 ```
 
 ```swift Swift
-client.getTasks(params: TasksQuery(indexUids: "movies", types: ["documentAdditionOrUpdate", "documentDeletion"], statuses: ["processing"])) { result in
+client.getTasks(params: TasksQuery(statuses: [.processing], types: [.documentAdditionOrUpdate, .documentDeletion], indexUids: ["movies"])) { result in
   switch result {
   case .success(let taskResult):
     print(taskResult)

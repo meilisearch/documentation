@@ -91,11 +91,11 @@ await client.index('games').search(
         filterExpression: Meili.and([
           Meili.gte(
             'release_timestamp'.toMeiliAttribute(),
-            Meili.value(DateTime(2017, 12, 31, 23, 0)),
+            Meili.value(DateTime.utc(2017, 12, 31, 23, 0)),
           ),
           Meili.lt(
             'release_timestamp'.toMeiliAttribute(),
-            Meili.value(DateTime(2022, 12, 31, 23, 0)),
+            Meili.value(DateTime.utc(2022, 12, 31, 23, 0)),
           ),
         ]),
       ),

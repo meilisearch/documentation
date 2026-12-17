@@ -128,4 +128,15 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('kitchenware').updateEmbedders({
+  'products-openai': OpenAiEmbedder(
+    apiKey: 'OPEN_AI_API_KEY',
+    model: 'text-embedding-3-small',
+    documentTemplate:
+        "An object used in a kitchen named '{{doc.name}}'",
+  ),
+});
+```
 </CodeGroup>

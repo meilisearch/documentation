@@ -90,4 +90,16 @@ let results: SearchResults<Movie> = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('movies').search(
+      'feel-good adventure movie',
+      SearchQuery(
+        hybrid: HybridSearch(
+          embedder: 'hybrid',
+          semanticRatio: 0.7,
+        ),
+      ),
+    );
+```
 </CodeGroup>

@@ -92,4 +92,42 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let documentJsonString = """
+[
+  { "id": 0, "_vectors": { "EMBEDDER_NAME": [0, 0.8, -0.2] }, "text": "frying pan" },
+  { "id": 1, "_vectors": { "EMBEDDER_NAME": [1, -0.2, 0] }, "text": "baking dish" }
+]
+"""
+let documents: Data = documentJsonString.data(using: .utf8)!
+
+client.index("INDEX_NAME").addDocuments(documents: documents) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('INDEX_NAME').addDocuments([
+  {
+    'id': 0,
+    '_vectors': {
+      'EMBEDDER_NAME': [0, 0.8, -0.2]
+    },
+    'text': 'frying pan',
+  },
+  {
+    'id': 1,
+    '_vectors': {
+      'EMBEDDER_NAME': [1, -0.2, 0]
+    },
+    'text': 'baking dish',
+  },
+]);
+```
 </CodeGroup>

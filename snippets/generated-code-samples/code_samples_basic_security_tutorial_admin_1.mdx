@@ -61,4 +61,22 @@ let task = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let client = try MeiliSearch(host: "MEILISEARCH_URL", apiKey: "DEFAULT_ADMIN_API_KEY")
+client.createIndex(uid: "medical_records", primaryKey: "id") { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+final client =
+    MeiliSearchClient('MEILISEARCH_URL', 'DEFAULT_ADMIN_API_KEY');
+await client.createIndex('medical_records', primaryKey: 'id');
+```
 </CodeGroup>

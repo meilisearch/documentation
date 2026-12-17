@@ -97,4 +97,29 @@ let key = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let keyParams = KeyParams(
+    description: "Documents admin for products and reviews",
+    actions: [.documentsAdd, .documentsGet, .documentsDelete],
+    indexes: ["products", "reviews"],
+    expiresAt: nil
+)
+client.createKey(keyParams) { (result) in
+    switch result {
+    case .success(let key):
+        print(key)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.createKey(
+  description: 'Documents admin for products and reviews',
+  actions: ['documents.add', 'documents.get', 'documents.delete'],
+  indexes: ['products', 'reviews'],
+);
+```
 </CodeGroup>

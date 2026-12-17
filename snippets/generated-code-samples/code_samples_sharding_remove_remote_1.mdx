@@ -37,4 +37,8 @@ client.UpdateNetwork(context.Background(), &meilisearch.UpdateNetworkRequest{
   }),
 })
 ```
+
+```dart Dart
+await client.removeRemotesFromShard('shard-a', ['ms-03']);
+```
 </CodeGroup>

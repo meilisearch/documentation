@@ -257,4 +257,27 @@ let response = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.multiSearch(MultiSearchQuery(queries: [
+  IndexSearchQuery(
+    indexUid: 'products',
+    query: 'running shoes',
+    limit: 4,
+    attributesToRetrieve: ['id', 'name', 'price', 'image_url'],
+  ),
+  IndexSearchQuery(
+    indexUid: 'articles',
+    query: 'running shoes',
+    limit: 3,
+    attributesToRetrieve: ['id', 'title', 'excerpt'],
+  ),
+  IndexSearchQuery(
+    indexUid: 'users',
+    query: 'running shoes',
+    limit: 2,
+    attributesToRetrieve: ['id', 'username', 'avatar_url'],
+  ),
+]));
+```
 </CodeGroup>

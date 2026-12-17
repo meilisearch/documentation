@@ -46,4 +46,10 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+// import 'dart:io';
+final ndjson = await File('movies.ndjson').readAsString();
+await client.index('movies').addDocumentsNdjson(ndjson);
+```
 </CodeGroup>

@@ -85,4 +85,16 @@ let results: SearchResults<serde_json::Value> = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('kitchenware').search(
+      'kitchen utensils made of wood',
+      SearchQuery(
+        hybrid: HybridSearch(
+          embedder: 'products-openai',
+          semanticRatio: 0.5,
+        ),
+      ),
+    );
+```
 </CodeGroup>

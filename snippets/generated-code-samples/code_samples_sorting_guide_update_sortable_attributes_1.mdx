@@ -73,7 +73,7 @@ let task: TaskInfo = client
 ```
 
 ```swift Swift
-client.index("books").updateSortableAttributes(["price", "author"]) { (result: Result<TaskInfo, Swift.Error>) in
+client.index("books").updateSortableAttributes(["author", "price"]) { (result: Result<TaskInfo, Swift.Error>) in
   switch result {
   case .success(let task):
     print(task)

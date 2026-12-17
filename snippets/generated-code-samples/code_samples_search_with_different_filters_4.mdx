@@ -71,4 +71,24 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let settings = Setting(
+    filterableAttributes: ["published_at", "topic"]
+)
+client.index("articles").updateSettings(settings) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client
+    .index('articles')
+    .updateFilterableAttributes(['published_at', 'topic']);
+```
 </CodeGroup>

@@ -69,4 +69,24 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let settings = Setting(
+    filterableAttributes: ["status", "expires_at"]
+)
+client.index("listings").updateSettings(settings) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client
+    .index('listings')
+    .updateFilterableAttributes(['status', 'expires_at']);
+```
 </CodeGroup>

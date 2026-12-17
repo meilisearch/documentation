@@ -60,4 +60,10 @@ let results: SearchResults<Movie> = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client
+    .index('movies')
+    .search('glass', SearchQuery(showPerformanceDetails: true));
+```
 </CodeGroup>

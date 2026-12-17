@@ -4,7 +4,7 @@
 meili settings update \
   --project-url MEILISEARCH_URL --project-api-key API_KEY \
   --index movie_ratings \
-  --filterable-attributes genres,director,release_date,ratings
+  --filterable-attributes genres,director,release_date,rating
 ```
 
 ```bash cURL
@@ -16,15 +16,17 @@ curl \
     "genres",
     "director",
     "release_date",
-    "ratings"
+    "rating"
   ]'
 ```
 
 ```javascript JS
-client.index('movies')
+client.index('movie_ratings')
   .updateFilterableAttributes([
+    'genres',
     'director',
-    'genres'
+    'release_date',
+    'rating'
   ])
 ```
 
@@ -36,7 +38,7 @@ client.index('movies').update_filterable_attributes([
 ```
 
 ```php PHP
-$client->index('movies')->updateFilterableAttributes(['director', 'genres']);
+$client->index('movie_ratings')->updateFilterableAttributes(['genres', 'director', 'release_date', 'rating']);
 ```
 
 ```java Java
@@ -76,7 +78,7 @@ let task: TaskInfo = client
 ```
 
 ```swift Swift
-client.index("movies").updateFilterableAttributes(["genre", "director"]) { (result) in
+client.index("movie_ratings").updateFilterableAttributes(["genres", "director", "release_date", "rating"]) { (result) in
     switch result {
     case .success(let task):
         print(task)
@@ -87,9 +89,11 @@ client.index("movies").updateFilterableAttributes(["genre", "director"]) { (resu
 ```
 
 ```dart Dart
-await client.index('movies').updateFilterableAttributes([
-  'director',
+await client.index('movie_ratings').updateFilterableAttributes([
   'genres',
+  'director',
+  'release_date',
+  'ratings',
 ]);
 ```
 </CodeGroup>

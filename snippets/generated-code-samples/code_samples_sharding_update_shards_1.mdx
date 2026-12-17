@@ -49,4 +49,16 @@ client.UpdateNetwork(context.Background(), &meilisearch.UpdateNetworkRequest{
   }),
 })
 ```
+
+```dart Dart
+await client.updateNetwork(
+  UpdateNetworkOptions(
+    shards: {
+      'shard-a': Shard(remotes: ['ms-00', 'ms-01', 'ms-03']),
+      'shard-b': Shard(remotes: ['ms-01', 'ms-02']),
+      'shard-c': Shard(remotes: ['ms-02', 'ms-03']),
+    },
+  ),
+);
+```
 </CodeGroup>

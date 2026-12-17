@@ -128,4 +128,15 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('movies').updateEmbedders({
+  'movies-text': OpenAiEmbedder(
+    apiKey: 'OPENAI_API_KEY',
+    model: 'text-embedding-3-small',
+    documentTemplate:
+        'A movie titled {{doc.title}} whose plot is: {{doc.overview}}',
+  ),
+});
+```
 </CodeGroup>

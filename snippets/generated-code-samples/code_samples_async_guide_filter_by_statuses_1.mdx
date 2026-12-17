@@ -55,7 +55,7 @@ let tasks = query
 ```
 
 ```swift Swift
-client.getTasks(params: TasksQuery(statuses: [.failed, .canceled])) { result in
+client.getTasks(params: TasksQuery(statuses: [.failed])) { result in
   switch result {
   case .success(let taskResult):
     print(taskResult)
@@ -68,7 +68,7 @@ client.getTasks(params: TasksQuery(statuses: [.failed, .canceled])) { result in
 ```dart Dart
 await client.getTasks(
   params: TasksQuery(
-    statuses: ['failed', 'canceled'],
+    statuses: ['failed'],
   ),
 );
 ```

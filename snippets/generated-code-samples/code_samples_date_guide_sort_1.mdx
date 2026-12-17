@@ -69,7 +69,7 @@ let results: SearchResults<Game> = client
 ```swift Swift
 let searchParameters = SearchParameters(
   query: "",
-  sort: ["release_timestamp:desc"],
+  sort: ["release_timestamp:desc"]
 )
 
 client.index("games").search(searchParameters) { (result: Result<Searchable<Game>, Swift.Error>) in

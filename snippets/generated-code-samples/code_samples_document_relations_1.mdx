@@ -94,4 +94,32 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let documentJsonString = """
+[
+  { "id": 1, "name": "Tom Hanks", "born": 1956 },
+  { "id": 2, "name": "Robin Wright", "born": 1966 },
+  { "id": 3, "name": "Gary Sinise", "born": 1955 }
+]
+"""
+let documents: Data = documentJsonString.data(using: .utf8)!
+
+client.index("actors").addDocuments(documents: documents) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('actors').addDocuments([
+  {'id': 1, 'name': 'Tom Hanks', 'born': 1956},
+  {'id': 2, 'name': 'Robin Wright', 'born': 1966},
+  {'id': 3, 'name': 'Gary Sinise', 'born': 1955},
+]);
+```
 </CodeGroup>

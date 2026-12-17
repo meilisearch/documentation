@@ -71,17 +71,17 @@ let results: SearchResults<Restaurant> = client
 
 ```swift Swift
 let searchParameters = SearchParameters(
-    query: "",
+    query: nil,
     sort: ["_geoPoint(48.8561446, 2.2978204):asc"]
 )
 client.index("restaurants").search(searchParameters) { (result: Result<Searchable<Restaurant>, Swift.Error>) in
     switch result {
-    case .success(let task):
-      print(task)
+    case .success(let searchResult):
+        print(searchResult)
     case .failure(let error):
-      print(error)
+        print(error)
     }
-  }
+}
 ```
 
 ```dart Dart

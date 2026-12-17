@@ -119,4 +119,19 @@ let response = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.multiSearch(MultiSearchQuery(queries: [
+  IndexSearchQuery(
+    indexUid: 'movies',
+    query: 'glass',
+    showPerformanceDetails: true,
+  ),
+  IndexSearchQuery(
+    indexUid: 'actors',
+    query: 'samuel',
+    showPerformanceDetails: true,
+  ),
+]));
+```
 </CodeGroup>

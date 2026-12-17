@@ -125,4 +125,16 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('INDEX_NAME').updateSettings(
+      IndexSettings(
+        embedders: {
+          'EMBEDDER_NAME': UserProvidedEmbedder(
+            dimensions: MODEL_DIMENSIONS,
+          ),
+        },
+      ),
+    );
+```
 </CodeGroup>

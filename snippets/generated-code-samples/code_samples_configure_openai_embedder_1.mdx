@@ -145,4 +145,19 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```dart Dart
+await client.index('INDEX_NAME').updateSettings(
+      IndexSettings(
+        embedders: {
+          'my-openai': OpenAiEmbedder(
+            model: 'text-embedding-3-small',
+            apiKey: 'OPEN_AI_API_KEY',
+            documentTemplate:
+                "A product named '{{doc.name}}' described as '{{doc.description}}'",
+          ),
+        },
+      ),
+    );
+```
 </CodeGroup>

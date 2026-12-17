@@ -100,4 +100,30 @@ let key = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let keyParams = KeyParams(
+    description: "Rotating search key - Q1 2030",
+    actions: [.search],
+    indexes: ["*"],
+    expiresAt: "2030-04-01T00:00:00Z"
+)
+client.createKey(keyParams) { (result) in
+    switch result {
+    case .success(let key):
+        print(key)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.createKey(
+  description: 'Rotating search key - Q1 2030',
+  actions: ['search'],
+  indexes: ['*'],
+  expiresAt: DateTime.utc(2030, 4, 1),
+);
+```
 </CodeGroup>

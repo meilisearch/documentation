@@ -55,7 +55,7 @@ let task = IndexUpdater::new("books", &client)
 ```
 
 ```swift Swift
-client.updateIndex(uid: "movies", primaryKey: "title") { (result) in
+client.updateIndex(uid: "books", primaryKey: "title") { (result) in
   switch result {
     case .success(let task):
         print(task)
