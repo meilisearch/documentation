@@ -11,7 +11,7 @@
       "name": "MIT",
       "identifier": "MIT"
     },
-    "version": "1.60.1"
+    "version": "1.60.2"
   },
   "servers": [
     {
@@ -2232,7 +2232,7 @@
           },
           {
             "lang": "Dart",
-            "source": "await client.export(\n  ExportQuery(\n    url: exportSinkUrl,\n    apiKey: 'new_instance_api_key',\n    payloadSize: \"100 MiB\",\n  ),\n);"
+            "source": "await client.export(\n  ExportQuery(\n    url: 'TARGET_INSTANCE_URL',\n    indexes: {\n      '*': ExportIndexOptions(overrideSettings: true),\n    },\n  ),\n);"
           }
         ]
       }
@@ -2460,7 +2460,7 @@
           },
           {
             "lang": "Swift",
-            "source": "client.getIndexes { (result) in\n    switch result {\n    case .success(let indexes):\n        print(indexes)\n    case .failure(let error):\n        print(error)\n    }\n}"
+            "source": "client.getIndexes(params: IndexesQuery(limit: 3)) { (result) in\n    switch result {\n    case .success(let indexes):\n        print(indexes)\n    case .failure(let error):\n        print(error)\n    }\n}"
           }
         ]
       },
@@ -3510,7 +3510,7 @@
           },
           {
             "lang": "Swift",
-            "source": "let documentJsonString = \"\"\"\n[\n  {\n    \"reference_number\": 287947,\n    \"title\": \"Shazam ⚡️\",\n    \"genres\": \"comedy\"\n  }\n]\n\"\"\"\nlet documents: Data = documentJsonString.data(using: .utf8)!\n\nclient.index(\"movies\").updateDocuments(documents: documents) { (result) in\n    switch result {\n    case .success(let task):\n        print(task)\n    case .failure(let error):\n        print(error)\n    }\n}"
+            "source": "let documentJsonString = \"\"\"\n[\n  {\n    \"id\": 287947,\n    \"title\": \"Shazam ⚡️\",\n    \"genres\": \"comedy\"\n  }\n]\n\"\"\"\nlet documents: Data = documentJsonString.data(using: .utf8)!\n\nclient.index(\"movies\").updateDocuments(documents: documents) { (result) in\n    switch result {\n    case .success(let task):\n        print(task)\n    case .failure(let error):\n        print(error)\n    }\n}"
           }
         ]
       },
@@ -3691,7 +3691,7 @@
           },
           {
             "lang": "Swift",
-            "source": "let documentJsonString = \"\"\"\n[\n  {\n    \"reference_number\": 287947,\n    \"title\": \"Shazam\",\n    \"poster\": \"https://image.tmdb.org/t/p/w1280/xnopI5Xtky18MPhK40cZAGAOVeV.jpg\",\n    \"overview\": \"A boy is given the ability to become an adult superhero in times of need with a single magic word.\",\n    \"release_date\": \"2019-03-23\"\n  }\n]\n\"\"\"\nlet documents: Data = documentJsonString.data(using: .utf8)!\n\nclient.index(\"movies\").addDocuments(documents: documents) { (result) in\n    switch result {\n    case .success(let task):\n        print(task)\n    case .failure(let error):\n        print(error)\n    }\n}"
+            "source": "let documentJsonString = \"\"\"\n[\n  {\n    \"id\": 287947,\n    \"title\": \"Shazam\",\n    \"poster\": \"https://image.tmdb.org/t/p/w1280/xnopI5Xtky18MPhK40cZAGAOVeV.jpg\",\n    \"overview\": \"A boy is given the ability to become an adult superhero in times of need with a single magic word.\",\n    \"release_date\": \"2019-03-23\"\n  }\n]\n\"\"\"\nlet documents: Data = documentJsonString.data(using: .utf8)!\n\nclient.index(\"movies\").addDocuments(documents: documents) { (result) in\n    switch result {\n    case .success(let task):\n        print(task)\n    case .failure(let error):\n        print(error)\n    }\n}"
           }
         ]
       },
@@ -4402,7 +4402,7 @@
           },
           {
             "lang": "Dart",
-            "source": "await client.index('movies').getDocuments(\n      params: DocumentsQuery(\n        filterExpression: Meili.and([\n          'language'.toMeiliAttribute().eq('English'.toMeiliValue()),\n          Meili.and([\n            'rating'.toMeiliAttribute().gt(3.toMeiliValue()),\n            Meili.or([\n              'genres'.toMeiliAttribute().eq('Adventure'.toMeiliValue()),\n              'genres'.toMeiliAttribute().eq('Fiction'.toMeiliValue()),\n            ]),\n          ]),\n        ]),\n        fields: ['title', 'genres', 'rating', 'language'],\n        limit: 3,\n      ),\n    );"
+            "source": "await client.index('books').getDocuments(\n      params: DocumentsQuery(\n        filterExpression: Meili.and([\n          'language'.toMeiliAttribute().eq('English'.toMeiliValue()),\n          Meili.and([\n            'rating'.toMeiliAttribute().gt(3.toMeiliValue()),\n            Meili.or([\n              'genres'.toMeiliAttribute().eq('Adventure'.toMeiliValue()),\n              'genres'.toMeiliAttribute().eq('Fiction'.toMeiliValue()),\n            ]),\n          ]),\n        ]),\n        fields: ['title', 'genres', 'rating', 'language'],\n        limit: 3,\n      ),\n    );"
           }
         ]
       }
@@ -4575,7 +4575,7 @@
           },
           {
             "lang": "Swift",
-            "source": "client.index(\"movies\").getDocument(25684) { (result: Result<Movie, Swift.Error>) in\n    switch result {\n    case .success(let movie):\n        print(movie)\n    case .failure(let error):\n        print(error)\n    }\n}"
+            "source": "client.index(\"movies\").getDocument(25684, fields: [\"id\", \"title\", \"poster\", \"release_date\"]) { (result: Result<Movie, Swift.Error>) in\n    switch result {\n    case .success(let movie):\n        print(movie)\n    case .failure(let error):\n        print(error)\n    }\n}"
           }
         ]
       },
@@ -6118,11 +6118,11 @@
           },
           {
             "lang": "Dart",
-            "source": "await client.index('movies').updateSettings(\n      IndexSettings(\n        rankingRules: [\n          'words',\n          'typo',\n          'proximity',\n          'attribute',\n          'sort',\n          'exactness',\n          'release_date:desc',\n          'rank:desc'\n        ],\n        distinctAttribute: 'movie_id',\n        searchableAttributes: ['title', 'overview', 'genres'],\n        displayedAttributes: [\n          'title',\n          'overview',\n          'genres',\n          'release_date'\n        ],\n        stopWords: ['the', 'a', 'an'],\n        sortableAttributes: ['title', 'release_date'],\n        synonyms: {\n          'wolverine': ['xmen', 'logan'],\n          'logan': ['wolverine'],\n        },\n      ),\n    );"
+            "source": "await client.index('movies').updateSettings(\n      IndexSettings(\n        rankingRules: [\n          'words',\n          'typo',\n          'proximity',\n          'attributeRank',\n          'sort',\n          'wordPosition',\n          'exactness',\n          'release_date:desc',\n          'rank:desc'\n        ],\n        distinctAttribute: 'movie_id',\n        searchableAttributes: ['title', 'overview', 'genres'],\n        displayedAttributes: [\n          'title',\n          'overview',\n          'genres',\n          'release_date'\n        ],\n        stopWords: ['the', 'a', 'an'],\n        sortableAttributes: ['title', 'release_date'],\n        synonyms: {\n          'wolverine': ['xmen', 'logan'],\n          'logan': ['wolverine'],\n        },\n        typoTolerance: TypoTolerance(\n          minWordSizeForTypos: MinWordSizeForTypos(\n            oneTypo: 8,\n            twoTypos: 10,\n          ),\n          disableOnAttributes: ['title'],\n        ),\n        pagination: Pagination(maxTotalHits: 5000),\n        faceting: Faceting(maxValuesPerFacet: 200),\n      ),\n    );"
           },
           {
             "lang": "Swift",
-            "source": "let settings = Setting(rankingRules: [\n    \"words\",\n    \"typo\",\n    \"proximity\",\n    \"attribute\",\n    \"sort\",\n    \"exactness\",\n    \"release_date:desc\",\n    \"rank:desc\"\n], searchableAttributes: [\n    \"title\",\n    \"overview\",\n    \"genres\"\n], displayedAttributes: [\n    \"title\",\n    \"overview\",\n    \"genres\",\n    \"release_date\"\n], stopWords: [\n    \"the\",\n    \"a\",\n    \"an\"\n], synonyms: [\n    \"wolverine\": [\"xmen\", \"logan\"],\n    \"logan\": [\"wolverine\"]\n], distinctAttribute: \"movie_id\",\nsortableAttributes: [\n    \"title\",\n    \"release_date\"\n])\nclient.index(\"movies\").updateSettings(settings) { (result) in\n    switch result {\n    case .success(let task):\n        print(task)\n    case .failure(let error):\n        print(error)\n    }\n}"
+            "source": "let settings = Setting(rankingRules: [\n    \"words\",\n    \"typo\",\n    \"proximity\",\n    \"attributeRank\",\n    \"sort\",\n    \"wordPosition\",\n    \"exactness\",\n    \"release_date:desc\",\n    \"rank:desc\"\n], searchableAttributes: [\n    \"title\",\n    \"overview\",\n    \"genres\"\n], displayedAttributes: [\n    \"title\",\n    \"overview\",\n    \"genres\",\n    \"release_date\"\n], stopWords: [\n    \"the\",\n    \"a\",\n    \"an\"\n], synonyms: [\n    \"wolverine\": [\"xmen\", \"logan\"],\n    \"logan\": [\"wolverine\"]\n], distinctAttribute: \"movie_id\",\nsortableAttributes: [\n    \"title\",\n    \"release_date\"\n], pagination: Pagination(maxTotalHits: 5000),\ntypoTolerance: TypoTolerance(\n    minWordSizeForTypos: TypoTolerance.MinWordSize(oneTypo: 8, twoTypos: 10),\n    disableOnAttributes: [\"title\"]\n), searchCutoffMs: 150)\nclient.index(\"movies\").updateSettings(settings) { (result) in\n    switch result {\n    case .success(let task):\n        print(task)\n    case .failure(let error):\n        print(error)\n    }\n}"
           }
         ]
       }
@@ -8005,6 +8005,10 @@
           {
             "lang": "Rust",
             "source": "let embedders = HashMap::from([(\n  String::from(\"default\"),\n  Embedder {\n    source: Some(EmbedderSource::OpenAi),\n    api_key: Some(String::from(\"OPEN_AI_API_KEY\")),\n    model: Some(String::from(\"text-embedding-3-small\")),\n    document_template: Some(String::from(\"A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}\")),\n    ..Embedder::default()\n  }\n)]);\nlet task = index\n  .set_embedders(&embedders)\n  .await\n  .unwrap();"
+          },
+          {
+            "lang": "Dart",
+            "source": "await client.index('INDEX_NAME').updateEmbedders({\n  'default': OpenAiEmbedder(\n    apiKey: 'OPEN_AI_API_KEY',\n    model: 'text-embedding-3-small',\n    documentTemplate:\n        \"A document titled '{{doc.title}}' whose description starts with {{doc.overview|truncatewords: 20}}\",\n  ),\n});"
           }
         ]
       }
@@ -8487,7 +8491,7 @@
           },
           {
             "lang": "Dart",
-            "source": "await client.index('movies').getFaceting();"
+            "source": "await client.index('books').getFaceting();"
           }
         ]
       },
@@ -8615,7 +8619,7 @@
           },
           {
             "lang": "Dart",
-            "source": "await client.index('movies').resetFaceting();"
+            "source": "await client.index('books').resetFaceting();"
           }
         ]
       },
@@ -8758,7 +8762,7 @@
           },
           {
             "lang": "C#",
-            "source": "var faceting = new Faceting\n{\n    MaxValuesPerFacet = 2,\n    SortFacetValuesBy = new Dictionary<string, SortFacetValuesByType>\n    {\n        [\"*\"] = SortFacetValuesByType.Alpha,\n        [\"genres\"] = SortFacetValuesByType.Count\n    }\n};\nawait client.Index(\"books\").UpdateFacetingAsync(faceting);"
+            "source": "var faceting = new Faceting\n{\n    MaxValuesPerFacet = 2,\n    SortFacetValuesBy = new Dictionary<string, SortFacetValuesByType>\n    {\n        [\"*\"] = SortFacetValuesByType.Alpha,\n        [\"genres\"] = SortFacetValuesByType.Count,\n        [\"language\"] = SortFacetValuesByType.SampledCount\n    }\n};\nawait client.Index(\"books\").UpdateFacetingAsync(faceting);"
           },
           {
             "lang": "Rust",
@@ -9070,7 +9074,7 @@
           },
           {
             "lang": "Swift",
-            "source": "client.index(\"movies\").updateFilterableAttributes([\"genre\", \"director\"]) { (result) in\n    switch result {\n    case .success(let task):\n        print(task)\n    case .failure(let error):\n        print(error)\n    }\n}"
+            "source": "client.index(\"movies\").updateFilterableAttributes([\"genres\", \"director\"]) { (result) in\n    switch result {\n    case .success(let task):\n        print(task)\n    case .failure(let error):\n        print(error)\n    }\n}"
           }
         ]
       },
@@ -10049,7 +10053,7 @@
           },
           {
             "lang": "Swift",
-            "source": "client.index(\"books\").getNonSeparatorTokens { result in\n  // handle result\n}"
+            "source": "client.index(\"articles\").getNonSeparatorTokens { result in\n  // handle result\n}"
           }
         ]
       },
@@ -10204,7 +10208,7 @@
           },
           {
             "lang": "Swift",
-            "source": "client.index(\"books\").updateNonSeparatorTokens([\"@\", \"#\"]) { result in\n  // handle result\n}"
+            "source": "client.index(\"articles\").updateNonSeparatorTokens([\"@\", \"#\"]) { result in\n  // handle result\n}"
           }
         ]
       },
@@ -10336,7 +10340,7 @@
           },
           {
             "lang": "Swift",
-            "source": "client.index(\"books\").resetNonSeparatorTokens { result in\n  // handle result\n}"
+            "source": "client.index(\"articles\").resetNonSeparatorTokens { result in\n  // handle result\n}"
           }
         ]
       }
@@ -10455,7 +10459,7 @@
           },
           {
             "lang": "Dart",
-            "source": "await client.index('movies').getPagination();"
+            "source": "await client.index('books').getPagination();"
           }
         ]
       },
@@ -10583,7 +10587,7 @@
           },
           {
             "lang": "Dart",
-            "source": "await client.index('movies').resetPagination();"
+            "source": "await client.index('books').resetPagination();"
           }
         ]
       },
@@ -10729,6 +10733,10 @@
           {
             "lang": "Dart",
             "source": "await client\n    .index('books')\n    .updatePagination(Pagination(maxTotalHits: 100));"
+          },
+          {
+            "lang": "Swift",
+            "source": "client.index(\"books\").updatePaginationSettings(Pagination(maxTotalHits: 100)) { (result) in\n    switch result {\n    case .success(let task):\n        print(task)\n    case .failure(let error):\n        print(error)\n    }\n}"
           }
         ]
       }
@@ -11352,7 +11360,7 @@
           },
           {
             "lang": "Swift",
-            "source": "let task = try await self.client.index(\"books\").updateProximityPrecision(.byWord)"
+            "source": "let task = try await self.client.index(\"books\").updateProximityPrecision(.byAttribute)"
           }
         ]
       },
@@ -11764,11 +11772,11 @@
           },
           {
             "lang": "Dart",
-            "source": "await client.index('movies').updateRankingRules([\n  'words',\n  'typo',\n  'proximity',\n  'attribute',\n  'sort',\n  'exactness',\n  'release_date:asc',\n  'rank:desc',\n]);"
+            "source": "await client.index('movies').updateRankingRules([\n  'words',\n  'typo',\n  'proximity',\n  'attributeRank',\n  'sort',\n  'wordPosition',\n  'exactness',\n  'release_date:asc',\n  'rank:desc',\n]);"
           },
           {
             "lang": "Swift",
-            "source": "let rankingRules: [String] = [\n    \"words\",\n    \"typo\",\n    \"proximity\",\n    \"attribute\",\n    \"sort\",\n    \"exactness\",\n    \"release_date:asc\",\n    \"rank:desc\"\n]\nclient.index(\"movies\").updateRankingRules(rankingRules) { (result) in\n    switch result {\n    case .success(let task):\n        print(task)\n    case .failure(let error):\n        print(error)\n    }\n}"
+            "source": "let rankingRules: [String] = [\n    \"words\",\n    \"typo\",\n    \"proximity\",\n    \"attributeRank\",\n    \"sort\",\n    \"wordPosition\",\n    \"exactness\",\n    \"release_date:asc\",\n    \"rank:desc\"\n]\nclient.index(\"movies\").updateRankingRules(rankingRules) { (result) in\n    switch result {\n    case .success(let task):\n        print(task)\n    case .failure(let error):\n        print(error)\n    }\n}"
           }
         ]
       },
@@ -12021,7 +12029,7 @@
           },
           {
             "lang": "Swift",
-            "source": "let precisionValue = try await self.client.index(\"books\").getSearchCutoffMs()"
+            "source": "let precisionValue = try await self.client.index(\"movies\").getSearchCutoffMs()"
           }
         ]
       },
@@ -12164,7 +12172,7 @@
           },
           {
             "lang": "Swift",
-            "source": "let task = try await self.client.index(\"books\").updateSearchCutoffMs(150)"
+            "source": "let task = try await self.client.index(\"movies\").updateSearchCutoffMs(150)"
           }
         ]
       },
@@ -12292,7 +12300,7 @@
           },
           {
             "lang": "Swift",
-            "source": "let task = try await self.client.index(\"books\").resetSearchCutoffMs()"
+            "source": "let task = try await self.client.index(\"movies\").resetSearchCutoffMs()"
           }
         ]
       }
@@ -12833,7 +12841,7 @@
           },
           {
             "lang": "Swift",
-            "source": "client.index(\"books\").getSeparatorTokens { result in\n  // handle result\n}"
+            "source": "client.index(\"articles\").getSeparatorTokens { result in\n  // handle result\n}"
           }
         ]
       },
@@ -12988,7 +12996,7 @@
           },
           {
             "lang": "Swift",
-            "source": "client.index(\"books\").updateSeparatorTokens([\"|\", \"&hellip;\"]) { result in\n  // handle result\n}"
+            "source": "client.index(\"articles\").updateSeparatorTokens([\"|\", \"&hellip;\"]) { result in\n  // handle result\n}"
           }
         ]
       },
@@ -13120,7 +13128,7 @@
           },
           {
             "lang": "Swift",
-            "source": "client.index(\"books\").resetSeparatorTokens { result in\n  // handle result\n}"
+            "source": "client.index(\"articles\").resetSeparatorTokens { result in\n  // handle result\n}"
           }
         ]
       }
@@ -13247,7 +13255,7 @@
           },
           {
             "lang": "Swift",
-            "source": "client.index(\"books\").getSortableAttributes { (result: Result<Searchable<Book>, Swift.Error>) in\n  switch result {\n  case .success(let attributes):\n    print(attributes)\n  case .failure(let error):\n    print(error)\n  }\n}"
+            "source": "client.index(\"books\").getSortableAttributes { (result) in\n  switch result {\n  case .success(let attributes):\n    print(attributes)\n  case .failure(let error):\n    print(error)\n  }\n}"
           }
         ]
       },
@@ -13814,11 +13822,11 @@
           },
           {
             "lang": "Dart",
-            "source": "await client.index('movies').updateStopWords(['of', 'the', 'to']);"
+            "source": "await client.index('movies').updateStopWords(['the', 'of', 'to']);"
           },
           {
             "lang": "Swift",
-            "source": "let stopWords: [String] = [\"of\", \"the\", \"to\"]\nclient.index(\"movies\").updateStopWords(stopWords) { (result) in\n    switch result {\n    case .success(let task):\n        print(task)\n    case .failure(let error):\n        print(error)\n    }\n}"
+            "source": "let stopWords: [String] = [\"the\", \"of\", \"to\"]\nclient.index(\"movies\").updateStopWords(stopWords) { (result) in\n    switch result {\n    case .success(let task):\n        print(task)\n    case .failure(let error):\n        print(error)\n    }\n}"
           }
         ]
       },
@@ -15895,11 +15903,11 @@
           },
           {
             "lang": "Dart",
-            "source": "await client.createKey(\n    description: 'Add documents: Products API key',\n    actions: ['documents.add'],\n    indexes: ['products'],\n    expiresAt: DateTime(2042, 04, 02));"
+            "source": "await client.createKey(\n    description: 'Add documents: Products API key',\n    actions: ['documents.add'],\n    indexes: ['products'],\n    expiresAt: DateTime.utc(2042, 04, 02, 0, 42, 42));"
           },
           {
             "lang": "Swift",
-            "source": "let keyParams = KeyParams(\n  description: \"Add documents: Products API key\",\n  actions: [\"documents.add\"],\n  indexes: [\"products\"],\n  expiresAt: \"2042-04-02T00:42:42Z\"\n)\nclient.createKey(keyParams) { result in\n    switch result {\n    case .success(let key):\n        print(key)\n    case .failure(let error):\n        print(error)\n    }\n}"
+            "source": "let keyParams = KeyParams(\n  description: \"Add documents: Products API key\",\n  actions: [.documentsAdd],\n  indexes: [\"products\"],\n  expiresAt: \"2042-04-02T00:42:42Z\"\n)\nclient.createKey(keyParams) { result in\n    switch result {\n    case .success(let key):\n        print(key)\n    case .failure(let error):\n        print(error)\n    }\n}"
           }
         ]
       }
@@ -16759,7 +16767,7 @@
           },
           {
             "lang": "Dart",
-            "source": "await client.multiSearch(MultiSearchQuery(queries: [\n  IndexSearchQuery(query: 'pooh', indexUid: 'movies', limit: 5),\n  IndexSearchQuery(query: 'nemo', indexUid: 'movies', limit: 5),\n  IndexSearchQuery(query: 'us', indexUid: 'movies_ratings'),\n]));"
+            "source": "await client.multiSearch(MultiSearchQuery(queries: [\n  IndexSearchQuery(query: 'pooh', indexUid: 'movies', limit: 5),\n  IndexSearchQuery(query: 'nemo', indexUid: 'movies', limit: 5),\n  IndexSearchQuery(query: 'us', indexUid: 'movie_ratings'),\n]));"
           }
         ]
       }
@@ -16853,6 +16861,10 @@
           {
             "lang": "Rust",
             "source": "let network = client\n  .get_network_state()\n  .await\n  .unwrap();"
+          },
+          {
+            "lang": "Dart",
+            "source": "await client.getNetwork();"
           }
         ]
       },
