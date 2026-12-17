@@ -28,7 +28,7 @@ client.index('movies').updateSettings({
 
 ```python Python
 client.index('movies').update_settings({
-  'filterableAttributes': ['genres', 'release_date'],
+  'filterableAttributes': ['genres', 'release_date', 'rating'],
   'sortableAttributes': ['rating', 'release_date']
 })
 ```
@@ -42,21 +42,21 @@ $client->index('movies')->updateSettings([
 
 ```java Java
 Settings settings = new Settings();
-settings.setFilterableAttributes(new String[] {"genres", "release_date"});
+settings.setFilterableAttributes(new String[] {"genres", "release_date", "rating"});
 settings.setSortableAttributes(new String[] {"rating", "release_date"});
 client.index("movies").updateSettings(settings);
 ```
 
 ```ruby Ruby
 client.index('movies').update_settings(
-  filterable_attributes: ['genres', 'release_date'],
+  filterable_attributes: ['genres', 'release_date', 'rating'],
   sortable_attributes: ['rating', 'release_date']
 )
 ```
 
 ```go Go
 client.Index("movies").UpdateSettings(context.Background(), &meilisearch.Settings{
-  FilterableAttributes: []string{"genres", "release_date"},
+  FilterableAttributes: []string{"genres", "release_date", "rating"},
   SortableAttributes:   []string{"rating", "release_date"},
 })
 ```
@@ -72,7 +72,7 @@ await client.Index("movies").UpdateSettingsAsync(settings);
 
 ```rust Rust
 let settings = Settings::new()
-  .with_filterable_attributes(["genres", "release_date"])
+  .with_filterable_attributes(["genres", "release_date", "rating"])
   .with_sortable_attributes(["rating", "release_date"]);
 
 let task: TaskInfo = client

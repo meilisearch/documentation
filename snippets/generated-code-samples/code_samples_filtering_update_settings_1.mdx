@@ -31,9 +31,11 @@ client.index('movie_ratings')
 ```
 
 ```python Python
-client.index('movies').update_filterable_attributes([
-    'director',
+client.index('movie_ratings').update_filterable_attributes([
     'genres',
+    'director',
+    'release_date',
+    'rating',
 ])
 ```
 
@@ -42,17 +44,21 @@ $client->index('movie_ratings')->updateFilterableAttributes(['genres', 'director
 ```
 
 ```java Java
-client.index("movies").updateFilterableAttributesSettings(new String[]
+client.index("movie_ratings").updateFilterableAttributesSettings(new String[]
 {
   "genres",
-  "director"
+  "director",
+  "release_date",
+  "rating"
 });
 ```
 
 ```ruby Ruby
-client.index('movies').update_filterable_attributes([
+client.index('movie_ratings').update_filterable_attributes([
+  'genres',
   'director',
-  'genres'
+  'release_date',
+  'rating'
 ])
 ```
 
@@ -61,7 +67,7 @@ resp, err := client.Index("movie_ratings").UpdateFilterableAttributes(context.Ba
   "genres",
   "director",
   "release_date",
-  "ratings",
+  "rating",
 })
 ```
 
@@ -72,7 +78,7 @@ await client.Index("movie_ratings").UpdateFilterableAttributesAsync(new [] { "ge
 ```rust Rust
 let task: TaskInfo = client
   .index("movie_ratings")
-  .set_filterable_attributes(["genres", "director", "release_date", "ratings"])
+  .set_filterable_attributes(["genres", "director", "release_date", "rating"])
   .await
   .unwrap();
 ```
