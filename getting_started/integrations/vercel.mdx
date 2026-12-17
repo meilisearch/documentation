@@ -71,6 +71,10 @@ If you create a new project, fill in the form, then click **Create project**. A 
 
 Meilisearch Cloud then adds the environment variables to your Vercel projects and redirects you back to Vercel.
 
+<Note>
+If the setup fails, restart it from the Meilisearch Cloud integration page in Vercel. You cannot retry it from Meilisearch Cloud.
+</Note>
+
 ### Check the environment variables in Vercel
 
 In Vercel, open your settings and click **Environment Variables**. Each linked project now has three new variables, available in the production and preview environments:
@@ -86,6 +90,8 @@ In Vercel, open your settings and click **Environment Variables**. Each linked p
 </Frame>
 
 Vercel only uses new environment variables in new deployments. Redeploy your project so your application can use them.
+
+The integration only sets these variables during the setup. If you later change your API keys in Meilisearch, update the variables in Vercel yourself.
 
 ### Understand and use Meilisearch API keys
 
