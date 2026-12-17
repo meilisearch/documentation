@@ -66,7 +66,7 @@ resp, err := client.Index("movie_ratings").UpdateFilterableAttributes(context.Ba
 ```
 
 ```csharp C#
-await client.Index("movie_ratings").UpdateFilterableAttributesAsync(new [] { "genres", "director", "release_date", "ratings" });
+await client.Index("movie_ratings").UpdateFilterableAttributesAsync(new [] { "genres", "director", "release_date", "rating" });
 ```
 
 ```rust Rust
@@ -93,7 +93,7 @@ await client.index('movie_ratings').updateFilterableAttributes([
   'genres',
   'director',
   'release_date',
-  'ratings',
+  'rating',
 ]);
 ```
 </CodeGroup>

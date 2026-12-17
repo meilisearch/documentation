@@ -64,7 +64,7 @@ client.Index("movies").UpdateSettings(context.Background(), &meilisearch.Setting
 ```csharp C#
 var settings = new Settings
 {
-    FilterableAttributes = new FilterableAttribute[] { "genres", "release_date" },
+    FilterableAttributes = new FilterableAttribute[] { "genres", "release_date", "rating" },
     SortableAttributes = new[] { "rating", "release_date" }
 };
 await client.Index("movies").UpdateSettingsAsync(settings);
@@ -100,7 +100,7 @@ client.index("movies").updateSettings(settings) { (result) in
 ```dart Dart
 await client.index('movies').updateSettings(
       IndexSettings(
-        filterableAttributes: ['genres', 'release_date'],
+        filterableAttributes: ['genres', 'release_date', 'rating'],
         sortableAttributes: ['rating', 'release_date'],
       ),
     );
