@@ -17128,6 +17128,10 @@
             "source": "client.renderTemplate({\n  template: {\n    kind: 'inlineDocumentTemplate',\n    inline: 'An inline document template rendered on {{doc.id}}'\n  },\n  input: {\n    kind: 'inlineDocument',\n    inline: { id: 'this document' }\n  }\n})"
           },
           {
+            "lang": "PHP",
+            "source": "$client->renderTemplate(\n  new \\Meilisearch\\Contracts\\TemplateRenderQuery(\n    ['kind' => 'inlineDocumentTemplate', 'inline' => 'An inline document template rendered on {{doc.id}}'],\n    ['kind' => 'inlineDocument', 'inline' => ['id' => 'this document']],\n  )\n);"
+          },
+          {
             "lang": "Python",
             "source": "client.render_template(\n  template={\n    'kind': 'inlineDocumentTemplate',\n    'inline': 'An inline document template rendered on {{doc.id}}'\n  },\n  input={\n    'kind': 'inlineDocument',\n    'inline': {'id': 'this document'}\n  }\n)"
           },
