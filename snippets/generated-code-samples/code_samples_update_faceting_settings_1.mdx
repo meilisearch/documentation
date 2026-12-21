@@ -119,6 +119,21 @@ let task: TaskInfo = client
   .unwrap();
 ```
 
+```swift Swift
+let faceting = Faceting(
+  maxValuesPerFacet: 2,
+  sortFacetValuesBy: ["*": .alpha, "genres": .sampledCount]
+)
+client.index("books").updateFacetingSettings(faceting) { result in
+  switch result {
+  case .success(let task):
+    print(task)
+  case .failure(let error):
+    print(error)
+  }
+}
+```
+
 ```dart Dart
 await client.index('books').updateFaceting(Faceting(
         maxValuesPerFacet: 2,

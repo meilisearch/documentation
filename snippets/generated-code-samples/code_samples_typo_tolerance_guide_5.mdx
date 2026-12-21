@@ -72,6 +72,11 @@ let task: TaskInfo = client
   .unwrap();
 ```
 
+```swift Swift
+let typoTolerance = TypoTolerance(disableOnNumbers: true)
+let task = try await client.index("movies").updateTypoTolerance(typoTolerance)
+```
+
 ```dart Dart
 final toUpdate = TypoTolerance(disableOnNumbers: true);
 await client.index('products').updateTypoTolerance(toUpdate);

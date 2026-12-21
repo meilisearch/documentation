@@ -37,4 +37,8 @@ let prefix_search: PrefixSearchSettings = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let prefixSearch = try await self.client.index("books").getPrefixSearch()
+```
 </CodeGroup>

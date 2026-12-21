@@ -23,4 +23,8 @@ client.Index("books").UpdateWordPosition(context.Background(), &meilisearch.Word
   Enabled: meilisearch.BoolPtr(false),
 })
 ```
+
+```swift Swift
+let task = try await self.client.index("books").updateWordPosition(WordPosition(enabled: false))
+```
 </CodeGroup>

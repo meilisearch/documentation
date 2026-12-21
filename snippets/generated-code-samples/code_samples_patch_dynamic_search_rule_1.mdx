@@ -146,4 +146,29 @@ var patchQuery = new PatchDynamicSearchRule
 };
 await client.CreateOrUpdateDynamicSearchRuleAsync("black-friday", patchQuery);
 ```
+
+```swift Swift
+let ruleParams = DynamicSearchRuleParams(
+  description: "Black Friday 2025 rules",
+  precedence: 10,
+  active: true,
+  conditions: DynamicSearchRuleConditions(
+    time: DynamicSearchRuleTimeCondition(
+      start: "2025-11-28T00:00:00Z",
+      end: "2025-11-28T23:59:59Z"
+    ),
+    query: DynamicSearchRuleQueryCondition(isEmpty: true)
+  ),
+  actions: DynamicSearchRuleActions(
+    pin: [
+      DynamicSearchRulePinAction(indexUid: "products", id: "123", position: 1)
+    ]
+  )
+)
+
+let task = try await self.client.updateOrCreateDynamicSearchRule(
+  uid: "black-friday",
+  ruleParams: ruleParams
+)
+```
 </CodeGroup>

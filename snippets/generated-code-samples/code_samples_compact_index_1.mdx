@@ -37,4 +37,8 @@ let task: TaskInfo = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let task = try await client.index("movies").compact()
+```
 </CodeGroup>

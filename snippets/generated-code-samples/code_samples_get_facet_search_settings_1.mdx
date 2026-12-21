@@ -37,4 +37,8 @@ let facet_search: bool = client
   .await
   .unwrap();
 ```
+
+```swift Swift
+let facetSearch = try await self.client.index("books").getFacetSearch()
+```
 </CodeGroup>
