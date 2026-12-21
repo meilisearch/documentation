@@ -1436,6 +1436,10 @@
           {
             "lang": "C#",
             "source": "await client.ListDynamicSearchRulesAsync();"
+          },
+          {
+            "lang": "Swift",
+            "source": "let rules = try await self.client.listDynamicSearchRules()"
           }
         ]
       },
@@ -1635,6 +1639,10 @@
           {
             "lang": "C#",
             "source": "await client.GetDynamicSearchRuleAsync(\"black-friday\");"
+          },
+          {
+            "lang": "Swift",
+            "source": "let rule = try await self.client.getDynamicSearchRule(uid: \"black-friday\")"
           }
         ]
       },
@@ -1731,6 +1739,10 @@
           {
             "lang": "C#",
             "source": "await client.DeleteDynamicSearchRuleAsync(\"black-friday\");"
+          },
+          {
+            "lang": "Swift",
+            "source": "let task = try await self.client.deleteDynamicSearchRule(uid: \"black-friday\")"
           }
         ]
       },
@@ -1836,6 +1848,10 @@
           {
             "lang": "C#",
             "source": "var patchQuery = new PatchDynamicSearchRule\n{\n  Description = \"Black Friday 2025 rules\",\n  Precedence = 10,\n  Active = true,\n  Conditions = new DynamicSearchRuleConditions\n  {\n    Query = new QueryCondition { IsEmpty = true },\n    Time = new TimeCondition\n    {\n      Start = DateTimeOffset.Parse(\"2025-11-28T00:00:00Z\"),\n      End = DateTimeOffset.Parse(\"2025-11-28T23:59:59Z\")\n    }\n  },\n  Actions = new DSRActions\n  {\n    Pin = new[]\n    {\n      new DSRPin { IndexUid = \"products\", Id = \"123\", Position = 1 }\n    }\n  }\n};\nawait client.CreateOrUpdateDynamicSearchRuleAsync(\"black-friday\", patchQuery);"
+          },
+          {
+            "lang": "Swift",
+            "source": "let ruleParams = DynamicSearchRuleParams(\n  description: \"Black Friday 2025 rules\",\n  precedence: 10,\n  active: true,\n  conditions: DynamicSearchRuleConditions(\n    time: DynamicSearchRuleTimeCondition(\n      start: \"2025-11-28T00:00:00Z\",\n      end: \"2025-11-28T23:59:59Z\"\n    ),\n    query: DynamicSearchRuleQueryCondition(isEmpty: true)\n  ),\n  actions: DynamicSearchRuleActions(\n    pin: [\n      DynamicSearchRulePinAction(indexUid: \"products\", id: \"123\", position: 1)\n    ]\n  )\n)\n\nlet task = try await self.client.updateOrCreateDynamicSearchRule(\n  uid: \"black-friday\",\n  ruleParams: ruleParams\n)"
           }
         ]
       }
@@ -3098,6 +3114,10 @@
           {
             "lang": "Rust",
             "source": "let task: TaskInfo = client\n  .index(\"INDEX_UID\")\n  .compact()\n  .await\n  .unwrap();"
+          },
+          {
+            "lang": "Swift",
+            "source": "let task = try await client.index(\"movies\").compact()"
           }
         ]
       }
@@ -8120,6 +8140,10 @@
           {
             "lang": "Rust",
             "source": "let facet_search: bool = client\n  .index(INDEX_UID)\n  .get_facet_search()\n  .await\n  .unwrap();"
+          },
+          {
+            "lang": "Swift",
+            "source": "let facetSearch = try await self.client.index(\"books\").getFacetSearch()"
           }
         ]
       },
@@ -8253,6 +8277,10 @@
           {
             "lang": "Rust",
             "source": "let task: TaskInfo = client\n  .index(INDEX_UID)\n  .set_facet_search(false)\n  .await\n  .unwrap();"
+          },
+          {
+            "lang": "Swift",
+            "source": "let task = try await self.client.index(\"books\").updateFacetSearch(false)"
           }
         ]
       },
@@ -8373,6 +8401,10 @@
           {
             "lang": "Rust",
             "source": "let task: TaskInfo = client\n  .index(INDEX_UID)\n  .reset_facet_search()\n  .await\n  .unwrap();"
+          },
+          {
+            "lang": "Swift",
+            "source": "let task = try await self.client.index(\"books\").resetFacetSearch()"
           }
         ]
       }
@@ -8771,6 +8803,10 @@
           {
             "lang": "Dart",
             "source": "await client.index('books').updateFaceting(Faceting(\n        maxValuesPerFacet: 2,\n        sortFacetValuesBy: {\n          '*': FacetingSortTypes.alpha,\n          'genres': FacetingSortTypes.count\n        }));"
+          },
+          {
+            "lang": "Swift",
+            "source": "let faceting = Faceting(\n  maxValuesPerFacet: 2,\n  sortFacetValuesBy: [\"*\": .alpha, \"genres\": .sampledCount]\n)\nclient.index(\"books\").updateFacetingSettings(faceting) { result in\n  switch result {\n  case .success(let task):\n    print(task)\n  case .failure(let error):\n    print(error)\n  }\n}"
           }
         ]
       }
@@ -10848,6 +10884,10 @@
           {
             "lang": "Rust",
             "source": "let prefix_search: PrefixSearchSettings = client\n  .index(INDEX_UID)\n  .get_prefix_search()\n  .await\n  .unwrap();"
+          },
+          {
+            "lang": "Swift",
+            "source": "let prefixSearch = try await self.client.index(\"books\").getPrefixSearch()"
           }
         ]
       },
@@ -10981,6 +11021,10 @@
           {
             "lang": "Rust",
             "source": "let task: TaskInfo = client\n  .index(INDEX_UID)\n  .set_prefix_search(PrefixSearchSettings::Disabled)\n  .await\n  .unwrap();"
+          },
+          {
+            "lang": "Swift",
+            "source": "let task = try await self.client.index(\"books\").updatePrefixSearch(\"disabled\")"
           }
         ]
       },
@@ -11101,6 +11145,10 @@
           {
             "lang": "Rust",
             "source": "let task: TaskInfo = client\n  .index(INDEX_UID)\n  .reset_prefix_search()\n  .await\n  .unwrap();"
+          },
+          {
+            "lang": "Swift",
+            "source": "let task = try await self.client.index(\"books\").resetPrefixSearch()"
           }
         ]
       }
@@ -14900,6 +14948,10 @@
           {
             "lang": "Go",
             "source": "client.Index(\"books\").GetWordPosition(context.Background())"
+          },
+          {
+            "lang": "Swift",
+            "source": "let wordPosition = try await self.client.index(\"books\").getWordPosition()"
           }
         ]
       },
@@ -14999,6 +15051,10 @@
           {
             "lang": "Go",
             "source": "client.Index(\"books\").ResetWordPosition(context.Background())"
+          },
+          {
+            "lang": "Swift",
+            "source": "let task = try await self.client.index(\"books\").resetWordPosition()"
           }
         ]
       },
@@ -15115,6 +15171,10 @@
           {
             "lang": "Go",
             "source": "client.Index(\"books\").UpdateWordPosition(context.Background(), &meilisearch.WordPosition{\n  Enabled: meilisearch.BoolPtr(false),\n})"
+          },
+          {
+            "lang": "Swift",
+            "source": "let task = try await self.client.index(\"books\").updateWordPosition(WordPosition(enabled: false))"
           }
         ]
       }
