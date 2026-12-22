@@ -36,10 +36,10 @@ cargo install meilisearch-importer
 Download the latest release from [GitHub Releases](https://github.com/meilisearch/meilisearch-importer/releases) for your platform.
 
 ```bash
-# Example for Linux
-wget https://github.com/meilisearch/meilisearch-importer/releases/latest/download/meilisearch-importer-linux-amd64
-chmod +x meilisearch-importer-linux-amd64
-mv meilisearch-importer-linux-amd64 /usr/local/bin/meilisearch-importer
+# Example for Linux (x86_64)
+wget https://github.com/meilisearch/meilisearch-importer/releases/latest/download/meilisearch-importer-x86_64-unknown-linux-gnu.tar.xz
+tar -xJf meilisearch-importer-x86_64-unknown-linux-gnu.tar.xz
+mv meilisearch-importer-x86_64-unknown-linux-gnu/meilisearch-importer /usr/local/bin/
 ```
 </Tab>
 </Tabs>
@@ -53,7 +53,7 @@ meilisearch-importer \
   --url "${MEILISEARCH_URL}" \
   --api-key "${MEILISEARCH_KEY}" \
   --index movies \
-  --file movies.csv
+  --files movies.csv
 ```
 
 <Note>
@@ -69,7 +69,7 @@ export MEILISEARCH_KEY="your_api_key"
 ### CSV
 
 ```bash
-meilisearch-importer --index products --file products.csv
+meilisearch-importer --url "${MEILISEARCH_URL}" --api-key "${MEILISEARCH_KEY}" --index products --files products.csv
 ```
 
 CSV files must have a header row. The importer automatically detects column types.
@@ -77,7 +77,7 @@ CSV files must have a header row. The importer automatically detects column type
 ### NDJSON (Newline-delimited JSON)
 
 ```bash
-meilisearch-importer --index products --file products.ndjson
+meilisearch-importer --url "${MEILISEARCH_URL}" --api-key "${MEILISEARCH_KEY}" --index products --files products.ndjson
 ```
 
 Each line must be a valid JSON object:
@@ -90,7 +90,7 @@ Each line must be a valid JSON object:
 ### JSON array
 
 ```bash
-meilisearch-importer --index products --file products.json
+meilisearch-importer --url "${MEILISEARCH_URL}" --api-key "${MEILISEARCH_KEY}" --index products --files products.json
 ```
 
 File must contain an array of objects:
@@ -106,25 +106,25 @@ File must contain an array of objects:
 
 | Option | Description | Default |
 |--------|-------------|---------|
-| `--url` | Meilisearch URL | `http://localhost:7700` |
+| `--url` | Meilisearch URL | Required |
 | `--api-key` | Meilisearch API key | None |
 | `--index` | Target index name | Required |
-| `--file` | Input file path | Required |
-| `--batch-size` | Documents per batch | `1000` |
+| `--files` | One or more input file paths | Required |
+| `--batch-size` | Maximum size of each batch (CSV and NDJSON) | `20 MiB` |
 | `--primary-key` | Primary key field | Auto-detected |
 
 ## Performance tuning
 
 ### Batch size
 
-Adjust batch size based on your document size and network:
+`--batch-size` is a size, such as `10MB`, not a number of documents. Adjust it based on your document size and network:
 
 ```bash
-# Smaller documents: larger batches
-meilisearch-importer --index logs --file logs.ndjson --batch-size 5000
+# Fast, stable network: larger batches
+meilisearch-importer --url "${MEILISEARCH_URL}" --api-key "${MEILISEARCH_KEY}" --index logs --files logs.ndjson --batch-size 50MB
 
-# Larger documents: smaller batches
-meilisearch-importer --index articles --file articles.json --batch-size 100
+# Slow or unreliable network: smaller batches
+meilisearch-importer --url "${MEILISEARCH_URL}" --api-key "${MEILISEARCH_KEY}" --index articles --files articles.csv --batch-size 5MB
 ```
 
 ### Primary key
@@ -132,7 +132,7 @@ meilisearch-importer --index articles --file articles.json --batch-size 100
 Specify the primary key if auto-detection fails:
 
 ```bash
-meilisearch-importer --index products --file products.csv --primary-key product_id
+meilisearch-importer --url "${MEILISEARCH_URL}" --api-key "${MEILISEARCH_KEY}" --index products --files products.csv --primary-key product_id
 ```
 
 ## Example: Import a large dataset
@@ -144,8 +144,8 @@ meilisearch-importer \
   --url "https://ms-xxx.meilisearch.io" \
   --api-key "your_master_key" \
   --index products \
-  --file products.ndjson \
-  --batch-size 2000
+  --files products.ndjson \
+  --batch-size 40MB
 ```
 
 Output:
