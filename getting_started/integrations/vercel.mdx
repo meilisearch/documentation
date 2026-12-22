@@ -56,7 +56,9 @@ Select the Vercel projects the integration can access. You can choose **All Proj
 
 ### Set up Meilisearch Cloud
 
-Vercel redirects you to Meilisearch Cloud. Log in or create an account. New accounts enjoy a 14-day free trial period.
+Vercel opens Meilisearch Cloud in a new window. Keep this window open until the setup ends: if you close it, Vercel cancels the installation.
+
+Log in or create an account. New accounts enjoy a 14-day free trial period.
 
 Choose the Meilisearch Cloud project to link to your Vercel projects:
 
@@ -69,7 +71,7 @@ Choose the Meilisearch Cloud project to link to your Vercel projects:
 
 If you create a new project, fill in the form, then click **Create project**. A banner at the top of the page says "Your Meilisearch + Vercel integration is one click away from being completed". Click **Finish the setup** in this banner.
 
-Meilisearch Cloud then adds the environment variables to your Vercel projects and redirects you back to Vercel.
+Meilisearch Cloud then adds the environment variables to your Vercel projects. The window closes and Vercel shows the page of your new integration.
 
 <Note>
 If the setup fails, restart it from the Meilisearch Cloud integration page in Vercel. You cannot retry it from Meilisearch Cloud.
@@ -77,7 +79,7 @@ If the setup fails, restart it from the Meilisearch Cloud integration page in Ve
 
 ### Check the environment variables in Vercel
 
-In Vercel, open your settings and click **Environment Variables**. Each linked project now has three new variables, available in the production and preview environments:
+In Vercel, open your settings and click **Environment Variables**. Each linked project now has three new variables, available in the production and preview environments, but not in the development environment:
 
 | Variable | Value |
 |----------|-------|
@@ -89,9 +91,21 @@ In Vercel, open your settings and click **Environment Variables**. Each linked p
   <img src="/assets/images/vercel/07.environment-variables-in-vercel.png" alt="Vercel environment variables page, listing MEILISEARCH_ADMIN_KEY, MEILISEARCH_SEARCH_KEY, and MEILISEARCH_URL" />
 </Frame>
 
+If you created a new Meilisearch Cloud project during the setup, the variables can take about one minute to appear.
+
+<Note>
+The integration does not replace existing variables. If the variables are still missing, check if your Vercel project already had a variable with one of these names before the setup. If so, [remove the integration](#remove-the-integration), delete this variable, then set up the integration again.
+</Note>
+
 Vercel only uses new environment variables in new deployments. Redeploy your project so your application can use them.
 
 The integration only sets these variables during the setup. If you later change your API keys in Meilisearch, update the variables in Vercel yourself.
+
+### Remove the integration
+
+In the sidebar of your Vercel dashboard, click **Connections**, then **Installed Integrations**. Click **Manage** next to Meilisearch Cloud, open **Settings**, then click **Remove Meilisearch Cloud**.
+
+Vercel deletes the environment variables the integration added. Your Meilisearch Cloud project and its documents are not deleted.
 
 ### Understand and use Meilisearch API keys
 
