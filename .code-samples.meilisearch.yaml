@@ -4716,3 +4716,163 @@ meilisearch_importer_2: |-
     -H 'Authorization: Bearer API_KEY' \
     -H 'Content-Type: application/json' \
     --data-binary '{"q": "test"}'
+curated_sections_guide_products_settings_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/products/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "filterableAttributes": ["on_sale", "collections"],
+      "sortableAttributes": ["popularity"]
+    }'
+curated_sections_guide_articles_settings_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/articles/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "sortableAttributes": ["published_at"]
+    }'
+curated_sections_guide_multi_search_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/multi-search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "queries": [
+        {
+          "indexUid": "products",
+          "sort": ["popularity:desc"],
+          "limit": 10
+        },
+        {
+          "indexUid": "products",
+          "filter": "on_sale = true",
+          "sort": ["popularity:desc"],
+          "limit": 10
+        },
+        {
+          "indexUid": "products",
+          "filter": "collections = staff-picks",
+          "sort": ["popularity:desc"],
+          "limit": 10
+        },
+        {
+          "indexUid": "articles",
+          "sort": ["published_at:desc"],
+          "limit": 5
+        }
+      ]
+    }'
+curated_sections_guide_add_sections_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/sections/documents' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '[
+      {
+        "id": "popular-products",
+        "title": "Popular products",
+        "order": 1,
+        "query": {
+          "indexUid": "products",
+          "sort": ["popularity:desc"],
+          "limit": 10
+        }
+      },
+      {
+        "id": "on-sale",
+        "title": "On sale",
+        "order": 2,
+        "query": {
+          "indexUid": "products",
+          "filter": "on_sale = true",
+          "sort": ["popularity:desc"],
+          "limit": 10
+        }
+      },
+      {
+        "id": "staff-picks",
+        "title": "Staff picks",
+        "order": 3,
+        "query": {
+          "indexUid": "products",
+          "filter": "collections = staff-picks",
+          "sort": ["popularity:desc"],
+          "limit": 10
+        }
+      },
+      {
+        "id": "latest-articles",
+        "title": "Latest articles",
+        "order": 4,
+        "query": {
+          "indexUid": "articles",
+          "sort": ["published_at:desc"],
+          "limit": 5
+        }
+      }
+    ]'
+curated_sections_guide_sections_settings_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/indexes/sections/settings' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "sortableAttributes": ["order"]
+    }'
+curated_sections_guide_get_sections_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/sections/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "q": "",
+      "sort": ["order:asc"],
+      "attributesToRetrieve": ["title", "query"]
+    }'
+curated_sections_guide_pin_rule_1: |-
+  curl \
+    -X PATCH 'MEILISEARCH_URL/dynamic-search-rules/staff-picks-section' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "description": "Show two chosen products first in the Staff picks section",
+      "active": true,
+      "conditions": {
+        "query": {
+          "isEmpty": true
+        },
+        "filter": {
+          "values": {
+            "collections": "staff-picks"
+          }
+        }
+      },
+      "actions": {
+        "pin": [
+          {
+            "indexUid": "products",
+            "id": "1023",
+            "position": 0
+          },
+          {
+            "indexUid": "products",
+            "id": "877",
+            "position": 1
+          }
+        ]
+      }
+    }'
+curated_sections_guide_check_pins_1: |-
+  curl \
+    -X POST 'MEILISEARCH_URL/indexes/products/search' \
+    -H 'Authorization: Bearer API_KEY' \
+    -H 'Content-Type: application/json' \
+    --data-binary '{
+      "filter": "collections = staff-picks",
+      "sort": ["popularity:desc"],
+      "limit": 10,
+      "attributesToRetrieve": ["id", "name"],
+      "showRankingScoreDetails": true
+    }'
