@@ -22,6 +22,17 @@ The integration adds your Meilisearch Cloud URL and API keys to your Vercel proj
 
 The integration does not add documents to Meilisearch. Your application, or you, must add them. See [Add documents to Meilisearch](#add-documents-to-meilisearch).
 
+## Start from a demo application
+
+If you do not have an application yet, use the [Meilisearch + Vercel demo](https://github.com/meilisearch/vercel-demo). It is a movie search application built with Next.js. It comes with 1000 sample movies and already uses the environment variables of the integration.
+
+1. Open the [demo repository](https://github.com/meilisearch/vercel-demo) and click **Deploy with Vercel**. Vercel copies the demo to a new Git repository in your account and creates a Vercel project
+2. At the **Add Integrations** step, click **Add** next to Meilisearch Cloud, not **Skip**. Then [set up Meilisearch Cloud](#set-up-meilisearch-cloud)
+3. If the first deployment fails with "Missing Meilisearch host or API key", [check the environment variables](#check-the-environment-variables-in-vercel), then redeploy the project
+4. Open the deployed application and click **Add documents** to add the sample movies to your Meilisearch project
+
+If you already have a Vercel project, follow the next section.
+
 ## Integrate Meilisearch into your Vercel project
 
 ### Create and deploy a Vercel project
