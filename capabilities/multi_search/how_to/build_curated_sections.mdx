@@ -1,0 +1,232 @@
+---
+title: Build curated sections with multi-search
+sidebarTitle: Build curated sections
+description: Fill every section of a page, such as "Popular products" or "Latest articles", with one multi-search request. Optionally, manage the sections from an index instead of your frontend code.
+---
+
+import CodeSamplesCuratedSectionsGuideProductsSettings1 from '/snippets/generated-code-samples/code_samples_curated_sections_guide_products_settings_1.mdx';
+import CodeSamplesCuratedSectionsGuideArticlesSettings1 from '/snippets/generated-code-samples/code_samples_curated_sections_guide_articles_settings_1.mdx';
+import CodeSamplesCuratedSectionsGuideMultiSearch1 from '/snippets/generated-code-samples/code_samples_curated_sections_guide_multi_search_1.mdx';
+import CodeSamplesCuratedSectionsGuideAddSections1 from '/snippets/generated-code-samples/code_samples_curated_sections_guide_add_sections_1.mdx';
+import CodeSamplesCuratedSectionsGuideSectionsSettings1 from '/snippets/generated-code-samples/code_samples_curated_sections_guide_sections_settings_1.mdx';
+import CodeSamplesCuratedSectionsGuideGetSections1 from '/snippets/generated-code-samples/code_samples_curated_sections_guide_get_sections_1.mdx';
+import CodeSamplesCuratedSectionsGuidePinRule1 from '/snippets/generated-code-samples/code_samples_curated_sections_guide_pin_rule_1.mdx';
+import CodeSamplesCuratedSectionsGuideCheckPins1 from '/snippets/generated-code-samples/code_samples_curated_sections_guide_check_pins_1.mdx';
+
+A home page or a landing page often shows several curated sections, such as "Popular products", "On sale", "Staff picks", or "Latest articles". Each section is one search query, with its own index, filter, sort, and number of results. One [multi-search](/capabilities/multi_search/overview) request fills every section at once.
+
+You can define the sections in your frontend code, or store them in a Meilisearch index. With an index, your team can add, remove, or reorder sections without deploying your frontend again.
+
+This guide assumes a Meilisearch Cloud project. On a self-hosted instance, the steps are the same, except for [creating the search rule](#create-the-rule-on-a-self-hosted-instance).
+
+## Before you start
+
+This guide builds a home page with four sections from two indexes:
+
+- `products`, with the fields `id`, `name`, `popularity`, `on_sale`, and `collections`, for example `["staff-picks"]`
+- `articles`, with the fields `id`, `title`, and `published_at`, a Unix timestamp
+
+Add the other fields your page shows, such as `image` or `price`.
+
+## Configure the indexes
+
+Each section filters or sorts its index. Add the attributes you filter on to the [filterable attributes](/capabilities/filtering_sorting_faceting/getting_started), and the attributes you sort on to the [sortable attributes](/capabilities/filtering_sorting_faceting/how_to/sort_results):
+
+<CodeSamplesCuratedSectionsGuideProductsSettings1 />
+
+<CodeSamplesCuratedSectionsGuideArticlesSettings1 />
+
+Meilisearch processes settings updates as [asynchronous tasks](/capabilities/indexing/tasks_and_batches/async_operations). Wait until the tasks succeed before you continue.
+
+## Fetch all sections in one request
+
+In your frontend, define each section with a title and a search query. Send all the queries in one multi-search request:
+
+<CodeSamplesCuratedSectionsGuideMultiSearch1 />
+
+No query has a `q` parameter, so each one is a [placeholder search](/capabilities/full_text_search/getting_started/placeholder_search): Meilisearch selects documents with the filter and orders them with the sort. Each query has its own parameters, as described in [Search with different filters per index](/capabilities/multi_search/how_to/search_with_different_filters).
+
+The response contains one result list per query, in the order of `queries`. `results[0].hits` fills the first section, `results[1].hits` the second one, and so on. Show the title of each section above its results.
+
+## Manage sections from an index
+
+To change the sections without changing your code, move their titles and queries to a Meilisearch index.
+
+### Store the sections in an index
+
+Create a `sections` index, and add one document per section:
+
+<CodeSamplesCuratedSectionsGuideAddSections1 />
+
+Each document has three fields:
+
+- `title`: the heading shown above the section
+- `order`: the position of the section on the page
+- `query`: the search parameters of the section. Your frontend sends this object as it is, so it uses the [search parameters](/reference/api/multi-search/perform-a-multi-search) of a multi-search query.
+
+Make `order` sortable, so Meilisearch can return the sections in page order:
+
+<CodeSamplesCuratedSectionsGuideSectionsSettings1 />
+
+### Load the sections
+
+When the page loads, send a placeholder search to the `sections` index, sorted by `order`:
+
+<CodeSamplesCuratedSectionsGuideGetSections1 />
+
+`hits` contains the sections in page order, each with its `title` and `query`. The sections change rarely, so you can cache this response on your server.
+
+### Build the multi-search request
+
+Put the `query` object of each hit into the `queries` array, in the order of `hits`. You get the same request as in [Fetch all sections in one request](#fetch-all-sections-in-one-request). Show the `title` of each hit above the matching result list.
+
+<Warning>
+If one query is invalid, the whole multi-search request fails and no section appears. Test the `query` of a new section before you add it to the `sections` index. See [error handling](/capabilities/multi_search/overview#error-handling).
+</Warning>
+
+## Pin documents in a section
+
+To choose which documents appear first in a section, pin them with a [search rule](/capabilities/search_rules/overview). For example, the "Staff picks" section shows the products whose `collections` field contains `staff-picks`, and a rule puts two of them first.
+
+A pinned document must match the filter of the section, otherwise Meilisearch drops the pin. See [specific behaviors](/capabilities/search_rules/advanced/specific_behaviors#filters-still-apply).
+
+### Create the rule in the Meilisearch Cloud dashboard
+
+1. Open your project in the [Meilisearch Cloud dashboard](https://cloud.meilisearch.com) and select the **Search rules** tab. If search rules are off, [turn them on](/capabilities/search_rules/create_your_first_rule#turn-on-search-rules).
+2. Click **New rule** and choose the `products` index.
+3. In the **Your rule** panel, select **Nothing**. The rule then applies only to searches without a query, such as sections. Searches from your search bar do not change.
+4. Click **Add filter**, choose the `collections` attribute, and enter `staff-picks`. The rule then applies only to searches that filter on this value, so only the "Staff picks" section. Without it, the pins can also appear in the other product sections, because they also have no query.
+5. Drag each product you want to feature to its position.
+6. Click **Save rule**, then **Save and activate**.
+
+For more about the visual editor, see [Create your first rule](/capabilities/search_rules/create_your_first_rule).
+
+### Create the rule on a self-hosted instance
+
+[Turn on Search Rules](/capabilities/search_rules/create_your_first_rule#turn-on-search-rules-2), then send this request:
+
+<CodeSamplesCuratedSectionsGuidePinRule1 />
+
+The conditions match the dashboard steps: `query.isEmpty` is **Nothing**, and `filter.values` is the `collections` filter. Positions count from `0` in the API, as described in [Pin several documents for a query](/capabilities/search_rules/how_to/pin_multiple_results).
+
+### Check the pins
+
+Send the query of the section with `showRankingScoreDetails`:
+
+<CodeSamplesCuratedSectionsGuideCheckPins1 />
+
+Each pinned product has a `pin` object in `_rankingScoreDetails`, with its position and the rule that placed it:
+
+```json
+{
+  "id": "1023",
+  "name": "Wireless headphones",
+  "_rankingScoreDetails": {
+    "pin": {
+      "order": 0,
+      "position": 0,
+      "precedence": null,
+      "ruleUid": "staff-picks-section"
+    }
+  }
+}
+```
+
+The other products have the usual ranking details, such as `popularity:desc`.
+
+## Test your sections in a browser
+
+To check your sections, save this page as an HTML file and open it in a browser. Replace `MEILISEARCH_URL` with the URL of your project, and `SEARCH_API_KEY` with a [search API key](/capabilities/security/how_to/manage_api_keys). Never use an admin API key in a page.
+
+<CodeGroup>
+
+```html
+<div id="sections"></div>
+
+<script>
+  const MEILISEARCH_URL = 'MEILISEARCH_URL';
+  const SEARCH_API_KEY = 'SEARCH_API_KEY';
+
+  // Sections defined in the page. To load them from the `sections` index, set this to null.
+  const STATIC_SECTIONS = [
+    { title: 'Popular products', query: { indexUid: 'products', sort: ['popularity:desc'], limit: 10 } },
+    { title: 'On sale', query: { indexUid: 'products', filter: 'on_sale = true', sort: ['popularity:desc'], limit: 10 } },
+    { title: 'Staff picks', query: { indexUid: 'products', filter: 'collections = staff-picks', sort: ['popularity:desc'], limit: 10 } },
+    { title: 'Latest articles', query: { indexUid: 'articles', sort: ['published_at:desc'], limit: 5 } }
+  ];
+
+  async function meilisearch(path, body) {
+    const response = await fetch(`${MEILISEARCH_URL}${path}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${SEARCH_API_KEY}`
+      },
+      body: JSON.stringify(body)
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message);
+    return data;
+  }
+
+  async function loadSections() {
+    if (STATIC_SECTIONS) return STATIC_SECTIONS;
+    const { hits } = await meilisearch('/indexes/sections/search', {
+      sort: ['order:asc'],
+      attributesToRetrieve: ['title', 'query']
+    });
+    return hits;
+  }
+
+  async function showSections() {
+    const container = document.getElementById('sections');
+    try {
+      const sections = await loadSections();
+      const { results } = await meilisearch('/multi-search', {
+        queries: sections.map(section => ({ ...section.query, showRankingScoreDetails: true }))
+      });
+      container.innerHTML = sections
+        .map((section, i) => {
+          const cards = results[i].hits
+            .map(hit => {
+              const pinned = hit._rankingScoreDetails && hit._rankingScoreDetails.pin;
+              return `<li>${pinned ? '<strong>Pinned</strong>' : ''}<p>${hit.name || hit.title}</p></li>`;
+            })
+            .join('');
+          return `<section><h2>${section.title}</h2><ul class="row">${cards}</ul></section>`;
+        })
+        .join('');
+    } catch (error) {
+      container.textContent = `Meilisearch returned an error: ${error.message}`;
+    }
+  }
+
+  showSections();
+</script>
+
+<style>
+  .row { display: flex; gap: 16px; overflow-x: auto; list-style: none; padding: 0; }
+  .row li { min-width: 180px; border: 1px solid #ddd; border-radius: 8px; padding: 8px; }
+</style>
+```
+
+</CodeGroup>
+
+The page shows one row per section, and marks with "Pinned" the products a search rule placed. If Meilisearch rejects a query, the page shows the error message instead of the sections.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Search with different filters" href="/capabilities/multi_search/how_to/search_with_different_filters">
+    Apply different parameters to each query of a multi-search request
+  </Card>
+  <Card title="Pin several documents" href="/capabilities/search_rules/how_to/pin_multiple_results">
+    Control the first positions of your results with several pins
+  </Card>
+  <Card title="Sort search results" href="/capabilities/filtering_sorting_faceting/how_to/sort_results">
+    Configure sortable attributes and sort at search time
+  </Card>
+  <Card title="Multi-search API reference" href="/reference/api/multi-search/perform-a-multi-search">
+    All parameters of a multi-search request
+  </Card>
+</CardGroup>

@@ -244,7 +244,8 @@
                 "capabilities/multi_search/how_to/boost_results_across_indexes",
                 "capabilities/multi_search/how_to/search_with_different_filters",
                 "capabilities/multi_search/how_to/build_unified_search_bar",
-                "capabilities/multi_search/how_to/combine_text_and_image_search"
+                "capabilities/multi_search/how_to/combine_text_and_image_search",
+                "capabilities/multi_search/how_to/build_curated_sections"
               ]
             }
           ]
