@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Meilisearch Documentation",
+  "name": "Meilisearch",
   "logo": {
     "dark": "/assets/repo/meilisearch-logo-dark.svg",
     "light": "/assets/repo/meilisearch-logo-light.svg"
