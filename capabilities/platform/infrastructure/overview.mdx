@@ -12,24 +12,9 @@ A project is a Meilisearch Cloud instance, a dedicated and fully isolated Meilis
 
 - Each project has its own indexes and documents
 - Each project has its own API keys and security settings
-- Each project is either resource-based or usage-based (see below)
+- Each project runs on a resource tier that you choose (see below)
 
 You can create multiple projects in the same account, for example one per application or one per environment (production, staging).
-
-## Resource-based vs usage-based projects
-
-When creating a project, you choose a billing model:
-
-**Resource-based** projects give you a fixed allocation of CPU, RAM, and storage. You have full control over the resources available to your instance, and billing is predictable: you pay for what you provision, regardless of traffic.
-
-**Usage-based** projects scale automatically. Instead of choosing a resource tier, you pay based on the number of searches performed and documents indexed. Meilisearch Cloud provisions the resources needed to serve your workload without you managing capacity. This model is simpler to get started with, but costs are harder to predict since they vary with your usage.
-
-| | Resource-based | Usage-based |
-|---|---|---|
-| Billing | Fixed resources (CPU, RAM, storage) | Searches and documents |
-| Scaling | Manual (you choose the tier) | Automatic |
-| Price predictability | High | Depends on traffic |
-| Best for | Production workloads with known traffic | Variable or early-stage workloads |
 
 ## Regions
 
@@ -57,7 +42,9 @@ Each project runs on a resource tier that defines its CPU, RAM, and storage allo
 - **Query volume**: High QPS benefits from more CPU
 - **Vector search**: Storing and searching vectors requires additional RAM proportional to the number of dimensions and documents
 
-You can change the resource tier at any time from the project settings.
+You pay an hourly rate for the tier you choose, regardless of traffic. See [Pricing model](/capabilities/platform/billing/pricing_model) for details.
+
+You can scale up at any time from the project settings. See [Manage resources](/capabilities/platform/infrastructure/manage_resources).
 
 <Note>
   A small portion of a tier's CPU and RAM (up to about 5%) is reserved to run Meilisearch and the tooling around it. Plan for slightly less than the full allocation being available for your data and queries.

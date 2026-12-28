@@ -4,7 +4,7 @@ description: Scale your Meilisearch Cloud project's CPU and RAM up or down from 
 ---
 
 <Info>
-  Resource management applies to **resource-based projects** only. Usage-based projects scale automatically and do not have a configurable resource tier. If you are on a usage-based plan and want more control over your infrastructure, you can migrate to a resource-based project at any time by creating a new resource-based project and re-indexing your data.
+  If your project uses [usage-based billing](/capabilities/platform/billing/pricing_model#existing-usage-based-projects), it scales automatically and has no configurable resource tier. To choose your own tier, create a new project and re-index your data.
 </Info>
 
 You can scale a project's resources up at any time from the Meilisearch Cloud dashboard, which increases available CPU and RAM. Scaling down is not available from the dashboard: contact [support@meilisearch.com](mailto:support@meilisearch.com) to reduce a project's resource tier.
@@ -45,4 +45,4 @@ Signs that your project needs more resources:
 
 ## Impact on billing
 
-Resource-based projects are billed by the hour. When you change resource tiers, the new rate applies from the next hour. You are never double-billed: at most, you may be charged for a partial hour at the old rate before the new rate kicks in. See [Pricing model](/capabilities/platform/billing/pricing_model) for details.
+Projects are billed by the hour. When you change resource tiers, the new rate applies from the next hour. You are never double-billed: at most, you may be charged for a partial hour at the old rate before the new rate kicks in. See [Pricing model](/capabilities/platform/billing/pricing_model) for details.
