@@ -1,17 +1,15 @@
 ---
 title: Comparison to alternatives
 sidebarTitle: Comparison to alternatives
-description: "Deciding on a search engine for your project is an important but difficult task. This article describes the differences between Meilisearch and other search engines."
+description: "Compare search engines for your product, from a first prototype to production traffic."
 sidebarDepth: 4
 ---
 
-There are many search engines on the web, both open-source and otherwise. Deciding which search solution is the best fit for your project is very important, but also difficult. In this article, we'll go over the differences between Meilisearch and other search engines:
+Start with a small sample of your own data and a handful of searches your users need to get right. If you’re prototyping with a coding agent, ask it to build the same search interface for each engine. Compare the first results for exact names, misspellings, and natural language questions.
 
-- In the [comparison table](#comparison-table), we present a general overview of the differences between Meilisearch and other search engines
+Before launch, test the full index under peak traffic while updating records. Compare response times, infrastructure costs, and the work required to keep search in sync as your product grows.
 
-- In the [approach comparison](#approach-comparison), instead, we focus on how Meilisearch measures up against [Elasticsearch](#meilisearch-vs-elasticsearch) and [Algolia](#meilisearch-vs-algolia), currently two of the biggest solutions available in the market
-
-- Finally, we end this article with [an in-depth analysis of the broader search engine landscape](#a-quick-look-at-the-search-engine-landscape)
+Use the [comparison table](#comparison-table) for a feature overview or [compare approaches](#approach-comparison) for Elasticsearch and Algolia.
 
 <Note>
 Please be advised that many of the search products described below are constantly evolving, just like Meilisearch. These are only our own impressions, and may not reflect recent changes. If something appears inaccurate, please don't hesitate to open an [issue or pull request](https://github.com/meilisearch/documentation).
@@ -22,29 +20,29 @@ Please be advised that many of the search products described below are constantl
 For in-depth comparisons with specific alternatives, see our dedicated guides:
 
 <CardGroup cols={2}>
-  <Card title="Elasticsearch" icon="magnifying-glass" href="/resources/comparisons/elasticsearch">
-    Full-text search and analytics engine
+  <Card title="Elasticsearch" icon="magnifying-glass" href="https://www.meilisearch.com/comparisons/meilisearch-vs-elasticsearch">
+    Compare relevance tuning, setup, and the work of running a cluster.
   </Card>
-  <Card title="Algolia" icon="cloud" href="/resources/comparisons/algolia">
-    Enterprise search-as-a-service
+  <Card title="Algolia" icon="cloud" href="https://www.meilisearch.com/comparisons/meilisearch-vs-algolia">
+    Plan an InstantSearch migration and compare billing models.
   </Card>
-  <Card title="Typesense" icon="bolt" href="/resources/comparisons/typesense">
-    Open-source instant search
+  <Card title="Typesense" icon="bolt" href="https://www.meilisearch.com/comparisons/meilisearch-vs-typesense">
+    Estimate memory needs for a growing multilingual catalog.
   </Card>
-  <Card title="PostgreSQL" icon="database" href="/resources/comparisons/postgresql">
-    Database full-text search
+  <Card title="PostgreSQL" icon="database" href="https://www.meilisearch.com/comparisons/meilisearch-vs-postgresql">
+    Keep PostgreSQL as the source of truth and offload live search.
   </Card>
-  <Card title="Pinecone" icon="brain" href="/resources/comparisons/pinecone">
-    Managed vector database
+  <Card title="Pinecone" icon="brain" href="https://www.meilisearch.com/comparisons/meilisearch-vs-pinecone">
+    Combine vectors with keyword matching, facets, and typo tolerance.
   </Card>
-  <Card title="Qdrant" icon="cube" href="/resources/comparisons/qdrant">
-    Open-source vector database
+  <Card title="Qdrant" icon="cube" href="https://www.meilisearch.com/comparisons/meilisearch-vs-qdrant">
+    Compare embedding generation and hybrid retrieval.
   </Card>
-  <Card title="OpenSearch" icon="magnifying-glass" href="/resources/comparisons/opensearch">
-    AWS-backed Elasticsearch fork
+  <Card title="OpenSearch" icon="magnifying-glass" href="https://www.meilisearch.com/comparisons/meilisearch-vs-opensearch">
+    Compare how you configure keyword search and add embeddings.
   </Card>
-  <Card title="MongoDB" icon="leaf" href="/resources/comparisons/mongodb">
-    MongoDB Atlas Search
+  <Card title="MongoDB" icon="leaf" href="https://www.meilisearch.com/comparisons/meilisearch-vs-mongodb">
+    Sync documents to a dedicated index and manage merchandising.
   </Card>
 </CardGroup>
 
