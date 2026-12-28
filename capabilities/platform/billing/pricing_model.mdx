@@ -1,24 +1,25 @@
 ---
 title: Pricing model
-description: How Meilisearch Cloud billing works for resource-based and usage-based projects, including pricing and cost estimation.
+description: How Meilisearch Cloud billing works, including hourly instance pricing, disk, bandwidth, and cost estimation.
 ---
 
-Meilisearch Cloud bills each project independently. Resource-based projects are billed hourly (prorated), while usage-based projects follow a monthly cycle.
+Meilisearch Cloud bills each project independently, by the hour. If your project uses usage-based billing, see [Usage-based projects](#usage-based-projects).
+
 ## Resource-based pricing
 
-Resource-based projects are billed for the resources you provision, regardless of how many searches you run or documents you index. Your bill combines three components:
+Resource-based projects are billed for the resources you provision, regardless of how many searches you run or documents you index. There is no charge per search. Your bill combines three components:
 
 | Component | How it is billed |
 |-----------|------------------|
 | **Compute (Memory and vCPU)** | Hourly rate based on the resource tier you select. The Cloud UI shows the hourly rate and estimated monthly cost for each tier at project creation and in the project settings. |
-| **Disk** | Provisioned with a 32 GB minimum, billed at $0.165 per GiB. |
-| **Bandwidth** | Billed at $0.15 per GB. |
+| **Disk** | Provisioned with a 32 GiB minimum, billed at $0.165 per GiB. |
+| **Outbound bandwidth** | Billed at $0.15 per GB. |
 
 Pricing may vary slightly by region. The Cloud UI shows the exact rates for your selected region.
 
 ### Disk performance
 
-Every resource-based project includes Standard disk performance. If disk I/O is capping your indexing or search speed, you can upgrade your project's IOPS and throughput directly from your dashboard.
+Every project includes Standard disk performance. If disk I/O is capping your indexing or search speed, you can upgrade your project's IOPS and throughput directly from your dashboard.
 
 | Tier | IOPS | Throughput | Price |
 |------|------|------------|-------|
@@ -47,31 +48,10 @@ You can also manage disk performance from your project settings, which show your
   <img src="/assets/images/platform/billing/disk_performance_addon_card.png" alt="Disk Performance add-on card in project settings showing the current configuration and upgrade button" />
 </Frame>
 
-## Usage-based pricing
+## Billing rules
 
-Usage-based projects are billed on what your project actually consumes. The self-serve usage-based plan is **Build**:
-
-| Plan | Included searches | Extra searches | Included documents | Extra documents | Resources |
-|------|------------------|----------------|--------------------|-----------------|-----------|
-| **Build** | 50K/month | $0.40 per 1,000 | 100K | $0.30 per 1,000 | Shared |
-
-For higher volumes or dedicated resources, the **Custom** plan offers tailored quotas, dedicated resources, and Meilisearch team support. Contact [sales@meilisearch.com](mailto:sales@meilisearch.com) for a quote.
-
-Resources scale automatically. You do not choose a tier. The Cloud UI shows your accrued costs based on recent usage.
-
-### How usage-based billing is charged
-
-- **Plan cost**: the base plan fee is charged upfront at the start of each billing cycle.
-- **Extra usage**: searches and documents beyond the included quota are charged at the end of the billing cycle, once the total is known.
-- **Cancellation**: if you cancel your plan before the end of the month, the unused portion of the base plan fee is prorated and returned as a credit.
-- **Outstanding usage**: if you remove your payment method while extra usage charges are still outstanding, Meilisearch will follow up to collect the owed amount.
-
-## Shared billing rules
-
-Regardless of billing model:
-
-- **Billed at the team level.** Charges accrue per project (based on resources and usage), and all of a team's projects roll up into a single bill for the team or organization.
-- **Prorated charges (resource-based).** For resource-based projects, creating or deleting a project mid-cycle adjusts the charge proportionally to the time used.
+- **Billed at the team level.** Charges accrue per project, and all of a team's projects roll up into a single bill for the team or organization.
+- **Prorated charges.** Creating or deleting a project mid-cycle adjusts the charge proportionally to the time used.
 - **No per-seat fees.** Adding team members does not affect billing.
 
 ## Regions and pricing
@@ -80,7 +60,7 @@ Pricing may vary slightly by region. The Cloud UI shows the exact price for your
 
 ## Choosing a resource tier
 
-For resource-based projects, the most important factor is **RAM**: Meilisearch keeps indexes in memory for fast search, so your instance needs enough RAM to hold your index comfortably.
+The most important factor is **RAM**: Meilisearch keeps indexes in memory for fast search, so your instance needs enough RAM to hold your index comfortably.
 
 ### Step 1: Estimate your index size
 
@@ -140,6 +120,17 @@ Use the [pricing page calculator](https://www.meilisearch.com/pricing) to get a 
 
 ## Estimating your costs
 
-**Resource-based projects:** the Cloud UI shows the hourly rate and an estimated monthly cost for each tier. You can also multiply the hourly rate by 730 for a full-month estimate.
+The Cloud UI shows the hourly rate and an estimated monthly cost for each tier. For a full-month compute estimate, multiply the hourly rate by 730. Add the cost of provisioned disk, outbound bandwidth, and any disk performance upgrades.
 
-**Usage-based projects:** monitor the accrued cost shown in the Cloud UI over the first few days and extrapolate. Costs scale with search volume and document count, so factor in expected traffic growth.
+For a prototype, use XS to test a representative sample of your data. Before launching, test on S or larger with your expected peak traffic and indexing workload. Recheck latency and memory use as your index grows.
+
+## Usage-based projects
+
+This section only applies if your project uses usage-based billing. Your plan and quotas are shown in the Cloud UI, along with your accrued costs.
+
+- **Plan cost**: the base plan fee is charged upfront at the start of each billing cycle.
+- **Extra usage**: searches and documents beyond the included quota are charged at the end of the billing cycle, once the total is known.
+- **Cancellation**: if you cancel your plan before the end of the month, the unused portion of the base plan fee is prorated and returned as a credit.
+- **Outstanding usage**: if you remove your payment method while extra usage charges are still outstanding, Meilisearch will follow up to collect the owed amount.
+
+To move to hourly billing, see [Manage resources](/capabilities/platform/infrastructure/manage_resources).

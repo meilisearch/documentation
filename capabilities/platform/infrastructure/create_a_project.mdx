@@ -3,7 +3,7 @@ title: Create a project
 description: Create a new Meilisearch Cloud project from the dashboard in a few steps.
 ---
 
-A project is an isolated Meilisearch instance. Creating one takes two steps: choose a plan type, then configure the project.
+A project is an isolated Meilisearch instance. To create one, choose a region, a Meilisearch version, and a resource tier.
 
 ## Prerequisites
 
@@ -17,24 +17,9 @@ From the [Cloud dashboard](https://cloud.meilisearch.com), click the **New proje
   <img src="/assets/images/platform/infrastructure/new_project_button.png" alt="Meilisearch Cloud projects list with the New project button" />
 </Frame>
 
-## Step 2: Choose a plan type
+## Step 2: Configure the project
 
-You will be asked to choose between two billing models:
-
-| Plan type | Description |
-|-----------|-------------|
-| **Resource-Based** | Select compute and storage to match your performance needs. You pay a fixed hourly rate for the resources you provision. |
-| **Usage-Based** | Pay as you go. Costs adjust automatically based on your actual searches and documents. |
-
-See [Resource-based vs usage-based](/capabilities/platform/infrastructure/overview#resource-based-vs-usage-based-projects) for guidance on which to choose.
-
-<Frame>
-  <img src="/assets/images/platform/infrastructure/plan_type_selection.png" alt="Create project modal showing Resource-Based and Usage-Based plan type options" />
-</Frame>
-
-## Step 3: Configure the project
-
-Both plan types share three common fields:
+If the dashboard asks for a plan type, select **Resource-based**. Then fill in these fields:
 
 | Field | Description |
 |-------|-------------|
@@ -42,34 +27,19 @@ Both plan types share three common fields:
 | **Region** | The region where your project is hosted. Cannot be changed after creation. See [Regions](/capabilities/platform/infrastructure/regions). |
 | **Meilisearch version** | The version to deploy. Defaults to the latest stable release. |
 
-### Resource-Based configuration
+### Resource tier
 
-Select a resource tier (Memory and vCPU). The Cloud UI shows the hourly cost and estimated monthly cost for the selected tier. Resource-based projects include Meilisearch team support. See [resource-based pricing](/capabilities/platform/billing/pricing_model#resource-based-pricing) for more details.
+Select a resource tier (Memory and vCPU). The Cloud UI shows the hourly cost and estimated monthly cost for the selected tier. Projects include Meilisearch team support. See [Pricing model](/capabilities/platform/billing/pricing_model) for more details.
 
 <Warning>
 XS instances are for staging and development only. For S instances and larger, the Meilisearch team is alerted automatically, 24/7, if the service becomes unavailable. Staging and development instances are only monitored during working hours.
 </Warning>
 
 <Frame>
-  <img src="/assets/images/platform/infrastructure/resource_based_config.png" alt="Configure resource-based project form showing memory, vCPU, and hourly cost breakdown" />
+  <img src="/assets/images/platform/infrastructure/resource_based_config.png" alt="Project configuration form showing memory, vCPU, and hourly cost breakdown" />
 </Frame>
 
-### Usage-Based configuration
-
-Select a plan:
-
-| Plan | Included searches | Included documents | Resources | Support |
-|------|------------------|--------------------|-----------|---------|
-| **Build** | 50K/month, then $0.40 per 1,000 | 100K, then $0.30 per 1,000 | Shared | Community (Discord) |
-| **Custom** | Tailored to your needs | Tailored to your needs | Dedicated | Meilisearch team |
-
-See [usage-based pricing](/capabilities/platform/billing/pricing_model#usage-based-pricing) for more details.
-
-<Frame>
-  <img src="/assets/images/platform/infrastructure/usage_based_config.png" alt="Configure usage-based project form showing Build plan option with pricing details" />
-</Frame>
-
-## Step 4: Create the project
+## Step 3: Create the project
 
 Click **Create project**. Meilisearch Cloud provisions the instance. The project appears in your dashboard with a **creating** status while it is being provisioned, then becomes available in a few seconds.
 
