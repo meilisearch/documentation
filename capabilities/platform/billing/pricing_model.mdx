@@ -12,8 +12,8 @@ Resource-based projects are billed for the resources you provision, regardless o
 | Component | How it is billed |
 |-----------|------------------|
 | **Compute (Memory and vCPU)** | Hourly rate based on the resource tier you select. The Cloud UI shows the hourly rate and estimated monthly cost for each tier at project creation and in the project settings. |
-| **Disk** | Provisioned with a 32 GB minimum, billed at $0.165 per GiB. |
-| **Bandwidth** | Billed at $0.15 per GB. |
+| **Disk** | Provisioned with a 32 GiB minimum, billed at $0.165 per GiB. |
+| **Outbound bandwidth** | Billed at $0.15 per GB. |
 
 Pricing may vary slightly by region. The Cloud UI shows the exact rates for your selected region.
 
@@ -120,7 +120,9 @@ Use the [pricing page calculator](https://www.meilisearch.com/pricing) to get a 
 
 ## Estimating your costs
 
-The Cloud UI shows the hourly rate and an estimated monthly cost for each tier. You can also multiply the hourly rate by 730 for a full-month estimate.
+The Cloud UI shows the hourly rate and an estimated monthly cost for each tier. For a full-month compute estimate, multiply the hourly rate by 730. Add the cost of provisioned disk, outbound bandwidth, and any disk performance upgrades.
+
+For a prototype, use XS to test a representative sample of your data. Before launching, test on S or larger with your expected peak traffic and indexing workload. Recheck latency and memory use as your index grows.
 
 ## Usage-based projects
 
