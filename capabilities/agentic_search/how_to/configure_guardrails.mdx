@@ -3,6 +3,8 @@ title: Configure guardrails
 description: Limit hallucination and restrict conversational search responses to topics covered by your indexed documents.
 ---
 
+import CodeSamplesConfigureGuardrailsSystemPrompt1 from '/snippets/generated-code-samples/code_samples_configure_guardrails_system_prompt_1.mdx';
+
 Guardrails help ensure the AI only answers questions based on your [indexed](/capabilities/indexing/overview) data and stays within the boundaries you define. The primary mechanism for setting guardrails is the LLM's system prompt.
 
 <Warning>
@@ -29,19 +31,11 @@ const { text } = await generateText({
 });
 ```
 
-```bash Chats API (experimental)
-curl \
-  -X PATCH 'MEILISEARCH_URL/chats/WORKSPACE_NAME/settings' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "prompts": {
-      "system": "Your system prompt goes here."
-    }
-  }'
-```
-
 </CodeGroup>
+
+With the Chats API (experimental), set the system prompt in the workspace settings:
+
+<CodeSamplesConfigureGuardrailsSystemPrompt1 />
 
 ## Restrict responses to indexed data
 

@@ -1,0 +1,94 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/network' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "remotes": {
+      "ms-03": {
+        "url": "http://ms-03.example.com:7703",
+        "searchApiKey": "SEARCH_KEY_03",
+        "writeApiKey": "WRITE_KEY_03"
+      }
+    },
+    "shards": {
+      "shard-a": { "addRemotes": ["ms-03"] }
+    }
+  }'
+```
+
+```javascript JS
+client.updateNetwork({
+  remotes: {
+    'ms-03': {
+      url: 'http://ms-03.example.com:7703',
+      searchApiKey: 'SEARCH_KEY_03',
+      writeApiKey: 'WRITE_KEY_03'
+    }
+  },
+  shards: {
+    'shard-a': { addRemotes: ['ms-03'] }
+  }
+})
+```
+
+```python Python
+client.add_or_update_networks({
+  'remotes': {
+    'ms-03': {
+      'url': 'http://ms-03.example.com:7703',
+      'searchApiKey': 'SEARCH_KEY_03',
+      'writeApiKey': 'WRITE_KEY_03'
+    }
+  },
+  'shards': {
+    'shard-a': {'addRemotes': ['ms-03']}
+  }
+})
+```
+
+```php PHP
+$client->addRemote('ms-03', [
+  'url' => 'http://ms-03.example.com:7703',
+  'searchApiKey' => 'SEARCH_KEY_03',
+  'writeApiKey' => 'WRITE_KEY_03'
+]);
+$client->addRemotesToShard('shard-a', ['ms-03']);
+```
+
+```go Go
+client.UpdateNetwork(context.Background(), &meilisearch.UpdateNetworkRequest{
+  Remotes: meilisearch.NewOpt(map[string]meilisearch.Opt[meilisearch.UpdateRemote]{
+    "ms-03": meilisearch.NewOpt(meilisearch.UpdateRemote{
+      URL:          meilisearch.String("http://ms-03.example.com:7703"),
+      SearchAPIKey: meilisearch.String("SEARCH_KEY_03"),
+      WriteAPIKey:  meilisearch.String("WRITE_KEY_03"),
+    }),
+  }),
+  Shards: meilisearch.NewOpt(map[string]meilisearch.Opt[meilisearch.UpdateRemoteShard]{
+    "shard-a": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{
+      AddRemotes: meilisearch.NewOpt([]string{"ms-03"}),
+    }),
+  }),
+})
+```
+
+```dart Dart
+await client.updateNetwork(
+  UpdateNetworkOptions(
+    remotes: {
+      'ms-03': Remote(
+        url: 'http://ms-03.example.com:7703',
+        searchApiKey: 'SEARCH_KEY_03',
+        writeApiKey: 'WRITE_KEY_03',
+      ),
+    },
+    shards: {
+      'shard-a': Shard(addRemotes: ['ms-03']),
+    },
+  ),
+);
+```
+</CodeGroup>

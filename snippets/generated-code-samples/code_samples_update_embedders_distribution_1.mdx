@@ -1,5 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key MEILISEARCH_KEY \
+  --index INDEX_NAME \
+  --embedders '{
+    "default": {
+      "source": "openAi",
+      "model": "text-embedding-3-small",
+      "distribution": { "mean": 0.7, "sigma": 0.3 }
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
@@ -19,16 +32,141 @@ curl \
   }'
 ```
 
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key MEILISEARCH_KEY \
-  --index INDEX_NAME \
-  --embedders '{
-    "default": {
-      "source": "openAi",
-      "model": "text-embedding-3-small",
-      "distribution": { "mean": 0.7, "sigma": 0.3 }
+```javascript JS
+client.index('INDEX_NAME').updateSettings({
+  embedders: {
+    default: {
+      source: 'openAi',
+      model: 'text-embedding-3-small',
+      distribution: {
+        mean: 0.7,
+        sigma: 0.3
+      }
     }
-  }'
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').update_settings({
+  'embedders': {
+    'default': {
+      'source': 'openAi',
+      'model': 'text-embedding-3-small',
+      'distribution': {
+        'mean': 0.7,
+        'sigma': 0.3
+      }
+    }
+  }
+})
+```
+
+```php PHP
+$client->index('INDEX_NAME')->updateEmbedders([
+  'default' => [
+    'source' => 'openAi',
+    'model' => 'text-embedding-3-small',
+    'distribution' => [
+      'mean' => 0.7,
+      'sigma' => 0.3
+    ]
+  ]
+]);
+```
+
+```java Java
+HashMap<String, Embedder> embedders = new HashMap<>();
+embedders.put("default", Embedder.builder()
+  .source(EmbedderSource.OPEN_AI)
+  .model("text-embedding-3-small")
+  .distribution(EmbedderDistribution.custom(0.7, 0.3))
+  .build());
+Settings settings = new Settings();
+settings.setEmbedders(embedders);
+client.index("INDEX_NAME").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').update_settings(
+  embedders: {
+    default: {
+      source: 'openAi',
+      model: 'text-embedding-3-small',
+      distribution: {
+        mean: 0.7,
+        sigma: 0.3
+      }
+    }
+  }
+)
+```
+
+```go Go
+client.Index("INDEX_NAME").UpdateSettings(context.Background(), &meilisearch.Settings{
+  Embedders: map[string]meilisearch.Embedder{
+    "default": {
+      Source: meilisearch.OpenaiEmbedderSource,
+      Model:  "text-embedding-3-small",
+      Distribution: &meilisearch.Distribution{
+        Mean:  0.7,
+        Sigma: 0.3,
+      },
+    },
+  },
+})
+```
+
+```csharp C#
+var settings = new Settings
+{
+    Embedders = new Dictionary<string, Embedder>
+    {
+        {
+            "default", new Embedder
+            {
+                Source = EmbedderSource.OpenAi,
+                Model = "text-embedding-3-small",
+                Distribution = new EmbedderDistribution(0.7, 0.3)
+            }
+        }
+    }
+};
+await client.Index("INDEX_NAME").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("default"),
+  Embedder {
+    source: Some(EmbedderSource::OpenAi),
+    model: Some(String::from("text-embedding-3-small")),
+    distribution: Some(EmbedderDistribution {
+      mean: 0.7,
+      sigma: 0.3,
+    }),
+    ..Embedder::default()
+  }
+)]);
+let settings = Settings::new().with_embedders(embedders);
+
+let task: TaskInfo = client
+  .index("INDEX_NAME")
+  .set_settings(&settings)
+  .await
+  .unwrap();
+```
+
+```dart Dart
+await client.index('INDEX_NAME').updateSettings(
+      IndexSettings(
+        embedders: {
+          'default': OpenAiEmbedder(
+            model: 'text-embedding-3-small',
+            distribution: DistributionShift(mean: 0.7, sigma: 0.3),
+          ),
+        },
+      ),
+    );
 ```
 </CodeGroup>

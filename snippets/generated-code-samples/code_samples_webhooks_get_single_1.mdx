@@ -19,11 +19,11 @@ $client->getWebhook('WEBHOOK_UUID');
 ```
 
 ```java Java
-client.getWebhook();
+client.getWebhook(UUID.fromString("WEBHOOK_UUID"));
 ```
 
 ```go Go
-client.GetWebhook("WEBHOOK_UUID");
+client.GetWebhook(context.Background(), "WEBHOOK_UUID")
 ```
 
 ```rust Rust

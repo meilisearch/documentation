@@ -14,4 +14,68 @@ curl \
     }
   }'
 ```
+
+```javascript JS
+client.getDynamicSearchRules({
+  offset: 0,
+  limit: 20,
+  filter: {
+    query: 'summer',
+    active: true
+  }
+})
+```
+
+```python Python
+client.get_dynamic_search_rules({
+  'offset': 0,
+  'limit': 20,
+  'filter': {
+    'query': 'summer',
+    'active': True
+  }
+})
+```
+
+```php PHP
+$client->getDynamicSearchRules(
+  (new DynamicSearchRulesQuery())
+    ->setOffset(0)
+    ->setLimit(20)
+    ->setFilter((new DynamicSearchRulesFilter())->setQuery('summer')->setActive(true))
+);
+```
+
+```java Java
+DynamicSearchRulesQuery query = new DynamicSearchRulesQuery()
+  .setOffset(0)
+  .setLimit(20)
+  .setFilter(Map.of("query", "summer", "active", true));
+client.listDynamicSearchRules(query);
+```
+
+```go Go
+client.ListSearchRules(context.Background(), &meilisearch.SearchRulesParams{
+  Offset: 0,
+  Limit:  20,
+  Filter: &meilisearch.SearchRulesFilter{
+    Query:  "summer",
+    Active: meilisearch.BoolPtr(true),
+  },
+})
+```
+
+```csharp C#
+var query = new DynamicSearchRulesQuery
+{
+    Offset = 0,
+    Limit = 20,
+    Filter = new DynamicSearchRulesQuery.DSRQFilter
+    {
+        Query = "summer",
+        Active = true
+    }
+};
+await client.ListDynamicSearchRulesAsync(query);
+```
 </CodeGroup>

@@ -1,0 +1,62 @@
+<CodeGroup>
+
+```bash CLI
+meili document list \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies --ids id1,id2,id3
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/movies/documents/fetch' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "ids": ["id1", "id2", "id3"]
+  }'
+```
+
+```javascript JS
+client.index('movies').getDocuments({
+  ids: ['id1', 'id2', 'id3']
+})
+```
+
+```python Python
+client.index('movies').get_documents({
+  'ids': ['id1', 'id2', 'id3']
+})
+```
+
+```php PHP
+$client->index('movies')->getDocuments(
+  (new DocumentsQuery())->setIds(['id1', 'id2', 'id3'])
+);
+```
+
+```ruby Ruby
+client.index('movies').get_documents(ids: ['id1', 'id2', 'id3'])
+```
+
+```go Go
+var result meilisearch.DocumentsResult
+client.Index("movies").GetDocuments(context.Background(), &meilisearch.DocumentsQuery{
+  Ids: []string{"id1", "id2", "id3"},
+}, &result)
+```
+
+```rust Rust
+let index = client.index("movies");
+let documents: DocumentsResults<serde_json::Value> = DocumentsQuery::new(&index)
+  .with_ids(["id1", "id2", "id3"])
+  .execute()
+  .await
+  .unwrap();
+```
+
+```dart Dart
+await client
+    .index('movies')
+    .getDocuments(params: DocumentsQuery(ids: ['id1', 'id2', 'id3']));
+```
+</CodeGroup>

@@ -27,7 +27,7 @@ client.index('INDEX_UID').compact
 ```
 
 ```go Go
-client.Index("INDEX_UID").Compact();
+client.Index("INDEX_UID").Compact(context.Background())
 ```
 
 ```rust Rust
@@ -36,5 +36,9 @@ let task: TaskInfo = client
   .compact()
   .await
   .unwrap();
+```
+
+```swift Swift
+let task = try await client.index("movies").compact()
 ```
 </CodeGroup>

@@ -1,5 +1,17 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_NAME \
+  --embedders '{
+    "EMBEDDER_NAME": {
+      "source": "userProvided",
+      "dimensions": MODEL_DIMENSIONS
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
@@ -15,15 +27,114 @@ curl \
   }'
 ```
 
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index INDEX_NAME \
-  --embedders '{
-    "EMBEDDER_NAME": {
-      "source": "userProvided",
-      "dimensions": MODEL_DIMENSIONS
+```javascript JS
+client.index('INDEX_NAME').updateSettings({
+  embedders: {
+    EMBEDDER_NAME: {
+      source: 'userProvided',
+      dimensions: MODEL_DIMENSIONS
     }
-  }'
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').update_settings({
+  'embedders': {
+    'EMBEDDER_NAME': {
+      'source': 'userProvided',
+      'dimensions': MODEL_DIMENSIONS
+    }
+  }
+})
+```
+
+```php PHP
+$client->index('INDEX_NAME')->updateEmbedders([
+  'EMBEDDER_NAME' => [
+    'source' => 'userProvided',
+    'dimensions' => MODEL_DIMENSIONS
+  ]
+]);
+```
+
+```java Java
+HashMap<String, Embedder> embedders = new HashMap<>();
+embedders.put("EMBEDDER_NAME", Embedder.builder()
+  .source(EmbedderSource.USER_PROVIDED)
+  .dimensions(MODEL_DIMENSIONS)
+  .build());
+Settings settings = new Settings();
+settings.setEmbedders(embedders);
+client.index("INDEX_NAME").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').update_settings(
+  embedders: {
+    EMBEDDER_NAME: {
+      source: 'userProvided',
+      dimensions: MODEL_DIMENSIONS
+    }
+  }
+)
+```
+
+```go Go
+client.Index("INDEX_NAME").UpdateSettings(context.Background(), &meilisearch.Settings{
+  Embedders: map[string]meilisearch.Embedder{
+    "EMBEDDER_NAME": {
+      Source:     meilisearch.UserProvidedEmbedderSource,
+      Dimensions: MODEL_DIMENSIONS,
+    },
+  },
+})
+```
+
+```csharp C#
+var settings = new Settings
+{
+    Embedders = new Dictionary<string, Embedder>
+    {
+        {
+            "EMBEDDER_NAME", new Embedder
+            {
+                Source = EmbedderSource.UserProvided,
+                Dimensions = MODEL_DIMENSIONS
+            }
+        }
+    }
+};
+await client.Index("INDEX_NAME").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("EMBEDDER_NAME"),
+  Embedder {
+    source: Some(EmbedderSource::UserProvided),
+    dimensions: Some(MODEL_DIMENSIONS),
+    ..Embedder::default()
+  }
+)]);
+let settings = Settings::new().with_embedders(embedders);
+
+let task: TaskInfo = client
+  .index("INDEX_NAME")
+  .set_settings(&settings)
+  .await
+  .unwrap();
+```
+
+```dart Dart
+await client.index('INDEX_NAME').updateSettings(
+      IndexSettings(
+        embedders: {
+          'EMBEDDER_NAME': UserProvidedEmbedder(
+            dimensions: MODEL_DIMENSIONS,
+          ),
+        },
+      ),
+    );
 ```
 </CodeGroup>

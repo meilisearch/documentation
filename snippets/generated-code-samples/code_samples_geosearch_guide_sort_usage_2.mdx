@@ -1,5 +1,14 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index restaurants \
+  --data '{
+    "sort": ["_geoPoint(48.8561446,2.2978204):asc", "rating:desc"]
+  }'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
@@ -10,15 +19,6 @@ curl \
       "_geoPoint(48.8561446,2.2978204):asc",
       "rating:desc"
     ]
-  }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index restaurants \
-  --data '{
-    "sort": ["_geoPoint(48.8561446,2.2978204):asc", "rating:desc"]
   }'
 ```
 
@@ -41,9 +41,9 @@ $client->index('restaurants')->search('', [
 ```
 
 ```java Java
-SearchRequest searchRequest = SearchRequest.builder().q()("").sort(new String[] {
+SearchRequest searchRequest = SearchRequest.builder().q("").sort(new String[] {
     "_geoPoint(48.8561446,2.2978204):asc",
-    "rating:desc",
+    "rating:desc"
   }).build();
 client.index("restaurants").search(searchRequest);
 ```
@@ -53,7 +53,7 @@ client.index('restaurants').search('', { sort: ['_geoPoint(48.8561446, 2.2978204
 ```
 
 ```go Go
-resp, err := client.Index("restaurants").Search("", &meilisearch.SearchRequest{
+resp, err := client.Index("restaurants").Search(context.Background(), "", &meilisearch.SearchRequest{
   Sort: []string{
     "_geoPoint(48.8561446,2.2978204):asc",
     "rating:desc",
@@ -70,7 +70,7 @@ SearchQuery filters = new SearchQuery()
     }
 };
 
-var restaurants = await client.Index("restaurants").SearchAsync<Restaurant>("restaurants", filters);
+var restaurants = await client.Index("restaurants").SearchAsync<Restaurant>("", filters);
 ```
 
 ```rust Rust
@@ -85,7 +85,7 @@ let results: SearchResults<Restaurant> = client
 
 ```swift Swift
 let searchParameters = SearchParameters(
-    query: "",
+    query: nil,
     sort: ["_geoPoint(48.8561446, 2.2978204):asc", "rating:desc"]
 )
 client.index("restaurants").search(searchParameters) { (result: Result<Searchable<Restaurant>, Swift.Error>) in

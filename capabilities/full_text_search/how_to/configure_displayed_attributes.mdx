@@ -5,6 +5,7 @@ description: Choose which document fields appear in search results by setting th
 ---
 
 import CodeSamplesFieldPropertiesGuideDisplayed1 from '/snippets/generated-code-samples/code_samples_field_properties_guide_displayed_1.mdx';
+import CodeSamplesResetDisplayedAttributes1 from '/snippets/generated-code-samples/code_samples_reset_displayed_attributes_1.mdx';
 
 By default, all fields in a document are **displayed** in search results. Use `displayedAttributes` to control which fields are returned when a document matches a query.
 
@@ -28,15 +29,7 @@ With this configuration, fields like `id`, `poster_url`, or `internal_rating` ar
 
 To restore the default behavior (all fields displayed), reset the setting:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X DELETE 'MEILISEARCH_URL/indexes/movies/settings/displayed-attributes' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY'
-```
-
-</CodeGroup>
+<CodeSamplesResetDisplayedAttributes1 />
 
 <Note>
 All fields are always stored in the database regardless of display settings. Making a field non-displayed does not delete it. You can also use `attributesToRetrieve` at search time to limit which displayed fields are returned for a specific query, without changing the index setting.

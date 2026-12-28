@@ -3,6 +3,11 @@ title: Filter by geo polygon
 description: Filter search results within a custom polygon shape defined by a series of coordinate points.
 ---
 
+import CodeSamplesFilterByGeoPolygon1 from '/snippets/generated-code-samples/code_samples_filter_by_geo_polygon_1.mdx';
+import CodeSamplesFilterByGeoPolygon2 from '/snippets/generated-code-samples/code_samples_filter_by_geo_polygon_2.mdx';
+import CodeSamplesFilterByGeoPolygon3 from '/snippets/generated-code-samples/code_samples_filter_by_geo_polygon_3.mdx';
+import CodeSamplesFilterByGeoPolygon4 from '/snippets/generated-code-samples/code_samples_filter_by_geo_polygon_4.mdx';
+
 The `_geoPolygon` filter returns documents located within a custom polygon shape. Use this for irregular geographic boundaries like delivery zones, school districts, or custom sales territories that cannot be represented by a simple circle or rectangle.
 
 ## Syntax
@@ -25,18 +30,7 @@ You must provide **at least 3 coordinate pairs** to define a valid polygon. Meil
 
 The following example defines a triangular delivery zone in central Milan and searches for restaurants within it:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
-  -H 'Content-type:application/json' \
-  --data-binary '{
-    "filter": "_geoPolygon([45.490, 9.170], [45.490, 9.210], [45.450, 9.190])"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesFilterByGeoPolygon1 />
 
 This creates a triangle with vertices at:
 - Northwest corner: 45.490, 9.170
@@ -84,18 +78,7 @@ Meilisearch returns all documents located within this triangular area:
 
 You can use as many points as needed to define complex boundaries. For example, a five-sided delivery zone:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
-  -H 'Content-type:application/json' \
-  --data-binary '{
-    "filter": "_geoPolygon([45.495, 9.175], [45.495, 9.205], [45.475, 9.215], [45.450, 9.195], [45.460, 9.165])"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesFilterByGeoPolygon2 />
 
 <Warning>
 Meilisearch does not support polygons that cross the 180th meridian (transmeridian shapes). If your polygon crosses this line, split it into two separate polygons and query each one individually.
@@ -105,33 +88,11 @@ Meilisearch does not support polygons that cross the 180th meridian (transmeridi
 
 You can combine `_geoPolygon` with any other filter using `AND` and `OR` operators:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
-  -H 'Content-type:application/json' \
-  --data-binary '{
-    "filter": "_geoPolygon([45.490, 9.170], [45.490, 9.210], [45.450, 9.190]) AND type = pizza"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesFilterByGeoPolygon3 />
 
 You can also combine `_geoPolygon` with `_geoRadius` or `_geoBoundingBox` for more precise geographic targeting:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
-  -H 'Content-type:application/json' \
-  --data-binary '{
-    "filter": "_geoPolygon([45.490, 9.170], [45.490, 9.210], [45.450, 9.190]) AND _geoRadius(45.472735, 9.184019, 1000)"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesFilterByGeoPolygon4 />
 
 <CardGroup cols={2}>
   <Card title="Geo search overview" icon="globe" href="/capabilities/geo_search/getting_started">

@@ -1,0 +1,39 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": [
+    "node_modules",
+    "chat/dist",
+    "chat/.vercel",
+    "snippets",
+    "assets/release-assets"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "chat/**/*.ts",
+        "chat/**/*.tsx"
+      ],
+      "excludeFiles": [
+        "chat/**/__tests__/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/*.ts",
+                  "**/*.tsx",
+                  "**/*.mts",
+                  "**/*.cts"
+                ],
+                "message": "Import the .js specifier instead. Vercel compiles chat/ to JavaScript and keeps the specifier verbatim, so a .ts import crashes the deployed function with ERR_MODULE_NOT_FOUND."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

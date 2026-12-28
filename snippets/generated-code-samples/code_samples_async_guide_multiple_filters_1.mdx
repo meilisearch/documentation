@@ -1,17 +1,17 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X GET 'MEILISEARCH_URL/tasks?indexUids=movies&types=documentAdditionOrUpdate,documentDeletion&statuses=processing' \
-  -H 'Authorization: Bearer API_KEY'
-```
-
 ```bash CLI
 meili task list \
   --project-url MEILISEARCH_URL --project-api-key API_KEY \
   \
   --index-ids movies --types documentAdditionOrUpdate,documentDeletion \
   --statuses processing
+```
+
+```bash cURL
+curl \
+  -X GET 'MEILISEARCH_URL/tasks?indexUids=movies&types=documentAdditionOrUpdate,documentDeletion&statuses=processing' \
+  -H 'Authorization: Bearer API_KEY'
 ```
 
 ```javascript JS
@@ -36,7 +36,7 @@ client.get_tasks(
 $client->getTasks(
   (new TasksQuery())
     ->setStatuses(['processing'])
-    ->setUids(['movies'])
+    ->setIndexUids(['movies'])
     ->setTypes(['documentAdditionOrUpdate', 'documentDeletion'])
 );
 ```
@@ -52,12 +52,12 @@ client.getTasks(query);
 ```
 
 ```ruby Ruby
-client.get_tasks(index_uids: ['movies'], types: ['documentAdditionOrUpdate', 'documentDeletion'], statuses: ['processing'])
+client.tasks(index_uids: ['movies'], types: ['documentAdditionOrUpdate', 'documentDeletion'], statuses: ['processing'])
 ```
 
 ```go Go
-client.GetTasks(&meilisearch.TasksQuery{
-  IndexUIDS: []string{"movie"},
+client.GetTasks(context.Background(), &meilisearch.TasksQuery{
+  IndexUIDS: []string{"movies"},
   Types:     []meilisearch.TaskType{
     meilisearch.TaskTypeDocumentAdditionOrUpdate,
     meilisearch.TaskTypeDocumentDeletion,
@@ -69,16 +69,16 @@ client.GetTasks(&meilisearch.TasksQuery{
 ```
 
 ```csharp C#
-var query = new TasksQuery { IndexUids = new List<string> { "movies" }, Types = new List<TaskInfo> { TaskInfo.DocumentAdditionOrUpdate, TaskInfo.DocumentDeletion }, Statuses = new List<TaskInfoStatus> { TaskInfoStatus.Processing } };
+var query = new TasksQuery { IndexUids = new List<string> { "movies" }, Types = new List<TaskInfoType> { TaskInfoType.DocumentAdditionOrUpdate, TaskInfoType.DocumentDeletion }, Statuses = new List<TaskInfoStatus> { TaskInfoStatus.Processing } };
 
 await client.GetTasksAsync(query);
 ```
 
 ```rust Rust
-let mut query = TasksQuery::new(&client);
+let mut query = TasksSearchQuery::new(&client);
 let tasks = query
   .with_index_uids(["movies"])
-  .with_types(["documentAdditionOrUpdate","documentDeletion"])
+  .with_types(["documentAdditionOrUpdate", "documentDeletion"])
   .with_statuses(["processing"])
   .execute()
   .await
@@ -86,7 +86,7 @@ let tasks = query
 ```
 
 ```swift Swift
-client.getTasks(params: TasksQuery(indexUids: "movies", types: ["documentAdditionOrUpdate", "documentDeletion"], statuses: ["processing"])) { result in
+client.getTasks(params: TasksQuery(statuses: [.processing], types: [.documentAdditionOrUpdate, .documentDeletion], indexUids: ["movies"])) { result in
   switch result {
   case .success(let taskResult):
     print(taskResult)

@@ -3,6 +3,12 @@ title: Document relations
 description: Automatically enrich search results with related data from other indexes using foreign keys.
 ---
 
+import CodeSamplesDocumentRelations1 from '/snippets/generated-code-samples/code_samples_document_relations_1.mdx';
+import CodeSamplesDocumentRelations2 from '/snippets/generated-code-samples/code_samples_document_relations_2.mdx';
+import CodeSamplesDocumentRelations3 from '/snippets/generated-code-samples/code_samples_document_relations_3.mdx';
+import CodeSamplesDocumentRelations4 from '/snippets/generated-code-samples/code_samples_document_relations_4.mdx';
+import CodeSamplesUpdateExperimentalFeaturesForeignKeys1 from '/snippets/generated-code-samples/code_samples_update_experimental_features_foreign_keys_1.mdx';
+
 Foreign keys let you link documents across indexes so that search results are automatically enriched with related data. Instead of duplicating information, you store it once in a dedicated index and reference it by ID.
 
 For example, a `movies` index can reference actors by ID. When you search for movies, Meilisearch automatically replaces the actor IDs with full actor documents from the `actors` index. This approach also works with [multi-search](/capabilities/multi_search/overview) when querying across related indexes.
@@ -15,59 +21,19 @@ Foreign keys is an experimental feature. Its API and behavior may change in futu
 
 Foreign keys must be activated through the [experimental features endpoint](/reference/api/experimental-features/list-experimental-features) before you can use them:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/experimental-features' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "foreignKeys": true
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesUpdateExperimentalFeaturesForeignKeys1 />
 
 ## Step 2: Create your related index
 
 Add documents to the index you want to reference. In this example, create an `actors` index with actor data:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/actors/documents' \
-  -H 'Content-Type: application/json' \
-  --data-binary '[
-    { "id": 1, "name": "Tom Hanks", "born": 1956 },
-    { "id": 2, "name": "Robin Wright", "born": 1966 },
-    { "id": 3, "name": "Gary Sinise", "born": 1955 }
-  ]'
-```
-
-</CodeGroup>
+<CodeSamplesDocumentRelations1 />
 
 ## Step 3: Configure foreign keys in the main index
 
 Use the settings endpoint to define which fields contain foreign references and which index they point to:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/movies/settings' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "foreignKeys": [
-      {
-        "fieldName": "actors",
-        "foreignIndexUid": "actors"
-      }
-    ]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesDocumentRelations2 />
 
 This tells Meilisearch that the `actors` field in the `movies` index contains IDs that reference documents in the `actors` index.
 
@@ -75,34 +41,13 @@ This tells Meilisearch that the `actors` field in the `movies` index contains ID
 
 Add documents to your main index. Use arrays of IDs for the foreign key field:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/documents' \
-  -H 'Content-Type: application/json' \
-  --data-binary '[
-    { "id": 1, "title": "Forrest Gump", "actors": [1, 2, 3] },
-    { "id": 2, "title": "Cast Away", "actors": [1] }
-  ]'
-```
-
-</CodeGroup>
+<CodeSamplesDocumentRelations3 />
 
 ## Step 5: Search and see hydrated results
 
 When you search the `movies` index, Meilisearch automatically replaces foreign IDs with full documents from the referenced index:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{ "q": "forrest" }'
-```
-
-</CodeGroup>
+<CodeSamplesDocumentRelations4 />
 
 Without foreign keys, a result would look like this:
 

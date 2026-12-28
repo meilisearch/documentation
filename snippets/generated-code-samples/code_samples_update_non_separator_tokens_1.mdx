@@ -1,18 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index articles \
+  --non-separator-tokens '@,#'
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/articles/settings/non-separator-tokens' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-Type: application/json'  \
   --data-binary '["@", "#"]'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index articles \
-  --non-separator-tokens '@,#'
 ```
 
 ```javascript JS
@@ -37,7 +37,7 @@ client.index('articles').update_non_separator_tokens(['@', '#'])
 ```
 
 ```go Go
-client.Index("articles").UpdateNonSeparatorTokens([]string{
+client.Index("articles").UpdateNonSeparatorTokens(context.Background(), []string{
   "@",
   "#",
 })
@@ -49,14 +49,14 @@ await client.Index("movies").UpdateNonSeparatorTokensAsync(new[] { "@", "#" });
 
 ```rust Rust
 let task: TaskInfo = client
-  .index('articles')
-  .set_non_separator_tokens(&vec!['@'.to_string(), '#'.to_string()])
+  .index("articles")
+  .set_non_separator_tokens(&vec!["@".to_string(), "#".to_string()])
   .await
   .unwrap();
 ```
 
 ```swift Swift
-client.index("books").updateNonSeparatorTokens(["@", "#"]) { result in
+client.index("articles").updateNonSeparatorTokens(["@", "#"]) { result in
   // handle result
 }
 ```

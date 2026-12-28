@@ -1,5 +1,19 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index kitchenware \
+  --embedders '{
+    "products-openai": {
+      "source": "openAi",
+      "apiKey": "OPEN_AI_API_KEY",
+      "model": "text-embedding-3-small",
+      "documentTemplate": "An object used in a kitchen named '\''{{doc.name}}'\''"
+    }
+  }'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/kitchenware/settings/embedders' \
@@ -15,17 +29,114 @@ curl \
   }'
 ```
 
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index kitchenware \
-  --embedders '{
-    "products-openai": {
-      "source": "openAi",
-      "apiKey": "OPEN_AI_API_KEY",
-      "model": "text-embedding-3-small",
-      "documentTemplate": "An object used in a kitchen named '\''{{doc.name}}'\''"
+```javascript JS
+client.index('kitchenware').updateEmbedders({
+  'products-openai': {
+    source: 'openAi',
+    apiKey: 'OPEN_AI_API_KEY',
+    model: 'text-embedding-3-small',
+    documentTemplate: "An object used in a kitchen named '{{doc.name}}'"
+  }
+})
+```
+
+```python Python
+client.index('kitchenware').update_embedders({
+  'products-openai': {
+    'source': 'openAi',
+    'apiKey': 'OPEN_AI_API_KEY',
+    'model': 'text-embedding-3-small',
+    'documentTemplate': "An object used in a kitchen named '{{doc.name}}'"
+  }
+})
+```
+
+```php PHP
+$client->index('kitchenware')->updateEmbedders([
+  'products-openai' => [
+    'source' => 'openAi',
+    'apiKey' => 'OPEN_AI_API_KEY',
+    'model' => 'text-embedding-3-small',
+    'documentTemplate' => 'An object used in a kitchen named \'{{doc.name}}\''
+  ]
+]);
+```
+
+```java Java
+Map<String, Embedder> embedders = new HashMap<>();
+embedders.put("products-openai", Embedder.builder()
+  .source(EmbedderSource.OPEN_AI)
+  .apiKey("OPEN_AI_API_KEY")
+  .model("text-embedding-3-small")
+  .documentTemplate("An object used in a kitchen named '{{doc.name}}'")
+  .build());
+client.index("kitchenware").updateEmbeddersSettings(embedders);
+```
+
+```ruby Ruby
+client.index('kitchenware').update_embedders(
+  'products-openai': {
+    source: 'openAi',
+    api_key: 'OPEN_AI_API_KEY',
+    model: 'text-embedding-3-small',
+    document_template: "An object used in a kitchen named '{{doc.name}}'"
+  }
+)
+```
+
+```go Go
+client.Index("kitchenware").UpdateEmbedders(context.Background(), map[string]meilisearch.Embedder{
+  "products-openai": {
+    Source:           meilisearch.OpenaiEmbedderSource,
+    APIKey:           "OPEN_AI_API_KEY",
+    Model:            "text-embedding-3-small",
+    DocumentTemplate: "An object used in a kitchen named '{{doc.name}}'",
+  },
+})
+```
+
+```csharp C#
+var embedders = new Dictionary<string, Embedder>
+{
+    {
+        "products-openai", new Embedder
+        {
+            Source = EmbedderSource.OpenAi,
+            ApiKey = "OPEN_AI_API_KEY",
+            Model = "text-embedding-3-small",
+            DocumentTemplate = "An object used in a kitchen named '{{doc.name}}'"
+        }
     }
-  }'
+};
+await client.Index("kitchenware").UpdateEmbeddersAsync(embedders);
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("products-openai"),
+  Embedder {
+    source: Some(EmbedderSource::OpenAi),
+    api_key: Some(String::from("OPEN_AI_API_KEY")),
+    model: Some(String::from("text-embedding-3-small")),
+    document_template: Some(String::from("An object used in a kitchen named '{{doc.name}}'")),
+    ..Embedder::default()
+  }
+)]);
+let task: TaskInfo = client
+  .index("kitchenware")
+  .set_embedders(&embedders)
+  .await
+  .unwrap();
+```
+
+```dart Dart
+await client.index('kitchenware').updateEmbedders({
+  'products-openai': OpenAiEmbedder(
+    apiKey: 'OPEN_AI_API_KEY',
+    model: 'text-embedding-3-small',
+    documentTemplate:
+        "An object used in a kitchen named '{{doc.name}}'",
+  ),
+});
 ```
 </CodeGroup>

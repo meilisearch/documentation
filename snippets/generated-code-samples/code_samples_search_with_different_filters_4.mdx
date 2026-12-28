@@ -1,0 +1,94 @@
+<CodeGroup>
+
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index articles \
+  --filterable-attributes published_at,topic
+```
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/articles/settings' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "filterableAttributes": ["published_at", "topic"]
+  }'
+```
+
+```javascript JS
+client.index('articles').updateSettings({
+  filterableAttributes: ['published_at', 'topic']
+})
+```
+
+```python Python
+client.index('articles').update_settings({
+  'filterableAttributes': ['published_at', 'topic']
+})
+```
+
+```php PHP
+$client->index('articles')->updateSettings([
+  'filterableAttributes' => ['published_at', 'topic']
+]);
+```
+
+```java Java
+Settings settings = new Settings();
+settings.setFilterableAttributes(new String[] {"published_at", "topic"});
+client.index("articles").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('articles').update_settings(
+  filterable_attributes: ['published_at', 'topic']
+)
+```
+
+```go Go
+client.Index("articles").UpdateSettings(context.Background(), &meilisearch.Settings{
+  FilterableAttributes: []string{"published_at", "topic"},
+})
+```
+
+```csharp C#
+var settings = new Settings
+{
+    FilterableAttributes = new FilterableAttribute[] { "published_at", "topic" }
+};
+await client.Index("articles").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let settings = Settings::new()
+  .with_filterable_attributes(["published_at", "topic"]);
+
+let task: TaskInfo = client
+  .index("articles")
+  .set_settings(&settings)
+  .await
+  .unwrap();
+```
+
+```swift Swift
+let settings = Setting(
+    filterableAttributes: ["published_at", "topic"]
+)
+client.index("articles").updateSettings(settings) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client
+    .index('articles')
+    .updateFilterableAttributes(['published_at', 'topic']);
+```
+</CodeGroup>

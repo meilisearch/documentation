@@ -27,7 +27,7 @@ client.index('books').sortable_attributes
 ```
 
 ```go Go
-client.Index("books").GetSortableAttributes()
+client.Index("books").GetSortableAttributes(context.Background())
 ```
 
 ```csharp C#
@@ -43,7 +43,7 @@ let sortable_attributes: Vec<String> = client
 ```
 
 ```swift Swift
-client.index("books").getSortableAttributes { (result: Result<Searchable<Book>, Swift.Error>) in
+client.index("books").getSortableAttributes { (result) in
   switch result {
   case .success(let attributes):
     print(attributes)

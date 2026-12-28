@@ -1,0 +1,34 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/experimental-features' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "foreignKeys": true
+  }'
+```
+
+```javascript JS
+client.updateExperimentalFeatures({
+  foreignKeys: true
+})
+```
+
+```python Python
+client.update_experimental_features({'foreignKeys': True})
+```
+
+```java Java
+client.experimentalFeatures(Map.of("foreignKeys", true));
+```
+
+```ruby Ruby
+client.update_experimental_features(foreign_keys: true)
+```
+
+```go Go
+client.ExperimentalFeatures().SetForeignKeys(true).Update(context.Background())
+```
+</CodeGroup>

@@ -1,18 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index restaurants \
+  --data '{"sort":["_geoPoint(48.8561446,2.2978204):asc"]}'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-type:application/json' \
   --data-binary '{ "sort": ["_geoPoint(48.8561446,2.2978204):asc"] }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index restaurants \
-  --data '{"sort":["_geoPoint(48.8561446,2.2978204):asc"]}'
 ```
 
 ```javascript JS
@@ -43,7 +43,7 @@ client.index('restaurants').search('', { sort: ['_geoPoint(48.8561446, 2.2978204
 ```
 
 ```go Go
-resp, err := client.Index("restaurants").Search("", &meilisearch.SearchRequest{
+resp, err := client.Index("restaurants").Search(context.Background(), "", &meilisearch.SearchRequest{
   Sort: []string{
     "_geoPoint(48.8561446,2.2978204):asc",
   },
@@ -71,17 +71,17 @@ let results: SearchResults<Restaurant> = client
 
 ```swift Swift
 let searchParameters = SearchParameters(
-    query: "",
+    query: nil,
     sort: ["_geoPoint(48.8561446, 2.2978204):asc"]
 )
 client.index("restaurants").search(searchParameters) { (result: Result<Searchable<Restaurant>, Swift.Error>) in
     switch result {
-    case .success(let task):
-      print(task)
+    case .success(let searchResult):
+        print(searchResult)
     case .failure(let error):
-      print(error)
+        print(error)
     }
-  }
+}
 ```
 
 ```dart Dart

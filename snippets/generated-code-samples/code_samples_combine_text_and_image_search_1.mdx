@@ -1,0 +1,371 @@
+<CodeGroup>
+
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --embedders '{
+    "text": {
+      "source": "openAi",
+      "apiKey": "OPEN_AI_API_KEY",
+      "model": "text-embedding-3-small",
+      "documentTemplate": "A product called {{doc.name}}: {{doc.description}}"
+    },
+    "image": {
+      "source": "rest",
+      "url": "https://api.voyageai.com/v1/multimodalembeddings",
+      "apiKey": "VOYAGE_API_KEY",
+      "dimensions": 1024,
+      "indexingFragments": {
+        "image": {
+          "value": {
+            "content": [
+              { "type": "image_url", "image_url": "{{doc.image_url}}" }
+            ]
+          }
+        }
+      },
+      "searchFragments": {
+        "image": {
+          "value": {
+            "content": [
+              { "type": "image_url", "image_url": "{{media.image}}" }
+            ]
+          }
+        }
+      },
+      "request": {
+        "inputs": ["{{fragment}}", "{{..}}"],
+        "model": "voyage-multimodal-3"
+      },
+      "response": {
+        "data": [{ "embedding": "{{embedding}}" }, "{{..}}"]
+      }
+    }
+  }'
+```
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/products/settings' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "embedders": {
+      "text": {
+        "source": "openAi",
+        "apiKey": "OPEN_AI_API_KEY",
+        "model": "text-embedding-3-small",
+        "documentTemplate": "A product called {{doc.name}}: {{doc.description}}"
+      },
+      "image": {
+        "source": "rest",
+        "url": "https://api.voyageai.com/v1/multimodalembeddings",
+        "apiKey": "VOYAGE_API_KEY",
+        "dimensions": 1024,
+        "indexingFragments": {
+          "image": {
+            "value": {
+              "content": [
+                { "type": "image_url", "image_url": "{{doc.image_url}}" }
+              ]
+            }
+          }
+        },
+        "searchFragments": {
+          "image": {
+            "value": {
+              "content": [
+                { "type": "image_url", "image_url": "{{media.image}}" }
+              ]
+            }
+          }
+        },
+        "request": {
+          "inputs": ["{{fragment}}", "{{..}}"],
+          "model": "voyage-multimodal-3"
+        },
+        "response": {
+          "data": [{ "embedding": "{{embedding}}" }, "{{..}}"]
+        }
+      }
+    }
+  }'
+```
+
+```javascript JS
+client.index('products').updateSettings({
+  embedders: {
+    text: {
+      source: 'openAi',
+      apiKey: 'OPEN_AI_API_KEY',
+      model: 'text-embedding-3-small',
+      documentTemplate: 'A product called {{doc.name}}: {{doc.description}}'
+    },
+    image: {
+      source: 'rest',
+      url: 'https://api.voyageai.com/v1/multimodalembeddings',
+      apiKey: 'VOYAGE_API_KEY',
+      dimensions: 1024,
+      indexingFragments: {
+        image: {
+          value: {
+            content: [
+              { type: 'image_url', image_url: '{{doc.image_url}}' }
+            ]
+          }
+        }
+      },
+      searchFragments: {
+        image: {
+          value: {
+            content: [
+              { type: 'image_url', image_url: '{{media.image}}' }
+            ]
+          }
+        }
+      },
+      request: {
+        inputs: ['{{fragment}}', '{{..}}'],
+        model: 'voyage-multimodal-3'
+      },
+      response: {
+        data: [{ embedding: '{{embedding}}' }, '{{..}}']
+      }
+    }
+  }
+})
+```
+
+```python Python
+client.index('products').update_settings({
+  'embedders': {
+    'text': {
+      'source': 'openAi',
+      'apiKey': 'OPEN_AI_API_KEY',
+      'model': 'text-embedding-3-small',
+      'documentTemplate': 'A product called {{doc.name}}: {{doc.description}}'
+    },
+    'image': {
+      'source': 'rest',
+      'url': 'https://api.voyageai.com/v1/multimodalembeddings',
+      'apiKey': 'VOYAGE_API_KEY',
+      'dimensions': 1024,
+      'indexingFragments': {
+        'image': {
+          'value': {
+            'content': [
+              {'type': 'image_url', 'image_url': '{{doc.image_url}}'}
+            ]
+          }
+        }
+      },
+      'searchFragments': {
+        'image': {
+          'value': {
+            'content': [
+              {'type': 'image_url', 'image_url': '{{media.image}}'}
+            ]
+          }
+        }
+      },
+      'request': {
+        'inputs': ['{{fragment}}', '{{..}}'],
+        'model': 'voyage-multimodal-3'
+      },
+      'response': {
+        'data': [{'embedding': '{{embedding}}'}, '{{..}}']
+      }
+    }
+  }
+})
+```
+
+```php PHP
+$client->index('products')->updateEmbedders([
+  'text' => [
+    'source' => 'openAi',
+    'apiKey' => 'OPEN_AI_API_KEY',
+    'model' => 'text-embedding-3-small',
+    'documentTemplate' => 'A product called {{doc.name}}: {{doc.description}}'
+  ],
+  'image' => [
+    'source' => 'rest',
+    'url' => 'https://api.voyageai.com/v1/multimodalembeddings',
+    'apiKey' => 'VOYAGE_API_KEY',
+    'dimensions' => 1024,
+    'indexingFragments' => [
+      'image' => [
+        'value' => [
+          'content' => [
+            ['type' => 'image_url', 'image_url' => '{{doc.image_url}}']
+          ]
+        ]
+      ]
+    ],
+    'searchFragments' => [
+      'image' => [
+        'value' => [
+          'content' => [
+            ['type' => 'image_url', 'image_url' => '{{media.image}}']
+          ]
+        ]
+      ]
+    ],
+    'request' => [
+      'inputs' => ['{{fragment}}', '{{..}}'],
+      'model' => 'voyage-multimodal-3'
+    ],
+    'response' => [
+      'data' => [['embedding' => '{{embedding}}'], '{{..}}']
+    ]
+  ]
+]);
+```
+
+```ruby Ruby
+client.index('products').update_settings(
+  embedders: {
+    text: {
+      source: 'openAi',
+      api_key: 'OPEN_AI_API_KEY',
+      model: 'text-embedding-3-small',
+      document_template: 'A product called {{doc.name}}: {{doc.description}}'
+    },
+    image: {
+      source: 'rest',
+      url: 'https://api.voyageai.com/v1/multimodalembeddings',
+      api_key: 'VOYAGE_API_KEY',
+      dimensions: 1024,
+      indexing_fragments: {
+        image: {
+          value: {
+            content: [
+              { type: 'image_url', image_url: '{{doc.image_url}}' }
+            ]
+          }
+        }
+      },
+      search_fragments: {
+        image: {
+          value: {
+            content: [
+              { type: 'image_url', image_url: '{{media.image}}' }
+            ]
+          }
+        }
+      },
+      request: {
+        inputs: ['{{fragment}}', '{{..}}'],
+        model: 'voyage-multimodal-3'
+      },
+      response: {
+        data: [{ embedding: '{{embedding}}' }, '{{..}}']
+      }
+    }
+  }
+)
+```
+
+```go Go
+client.Index("products").UpdateSettings(context.Background(), &meilisearch.Settings{
+  Embedders: map[string]meilisearch.Embedder{
+    "text": {
+      Source:           meilisearch.OpenaiEmbedderSource,
+      APIKey:           "OPEN_AI_API_KEY",
+      Model:            "text-embedding-3-small",
+      DocumentTemplate: "A product called {{doc.name}}: {{doc.description}}",
+    },
+    "image": {
+      Source:     meilisearch.RestEmbedderSource,
+      URL:        "https://api.voyageai.com/v1/multimodalembeddings",
+      APIKey:     "VOYAGE_API_KEY",
+      Dimensions: 1024,
+      IndexingFragments: map[string]meilisearch.Fragment{
+        "image": {Value: map[string]any{
+          "content": []map[string]any{
+            {"type": "image_url", "image_url": "{{doc.image_url}}"},
+          },
+        }},
+      },
+      SearchFragments: map[string]meilisearch.Fragment{
+        "image": {Value: map[string]any{
+          "content": []map[string]any{
+            {"type": "image_url", "image_url": "{{media.image}}"},
+          },
+        }},
+      },
+      Request: map[string]interface{}{
+        "inputs": []string{"{{fragment}}", "{{..}}"},
+        "model":  "voyage-multimodal-3",
+      },
+      Response: map[string]interface{}{
+        "data": []interface{}{
+          map[string]interface{}{"embedding": "{{embedding}}"},
+          "{{..}}",
+        },
+      },
+    },
+  },
+})
+```
+
+```rust Rust
+let embedders = HashMap::from([
+  (
+    String::from("text"),
+    Embedder {
+      source: Some(EmbedderSource::OpenAi),
+      api_key: Some(String::from("OPEN_AI_API_KEY")),
+      model: Some(String::from("text-embedding-3-small")),
+      document_template: Some(String::from("A product called {{doc.name}}: {{doc.description}}")),
+      ..Embedder::default()
+    },
+  ),
+  (
+    String::from("image"),
+    Embedder {
+      source: Some(EmbedderSource::Rest),
+      url: Some(String::from("https://api.voyageai.com/v1/multimodalembeddings")),
+      api_key: Some(String::from("VOYAGE_API_KEY")),
+      dimensions: Some(1024),
+      indexing_fragments: Some(HashMap::from([(
+        String::from("image"),
+        EmbedderFragment {
+          value: json!({
+            "content": [
+              { "type": "image_url", "image_url": "{{doc.image_url}}" }
+            ]
+          }),
+        },
+      )])),
+      search_fragments: Some(HashMap::from([(
+        String::from("image"),
+        EmbedderFragment {
+          value: json!({
+            "content": [
+              { "type": "image_url", "image_url": "{{media.image}}" }
+            ]
+          }),
+        },
+      )])),
+      request: Some(json!({
+        "inputs": ["{{fragment}}", "{{..}}"],
+        "model": "voyage-multimodal-3"
+      })),
+      response: Some(json!({
+        "data": [{ "embedding": "{{embedding}}" }, "{{..}}"]
+      })),
+      ..Embedder::default()
+    },
+  ),
+]);
+let settings = Settings::new().with_embedders(embedders);
+
+let task: TaskInfo = client
+  .index("products")
+  .set_settings(&settings)
+  .await
+  .unwrap();
+```
+</CodeGroup>

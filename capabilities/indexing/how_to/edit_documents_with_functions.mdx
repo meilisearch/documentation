@@ -4,6 +4,16 @@ sidebarTitle: Edit with functions
 description: Use Rhai scripting functions to transform documents directly inside Meilisearch without re-uploading them.
 ---
 
+import CodeSamplesEditDocumentsWithFunctions1 from '/snippets/generated-code-samples/code_samples_edit_documents_with_functions_1.mdx';
+import CodeSamplesEditDocumentsWithFunctions2 from '/snippets/generated-code-samples/code_samples_edit_documents_with_functions_2.mdx';
+import CodeSamplesEditDocumentsWithFunctions3 from '/snippets/generated-code-samples/code_samples_edit_documents_with_functions_3.mdx';
+import CodeSamplesEditDocumentsWithFunctions4 from '/snippets/generated-code-samples/code_samples_edit_documents_with_functions_4.mdx';
+import CodeSamplesEditDocumentsWithFunctions5 from '/snippets/generated-code-samples/code_samples_edit_documents_with_functions_5.mdx';
+import CodeSamplesEditDocumentsWithFunctions6 from '/snippets/generated-code-samples/code_samples_edit_documents_with_functions_6.mdx';
+import CodeSamplesEditDocumentsWithFunctions7 from '/snippets/generated-code-samples/code_samples_edit_documents_with_functions_7.mdx';
+import CodeSamplesEditDocumentsWithFunctions8 from '/snippets/generated-code-samples/code_samples_edit_documents_with_functions_8.mdx';
+import CodeSamplesUpdateExperimentalFeaturesEditDocumentsByFunction1 from '/snippets/generated-code-samples/code_samples_update_experimental_features_edit_documents_by_function_1.mdx';
+
 Meilisearch allows you to edit documents in place using [Rhai](https://rhai.rs/book/) scripting functions. Instead of fetching documents, modifying them externally, and re-indexing, you write a short function that Meilisearch applies to each matching document.
 
 <Note>
@@ -21,37 +31,13 @@ This feature is experimental. Enable it before use and expect its API to change 
 
 Send a `PATCH` request to `/experimental-features`:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/experimental-features' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "editDocumentsByFunction": true
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesUpdateExperimentalFeaturesEditDocumentsByFunction1 />
 
 ## Basic usage
 
 Send a `POST` request to `/indexes/{index_uid}/documents/edit` with a `function` parameter containing Rhai code. The function receives each document as `doc` and can modify its fields directly:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/documents/edit' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "function": "doc.title = doc.title.to_upper()"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesEditDocumentsWithFunctions1 />
 
 This converts the `title` field to uppercase for every document in the `movies` index. The operation is asynchronous and returns a task object.
 
@@ -59,20 +45,7 @@ This converts the `title` field to uppercase for every document in the `movies` 
 
 Use the `filter` parameter to apply the function only to documents matching a filter expression:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/documents/edit' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "function": "doc.status = \"archived\"",
-    "filter": "release_date < \"2000-01-01\""
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesEditDocumentsWithFunctions2 />
 
 This sets `status` to `"archived"` only for movies released before the year 2000. The `filter` parameter uses the same [filter expression syntax](/capabilities/filtering_sorting_faceting/advanced/filter_expression_syntax) as search filters. Filtered attributes must be declared in `filterableAttributes`.
 
@@ -80,23 +53,7 @@ This sets `status` to `"archived"` only for movies released before the year 2000
 
 The `context` parameter lets you pass external data into your function. Access it through the `context` variable:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/products/documents/edit' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "function": "if context.discounted_ids.contains(doc.id) { doc.price = doc.price * 0.8 }",
-    "context": {
-      "discounted_ids": [1, 42, 99, 120]
-    },
-    "filter": "category = \"electronics\""
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesEditDocumentsWithFunctions3 />
 
 This applies a 20% discount to specific products in the electronics category.
 
@@ -104,87 +61,23 @@ This applies a 20% discount to specific products in the electronics category.
 
 ### Add a new field
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/documents/edit' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "function": "doc.title_upper = doc.title.to_upper()"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesEditDocumentsWithFunctions4 />
 
 ### Remove a field
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/users/documents/edit' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "function": "doc.remove(\"temporary_field\")"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesEditDocumentsWithFunctions5 />
 
 ### Concatenate fields
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/contacts/documents/edit' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "function": "doc.full_name = `${doc.first_name} ${doc.last_name}`"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesEditDocumentsWithFunctions6 />
 
 ### Conditional logic
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/products/documents/edit' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "function": "if doc.stock == 0 { doc.availability = \"out_of_stock\" } else { doc.availability = \"in_stock\" }"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesEditDocumentsWithFunctions7 />
 
 ### Use context for batch tagging
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/articles/documents/edit' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "function": "doc.tags = context.tags",
-    "context": {
-      "tags": ["featured", "2026"]
-    },
-    "filter": "category = \"blog\""
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesEditDocumentsWithFunctions8 />
 
 ## Rhai language basics
 

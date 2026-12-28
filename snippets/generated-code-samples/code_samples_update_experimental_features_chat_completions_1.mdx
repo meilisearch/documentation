@@ -1,0 +1,34 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/experimental-features/' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "chatCompletions": true
+  }'
+```
+
+```javascript JS
+client.updateExperimentalFeatures({
+  chatCompletions: true
+})
+```
+
+```python Python
+client.update_experimental_features({'chatCompletions': True})
+```
+
+```java Java
+client.experimentalFeatures(Map.of("chatCompletions", true));
+```
+
+```ruby Ruby
+client.update_experimental_features(chat_completions: true)
+```
+
+```go Go
+client.ExperimentalFeatures().SetChatCompletions(true).Update(context.Background())
+```
+</CodeGroup>

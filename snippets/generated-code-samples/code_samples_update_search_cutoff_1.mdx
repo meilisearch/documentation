@@ -1,18 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --search-cutoff-ms 150
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/movies/settings/search-cutoff-ms' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-Type: application/json' \
   --data-binary '150'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies \
-  --search-cutoff-ms 150
 ```
 
 ```javascript JS
@@ -36,7 +36,7 @@ client.index('movies').update_search_cutoff_ms(150)
 ```
 
 ```go Go
-client.Index("movies").UpdateSearchCutoffMs(150)
+client.Index("movies").UpdateSearchCutoffMs(context.Background(), 150)
 ```
 
 ```csharp C#
@@ -52,6 +52,6 @@ let task: TaskInfo = client
 ```
 
 ```swift Swift
-let task = try await self.client.index("books").updateSearchCutoffMs(150)
+let task = try await self.client.index("movies").updateSearchCutoffMs(150)
 ```
 </CodeGroup>

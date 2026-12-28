@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index kitchenware \
+  --q 'kitchen utensils made of wood' \
+  --hybrid '{"embedder":"products-openai"}'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/kitchenware/search' \
@@ -13,11 +21,80 @@ curl \
   }'
 ```
 
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index kitchenware \
-  --q 'kitchen utensils made of wood' \
-  --hybrid '{"embedder":"products-openai"}'
+```javascript JS
+client.index('kitchenware').search('kitchen utensils made of wood', {
+  hybrid: {
+    embedder: 'products-openai'
+  }
+})
+```
+
+```python Python
+client.index('kitchenware').search('kitchen utensils made of wood', {
+  'hybrid': {
+    'embedder': 'products-openai'
+  }
+})
+```
+
+```php PHP
+$client->index('kitchenware')->search('kitchen utensils made of wood', [
+  'hybrid' => [
+    'embedder' => 'products-openai'
+  ]
+]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("kitchen utensils made of wood")
+  .hybrid(Hybrid.builder().embedder("products-openai").build())
+  .build();
+client.index("kitchenware").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('kitchenware').search('kitchen utensils made of wood', {
+  hybrid: { embedder: 'products-openai' }
+})
+```
+
+```go Go
+client.Index("kitchenware").Search(context.Background(), "kitchen utensils made of wood", &meilisearch.SearchRequest{
+  Hybrid: &meilisearch.SearchRequestHybrid{
+    Embedder: "products-openai",
+  },
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Hybrid = new HybridSearch { Embedder = "products-openai" }
+};
+await client.Index("kitchenware").SearchAsync<Product>("kitchen utensils made of wood", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<serde_json::Value> = client
+  .index("kitchenware")
+  .search()
+  .with_query("kitchen utensils made of wood")
+  .with_hybrid("products-openai", 0.5)
+  .execute()
+  .await
+  .unwrap();
+```
+
+```dart Dart
+await client.index('kitchenware').search(
+      'kitchen utensils made of wood',
+      SearchQuery(
+        hybrid: HybridSearch(
+          embedder: 'products-openai',
+          semanticRatio: 0.5,
+        ),
+      ),
+    );
 ```
 </CodeGroup>

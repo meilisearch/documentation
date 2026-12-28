@@ -1,18 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index restaurants \
+  --filter '_geoBoundingBox([45.494181, 9.214024], [45.449484, 9.179175])'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-type:application/json' \
   --data-binary '{ "filter": "_geoBoundingBox([45.494181, 9.214024], [45.449484, 9.179175])" }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index restaurants \
-  --filter '_geoBoundingBox([45.494181, 9.214024], [45.449484, 9.179175])'
 ```
 
 ```javascript JS
@@ -34,7 +34,7 @@ $client->index('restaurants')->search('', [
 ```
 
 ```java Java
-SearchRequest searchRequest = SearchRequest.builder().q()("").filter(new String[] {
+SearchRequest searchRequest = SearchRequest.builder().q("").filter(new String[] {
     "_geoBoundingBox([45.494181, 9.214024], [45.449484, 9.179175])"
   }).build();
 client.index("restaurants").search(searchRequest);
@@ -45,7 +45,7 @@ client.index('restaurants').search('', { filter: ['_geoBoundingBox([45.494181, 9
 ```
 
 ```go Go
-client.Index("restaurants").Search("", &meilisearch.SearchRequest{
+client.Index("restaurants").Search(context.Background(), "", &meilisearch.SearchRequest{
   Filter: "_geoBoundingBox([45.494181, 9.214024], [45.449484, 9.179175])",
 })
 ```
@@ -55,7 +55,7 @@ SearchQuery filters = new SearchQuery()
 {
     Filter = "_geoBoundingBox([45.494181, 9.214024], [45.449484, 9.179175])"
 };
-var restaurants = await client.Index("restaurants").SearchAsync<Restaurant>("restaurants", filters);
+var restaurants = await client.Index("restaurants").SearchAsync<Restaurant>("", filters);
 ```
 
 ```rust Rust
@@ -70,6 +70,7 @@ let results: SearchResults<Restaurant> = client
 
 ```swift Swift
 let searchParameters = SearchParameters(
+    query: nil,
     filter: "_geoBoundingBox([45.494181, 9.214024], [45.449484, 9.179175])"
 )
 client.index("restaurants").search(searchParameters) { (result: Result<Searchable<Restaurant>, Swift.Error>) in

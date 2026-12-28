@@ -23,11 +23,11 @@ client.index("books").getTypoToleranceSettings();
 ```
 
 ```ruby Ruby
-index('books').typo_tolerance
+client.index('books').typo_tolerance
 ```
 
 ```go Go
-client.Index("books").GetTypoTolerance()
+client.Index("books").GetTypoTolerance(context.Background())
 ```
 
 ```csharp C#

@@ -1,17 +1,17 @@
 <CodeGroup>
 
+```bash CLI
+meili index update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --id movies --primary-key id
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/movies' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-Type: application/json' \
   --data-binary '{ "primaryKey": "id" }'
-```
-
-```bash CLI
-meili index update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --id movies --primary-key id
 ```
 
 ```javascript JS
@@ -35,7 +35,7 @@ client.index('movies').update(primary_key: 'movie_id')
 ```
 
 ```go Go
-client.Index("movies").UpdateIndex(&meilisearch.UpdateIndexRequestParams{
+client.Index("movies").UpdateIndex(context.Background(), &meilisearch.UpdateIndexRequestParams{
   PrimaryKey: "id",
 })
 ```
@@ -46,7 +46,7 @@ TaskInfo task = await client.UpdateIndexAsync("movies", "id");
 
 ```rust Rust
 let task = IndexUpdater::new("movies", &client)
-  .with_primary_key("movie_review_id")
+  .with_primary_key("id")
   .execute()
   .await
   .unwrap();

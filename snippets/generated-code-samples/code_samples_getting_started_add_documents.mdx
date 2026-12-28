@@ -1,18 +1,23 @@
 <CodeGroup>
 
+```bash CLI
+# Install the CLI with npm:
+# npm install -g @meilisearch/cli
+# Or with Homebrew:
+# brew install meilisearch/tap/meili
+
+meili document add \
+  --project-url MEILISEARCH_URL --project-api-key aSampleMasterKey \
+  --index movies \
+  --primary-key id --file movies.json
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/documents?primaryKey=id' \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer aSampleMasterKey' \
   --data-binary @movies.json
-```
-
-```bash CLI
-meili document add \
-  --project-url MEILISEARCH_URL --project-api-key aSampleMasterKey \
-  --index movies \
-  --primary-key id --file movies.json
 ```
 
 ```javascript JS
@@ -24,13 +29,13 @@ meili document add \
 
 // In your .js file:
 // With the `require` syntax:
-const { MeiliSearch } = require('meilisearch')
+const { Meilisearch } = require('meilisearch')
 const movies = require('./movies.json')
 // With the `import` syntax:
-import { MeiliSearch } from 'meilisearch'
+import { Meilisearch } from 'meilisearch'
 import movies from './movies.json'
 
-const client = new MeiliSearch({
+const client = new Meilisearch({
   host: 'MEILISEARCH_URL',
   apiKey: 'aSampleMasterKey'
 })
@@ -85,17 +90,17 @@ $client->index('movies')->addDocuments($movies);
 // <dependency>
 //   <groupId>com.meilisearch.sdk</groupId>
 //   <artifactId>meilisearch-java</artifactId>
-//   <version>0.22.1</version>
+//   <version>0.22.2</version>
 //   <type>pom</type>
 // </dependency>
 
 // For Gradle
 // Add the following line to the `dependencies` section of your `build.gradle`:
 //
-// implementation 'com.meilisearch.sdk:meilisearch-java:0.22.1'
+// implementation 'com.meilisearch.sdk:meilisearch-java:0.22.2'
 
 // In your .java file:
-import com.meilisearch.sdk;
+import com.meilisearch.sdk.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -114,7 +119,7 @@ index.addDocuments(moviesJson);
 require 'json'
 require 'meilisearch'
 
-client = MeiliSearch::Client.new('MEILISEARCH_URL', 'aSampleMasterKey')
+client = Meilisearch::Client.new('MEILISEARCH_URL', 'aSampleMasterKey')
 
 movies_json = File.read('movies.json')
 movies = JSON.parse(movies_json)
@@ -130,9 +135,10 @@ client.index('movies').add_documents(movies)
 package main
 
 import (
-  "os"
+  "context"
   "encoding/json"
   "io"
+  "os"
 
   "github.com/meilisearch/meilisearch-go"
 )
@@ -147,7 +153,9 @@ func main() {
   var movies []map[string]interface{}
   json.Unmarshal(byteValue, &movies)
 
-  _, err := client.Index("movies").AddDocuments(movies, nil)
+  _, err := client.Index("movies").AddDocuments(context.Background(), movies, &meilisearch.DocumentOptions{
+    PrimaryKey: meilisearch.StringPtr("id"),
+  })
   if err != nil {
       panic(err)
   }
@@ -169,7 +177,7 @@ namespace Meilisearch_demo
 {
     public class Movie
     {
-        public string Id { get; set; }
+        public int Id { get; set; }
         public string Title { get; set; }
         public string Poster { get; set; }
         public string Overview { get; set; }
@@ -199,9 +207,9 @@ namespace Meilisearch_demo
 ```text Rust
 // In your .toml file:
   [dependencies]
-  meilisearch-sdk = "0.33.0"
-  # futures: because we want to block on futures
-  futures = "0.3"
+  meilisearch-sdk = "0.33.1"
+  # tokio: async runtime required by the Meilisearch SDK
+  tokio = { version = "1", features = ["full"] }
   # serde: required if you are going to use documents
   serde = { version="1.0",   features = ["derive"] }
   # serde_json: required in some parts of this guide
@@ -239,10 +247,14 @@ use meilisearch_sdk::{
 };
 use serde::{Serialize, Deserialize};
 use std::{io::prelude::*, fs::File};
-use futures::executor::block_on;
 
-fn main() { block_on(async move {
-  let client = Client::new("MEILISEARCH_URL", Some("aSampleMasterKey"));
+#[tokio::main]
+async fn main() {
+  let client = Client::new(
+    "MEILISEARCH_URL",
+    Some("aSampleMasterKey"),
+  )
+  .unwrap();
 
   // Reading and parsing the file
   let mut file = File::open("movies.json")
@@ -260,13 +272,13 @@ fn main() { block_on(async move {
     .add_documents(&movies_docs, None)
     .await
     .unwrap();
-})}
+}
 ```
 
 ```swift Swift
 // Add this to your `Package.swift`
 dependencies: [
-  .package(url: "https://github.com/meilisearch/meilisearch-swift.git", from: "0.17.0")
+  .package(url: "https://github.com/meilisearch/meilisearch-swift.git", from: "0.18.0")
 ]
 
 // In your .swift file:
@@ -274,7 +286,7 @@ let path = Bundle.main.url(forResource: "movies", withExtension: "json")!
 let documents: Data = try Data(contentsOf: path)
 let client = try MeiliSearch(host: "MEILISEARCH_URL", apiKey: "aSampleMasterKey")
 
-client.index("movies").addDocuments(documents: documents) { (result) in
+client.index("movies").addDocuments(documents: documents, primaryKey: "id") { (result) in
     switch result {
     case .success(let task):
         print(task)
@@ -293,6 +305,6 @@ import 'dart:io';
 import 'dart:convert';
 var client = MeiliSearchClient('MEILISEARCH_URL', 'aSampleMasterKey');
 final json = await File('movies.json').readAsString();
-await client.index('movies').addDocumentsJson(json);
+await client.index('movies').addDocumentsJson(json, primaryKey: 'id');
 ```
 </CodeGroup>

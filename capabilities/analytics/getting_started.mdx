@@ -6,6 +6,8 @@ description: By default, Meilisearch analytics tracks metrics such as number of 
 
 import CodeSamplesAnalyticsEventConversion1 from '/snippets/generated-code-samples/code_samples_analytics_event_conversion_1.mdx';
 import CodeSamplesAnalyticsEventClick1 from '/snippets/generated-code-samples/code_samples_analytics_event_click_1.mdx';
+import CodeSamplesAnalyticsCustomFields1 from '/snippets/generated-code-samples/code_samples_analytics_custom_fields_1.mdx';
+import CodeSamplesAnalyticsSearchWithMetadata1 from '/snippets/generated-code-samples/code_samples_analytics_search_with_metadata_1.mdx';
 
 ## Configure click-through rate and average click position
 
@@ -43,20 +45,7 @@ For more information, consult the [analytics events endpoint reference](/capabil
 
 To associate analytics events with specific search queries, you need the query's unique identifier. Include the `Meili-Include-Metadata` header in your search requests to receive this information:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  -H 'Meili-Include-Metadata: true' \
-  --data-binary '{
-    "q": "action hero"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesAnalyticsSearchWithMetadata1 />
 
 When this header is present, the search response includes a `metadata` field:
 
@@ -84,24 +73,6 @@ In a [multi-search](/capabilities/multi_search/overview) request, all sub-querie
 
 You can include additional metadata with your search requests using the `analyticsCustomFields` parameter. Custom fields are stored alongside the search event and available for analysis in the dashboard:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  -H 'Meili-Include-Metadata: true' \
-  --data-binary '{
-    "q": "action hero",
-    "analyticsCustomFields": {
-      "page": "homepage",
-      "abTestGroup": "variant-b",
-      "platform": "mobile"
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesAnalyticsCustomFields1 />
 
 Custom fields accept any JSON object. Use them to track contextual information like which page triggered the search, A/B test variants, or platform details. The `analyticsCustomFields` parameter is stripped from the request before it reaches the search engine, so it does not affect search results.

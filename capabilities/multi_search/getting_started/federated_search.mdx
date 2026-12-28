@@ -6,6 +6,10 @@ description: In this tutorial you will see how to perform a query searching mult
 
 import CodeSamplesFederatedSearchMultiSearch1 from '/snippets/generated-code-samples/code_samples_federated_search_multi_search_1.mdx';
 import CodeSamplesFederatedSearchMultiSearchWeight1 from '/snippets/generated-code-samples/code_samples_federated_search_multi_search_weight_1.mdx';
+import CodeSamplesFederatedSearchAddDocuments1 from '/snippets/generated-code-samples/code_samples_federated_search_add_documents_1.mdx';
+import CodeSamplesFederatedSearchDistinct1 from '/snippets/generated-code-samples/code_samples_federated_search_distinct_1.mdx';
+import CodeSamplesFederatedSearchFilterableAttributes1 from '/snippets/generated-code-samples/code_samples_federated_search_filterable_attributes_1.mdx';
+import CodeSamplesFederatedSearchPagination1 from '/snippets/generated-code-samples/code_samples_federated_search_pagination_1.mdx';
 
 Meilisearch allows you to make multiple search requests at the same time with the `/multi-search` endpoint. A federated search is a multi-search that returns results from multiple queries in a single list.
 
@@ -17,15 +21,9 @@ Download the following datasets: <a href="https://www.meilisearch.com/docs/asset
 
 Add the datasets to Meilisearch and create three separate indexes, `profiles`, `chats`, and `tickets`:
 
-<CodeGroup>
+<CodeSamplesFederatedSearchAddDocuments1 />
 
-```sh
-curl -X POST 'MEILISEARCH_URL/indexes/profiles' -H 'Content-Type: application/json' -H 'Authorization: Bearer MEILISEARCH_KEY' --data-binary @crm-profiles.json &&
-curl -X POST 'MEILISEARCH_URL/indexes/chats' -H 'Content-Type: application/json' -H 'Authorization: Bearer MEILISEARCH_KEY' --data-binary @crm-chats.json &&
-curl -X POST 'MEILISEARCH_URL/indexes/tickets' -H 'Content-Type: application/json' -H 'Authorization: Bearer MEILISEARCH_KEY' --data-binary @crm-tickets.json
-```
-
-</CodeGroup>
+Repeat the request for `chats` with `crm-chats.json` and for `tickets` with `crm-tickets.json`.
 
 [Use the tasks endpoint](/capabilities/indexing/tasks_and_batches/monitor_tasks) to check the indexing status. Once Meilisearch successfully indexed all three datasets, you are ready to perform a federated search.
 
@@ -108,27 +106,7 @@ By default, federated search returns a limited number of results using `offset` 
 
 Send a federated search request with pagination:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/multi-search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "federation": {
-      "page": 2,
-      "hitsPerPage": 10
-    },
-    "queries": [
-      { "indexUid": "profiles", "q": "Nguyen" },
-      { "indexUid": "chats", "q": "Nguyen" },
-      { "indexUid": "tickets", "q": "Nguyen" }
-    ]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesFederatedSearchPagination1 />
 
 The response includes `page`, `hitsPerPage`, and `totalPages` instead of `offset`, `limit`, and `estimatedTotalHits`:
 
@@ -155,38 +133,13 @@ The same client may appear in a profile, a chat log, and a support ticket at onc
 
 `distinct` requires the attribute to be filterable in each participating index, so add `client_name` to `filterableAttributes` for all three indexes first:
 
-<CodeGroup>
+<CodeSamplesFederatedSearchFilterableAttributes1 />
 
-```sh
-curl -X PUT 'MEILISEARCH_URL/indexes/profiles/settings/filterable-attributes' -H 'Content-Type: application/json' -H 'Authorization: Bearer MEILISEARCH_KEY' --data-binary '["client_name"]' &&
-curl -X PUT 'MEILISEARCH_URL/indexes/chats/settings/filterable-attributes' -H 'Content-Type: application/json' -H 'Authorization: Bearer MEILISEARCH_KEY' --data-binary '["client_name"]' &&
-curl -X PUT 'MEILISEARCH_URL/indexes/tickets/settings/filterable-attributes' -H 'Content-Type: application/json' -H 'Authorization: Bearer MEILISEARCH_KEY' --data-binary '["client_name"]'
-```
-
-</CodeGroup>
+Repeat the request for the `chats` and `tickets` indexes.
 
 Then set `distinct` inside `federation`:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/multi-search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "federation": {
-      "distinct": "client_name"
-    },
-    "queries": [
-      { "indexUid": "profiles", "q": "Nguyen" },
-      { "indexUid": "chats", "q": "Nguyen" },
-      { "indexUid": "tickets", "q": "Nguyen" }
-    ]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesFederatedSearchDistinct1 />
 
 Natasha Nguyen now occupies a single entry in the merged list instead of one per source.
 

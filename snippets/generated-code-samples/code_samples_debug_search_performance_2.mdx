@@ -1,0 +1,137 @@
+<CodeGroup>
+
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --queries '[
+    { "indexUid": "movies", "q": "glass", "showPerformanceDetails": true },
+    { "indexUid": "actors", "q": "samuel", "showPerformanceDetails": true }
+  ]'
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/multi-search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "queries": [
+      {
+        "indexUid": "movies",
+        "q": "glass",
+        "showPerformanceDetails": true
+      },
+      {
+        "indexUid": "actors",
+        "q": "samuel",
+        "showPerformanceDetails": true
+      }
+    ]
+  }'
+```
+
+```javascript JS
+client.multiSearch({
+  queries: [
+    {
+      indexUid: 'movies',
+      q: 'glass',
+      showPerformanceDetails: true
+    },
+    {
+      indexUid: 'actors',
+      q: 'samuel',
+      showPerformanceDetails: true
+    }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {'indexUid': 'movies', 'q': 'glass', 'showPerformanceDetails': True},
+    {'indexUid': 'actors', 'q': 'samuel', 'showPerformanceDetails': True}
+  ]
+)
+```
+
+```php PHP
+$client->multiSearch([
+  (new MultiSearchQuery())
+    ->setIndexUid('movies')
+    ->setQuery('glass')
+    ->setShowPerformanceDetails(true),
+  (new MultiSearchQuery())
+    ->setIndexUid('actors')
+    ->setQuery('samuel')
+    ->setShowPerformanceDetails(true)
+]);
+```
+
+```ruby Ruby
+client.multi_search(
+  queries: [
+    { index_uid: 'movies', q: 'glass', show_performance_details: true },
+    { index_uid: 'actors', q: 'samuel', show_performance_details: true }
+  ]
+)
+```
+
+```go Go
+client.MultiSearch(context.Background(), &meilisearch.MultiSearchRequest{
+  Queries: []*meilisearch.SearchRequest{
+    {
+      IndexUID:               "movies",
+      Query:                  "glass",
+      ShowPerformanceDetails: true,
+    },
+    {
+      IndexUID:               "actors",
+      Query:                  "samuel",
+      ShowPerformanceDetails: true,
+    },
+  },
+})
+```
+
+```rust Rust
+let movies = client.index("movies");
+let actors = client.index("actors");
+
+let response = client
+  .multi_search()
+  .with_search_query(
+    movies
+      .search()
+      .with_query("glass")
+      .with_show_performance_details(true)
+      .build(),
+  )
+  .with_search_query(
+    actors
+      .search()
+      .with_query("samuel")
+      .with_show_performance_details(true)
+      .build(),
+  )
+  .execute::<serde_json::Value>()
+  .await
+  .unwrap();
+```
+
+```dart Dart
+await client.multiSearch(MultiSearchQuery(queries: [
+  IndexSearchQuery(
+    indexUid: 'movies',
+    query: 'glass',
+    showPerformanceDetails: true,
+  ),
+  IndexSearchQuery(
+    indexUid: 'actors',
+    query: 'samuel',
+    showPerformanceDetails: true,
+  ),
+]));
+```
+</CodeGroup>

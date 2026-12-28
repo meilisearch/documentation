@@ -3,25 +3,20 @@ title: Handle large facet cardinality
 description: Manage facet attributes with thousands of unique values using facet search, pagination strategies, and performance optimization.
 ---
 
+import CodeSamplesHandleLargeFacetCardinality1 from '/snippets/generated-code-samples/code_samples_handle_large_facet_cardinality_1.mdx';
+import CodeSamplesHandleLargeFacetCardinality2 from '/snippets/generated-code-samples/code_samples_handle_large_facet_cardinality_2.mdx';
+import CodeSamplesHandleLargeFacetCardinality3 from '/snippets/generated-code-samples/code_samples_handle_large_facet_cardinality_3.mdx';
+import CodeSamplesHandleLargeFacetCardinality4 from '/snippets/generated-code-samples/code_samples_handle_large_facet_cardinality_4.mdx';
+import CodeSamplesHandleLargeFacetCardinality5 from '/snippets/generated-code-samples/code_samples_handle_large_facet_cardinality_5.mdx';
+import CodeSamplesUpdateFacetSearchSettings1 from '/snippets/generated-code-samples/code_samples_update_facet_search_settings_1.mdx';
+
 When a facet attribute has thousands of unique values (for example, a `brand` attribute with 5,000 brands or a `city` attribute with 10,000 cities), displaying all values at once becomes impractical. Meilisearch provides tools to handle this efficiently.
 
 ## Understand the challenge
 
 By default, Meilisearch returns at most 100 facet values per attribute in the `facetDistribution` response. This limit is configurable through the [`maxValuesPerFacet`](/reference/api/settings/get-faceting) setting:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/products/settings/faceting' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "maxValuesPerFacet": 200
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesHandleLargeFacetCardinality1 />
 
 Increasing `maxValuesPerFacet` returns more values but slows down search responses and increases payload size. For high-cardinality attributes, a better approach is to let users search within facet values.
 
@@ -29,20 +24,7 @@ Increasing `maxValuesPerFacet` returns more values but slows down search respons
 
 The [facet search endpoint](/reference/api/facet-search/search-for-facet-values) lets users type to find specific facet values. This is the primary tool for handling high-cardinality facets.
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/products/facet-search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "facetName": "brand",
-    "facetQuery": "ni"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesHandleLargeFacetCardinality2 />
 
 The response returns matching facet values with their document counts:
 
@@ -67,42 +49,13 @@ The response returns matching facet values with their document counts:
 
 Facet search results are context-aware. You can pass a `q` parameter to narrow facet values to those relevant to the user's search:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/products/facet-search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "facetName": "brand",
-    "facetQuery": "ni",
-    "q": "running shoes"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesHandleLargeFacetCardinality3 />
 
 This returns only brands starting with "ni" that have running shoes. Without `q`, you might get "Nikon" and "Nintendo" which sell cameras and consoles, not shoes.
 
 You can also apply filters to further restrict facet search results:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/products/facet-search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "facetName": "brand",
-    "facetQuery": "ni",
-    "q": "running shoes",
-    "filter": "price < 200"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesHandleLargeFacetCardinality4 />
 
 ## Build a searchable facet UI
 
@@ -155,16 +108,7 @@ Avoid setting `maxValuesPerFacet` to very high values. Instead, rely on facet se
 
 If some facets have few values (like `color` with 10 options) and others have many (like `brand` with 5,000), you only need facet search for the high-cardinality ones. You can disable facet search globally if no attribute needs it:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PUT 'MEILISEARCH_URL/indexes/products/settings/facet-search' \
-  -H 'Content-Type: application/json' \
-  --data-binary 'false'
-```
-
-</CodeGroup>
+<CodeSamplesUpdateFacetSearchSettings1 />
 
 Disabling facet search reduces indexing time, as Meilisearch skips building the data structures needed for searching within facet values.
 
@@ -172,21 +116,7 @@ Disabling facet search reduces indexing time, as Meilisearch skips building the 
 
 For high-cardinality attributes, sorting by count (descending) ensures the most relevant values appear first:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/products/settings/faceting' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "sortFacetValuesBy": {
-      "brand": "count"
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesHandleLargeFacetCardinality5 />
 
 With this setting, `facetDistribution` returns brands ordered by how many matching documents each brand has, making the default view more useful.
 

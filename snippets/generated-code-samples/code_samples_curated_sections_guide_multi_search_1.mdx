@@ -1,0 +1,35 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/multi-search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "queries": [
+      {
+        "indexUid": "products",
+        "sort": ["popularity:desc"],
+        "limit": 10
+      },
+      {
+        "indexUid": "products",
+        "filter": "on_sale = true",
+        "sort": ["popularity:desc"],
+        "limit": 10
+      },
+      {
+        "indexUid": "products",
+        "filter": "collections = staff-picks",
+        "sort": ["popularity:desc"],
+        "limit": 10
+      },
+      {
+        "indexUid": "articles",
+        "sort": ["published_at:desc"],
+        "limit": 5
+      }
+    ]
+  }'
+```
+</CodeGroup>

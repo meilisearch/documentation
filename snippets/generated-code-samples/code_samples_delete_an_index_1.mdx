@@ -1,15 +1,15 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X DELETE 'MEILISEARCH_URL/indexes/movies' \
-  -H 'Authorization: Bearer API_KEY'
-```
-
 ```bash CLI
 meili index delete \
   --project-url MEILISEARCH_URL --project-api-key API_KEY \
   --id movies --yes
+```
+
+```bash cURL
+curl \
+  -X DELETE 'MEILISEARCH_URL/indexes/movies' \
+  -H 'Authorization: Bearer API_KEY'
 ```
 
 ```javascript JS
@@ -18,7 +18,7 @@ client.deleteIndex('movies')
 
 ```python Python
 client.delete_index('movies')
-// OR
+# OR
 client.index('movies').delete()
 ```
 
@@ -35,9 +35,7 @@ client.delete_index('movies')
 ```
 
 ```go Go
-client.DeleteIndex("movies")
-// OR
-client.Index("movies").Delete()
+client.DeleteIndex(context.Background(), "movies")
 ```
 
 ```csharp C#

@@ -3,6 +3,8 @@ title: Generate user context
 description: Build user profiles from browsing history and preferences to power personalized search results.
 ---
 
+import CodeSamplesGenerateUserContext1 from '/snippets/generated-code-samples/code_samples_generate_user_context_1.mdx';
+
 A user profile is the plain-text string you send with each search request to personalize results. Meilisearch does not yet generate user profiles automatically. You build them on your backend by aggregating data about each user (potentially using [analytics](/capabilities/analytics/overview) events), then pass the profile as a string in the `personalize` search parameter.
 
 This guide covers strategies for collecting user signals, structuring them into a profile string, and sending that profile with search requests.
@@ -68,21 +70,7 @@ Since you control the context string, you can mix strategies. For example, use a
 
 Pass the user profile in the `personalize` parameter of your search request. The `personalize` object must contain a `userContext` field with your profile string:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/products/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "running shoes",
-    "personalize": {
-      "userContext": "Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week."
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesGenerateUserContext1 />
 
 Meilisearch retrieves results matching the query, then re-ranks them based on the user profile you provided. Documents that better match the profile appear higher in the results.
 

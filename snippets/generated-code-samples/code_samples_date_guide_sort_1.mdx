@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index games \
+  --q '' --sort release_timestamp:desc
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/games/search' \
@@ -9,13 +16,6 @@ curl \
     "q": "",
     "sort": ["release_timestamp:desc"]
   }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index games \
-  --q '' --sort release_timestamp:desc
 ```
 
 ```javascript JS
@@ -44,7 +44,7 @@ client.index('games').search('', sort: ['release_timestamp:desc'])
 ```
 
 ```go Go
-client.Index("games").Search("", &meilisearch.SearchRequest{
+client.Index("games").Search(context.Background(), "", &meilisearch.SearchRequest{
   Sort: []string{
     "release_timestamp:desc",
   },
@@ -60,7 +60,7 @@ await client.Index("games").SearchAsync<Game>("", sort);
 let results: SearchResults<Game> = client
   .index("games")
   .search()
-  .with_sort(["release_timestamp:desc"])
+  .with_sort(&["release_timestamp:desc"])
   .execute()
   .await
   .unwrap();
@@ -69,7 +69,7 @@ let results: SearchResults<Game> = client
 ```swift Swift
 let searchParameters = SearchParameters(
   query: "",
-  sort: ["release_timestamp:desc"],
+  sort: ["release_timestamp:desc"]
 )
 
 client.index("games").search(searchParameters) { (result: Result<Searchable<Game>, Swift.Error>) in

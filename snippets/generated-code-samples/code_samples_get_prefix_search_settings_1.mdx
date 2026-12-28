@@ -23,7 +23,7 @@ client.index('INDEX_UID').prefix_search
 ```
 
 ```go Go
-client.Index("books").GetPrefixSearch()
+client.Index("books").GetPrefixSearch(context.Background())
 ```
 
 ```csharp C#
@@ -36,5 +36,9 @@ let prefix_search: PrefixSearchSettings = client
   .get_prefix_search()
   .await
   .unwrap();
+```
+
+```swift Swift
+let prefixSearch = try await self.client.index("books").getPrefixSearch()
 ```
 </CodeGroup>

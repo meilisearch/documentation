@@ -1,0 +1,38 @@
+---
+title: "Meilisearch v1.60 release notes"
+sidebarTitle: "v1.60"
+description: "Released December 7, 2026"
+---
+
+## New Features
+
+### Runtime control for embedder failures
+
+A new `ignoreEmbedderFailure` runtime feature has been added to control how embedding and rendering errors are handled during indexing. When set to `true`, any rendering or embedding errors will be ignored. This overrides the `MEILI_EXPERIMENTAL_CONFIG_EMBEDDER_FAILURE_MODES` environment variable setting.
+
+## Improvements
+
+### Stabilized `/render-template` route
+
+The `/render-template` route is now stable and no longer requires the `renderRoute` experimental feature.
+
+### Stabilized vector filters
+
+The following filters are now part of the stable API and no longer require the `multimodal` experimental feature:
+
+- `_vectors EXISTS`
+- `_vectors.{embedder_name} EXISTS`
+- `_vectors.{embedder_name}.userProvided EXISTS`
+- `_vectors.{embedder_name}.documentTemplate EXISTS`
+- `_vectors.{embedder_name}.regenerate EXISTS`
+- `_vectors.{embedder_name}.renderingError EXISTS`
+- `_vectors.{embedder_name}.embeddingError EXISTS`
+
+Note: The filter `_vectors.{embedder_name}.fragments.{fragment_name} EXISTS` still requires the `multimodal` experimental feature.
+
+### Document fetch queue behavior
+
+Document routes will now always rely on the search queue. The experimental feature `disableDocumentsFetchQueue` has been removed.
+
+[Find more information on GitHub](https://github.com/meilisearch/meilisearch/releases/tag/v1.60.0)
+

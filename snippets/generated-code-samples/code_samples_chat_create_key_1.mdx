@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili key add \
+  --project-url MEILISEARCH_URL --project-api-key MEILISEARCH_KEY \
+  \
+  --name 'Chat API Key' --description 'API key for chat completions' \
+  --actions search,chatCompletions --indexes '*' --expires-at null
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/keys' \
@@ -14,11 +22,93 @@ curl \
   }'
 ```
 
-```bash CLI
-meili key add \
-  --project-url MEILISEARCH_URL --project-api-key MEILISEARCH_KEY \
-  \
-  --name 'Chat API Key' --description 'API key for chat completions' \
-  --actions search,chatCompletions --indexes '*' --expires-at null
+```javascript JS
+client.createKey({
+  name: 'Chat API Key',
+  description: 'API key for chat completions',
+  actions: ['search', 'chatCompletions'],
+  indexes: ['*'],
+  expiresAt: null
+})
+```
+
+```python Python
+client.create_key(options={
+  'name': 'Chat API Key',
+  'description': 'API key for chat completions',
+  'actions': ['search', 'chatCompletions'],
+  'indexes': ['*'],
+  'expiresAt': None
+})
+```
+
+```php PHP
+$client->createKey(new CreateKeyQuery(
+  actions: [KeyAction::Search, KeyAction::ChatCompletions],
+  indexes: ['*'],
+  name: 'Chat API Key',
+  description: 'API key for chat completions'
+));
+```
+
+```java Java
+Key keyInfo = new Key();
+keyInfo.setName("Chat API Key");
+keyInfo.setDescription("API key for chat completions");
+keyInfo.setActions(new String[] {"search", "chatCompletions"});
+keyInfo.setIndexes(new String[] {"*"});
+keyInfo.setExpiresAt(null);
+
+client.createKey(keyInfo);
+```
+
+```ruby Ruby
+client.create_key(
+  name: 'Chat API Key',
+  description: 'API key for chat completions',
+  actions: ['search', 'chatCompletions'],
+  indexes: ['*'],
+  expires_at: nil
+)
+```
+
+```go Go
+client.CreateKey(context.Background(), &meilisearch.Key{
+  Name:        "Chat API Key",
+  Description: "API key for chat completions",
+  Actions:     []string{"search", "chatCompletions"},
+  Indexes:     []string{"*"},
+})
+```
+
+```rust Rust
+let mut key_options = KeyBuilder::new();
+key_options
+  .with_name("Chat API Key")
+  .with_description("API key for chat completions")
+  .with_actions([Action::Search, Action::ChatCompletions])
+  .with_index("*");
+let key = client
+  .create_key(key_options)
+  .await
+  .unwrap();
+```
+
+```swift Swift
+let keyParams = KeyParams(
+    description: "API key for chat completions",
+    name: "Chat API Key",
+    actions: [.search, KeyAction("chatCompletions")],
+    indexes: ["*"],
+    expiresAt: nil
+)
+client.createKey(keyParams) { (result) in
+    switch result {
+    case .success(let key):
+        print(key)
+    case .failure(let error):
+        print(error)
+    }
+}
 ```
 </CodeGroup>

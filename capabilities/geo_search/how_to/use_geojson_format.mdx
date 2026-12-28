@@ -4,6 +4,7 @@ description: Index complex geometries like polygons and multi-polygons using the
 ---
 
 import CodeSamplesGeosearchGuideFilterSettings2 from '/snippets/generated-code-samples/code_samples_geosearch_guide_filter_settings_2.mdx';
+import CodeSamplesUseGeojsonFormat1 from '/snippets/generated-code-samples/code_samples_use_geojson_format_1.mdx';
 
 GeoJSON is a standardized format for encoding geographic data structures. Meilisearch supports GeoJSON through the `_geojson` field, allowing you to index complex shapes like polygons and multi-polygons in addition to simple point coordinates.
 
@@ -121,18 +122,7 @@ Filtering works the same way with GeoJSON documents as with `_geo` documents. Ad
 
 Then search as usual:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/neighborhoods/search' \
-  -H 'Content-type:application/json' \
-  --data-binary '{
-    "filter": "_geoRadius(45.4700, 9.1880, 1000)"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesUseGeojsonFormat1 />
 
 When a document has a `_geojson` Polygon or MultiPolygon, Meilisearch checks whether the filter area intersects with the document's geometry.
 

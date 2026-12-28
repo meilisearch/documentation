@@ -1,0 +1,74 @@
+<CodeGroup>
+
+```bash CLI
+meili similar \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies --id 143 --embedder EMBEDDER_NAME \
+  --show-performance-details
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/movies/similar' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "id": "143",
+    "embedder": "EMBEDDER_NAME",
+    "showPerformanceDetails": true
+  }'
+```
+
+```javascript JS
+client.index('movies').searchSimilarDocuments({
+  id: '143',
+  embedder: 'EMBEDDER_NAME',
+  showPerformanceDetails: true
+})
+```
+
+```python Python
+client.index('movies').get_similar_documents({
+  'id': '143',
+  'embedder': 'EMBEDDER_NAME',
+  'showPerformanceDetails': True
+})
+```
+
+```php PHP
+$client->index('movies')->searchSimilarDocuments(
+  (new SimilarDocumentsQuery('143', 'EMBEDDER_NAME'))->setShowPerformanceDetails(true)
+);
+```
+
+```java Java
+SimilarDocumentRequest query = new SimilarDocumentRequest()
+  .setId("143")
+  .setEmbedder("EMBEDDER_NAME")
+  .setShowPerformanceDetails(true);
+client.index("movies").searchSimilarDocuments(query);
+```
+
+```ruby Ruby
+client.index('movies').search_similar_documents('143', embedder: 'EMBEDDER_NAME', show_performance_details: true)
+```
+
+```go Go
+var result meilisearch.SimilarDocumentResult
+client.Index("movies").SearchSimilarDocuments(context.Background(), &meilisearch.SimilarDocumentQuery{
+  Id:                     "143",
+  Embedder:               "EMBEDDER_NAME",
+  ShowPerformanceDetails: true,
+}, &result)
+```
+
+```rust Rust
+let results: SimilarResults<Movie> = client
+  .index("movies")
+  .similar_search("143", "EMBEDDER_NAME")
+  .with_show_performance_details(true)
+  .execute()
+  .await
+  .unwrap();
+```
+</CodeGroup>

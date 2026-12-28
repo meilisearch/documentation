@@ -1,7 +1,7 @@
 <CodeGroup>
 
 ```javascript JS
-const frontEndClient = new MeiliSearch({ host: 'MEILISEARCH_URL', apiKey: token })
+const frontEndClient = new Meilisearch({ host: 'MEILISEARCH_URL', apiKey: token })
 frontEndClient.index('patient_medical_records').search('blood test')
 ```
 
@@ -21,23 +21,23 @@ frontEndClient.index("patient_medical_records").search("blood test");
 ```
 
 ```ruby Ruby
-front_end_client = MeiliSearch::Client.new('MEILISEARCH_URL', token)
+front_end_client = Meilisearch::Client.new('MEILISEARCH_URL', token)
 
 front_end_client.index('patient_medical_records').search('blood test')
 ```
 
 ```go Go
-client := meilisearch.New("MEILISEARCH_URL", meilisearch.WithAPIKey("masterKey"))
-client.Index("patient_medical_records").Search("blood test", &meilisearch.SearchRequest{});
+frontEndClient := meilisearch.New("MEILISEARCH_URL", meilisearch.WithAPIKey(token))
+frontEndClient.Index("patient_medical_records").Search(context.Background(), "blood test", &meilisearch.SearchRequest{})
 ```
 
 ```csharp C#
-frontEndClient = new MeilisearchClient("MEILISEARCH_URL", token);
+var frontEndClient = new MeilisearchClient("MEILISEARCH_URL", token);
 var searchResult = await frontEndClient.Index("patient_medical_records").SearchAsync<Patient>("blood test");
 ```
 
 ```rust Rust
-let front_end_client = Client::new("MEILISEARCH_URL", Some(token));
+let front_end_client = Client::new("MEILISEARCH_URL", Some(token)).unwrap();
 let results: SearchResults<Patient> = front_end_client
   .index("patient_medical_records")
   .search()
@@ -48,10 +48,10 @@ let results: SearchResults<Patient> = front_end_client
 ```
 
 ```swift Swift
-let frontEndClient = MeiliSearch(host: "MEILISEARCH_URL", apiKey: token)
+let frontEndClient = try MeiliSearch(host: "MEILISEARCH_URL", apiKey: token)
 
-client.index("patient_medical_records")
-  .search(parameters) { (result: Result<SearchResult<Record>, Swift.Error>) in
+frontEndClient.index("patient_medical_records")
+  .search(SearchParameters(query: "blood test")) { (result: Result<Searchable<Record>, Swift.Error>) in
     switch result {
     case .success(let searchResult):
       print(searchResult)

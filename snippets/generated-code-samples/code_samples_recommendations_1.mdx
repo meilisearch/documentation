@@ -1,0 +1,142 @@
+<CodeGroup>
+
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --embedders '{
+    "movies-text": {
+      "source": "openAi",
+      "apiKey": "OPENAI_API_KEY",
+      "model": "text-embedding-3-small",
+      "documentTemplate": "A movie titled {{doc.title}} whose plot is: {{doc.overview}}"
+    }
+  }'
+```
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/movies/settings/embedders' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "movies-text": {
+      "source": "openAi",
+      "apiKey": "OPENAI_API_KEY",
+      "model": "text-embedding-3-small",
+      "documentTemplate": "A movie titled {{doc.title}} whose plot is: {{doc.overview}}"
+    }
+  }'
+```
+
+```javascript JS
+client.index('movies').updateEmbedders({
+  'movies-text': {
+    source: 'openAi',
+    apiKey: 'OPENAI_API_KEY',
+    model: 'text-embedding-3-small',
+    documentTemplate: 'A movie titled {{doc.title}} whose plot is: {{doc.overview}}'
+  }
+})
+```
+
+```python Python
+client.index('movies').update_embedders({
+  'movies-text': {
+    'source': 'openAi',
+    'apiKey': 'OPENAI_API_KEY',
+    'model': 'text-embedding-3-small',
+    'documentTemplate': 'A movie titled {{doc.title}} whose plot is: {{doc.overview}}'
+  }
+})
+```
+
+```php PHP
+$client->index('movies')->updateEmbedders([
+  'movies-text' => [
+    'source' => 'openAi',
+    'apiKey' => 'OPENAI_API_KEY',
+    'model' => 'text-embedding-3-small',
+    'documentTemplate' => 'A movie titled {{doc.title}} whose plot is: {{doc.overview}}'
+  ]
+]);
+```
+
+```java Java
+Map<String, Embedder> embedders = new HashMap<>();
+embedders.put("movies-text", Embedder.builder()
+  .source(EmbedderSource.OPEN_AI)
+  .apiKey("OPENAI_API_KEY")
+  .model("text-embedding-3-small")
+  .documentTemplate("A movie titled {{doc.title}} whose plot is: {{doc.overview}}")
+  .build());
+client.index("movies").updateEmbeddersSettings(embedders);
+```
+
+```ruby Ruby
+client.index('movies').update_embedders(
+  'movies-text': {
+    source: 'openAi',
+    api_key: 'OPENAI_API_KEY',
+    model: 'text-embedding-3-small',
+    document_template: 'A movie titled {{doc.title}} whose plot is: {{doc.overview}}'
+  }
+)
+```
+
+```go Go
+client.Index("movies").UpdateEmbedders(context.Background(), map[string]meilisearch.Embedder{
+  "movies-text": {
+    Source:           meilisearch.OpenaiEmbedderSource,
+    APIKey:           "OPENAI_API_KEY",
+    Model:            "text-embedding-3-small",
+    DocumentTemplate: "A movie titled {{doc.title}} whose plot is: {{doc.overview}}",
+  },
+})
+```
+
+```csharp C#
+var embedders = new Dictionary<string, Embedder>
+{
+    {
+        "movies-text", new Embedder
+        {
+            Source = EmbedderSource.OpenAi,
+            ApiKey = "OPENAI_API_KEY",
+            Model = "text-embedding-3-small",
+            DocumentTemplate = "A movie titled {{doc.title}} whose plot is: {{doc.overview}}"
+        }
+    }
+};
+await client.Index("movies").UpdateEmbeddersAsync(embedders);
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("movies-text"),
+  Embedder {
+    source: Some(EmbedderSource::OpenAi),
+    api_key: Some(String::from("OPENAI_API_KEY")),
+    model: Some(String::from("text-embedding-3-small")),
+    document_template: Some(String::from("A movie titled {{doc.title}} whose plot is: {{doc.overview}}")),
+    ..Embedder::default()
+  }
+)]);
+let task: TaskInfo = client
+  .index("movies")
+  .set_embedders(&embedders)
+  .await
+  .unwrap();
+```
+
+```dart Dart
+await client.index('movies').updateEmbedders({
+  'movies-text': OpenAiEmbedder(
+    apiKey: 'OPENAI_API_KEY',
+    model: 'text-embedding-3-small',
+    documentTemplate:
+        'A movie titled {{doc.title}} whose plot is: {{doc.overview}}',
+  ),
+});
+```
+</CodeGroup>

@@ -1,0 +1,90 @@
+<CodeGroup>
+
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --embedders '{"default":{"binaryQuantized":true}}'
+```
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/products/settings/embedders' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "default": {
+      "binaryQuantized": true
+    }
+  }'
+```
+
+```javascript JS
+client.index('products').updateEmbedders({
+  default: {
+    binaryQuantized: true
+  }
+})
+```
+
+```python Python
+client.index('products').update_embedders({
+  'default': {
+    'binaryQuantized': True
+  }
+})
+```
+
+```php PHP
+$client->index('products')->updateEmbedders([
+  'default' => [
+    'binaryQuantized' => true
+  ]
+]);
+```
+
+```java Java
+Map<String, Embedder> embedders = new HashMap<>();
+embedders.put("default", Embedder.builder().binaryQuantized(true).build());
+client.index("products").updateEmbeddersSettings(embedders);
+```
+
+```ruby Ruby
+client.index('products').update_embedders(
+  default: {
+    binary_quantized: true
+  }
+)
+```
+
+```go Go
+client.Index("products").UpdateEmbedders(context.Background(), map[string]meilisearch.Embedder{
+  "default": {
+    BinaryQuantized: true,
+  },
+})
+```
+
+```csharp C#
+var embedders = new Dictionary<string, Embedder>
+{
+    { "default", new Embedder { BinaryQuantized = true } }
+};
+await client.Index("products").UpdateEmbeddersAsync(embedders);
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("default"),
+  Embedder {
+    binary_quantized: Some(true),
+    ..Embedder::default()
+  }
+)]);
+let task: TaskInfo = client
+  .index("products")
+  .set_embedders(&embedders)
+  .await
+  .unwrap();
+```
+</CodeGroup>

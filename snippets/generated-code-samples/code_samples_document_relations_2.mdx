@@ -1,0 +1,57 @@
+<CodeGroup>
+
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --foreign-keys '[{ "fieldName": "actors", "foreignIndexUid": "actors" }]'
+```
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/movies/settings' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "foreignKeys": [
+      {
+        "fieldName": "actors",
+        "foreignIndexUid": "actors"
+      }
+    ]
+  }'
+```
+
+```javascript JS
+client.index('movies').updateSettings({
+  foreignKeys: [
+    {
+      fieldName: 'actors',
+      foreignIndexUid: 'actors'
+    }
+  ]
+})
+```
+
+```python Python
+client.index('movies').update_settings({
+  'foreignKeys': [
+    {
+      'fieldName': 'actors',
+      'foreignIndexUid': 'actors'
+    }
+  ]
+})
+```
+
+```go Go
+client.Index("movies").UpdateSettings(context.Background(), &meilisearch.Settings{
+  ForeignKeys: []meilisearch.ForeignKey{
+    {
+      FieldName:       "actors",
+      ForeignIndexUid: "actors",
+    },
+  },
+})
+```
+</CodeGroup>

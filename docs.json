@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Meilisearch Documentation",
+  "name": "Meilisearch",
   "logo": {
     "dark": "/assets/repo/meilisearch-logo-dark.svg",
     "light": "/assets/repo/meilisearch-logo-light.svg"
@@ -22,6 +22,19 @@
   "seo": {
     "metatags": {
       "canonical": "https://www.meilisearch.com/docs"
+    },
+    "organization": {
+      "id": "https://www.meilisearch.com/#organization",
+      "name": "Meilisearch",
+      "legalName": "Meili",
+      "url": "https://www.meilisearch.com",
+      "logo": "https://www.meilisearch.com/logo.png",
+      "sameAs": [
+        "https://twitter.com/meilisearch",
+        "https://github.com/meilisearch",
+        "https://www.linkedin.com/company/meilisearch",
+        "https://www.youtube.com/@Meilisearch"
+      ]
     }
   },
   "appearance": {
@@ -33,7 +46,8 @@
       "view",
       "chatgpt",
       "claude",
-      "cursor"
+      "cursor",
+      "download-spec"
     ]
   },
   "navbar": {
@@ -111,7 +125,7 @@
           },
           {
             "label": "Discord",
-            "href": "https://discord.gg/meilisearch"
+            "href": "https://discord.meilisearch.com"
           },
           {
             "label": "Newsletter",
@@ -185,9 +199,6 @@
   "integrations": {
     "fathom": {
       "siteId": "QNBPJXIV"
-    },
-    "segment": {
-      "key": "KIC0Lcb5C9ssRY79dUKPOK8Wq6wLHiUP"
     },
     "gtm": {
       "tagId": "GTM-TNSCGVBH"

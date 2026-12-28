@@ -5,6 +5,7 @@ description: Use federation weights to control which index's results rank higher
 ---
 
 import CodeSamplesFederatedSearchMultiSearchWeight1 from '/snippets/generated-code-samples/code_samples_federated_search_multi_search_weight_1.mdx';
+import CodeSamplesBoostResultsAcrossIndexes1 from '/snippets/generated-code-samples/code_samples_boost_results_across_indexes_1.mdx';
 
 When using [federated search](/capabilities/multi_search/getting_started/federated_search), all results from different indexes are merged into a single ranked list. By default, results from every index carry the same weight. You can change this by assigning different weights to each query, making results from one index rank higher than others.
 
@@ -66,30 +67,7 @@ Each hit includes a `_federation` object showing which index and query position 
 
 For an ecommerce site with both a `products` index and a `blog_posts` index, you likely want product listings to appear before blog content when users search:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/multi-search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "federation": {},
-    "queries": [
-      {
-        "indexUid": "products",
-        "q": "wireless headphones",
-        "federationOptions": { "weight": 1.5 }
-      },
-      {
-        "indexUid": "blog_posts",
-        "q": "wireless headphones",
-        "federationOptions": { "weight": 0.8 }
-      }
-    ]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesBoostResultsAcrossIndexes1 />
 
 With a weight of `1.5` on products and `0.8` on blog posts, product results will consistently appear higher in the merged list unless a blog post has a significantly better relevancy match.
 

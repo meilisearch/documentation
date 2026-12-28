@@ -1,5 +1,11 @@
 <CodeGroup>
 
+```bash CLI
+meili index add \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --id books --primary-key reference_number
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes' \
@@ -9,12 +15,6 @@ curl \
     "uid": "books",
     "primaryKey": "reference_number"
   }'
-```
-
-```bash CLI
-meili index add \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --id books --primary-key reference_number
 ```
 
 ```javascript JS
@@ -38,7 +38,7 @@ client.create_index('books', primary_key: 'reference_number')
 ```
 
 ```go Go
-client.CreateIndex(&meilisearch.IndexConfig{
+client.CreateIndex(context.Background(), &meilisearch.IndexConfig{
   Uid: "books",
   PrimaryKey: "reference_number",
 })

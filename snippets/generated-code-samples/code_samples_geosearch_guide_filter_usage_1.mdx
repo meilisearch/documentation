@@ -1,18 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index restaurants \
+  --filter '_geoRadius(45.472735, 9.184019, 2000)'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-type:application/json' \
   --data-binary '{ "filter": "_geoRadius(45.472735, 9.184019, 2000)" }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index restaurants \
-  --filter '_geoRadius(45.472735, 9.184019, 2000)'
 ```
 
 ```javascript JS
@@ -43,7 +43,7 @@ client.index('restaurants').search('', { filter: '_geoRadius(45.472735, 9.184019
 ```
 
 ```go Go
-resp, err := client.Index("restaurants").Search("", &meilisearch.SearchRequest{
+resp, err := client.Index("restaurants").Search(context.Background(), "", &meilisearch.SearchRequest{
   Filter: "_geoRadius(45.472735, 9.184019, 2000)",
 })
 ```
@@ -65,6 +65,7 @@ let results: SearchResults<Restaurant> = client
 
 ```swift Swift
 let searchParameters = SearchParameters(
+    query: nil,
     filter: "_geoRadius(45.472735, 9.184019, 2000)"
 )
 client.index("restaurants").search(searchParameters) { (result: Result<Searchable<Restaurant>, Swift.Error>) in

@@ -1,0 +1,64 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/network' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "shards": {
+      "shard-a": { "remotes": ["ms-00", "ms-01", "ms-03"] },
+      "shard-b": { "remotes": ["ms-01", "ms-02"] },
+      "shard-c": { "remotes": ["ms-02", "ms-03"] }
+    }
+  }'
+```
+
+```javascript JS
+client.updateNetwork({
+  shards: {
+    'shard-a': { remotes: ['ms-00', 'ms-01', 'ms-03'] },
+    'shard-b': { remotes: ['ms-01', 'ms-02'] },
+    'shard-c': { remotes: ['ms-02', 'ms-03'] }
+  }
+})
+```
+
+```python Python
+client.add_or_update_networks({
+  'shards': {
+    'shard-a': {'remotes': ['ms-00', 'ms-01', 'ms-03']},
+    'shard-b': {'remotes': ['ms-01', 'ms-02']},
+    'shard-c': {'remotes': ['ms-02', 'ms-03']}
+  }
+})
+```
+
+```go Go
+client.UpdateNetwork(context.Background(), &meilisearch.UpdateNetworkRequest{
+  Shards: meilisearch.NewOpt(map[string]meilisearch.Opt[meilisearch.UpdateRemoteShard]{
+    "shard-a": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{
+      Remotes: meilisearch.NewOpt([]string{"ms-00", "ms-01", "ms-03"}),
+    }),
+    "shard-b": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{
+      Remotes: meilisearch.NewOpt([]string{"ms-01", "ms-02"}),
+    }),
+    "shard-c": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{
+      Remotes: meilisearch.NewOpt([]string{"ms-02", "ms-03"}),
+    }),
+  }),
+})
+```
+
+```dart Dart
+await client.updateNetwork(
+  UpdateNetworkOptions(
+    shards: {
+      'shard-a': Shard(remotes: ['ms-00', 'ms-01', 'ms-03']),
+      'shard-b': Shard(remotes: ['ms-01', 'ms-02']),
+      'shard-c': Shard(remotes: ['ms-02', 'ms-03']),
+    },
+  ),
+);
+```
+</CodeGroup>

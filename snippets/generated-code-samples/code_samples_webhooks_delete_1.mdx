@@ -19,11 +19,11 @@ $client->deleteWebhook('WEBHOOK_UUID');
 ```
 
 ```java Java
-this.client.deleteWebhook("WEBHOOK_UUID");
+client.deleteWebhook(UUID.fromString("WEBHOOK_UUID"));
 ```
 
 ```go Go
-client.DeleteWebhook("WEBHOOK_UUID");
+client.DeleteWebhook(context.Background(), "WEBHOOK_UUID")
 ```
 
 ```rust Rust

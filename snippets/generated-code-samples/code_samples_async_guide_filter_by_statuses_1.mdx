@@ -1,15 +1,15 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X GET 'MEILISEARCH_URL/tasks?statuses=failed' \
-  -H 'Authorization: Bearer API_KEY'
-```
-
 ```bash CLI
 meili task list \
   --project-url MEILISEARCH_URL --project-api-key API_KEY \
   --statuses failed
+```
+
+```bash cURL
+curl \
+  -X GET 'MEILISEARCH_URL/tasks?statuses=failed' \
+  -H 'Authorization: Bearer API_KEY'
 ```
 
 ```javascript JS
@@ -30,24 +30,23 @@ client.getTasks(query);
 ```
 
 ```ruby Ruby
-client.get_tasks(statuses: ['failed', 'canceled'])
+client.tasks(statuses: ['failed', 'canceled'])
 ```
 
 ```go Go
-client.GetTasks(&meilisearch.TasksQuery{
+client.GetTasks(context.Background(), &meilisearch.TasksQuery{
   Statuses: []meilisearch.TaskStatus{
     meilisearch.TaskStatusFailed,
-    meilisearch.TaskStatusCanceled,
   },
 })
 ```
 
 ```csharp C#
-await client.GetTasksAsync(new TasksQuery { Statuses = new List<TaskInfoStatus> { TaskInfoStatus.Failed, TaskInfoStatus.Canceled } });
+await client.GetTasksAsync(new TasksQuery { Statuses = new List<TaskInfoStatus> { TaskInfoStatus.Failed } });
 ```
 
 ```rust Rust
-let mut query = TasksQuery::new(&client);
+let mut query = TasksSearchQuery::new(&client);
 let tasks = query
   .with_statuses(["failed"])
   .execute()
@@ -56,7 +55,7 @@ let tasks = query
 ```
 
 ```swift Swift
-client.getTasks(params: TasksQuery(statuses: [.failed, .canceled])) { result in
+client.getTasks(params: TasksQuery(statuses: [.failed])) { result in
   switch result {
   case .success(let taskResult):
     print(taskResult)
@@ -69,7 +68,7 @@ client.getTasks(params: TasksQuery(statuses: [.failed, .canceled])) { result in
 ```dart Dart
 await client.getTasks(
   params: TasksQuery(
-    statuses: ['failed', 'canceled'],
+    statuses: ['failed'],
   ),
 );
 ```

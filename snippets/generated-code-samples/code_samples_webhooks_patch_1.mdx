@@ -6,7 +6,7 @@ curl \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-Type: application/json' \
   --data-binary '{
-    "header": {
+    "headers": {
       "referer": null
     }
   }'
@@ -32,20 +32,19 @@ $client->updateWebhook((new \Meilisearch\Contracts\UpdateWebhookQuery('WEBHOOK_U
 ```
 
 ```java Java
-Webhook webhook = this.client.createWebhook(webhookReq1);
 HashMap<String, Object> headers = new HashMap<>();
 headers.put("referer", null);
-CreateUpdateWebhookRequest webhookReq2 = new CreateUpdateWebhookRequest(webhook.getUrl(), headers);
+CreateUpdateWebhookRequest webhookReq = new CreateUpdateWebhookRequest("WEBHOOK_TARGET_URL", headers);
 
-Webhook updated_webhook = this.client.updateWebhook(webhook.getUuid(), webhookReq2);
+client.updateWebhook(UUID.fromString("WEBHOOK_UUID"), webhookReq);
 ```
 
 ```go Go
-client.UpdateWebhook("WEBHOOK_UUID", &meilisearch.UpdateWebhookRequest{
-  Header: map[string]string{
-    "referer": ""
+client.UpdateWebhook(context.Background(), "WEBHOOK_UUID", &meilisearch.UpdateWebhookRequest{
+  Headers: map[string]*string{
+    "referer": nil,
   },
-});
+})
 ```
 
 ```rust Rust

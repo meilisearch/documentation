@@ -7,7 +7,7 @@
       "name": "Meilisearch support",
       "email": "support@meilisearch.com"
     },
-    "description": "Manages Meilisearch Cloud organizations, teams and projects. Request and response fields are camelCase.\n\n## Authentication\n\nSend `Authorization: Bearer <token>` with a Personal Access Token or an OAuth2 access token. OAuth2 tokens need the `read` scope for GET requests and `write` for every other method. See [Authentication](https://www.meilisearch.com/docs/reference/management-api/authentication).\n\n## Pagination\n\nList endpoints take `offset` and `limit` and return `{ results, offset, limit, total }`.\n\n## Errors\n\nEvery non-2xx response has the `Error` body. Read its `code` field to know the exact error. Each operation documents the statuses it can answer. Every endpoint can also answer:\n\n- `400` `invalid_id`: an id in the path or the query is not an integer.\n- `400` `invalid_body`: the body is not valid JSON.\n- `400` `unknown_field`: the body has a field the endpoint does not accept.\n- `400` `invalid_offset`, `invalid_limit`: invalid pagination parameter on a list endpoint.\n- `401` `missing_authorization_header`, `invalid_token`: no token, or an invalid, expired or revoked one.\n- `403` `forbidden`: the OAuth2 token does not have the scope the method needs.\n- `429` `rate_limited`: over 30 requests per minute per token. Retry after the number of seconds in the `Retry-After` header.\n- `500` `internal`: unexpected error."
+    "description": "Manages Meilisearch Cloud organizations, teams and projects. Request and response fields are camelCase.\n\n**This API is experimental.** It may change in breaking ways without notice.\n\n## Authentication\n\nSend `Authorization: Bearer <token>` with a Personal Access Token or an OAuth2 access token. OAuth2 tokens need the `read` scope for GET requests and `write` for every other method. See [Authentication](https://www.meilisearch.com/docs/reference/management-api/authentication).\n\n## Pagination\n\nList endpoints take `offset` and `limit` and return `{ results, offset, limit, total }`.\n\n## Errors\n\nEvery non-2xx response has the `Error` body. Read its `code` field to know the exact error. Each operation documents the statuses it can answer. Every endpoint can also answer:\n\n- `400` `invalid_id`: an id in the path or the query is not an integer.\n- `400` `invalid_body`: the body is not valid JSON.\n- `400` `unknown_field`: the body has a field the endpoint does not accept.\n- `400` `invalid_offset`, `invalid_limit`: invalid pagination parameter on a list endpoint.\n- `401` `missing_authorization_header`, `invalid_token`: no token, or an invalid, expired or revoked one.\n- `403` `forbidden`: the OAuth2 token does not have the scope the method needs.\n- `429` `rate_limited`: over 30 requests per minute per token. Retry after the number of seconds in the `Retry-After` header.\n- `500` `internal`: unexpected error."
   },
   "tags": [
     {
@@ -25,6 +25,14 @@
     {
       "name": "Projects",
       "description": "Meilisearch instances."
+    },
+    {
+      "name": "Addons",
+      "description": "Paid features of a project, billed with the organization subscription."
+    },
+    {
+      "name": "Search rules",
+      "description": "Rules that pin, boost or hide documents for some searches."
     },
     {
       "name": "Cost monitoring",
@@ -432,7 +440,7 @@
           "Organizations"
         ],
         "operationId": "updateOrganization",
-        "description": "Renames an organization. Only the organization owner can update it.",
+        "description": "Renames an organization. Only the organization owner can update it.\n\nThe request is idempotent: sending it again with the same body gives the same result.",
         "security": [
           {
             "personal_access_token": []
@@ -684,6 +692,540 @@
             "lang": "cURL",
             "label": "Meili CLI",
             "source": "meili organization delete --id 1 --yes"
+          }
+        ]
+      }
+    },
+    "/api/v2/projects/{projectId}/addons": {
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "schema": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Id of the project.",
+          "required": true
+        }
+      ],
+      "get": {
+        "summary": "List project addons",
+        "tags": [
+          "Addons"
+        ],
+        "operationId": "listProjectAddons",
+        "description": "Lists the add-ons of a project: the ones it can enable, with their price, and the enabled ones, with their quantity. An organization that is not self-serve only sees the add-ons assigned to it.",
+        "security": [
+          {
+            "personal_access_token": []
+          },
+          {
+            "oauth2": [
+              "read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Offset"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of add-ons",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Pagination"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "results": {
+                          "type": "array",
+                          "description": "Items of the current page.",
+                          "items": {
+                            "$ref": "#/components/schemas/Addon"
+                          }
+                        }
+                      },
+                      "required": [
+                        "results"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "invalid_token": {
+                    "value": {
+                      "message": "The provided token is invalid.",
+                      "code": "invalid_token",
+                      "type": "auth",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#invalid_token"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "project_not_found": {
+                    "value": {
+                      "message": "Project not found.",
+                      "code": "project_not_found",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_not_found"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "HTTP request",
+            "source": "curl \\\n  -X GET 'https://api.meilisearch.com/api/v2/projects/343/addons' \\\n  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'"
+          }
+        ]
+      }
+    },
+    "/api/v2/projects/{projectId}/addons/{key}": {
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "schema": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Id of the project.",
+          "required": true
+        },
+        {
+          "name": "key",
+          "in": "path",
+          "schema": {
+            "type": "string"
+          },
+          "description": "The `key` of the add-on, as returned by the add-ons list.",
+          "required": true
+        }
+      ],
+      "get": {
+        "summary": "Get project addon",
+        "tags": [
+          "Addons"
+        ],
+        "operationId": "getProjectAddon",
+        "description": "Returns an add-on of a project, with its price and, when it is enabled, its state and quantity.",
+        "security": [
+          {
+            "personal_access_token": []
+          },
+          {
+            "oauth2": [
+              "read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Add-on",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Addon"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "invalid_token": {
+                    "value": {
+                      "message": "The provided token is invalid.",
+                      "code": "invalid_token",
+                      "type": "auth",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#invalid_token"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "project_not_found": {
+                    "value": {
+                      "message": "Project not found.",
+                      "code": "project_not_found",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_not_found"
+                    }
+                  },
+                  "addon_not_found": {
+                    "value": {
+                      "message": "Add-on not found.",
+                      "code": "addon_not_found",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#addon_not_found"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "HTTP request",
+            "source": "curl \\\n  -X GET 'https://api.meilisearch.com/api/v2/projects/343/addons/search_rules' \\\n  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'"
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Update project addon",
+        "tags": [
+          "Addons"
+        ],
+        "operationId": "updateProjectAddon",
+        "description": "Enables an add-on on a project, or changes the quantity or the config of the enabled one. The add-on is added to the organization subscription: the organization must be self-serve and have its billing information. Enabling runs in the background: the `state` is `provisioning` until it is done. A field left out keeps its current value. Only the team owner or the organization owner can change add-ons.",
+        "security": [
+          {
+            "personal_access_token": []
+          },
+          {
+            "oauth2": [
+              "write"
+            ]
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Add-on enabled or updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Addon"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "invalid_quantity": {
+                    "value": {
+                      "message": "`quantity` must be an integer of at least 1.",
+                      "code": "invalid_quantity",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#invalid_quantity",
+                      "details": [
+                        {
+                          "field": "quantity",
+                          "code": "invalid",
+                          "message": "`quantity` must be an integer of at least 1."
+                        }
+                      ]
+                    }
+                  },
+                  "invalid_config": {
+                    "value": {
+                      "message": "`config` must be an object.",
+                      "code": "invalid_config",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#invalid_config",
+                      "details": [
+                        {
+                          "field": "config",
+                          "code": "invalid",
+                          "message": "`config` must be an object."
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "invalid_token": {
+                    "value": {
+                      "message": "The provided token is invalid.",
+                      "code": "invalid_token",
+                      "type": "auth",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#invalid_token"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "forbidden": {
+                    "value": {
+                      "message": "You are not allowed to perform this action.",
+                      "code": "forbidden",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#forbidden"
+                    }
+                  },
+                  "organization_not_self_serve": {
+                    "value": {
+                      "message": "Only self-serve organizations can perform this action.",
+                      "code": "organization_not_self_serve",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#organization_not_self_serve"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "project_not_found": {
+                    "value": {
+                      "message": "Project not found.",
+                      "code": "project_not_found",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_not_found"
+                    }
+                  },
+                  "addon_not_found": {
+                    "value": {
+                      "message": "Add-on not found.",
+                      "code": "addon_not_found",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#addon_not_found"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "project_billing_information_missing": {
+                    "value": {
+                      "message": "The organization has no billing information. Add a payment method and a billing address in the dashboard first.",
+                      "code": "project_billing_information_missing",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_information_missing"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "example": 2,
+                    "description": "Number of units, for `per_unit` add-ons. Defaults to 1 when enabling."
+                  },
+                  "config": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Settings of the add-on. Defaults to an empty object when enabling. `included_quantity` is set by Meilisearch and can not be changed."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "HTTP request",
+            "source": "curl \\\n  -X PATCH 'https://api.meilisearch.com/api/v2/projects/343/addons/search_rules' \\\n  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN' \\\n  -H 'Content-Type: application/json' \\\n  --data-binary '{\n    \"quantity\": 2\n  }'"
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Remove project addon",
+        "tags": [
+          "Addons"
+        ],
+        "operationId": "removeProjectAddon",
+        "description": "Removes an add-on from a project. An add-on billed without proration stays active until the end of the billing period (`state` `scheduled_for_disabled` until `activeEndsAt`), the others end now. Only the team owner or the organization owner can change add-ons.",
+        "security": [
+          {
+            "personal_access_token": []
+          },
+          {
+            "oauth2": [
+              "write"
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Add-on removed"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "invalid_token": {
+                    "value": {
+                      "message": "The provided token is invalid.",
+                      "code": "invalid_token",
+                      "type": "auth",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#invalid_token"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "forbidden": {
+                    "value": {
+                      "message": "You are not allowed to perform this action.",
+                      "code": "forbidden",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#forbidden"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "project_not_found": {
+                    "value": {
+                      "message": "Project not found.",
+                      "code": "project_not_found",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_not_found"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "addon_not_enabled": {
+                    "value": {
+                      "message": "The add-on is not enabled on this project.",
+                      "code": "addon_not_enabled",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#addon_not_enabled"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "HTTP request",
+            "source": "curl \\\n  -X DELETE 'https://api.meilisearch.com/api/v2/projects/343/addons/search_rules' \\\n  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'"
           }
         ]
       }
@@ -947,7 +1489,7 @@
           "Projects"
         ],
         "operationId": "rotateProjectMasterKey",
-        "description": "Generates a new master key and restarts the instance to apply it. The previous master key and every API key derived from it stop working.",
+        "description": "Generates a new master key and restarts the instance to apply it. The previous master key and every API key derived from it stop working.\n\nDo not retry blindly: every request generates a new master key and restarts the instance again. After an uncertain result, read the current key with `GET /api/v2/projects/{projectId}/master-key`.",
         "security": [
           {
             "personal_access_token": []
@@ -960,7 +1502,7 @@
         ],
         "responses": {
           "202": {
-            "description": "Master key rotated, instance restarting",
+            "description": "Master key rotated, instance restarting. The project `status` stays `running` during the restart: send requests to the instance with the new master key until they succeed",
             "content": {
               "application/json": {
                 "schema": {
@@ -1078,7 +1620,7 @@
           "Projects"
         ],
         "operationId": "changeProjectPlan",
-        "description": "Moves a project to another resource, which sets its machine size and plan. The change runs in the background: the project `status` is `changing_plan` until it is done. Only the team owner or the organization owner can change the plan.",
+        "description": "Moves a project to another resource, which sets its machine size and plan. The change runs in the background: the project `status` is `changing_plan` until it is done. Only the team owner or the organization owner can change the plan.\n\nRetrying is safe: a second request is rejected while the change runs (`change_plan_action_in_progress`) or once the project has this resource (`change_plan_resource_invalid`).",
         "security": [
           {
             "personal_access_token": []
@@ -1092,7 +1634,7 @@
         "parameters": [],
         "responses": {
           "202": {
-            "description": "Plan change started",
+            "description": "Plan change started. Poll `GET /api/v2/projects/{projectId}` until `status` is `running`, or `failed` if the change failed",
             "content": {
               "application/json": {
                 "schema": {
@@ -1136,7 +1678,7 @@
                   },
                   "organization_not_self_serve": {
                     "value": {
-                      "message": "Operation not allowed",
+                      "message": "Only self-serve organizations can perform this action.",
                       "code": "organization_not_self_serve",
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#organization_not_self_serve"
@@ -1221,7 +1763,7 @@
                   },
                   "project_billing_information_missing": {
                     "value": {
-                      "message": "Missing billing information",
+                      "message": "The organization has no billing information. Add a payment method and a billing address in the dashboard first.",
                       "code": "project_billing_information_missing",
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_information_missing"
@@ -1263,7 +1805,7 @@
                   "resourceId": {
                     "type": "integer",
                     "example": 12,
-                    "description": "Id of the new resource, as listed by `GET /resources`."
+                    "description": "Id of the new resource, as listed by `GET /resources`.\n\nXS resources are for staging and development: they are only monitored during working hours. Use S or larger for production."
                   }
                 }
               }
@@ -1276,6 +1818,483 @@
             "lang": "cURL",
             "label": "HTTP request",
             "source": "curl \\\n  -X PATCH 'https://api.meilisearch.com/api/v2/projects/343/plan' \\\n  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN' \\\n  -H 'Content-Type: application/json' \\\n  --data-binary '{\n    \"resourceId\": 4\n  }'"
+          }
+        ]
+      }
+    },
+    "/api/v2/projects/{projectId}/search-rules/{uid}": {
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "schema": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Id of the project.",
+          "required": true
+        },
+        {
+          "name": "uid",
+          "in": "path",
+          "schema": {
+            "type": "string"
+          },
+          "description": "Unique identifier of the rule.",
+          "required": true
+        }
+      ],
+      "patch": {
+        "summary": "Update search rule",
+        "tags": [
+          "Search rules"
+        ],
+        "operationId": "updateSearchRule",
+        "description": "Creates or updates a search rule of a project, with the body of the Meilisearch `PATCH /dynamic-search-rules/{uid}` route: a field left out keeps its current value. Turns on the `dynamicSearchRules` experimental feature of the instance when it is off. Activating a rule is refused once the active rules of the project reach its quota (see `GET /projects/{projectId}/search-rules/quota`). Read the rules from the instance itself. The project must be running Meilisearch v1.50 or later.",
+        "security": [
+          {
+            "personal_access_token": []
+          },
+          {
+            "oauth2": [
+              "write"
+            ]
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Change enqueued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EngineTask"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unknown_field": {
+                    "value": {
+                      "message": "The request body contains a field this route does not accept.",
+                      "code": "unknown_field",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#unknown_field",
+                      "details": [
+                        {
+                          "field": "priority",
+                          "code": "unknown",
+                          "message": "The request body contains a field this route does not accept."
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "invalid_token": {
+                    "value": {
+                      "message": "The provided token is invalid.",
+                      "code": "invalid_token",
+                      "type": "auth",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#invalid_token"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "search_rules_free_limit_reached": {
+                    "value": {
+                      "message": "All the free active search rules of the project are used. Enable the `search_rules` add-on to activate more.",
+                      "code": "search_rules_free_limit_reached",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#search_rules_free_limit_reached"
+                    }
+                  },
+                  "search_rules_active_limit_reached": {
+                    "value": {
+                      "message": "All the active search rules of the project are used. Deactivate a rule or add `search_rules_extra` packs to activate more.",
+                      "code": "search_rules_active_limit_reached",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#search_rules_active_limit_reached"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "project_not_found": {
+                    "value": {
+                      "message": "Project not found.",
+                      "code": "project_not_found",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_not_found"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "search_rule_invalid": {
+                    "value": {
+                      "message": "Meilisearch refused the search rule.",
+                      "code": "search_rule_invalid",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#search_rule_invalid"
+                    }
+                  },
+                  "search_rules_version_unsupported": {
+                    "value": {
+                      "message": "Search rules need Meilisearch v1.50 or later. Update the project version first.",
+                      "code": "search_rules_version_unsupported",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#search_rules_version_unsupported"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Locked",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "project_not_running": {
+                    "value": {
+                      "message": "The project must be running.",
+                      "code": "project_not_running",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_not_running"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Description of the rule.",
+                    "example": "Black Friday deals"
+                  },
+                  "precedence": {
+                    "type": "integer",
+                    "nullable": true,
+                    "example": 0,
+                    "description": "Order among the rules: a lower one wins over a higher one."
+                  },
+                  "active": {
+                    "type": "boolean",
+                    "description": "Whether the rule applies.",
+                    "example": true
+                  },
+                  "conditions": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "When the rule applies, as Meilisearch takes them.",
+                    "example": {
+                      "query": {
+                        "isEmpty": true
+                      }
+                    }
+                  },
+                  "actions": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    ],
+                    "description": "What the rule does, as Meilisearch takes them: an object of `pin` and `scale` actions from Meilisearch v1.54, an array of `{ selector, action }` pins before.",
+                    "example": {
+                      "pin": [
+                        {
+                          "indexUid": "products",
+                          "id": "42",
+                          "position": 0
+                        }
+                      ],
+                      "scale": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "HTTP request",
+            "source": "curl \\\n  -X PATCH 'https://api.meilisearch.com/api/v2/projects/343/search-rules/black-friday' \\\n  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN' \\\n  -H 'Content-Type: application/json' \\\n  --data-binary '{\n    \"description\": \"Black Friday deals\",\n    \"active\": true,\n    \"conditions\": {\n      \"query\": { \"isEmpty\": true }\n    },\n    \"actions\": {\n      \"pin\": [{ \"indexUid\": \"products\", \"id\": \"42\", \"position\": 0 }],\n      \"scale\": []\n    }\n  }'"
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Delete search rule",
+        "tags": [
+          "Search rules"
+        ],
+        "operationId": "deleteSearchRule",
+        "description": "Deletes a search rule of a project. The deletion is enqueued even when the rule does not exist: read the task to know its outcome. The project must be running Meilisearch v1.50 or later.",
+        "security": [
+          {
+            "personal_access_token": []
+          },
+          {
+            "oauth2": [
+              "write"
+            ]
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Deletion enqueued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EngineTask"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "invalid_token": {
+                    "value": {
+                      "message": "The provided token is invalid.",
+                      "code": "invalid_token",
+                      "type": "auth",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#invalid_token"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "project_not_found": {
+                    "value": {
+                      "message": "Project not found.",
+                      "code": "project_not_found",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_not_found"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Locked",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "project_not_running": {
+                    "value": {
+                      "message": "The project must be running.",
+                      "code": "project_not_running",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_not_running"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "HTTP request",
+            "source": "curl \\\n  -X DELETE 'https://api.meilisearch.com/api/v2/projects/343/search-rules/black-friday' \\\n  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'"
+          }
+        ]
+      }
+    },
+    "/api/v2/projects/{projectId}/search-rules/quota": {
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "schema": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Id of the project.",
+          "required": true
+        }
+      ],
+      "get": {
+        "summary": "Get search rules quota",
+        "tags": [
+          "Search rules"
+        ],
+        "operationId": "getSearchRulesQuota",
+        "description": "Returns how many search rules of a project are active, and how many can be. Enable the `search_rules` add-on, then add `search_rules_extra` packs, to raise the limit.",
+        "security": [
+          {
+            "personal_access_token": []
+          },
+          {
+            "oauth2": [
+              "read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search rules quota",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchRulesQuota"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "invalid_token": {
+                    "value": {
+                      "message": "The provided token is invalid.",
+                      "code": "invalid_token",
+                      "type": "auth",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#invalid_token"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "project_not_found": {
+                    "value": {
+                      "message": "Project not found.",
+                      "code": "project_not_found",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_not_found"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Locked",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "project_not_running": {
+                    "value": {
+                      "message": "The project must be running.",
+                      "code": "project_not_running",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_not_running"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "HTTP request",
+            "source": "curl \\\n  -X GET 'https://api.meilisearch.com/api/v2/projects/343/search-rules/quota' \\\n  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN'"
           }
         ]
       }
@@ -1462,7 +2481,7 @@
           "Projects"
         ],
         "operationId": "upgradeProjectVersion",
-        "description": "Upgrades a project to a newer Meilisearch version. The upgrade runs in the background: the project `status` is `updating` until it is done. Downgrades are not supported: once upgraded, a project cannot go back to an older version. The project must be `running`.",
+        "description": "Upgrades a project to a newer Meilisearch version. The upgrade runs in the background: the project `status` is `updating` until it is done. Downgrades are not supported: once upgraded, a project cannot go back to an older version. The project must be `running`.\n\nRetrying is safe: a second request is rejected while the upgrade runs (`project_cannot_be_updated`) or once the project runs this version (`project_update_same_version`).",
         "security": [
           {
             "personal_access_token": []
@@ -1476,7 +2495,7 @@
         "parameters": [],
         "responses": {
           "202": {
-            "description": "Version upgrade started",
+            "description": "Version upgrade started. Poll `GET /api/v2/projects/{projectId}` until `status` is `running`, or `update_failed` if the upgrade failed",
             "content": {
               "application/json": {
                 "schema": {
@@ -1798,7 +2817,7 @@
           "Projects"
         ],
         "operationId": "createProject",
-        "description": "Creates a Meilisearch project in a team. The response contains the master key. The instance is deployed in the background: its `status` is `creating` until it is `running`.",
+        "description": "Creates a Meilisearch project in a team. The response contains the master key. The instance is deployed in the background: its `status` is `creating` until it is `running`.\n\nRetrying is safe: project names are unique in a team, so a second request with the same `name` is rejected. After an uncertain result, list the projects to find it.",
         "security": [
           {
             "personal_access_token": []
@@ -1888,6 +2907,14 @@
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_limit_reached"
                     }
+                  },
+                  "organization_not_self_serve": {
+                    "value": {
+                      "message": "Only self-serve organizations can perform this action.",
+                      "code": "organization_not_self_serve",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#organization_not_self_serve"
+                    }
                   }
                 },
                 "schema": {
@@ -1903,10 +2930,42 @@
                 "examples": {
                   "project_billing_information_missing": {
                     "value": {
-                      "message": "Missing billing information",
+                      "message": "The organization has no billing information. Add a payment method and a billing address in the dashboard first.",
                       "code": "project_billing_information_missing",
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_information_missing"
+                    }
+                  },
+                  "project_payment_method_missing": {
+                    "value": {
+                      "message": "The organization has no payment method. Add one in the dashboard first.",
+                      "code": "project_payment_method_missing",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_payment_method_missing"
+                    }
+                  },
+                  "project_billing_address_missing": {
+                    "value": {
+                      "message": "The organization has no billing address. Add one in the dashboard first.",
+                      "code": "project_billing_address_missing",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#project_billing_address_missing"
+                    }
+                  },
+                  "user_not_verified": {
+                    "value": {
+                      "message": "User email not verified",
+                      "code": "user_not_verified",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#user_not_verified"
+                    }
+                  },
+                  "user_not_entitled_to_free_trial": {
+                    "value": {
+                      "message": "Cannot create a free trial project",
+                      "code": "user_not_entitled_to_free_trial",
+                      "type": "invalid_request",
+                      "link": "https://www.meilisearch.com/docs/reference/management-api-errors#user_not_entitled_to_free_trial"
                     }
                   },
                   "project_version_invalid": {
@@ -1991,7 +3050,7 @@
                   "resourceId": {
                     "type": "integer",
                     "example": 7,
-                    "description": "Id of a resource, as listed by `GET /resources`. Sets the region, machine size, and plan."
+                    "description": "Id of a resource, as listed by `GET /resources`. Sets the region, machine size, and plan.\n\nXS resources are for staging and development: they are only monitored during working hours. Use S or larger for production."
                   },
                   "msVersion": {
                     "type": "string",
@@ -2119,7 +3178,7 @@
           "Projects"
         ],
         "operationId": "updateProject",
-        "description": "Renames a project. To change its plan or its Meilisearch version, use the dedicated routes.",
+        "description": "Renames a project. To change its plan or its Meilisearch version, use the dedicated routes.\n\nThe request is idempotent: sending it again with the same body gives the same result.",
         "security": [
           {
             "personal_access_token": []
@@ -2331,7 +3390,7 @@
                   },
                   "organization_not_self_serve": {
                     "value": {
-                      "message": "Operation not allowed",
+                      "message": "Only self-serve organizations can perform this action.",
                       "code": "organization_not_self_serve",
                       "type": "invalid_request",
                       "link": "https://www.meilisearch.com/docs/reference/management-api-errors#organization_not_self_serve"
@@ -2539,7 +3598,7 @@
           "Resources"
         ],
         "operationId": "listResources",
-        "description": "Lists the machine sizes and plans you can create a project with or move a project to, with the pricing of public plans.",
+        "description": "Lists the machine sizes and plans you can create a project with or move a project to, with the pricing of public plans.\n\nFor S resources and larger, our team is alerted automatically, 24/7, if the service becomes unavailable. XS resources are for staging and development: they are only monitored during working hours.",
         "security": [
           {
             "personal_access_token": []
@@ -2775,7 +3834,7 @@
           "Teams"
         ],
         "operationId": "inviteTeamMember",
-        "description": "Adds a user to a team by email and notifies them. A user without a Meilisearch Cloud account stays a pending invitation until they sign up. Only the team owner or the organization owner can add members.",
+        "description": "Adds a user to a team by email and notifies them. A user without a Meilisearch Cloud account stays a pending invitation until they sign up. Only the team owner or the organization owner can add members.\n\nRetrying is safe: a second request for the same email is rejected with `team_user_already_invited` or `team_user_is_member_already`.",
         "security": [
           {
             "personal_access_token": []
@@ -3232,7 +4291,7 @@
           "Teams"
         ],
         "operationId": "createTeam",
-        "description": "Creates a team in an organization, owned by the authenticated user. Only the organization owner can create teams.",
+        "description": "Creates a team in an organization, owned by the authenticated user. Only the organization owner can create teams.\n\nDo not retry blindly: team names are not unique, so a second request creates a second team. After an uncertain result, list the teams to check whether it was created.",
         "security": [
           {
             "personal_access_token": []
@@ -3538,7 +4597,7 @@
           "Teams"
         ],
         "operationId": "updateTeam",
-        "description": "Renames a team or transfers its ownership to one of its members. Only the team owner or the organization owner can update it.",
+        "description": "Renames a team or transfers its ownership to one of its members. Only the team owner or the organization owner can update it.\n\nThe request is idempotent: sending it again with the same body gives the same result.",
         "security": [
           {
             "personal_access_token": []
@@ -4263,6 +5322,11 @@
             "description": "Number of vCPUs of the machine.",
             "example": 0.5
           },
+          "productionReady": {
+            "type": "boolean",
+            "example": false,
+            "description": "`false` when the resource is for staging and development: it is only monitored during working hours. Our team is alerted automatically, 24/7, if a production-ready resource becomes unavailable."
+          },
           "fullPlan": {
             "type": "object",
             "nullable": true,
@@ -4303,7 +5367,8 @@
           "id",
           "name",
           "plan",
-          "regionId"
+          "regionId",
+          "productionReady"
         ]
       },
       "Region": {
@@ -4651,6 +5716,214 @@
           "unit",
           "unitPrice",
           "amount"
+        ]
+      },
+      "Addon": {
+        "type": "object",
+        "description": "An add-on a project can enable, and its state on the project.",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Stable identifier of the add-on, used in its URL.",
+            "example": "search_rules"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the add-on.",
+            "example": "Search Rules"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true,
+            "description": "Description of the add-on.",
+            "example": "Pin, boost or hide documents for some searches."
+          },
+          "pricingModel": {
+            "type": "string",
+            "enum": [
+              "flat",
+              "per_unit",
+              "metered"
+            ],
+            "example": "per_unit",
+            "description": "How the add-on is billed: `flat` per add-on, `per_unit` per unit of `quantity`, or `metered` on usage."
+          },
+          "groupKey": {
+            "type": "string",
+            "nullable": true,
+            "example": "search_rules",
+            "description": "Group of add-ons it belongs to. `null` for a standalone add-on."
+          },
+          "groupRole": {
+            "type": "string",
+            "enum": [
+              "standalone",
+              "primary",
+              "secondary"
+            ],
+            "example": "primary",
+            "description": "Role in its group. Enabling a `primary` add-on enables its `secondary` ones, and removing it removes them."
+          },
+          "price": {
+            "type": "object",
+            "nullable": true,
+            "description": "Price of the add-on: the one it is billed at when enabled, otherwise the one it would be billed at. `null` when it has no price for this project.",
+            "properties": {
+              "unitAmount": {
+                "type": "integer",
+                "description": "Price of one unit, in cents of USD.",
+                "example": 40000
+              },
+              "includedQuantity": {
+                "type": "integer",
+                "nullable": true,
+                "example": 100,
+                "description": "Items included in each unit, e.g. rules per pack."
+              },
+              "interval": {
+                "type": "string",
+                "description": "Billing interval.",
+                "example": "month"
+              }
+            },
+            "required": [
+              "unitAmount",
+              "includedQuantity",
+              "interval"
+            ]
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the add-on is enabled on the project.",
+            "example": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true,
+            "example": "active",
+            "enum": [
+              "provisioning",
+              "active",
+              "scheduled_for_disabled",
+              "terminating",
+              "disabled",
+              null
+            ],
+            "description": "State of the add-on on the project. `provisioning` while it is being enabled, `scheduled_for_disabled` until `activeEndsAt` after its removal. `null` when it is not enabled."
+          },
+          "quantity": {
+            "type": "integer",
+            "nullable": true,
+            "example": 1,
+            "description": "Number of units billed. `null` when the add-on is not enabled."
+          },
+          "targetQuantity": {
+            "type": "integer",
+            "nullable": true,
+            "example": 1,
+            "description": "Number of units from the next billing period, when a decrease waits for it. `null` when the add-on is not enabled."
+          },
+          "config": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true,
+            "description": "Settings of the add-on. `null` when it is not enabled."
+          },
+          "enabledAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2026-11-02T10:00:00Z",
+            "description": "Date the add-on became active. `null` until then."
+          },
+          "activeEndsAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": null,
+            "description": "Date a removed add-on ends at. `null` unless it was removed."
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "description",
+          "pricingModel",
+          "groupKey",
+          "groupRole",
+          "price",
+          "enabled",
+          "state",
+          "quantity",
+          "targetQuantity",
+          "config",
+          "enabledAt",
+          "activeEndsAt"
+        ]
+      },
+      "SearchRulesQuota": {
+        "type": "object",
+        "description": "Active search rules of a project, and how many can be. Inactive rules are not limited.",
+        "properties": {
+          "activeRules": {
+            "type": "integer",
+            "description": "Number of active rules.",
+            "example": 2
+          },
+          "activeRulesLimit": {
+            "type": "integer",
+            "example": 3,
+            "description": "Maximum number of active rules: 3 without the `search_rules` add-on, otherwise the rules of its pack and of the `search_rules_extra` packs."
+          },
+          "addonEnabled": {
+            "type": "boolean",
+            "description": "Whether the `search_rules` add-on is enabled.",
+            "example": false
+          }
+        },
+        "required": [
+          "activeRules",
+          "activeRulesLimit",
+          "addonEnabled"
+        ]
+      },
+      "EngineTask": {
+        "type": "object",
+        "description": "Task the Meilisearch engine enqueued for the change, as it returns it. Follow it with the `GET /tasks/{taskUid}` route of the instance.",
+        "properties": {
+          "taskUid": {
+            "type": "integer",
+            "description": "Id of the task on the instance.",
+            "example": 42
+          },
+          "indexUid": {
+            "type": "string",
+            "nullable": true,
+            "description": "Index of the task. `null` for a rule.",
+            "example": null
+          },
+          "status": {
+            "type": "string",
+            "description": "Status of the task.",
+            "example": "enqueued"
+          },
+          "type": {
+            "type": "string",
+            "description": "Type of the task.",
+            "example": "dynamicSearchRuleUpdate"
+          },
+          "enqueuedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date the task was enqueued.",
+            "example": "2026-11-02T10:00:00Z"
+          }
+        },
+        "required": [
+          "taskUid",
+          "status",
+          "type",
+          "enqueuedAt"
         ]
       },
       "ProjectCost": {

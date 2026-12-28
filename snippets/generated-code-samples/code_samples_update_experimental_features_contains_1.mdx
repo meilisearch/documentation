@@ -9,4 +9,35 @@ curl \
     "containsFilter": true
   }'
 ```
+
+```javascript JS
+client.updateExperimentalFeatures({
+  containsFilter: true
+})
+```
+
+```python Python
+client.update_experimental_features({'containsFilter': True})
+```
+
+```java Java
+client.experimentalFeatures(Map.of("containsFilter", true));
+```
+
+```ruby Ruby
+client.update_experimental_features(contains_filter: true)
+```
+
+```go Go
+client.ExperimentalFeatures().SetContainsFilter(true).Update(context.Background())
+```
+
+```rust Rust
+let mut features = ExperimentalFeatures::new(&client);
+features.set_contains_filter(true);
+let res = features
+  .update()
+  .await
+  .unwrap();
+```
 </CodeGroup>

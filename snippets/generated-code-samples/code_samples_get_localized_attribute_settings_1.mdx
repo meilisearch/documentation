@@ -27,12 +27,12 @@ client.index('INDEX_NAME').localized_attributes
 ```
 
 ```go Go
-client.index("INDEX_NAME").GetLocalizedAttributes()
+client.Index("INDEX_NAME").GetLocalizedAttributes(context.Background())
 ```
 
 ```rust Rust
 let localized_attributes: Option<Vec<LocalizedAttributes>> = client
-  .index("books")
+  .index("INDEX_NAME")
   .get_localized_attributes()
   .await
   .unwrap();

@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --q 'science fiction' --sort rating.users:asc
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/books/search' \
@@ -9,13 +16,6 @@ curl \
     "q": "science fiction",
     "sort": ["rating.users:asc"]
   }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --q 'science fiction' --sort rating.users:asc
 ```
 
 ```javascript JS
@@ -44,7 +44,7 @@ client.index('books').search('science fiction', { sort: ['rating.users:asc'] })
 ```
 
 ```go Go
-resp, err := client.Index("books").Search("science fiction", &meilisearch.SearchRequest{
+resp, err := client.Index("books").Search(context.Background(), "science fiction", &meilisearch.SearchRequest{
   Sort: []string{
     "rating.users:asc",
   },
@@ -57,7 +57,7 @@ await client.Index("books").SearchAsync<Book>("science fiction", sort);
 ```
 
 ```rust Rust
-let results: SearchResults<Books> = client
+let results: SearchResults<Book> = client
   .index("books")
   .search()
   .with_query("science fiction")
@@ -84,7 +84,7 @@ client.index("books").search(searchParameters) { (result: Result<Searchable<Mete
 
 ```dart Dart
 await client
-    .index('movie_ratings')
-    .search('thriller', SearchQuery(sort: ['rating.users:asc']));
+    .index('books')
+    .search('science fiction', SearchQuery(sort: ['rating.users:asc']));
 ```
 </CodeGroup>

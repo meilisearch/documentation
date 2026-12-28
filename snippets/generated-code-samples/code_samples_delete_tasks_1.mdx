@@ -1,15 +1,15 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X DELETE 'MEILISEARCH_URL/tasks?uids=1,2' \
-  -H 'Authorization: Bearer API_KEY'
-```
-
 ```bash CLI
 meili task delete \
   --project-url MEILISEARCH_URL --project-api-key API_KEY \
   --ids 1,2 --yes
+```
+
+```bash cURL
+curl \
+  -X DELETE 'MEILISEARCH_URL/tasks?uids=1,2' \
+  -H 'Authorization: Bearer API_KEY'
 ```
 
 ```javascript JS
@@ -25,7 +25,7 @@ $client->deleteTasks((new DeleteTasksQuery())->setUids([1, 2]));
 ```
 
 ```java Java
-DeleteTasksQuery query = new DeleteTasksQuery().setUids(new int[] {1, 2})
+DeleteTasksQuery query = new DeleteTasksQuery().setUids(new int[] {1, 2});
 client.deleteTasks(query);
 ```
 
@@ -34,9 +34,9 @@ client.delete_tasks(uids: [1, 2])
 ```
 
 ```go Go
-client.DeleteTaks(&meilisearch.DeleteTasksQuery{
+client.DeleteTasks(context.Background(), &meilisearch.DeleteTasksQuery{
   UIDS: []int64{1, 2},
-});
+})
 ```
 
 ```csharp C#
@@ -45,7 +45,7 @@ await client.DeleteTasksAsync(new DeleteTasksQuery { Uids = new List<int> { 1, 2
 
 ```rust Rust
 let mut query = tasks::TasksDeleteQuery::new(&client);
-query.with_uids([1, 2]);
+query.with_uids(&[1, 2]);
 
 let res = client.delete_tasks_with(&query).await.unwrap();
 ```

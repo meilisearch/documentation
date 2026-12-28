@@ -1,0 +1,62 @@
+<CodeGroup>
+
+```bash CLI
+meili document add \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --custom-metadata batch-2026-03-daily-update \
+  --data '[
+    { "id": 1, "title": "Movie One" },
+    { "id": 2, "title": "Movie Two" }
+  ]'
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/movies/documents?customMetadata=batch-2026-03-daily-update' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '[
+    { "id": 1, "title": "Movie One" },
+    { "id": 2, "title": "Movie Two" }
+  ]'
+```
+
+```javascript JS
+client.index('movies').addDocuments([
+  { id: 1, title: 'Movie One' },
+  { id: 2, title: 'Movie Two' }
+], { customMetadata: 'batch-2026-03-daily-update' })
+```
+
+```python Python
+client.index('movies').add_documents([
+  {'id': 1, 'title': 'Movie One'},
+  {'id': 2, 'title': 'Movie Two'}
+], metadata='batch-2026-03-daily-update')
+```
+
+```php PHP
+$client->index('movies')->addDocuments([
+  ['id' => 1, 'title' => 'Movie One'],
+  ['id' => 2, 'title' => 'Movie Two']
+], customMetadata: 'batch-2026-03-daily-update');
+```
+
+```java Java
+client.index("movies").addDocuments("["
+  + "{\"id\": 1, \"title\": \"Movie One\"},"
+  + "{\"id\": 2, \"title\": \"Movie Two\"}"
+  + "]", null, null, "batch-2026-03-daily-update");
+```
+
+```go Go
+documents := []map[string]interface{}{
+  {"id": 1, "title": "Movie One"},
+  {"id": 2, "title": "Movie Two"},
+}
+client.Index("movies").AddDocuments(context.Background(), documents, &meilisearch.DocumentOptions{
+  TaskCustomMetadata: "batch-2026-03-daily-update",
+})
+```
+</CodeGroup>

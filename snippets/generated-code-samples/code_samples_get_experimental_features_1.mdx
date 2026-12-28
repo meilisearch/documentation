@@ -15,11 +15,11 @@ client.experimental_features
 ```
 
 ```go Go
-client.ExperimentalFeatures().Get()
+client.ExperimentalFeatures().Get(context.Background())
 ```
 
 ```rust Rust
-let client = Client::new("MEILISEARCH_URL", Some("apiKey"));
+let client = Client::new("MEILISEARCH_URL", Some("apiKey")).unwrap();
 let features = ExperimentalFeatures::new(&client);
 let res = features
   .get()

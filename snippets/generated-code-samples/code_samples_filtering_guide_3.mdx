@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movie_ratings \
+  --q 'Planet of the Apes' \
+  --filter 'release_date > 1577884550 AND (NOT director = "Tim Burton")'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movie_ratings/search' \
@@ -8,15 +16,7 @@ curl \
   --data-binary '{
     "q": "Planet of the Apes",
     "filter": "release_date > 1577884550 AND (NOT director = \"Tim Burton\")"
-  }' \
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movie_ratings \
-  --q 'Planet of the Apes' \
-  --filter 'release_date > 1577884550 AND (NOT director = "Tim Burton")'
+  }'
 ```
 
 ```javascript JS
@@ -27,7 +27,7 @@ client.index('movie_ratings').search('Planet of the Apes', {
 
 ```python Python
 client.index('movie_ratings').search('Planet of the Apes', {
-  'filter': 'release_date > 1577884550 AND (NOT director = "Tim Burton"))'
+  'filter': 'release_date > 1577884550 AND (NOT director = "Tim Burton")'
 })
 ```
 
@@ -49,7 +49,7 @@ client.index('movie_ratings').search('Planet of the Apes', {
 ```
 
 ```go Go
-resp, err := client.Index("movie_ratings").Search("Planet of the Apes", &meilisearch.SearchRequest{
+resp, err := client.Index("movie_ratings").Search(context.Background(), "Planet of the Apes", &meilisearch.SearchRequest{
   Filter: "release_date > 1577884550 AND (NOT director = \"Tim Burton\")",
 })
 ```
@@ -73,7 +73,8 @@ let results: SearchResults<Movie> = client
 ```swift Swift
 let searchParameters = SearchParameters(
     query: "Planet of the Apes",
-    filter: "release_date > 1577884550 AND (NOT director = \"Tim Burton\"))
+    filter: "release_date > 1577884550 AND (NOT director = \"Tim Burton\")"
+)
 client.index("movie_ratings").search(searchParameters) { (result: Result<Searchable<Movie>, Swift.Error>) in
     switch result {
     case .success(let searchResult):

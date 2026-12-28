@@ -23,7 +23,7 @@ client.index('INDEX_UID').facet_search_setting
 ```
 
 ```go Go
-client.Index("books").GetFacetSearch()
+client.Index("books").GetFacetSearch(context.Background())
 ```
 
 ```csharp C#
@@ -36,5 +36,9 @@ let facet_search: bool = client
   .get_facet_search()
   .await
   .unwrap();
+```
+
+```swift Swift
+let facetSearch = try await self.client.index("books").getFacetSearch()
 ```
 </CodeGroup>

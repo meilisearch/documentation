@@ -1,15 +1,15 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X POST 'MEILISEARCH_URL/tasks/cancel?uids=1,2' \
-  -H 'Authorization: Bearer API_KEY'
-```
-
 ```bash CLI
 meili task cancel \
   --project-url MEILISEARCH_URL --project-api-key API_KEY \
   --ids 1,2
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/tasks/cancel?uids=1,2' \
+  -H 'Authorization: Bearer API_KEY'
 ```
 
 ```javascript JS
@@ -25,7 +25,7 @@ $client->cancelTasks((new CancelTasksQuery())->setUids([1, 2]));
 ```
 
 ```java Java
-CancelTasksQuery query = new CancelTasksQuery().setUids(new int[] {1, 2})
+CancelTasksQuery query = new CancelTasksQuery().setUids(new int[] {1, 2});
 client.cancelTasks(query);
 ```
 
@@ -34,9 +34,9 @@ client.cancel_tasks(uids: [1, 2])
 ```
 
 ```go Go
-client.CancelTasks(&meilisearch.CancelTasksQuery{
+client.CancelTasks(context.Background(), &meilisearch.CancelTasksQuery{
   UIDS: []int64{1, 2},
-});
+})
 ```
 
 ```csharp C#
@@ -45,9 +45,9 @@ await client.CancelTasksAsync(new CancelTasksQuery { Uids = new List<int> { 1, 2
 
 ```rust Rust
 let mut query = tasks::TasksCancelQuery::new(&client);
-query.with_uids([1, 2]);
+query.with_uids(&[1, 2]);
 
-let res = client.cancel_task_with(&query).await.unwrap();
+let res = client.cancel_tasks_with(&query).await.unwrap();
 ```
 
 ```swift Swift

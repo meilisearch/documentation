@@ -1,0 +1,113 @@
+<CodeGroup>
+
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --q classic --filter 'genres = Classics' \
+  --facets genres,language,rating
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/books/search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "q": "classic",
+    "filter": "genres = Classics",
+    "facets": ["genres", "language", "rating"]
+  }'
+```
+
+```javascript JS
+client.index('books').search('classic', {
+  filter: 'genres = Classics',
+  facets: ['genres', 'language', 'rating']
+})
+```
+
+```python Python
+client.index('books').search('classic', {
+  'filter': 'genres = Classics',
+  'facets': ['genres', 'language', 'rating']
+})
+```
+
+```php PHP
+$client->index('books')->search('classic', [
+  'filter' => 'genres = Classics',
+  'facets' => ['genres', 'language', 'rating']
+]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("classic")
+  .filter(new String[] {"genres = Classics"})
+  .facets(new String[] {"genres", "language", "rating"})
+  .build();
+client.index("books").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('books').search('classic', {
+  filter: 'genres = Classics',
+  facets: ['genres', 'language', 'rating']
+})
+```
+
+```go Go
+client.Index("books").Search(context.Background(), "classic", &meilisearch.SearchRequest{
+  Filter: "genres = Classics",
+  Facets: []string{"genres", "language", "rating"},
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Filter = "genres = Classics",
+    Facets = new[] { "genres", "language", "rating" }
+};
+await client.Index("books").SearchAsync<Book>("classic", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Book> = client
+  .index("books")
+  .search()
+  .with_query("classic")
+  .with_filter("genres = Classics")
+  .with_facets(Selectors::Some(&["genres", "language", "rating"]))
+  .execute()
+  .await
+  .unwrap();
+```
+
+```swift Swift
+let searchParameters = SearchParameters(
+    query: "classic",
+    filter: "genres = Classics",
+    facets: ["genres", "language", "rating"]
+)
+client.index("books").search(searchParameters) { (result: Result<Searchable<Book>, Swift.Error>) in
+    switch result {
+    case .success(let searchResult):
+        print(searchResult)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('books').search(
+      'classic',
+      SearchQuery(
+        filter: 'genres = Classics',
+        facets: ['genres', 'language', 'rating'],
+      ),
+    );
+```
+</CodeGroup>

@@ -1,0 +1,105 @@
+<CodeGroup>
+
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --q 'comfortable running shoes' \
+  --hybrid '{"embedder":"text","semanticRatio":0.5}'
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/products/search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "q": "comfortable running shoes",
+    "hybrid": {
+      "embedder": "text",
+      "semanticRatio": 0.5
+    }
+  }'
+```
+
+```javascript JS
+client.index('products').search('comfortable running shoes', {
+  hybrid: {
+    embedder: 'text',
+    semanticRatio: 0.5
+  }
+})
+```
+
+```python Python
+client.index('products').search('comfortable running shoes', {
+  'hybrid': {
+    'embedder': 'text',
+    'semanticRatio': 0.5
+  }
+})
+```
+
+```php PHP
+$client->index('products')->search('comfortable running shoes', [
+  'hybrid' => [
+    'embedder' => 'text',
+    'semanticRatio' => 0.5
+  ]
+]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("comfortable running shoes")
+  .hybrid(Hybrid.builder().embedder("text").semanticRatio(0.5).build())
+  .build();
+client.index("products").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('products').search('comfortable running shoes', {
+  hybrid: { embedder: 'text', semanticRatio: 0.5 }
+})
+```
+
+```go Go
+client.Index("products").Search(context.Background(), "comfortable running shoes", &meilisearch.SearchRequest{
+  Hybrid: &meilisearch.SearchRequestHybrid{
+    Embedder:      "text",
+    SemanticRatio: meilisearch.FloatPtr(0.5),
+  },
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Hybrid = new HybridSearch { Embedder = "text", SemanticRatio = 0.5 }
+};
+await client.Index("products").SearchAsync<Product>("comfortable running shoes", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<serde_json::Value> = client
+  .index("products")
+  .search()
+  .with_query("comfortable running shoes")
+  .with_hybrid("text", 0.5)
+  .execute()
+  .await
+  .unwrap();
+```
+
+```dart Dart
+await client.index('products').search(
+      'comfortable running shoes',
+      SearchQuery(
+        hybrid: HybridSearch(
+          embedder: 'text',
+          semanticRatio: 0.5,
+        ),
+      ),
+    );
+```
+</CodeGroup>

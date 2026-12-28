@@ -1,0 +1,34 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/experimental-features' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "compositeEmbedders": true
+  }'
+```
+
+```javascript JS
+client.updateExperimentalFeatures({
+  compositeEmbedders: true
+})
+```
+
+```python Python
+client.update_experimental_features({'compositeEmbedders': True})
+```
+
+```java Java
+client.experimentalFeatures(Map.of("compositeEmbedders", true));
+```
+
+```ruby Ruby
+client.update_experimental_features(composite_embedders: true)
+```
+
+```go Go
+client.ExperimentalFeatures().SetCompositeEmbedders(true).Update(context.Background())
+```
+</CodeGroup>

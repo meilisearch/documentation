@@ -1,0 +1,196 @@
+<CodeGroup>
+
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --federation '{}' \
+  --queries '[
+    {
+      "indexUid": "products",
+      "q": "summer dress",
+      "hybrid": { "embedder": "text", "semanticRatio": 0.7 },
+      "federationOptions": { "weight": 1.0 }
+    },
+    {
+      "indexUid": "inspiration",
+      "media": { "image": "https://example.com/summer-outfit.jpg" },
+      "hybrid": { "embedder": "image", "semanticRatio": 1.0 },
+      "federationOptions": { "weight": 0.6 }
+    }
+  ]'
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/multi-search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "federation": {},
+    "queries": [
+      {
+        "indexUid": "products",
+        "q": "summer dress",
+        "hybrid": {
+          "embedder": "text",
+          "semanticRatio": 0.7
+        },
+        "federationOptions": { "weight": 1.0 }
+      },
+      {
+        "indexUid": "inspiration",
+        "media": {
+          "image": "https://example.com/summer-outfit.jpg"
+        },
+        "hybrid": {
+          "embedder": "image",
+          "semanticRatio": 1.0
+        },
+        "federationOptions": { "weight": 0.6 }
+      }
+    ]
+  }'
+```
+
+```javascript JS
+client.multiSearch({
+  federation: {},
+  queries: [
+    {
+      indexUid: 'products',
+      q: 'summer dress',
+      hybrid: {
+        embedder: 'text',
+        semanticRatio: 0.7
+      },
+      federationOptions: { weight: 1 }
+    },
+    {
+      indexUid: 'inspiration',
+      media: {
+        image: 'https://example.com/summer-outfit.jpg'
+      },
+      hybrid: {
+        embedder: 'image',
+        semanticRatio: 1
+      },
+      federationOptions: { weight: 0.6 }
+    }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {
+      'indexUid': 'products',
+      'q': 'summer dress',
+      'hybrid': {'embedder': 'text', 'semanticRatio': 0.7},
+      'federationOptions': {'weight': 1.0}
+    },
+    {
+      'indexUid': 'inspiration',
+      'media': {'image': 'https://example.com/summer-outfit.jpg'},
+      'hybrid': {'embedder': 'image', 'semanticRatio': 1.0},
+      'federationOptions': {'weight': 0.6}
+    }
+  ],
+  federation={}
+)
+```
+
+```php PHP
+$client->multiSearch([
+    (new MultiSearchQuery())
+      ->setIndexUid('products')
+      ->setQuery('summer dress')
+      ->setHybrid((new HybridSearchOptions())->setEmbedder('text')->setSemanticRatio(0.7))
+      ->setFederationOptions((new FederationOptions())->setWeight(1.0)),
+    (new MultiSearchQuery())
+      ->setIndexUid('inspiration')
+      ->setMedia(['image' => 'https://example.com/summer-outfit.jpg'])
+      ->setHybrid((new HybridSearchOptions())->setEmbedder('image')->setSemanticRatio(1.0))
+      ->setFederationOptions((new FederationOptions())->setWeight(0.6))
+  ],
+  new MultiSearchFederation()
+);
+```
+
+```ruby Ruby
+client.multi_search(
+  federation: {},
+  queries: [
+    {
+      index_uid: 'products',
+      q: 'summer dress',
+      hybrid: { embedder: 'text', semanticRatio: 0.7 },
+      federation_options: { weight: 1.0 }
+    },
+    {
+      index_uid: 'inspiration',
+      media: { image: 'https://example.com/summer-outfit.jpg' },
+      hybrid: { embedder: 'image', semanticRatio: 1.0 },
+      federation_options: { weight: 0.6 }
+    }
+  ]
+)
+```
+
+```go Go
+client.MultiSearch(context.Background(), &meilisearch.MultiSearchRequest{
+  Federation: &meilisearch.MultiSearchFederation{},
+  Queries: []*meilisearch.SearchRequest{
+    {
+      IndexUID: "products",
+      Query:    "summer dress",
+      Hybrid: &meilisearch.SearchRequestHybrid{
+        Embedder:      "text",
+        SemanticRatio: meilisearch.FloatPtr(0.7),
+      },
+      FederationOptions: &meilisearch.SearchFederationOptions{Weight: 1.0},
+    },
+    {
+      IndexUID: "inspiration",
+      Media: map[string]any{
+        "image": "https://example.com/summer-outfit.jpg",
+      },
+      Hybrid: &meilisearch.SearchRequestHybrid{
+        Embedder:      "image",
+        SemanticRatio: meilisearch.FloatPtr(1.0),
+      },
+      FederationOptions: &meilisearch.SearchFederationOptions{Weight: 0.6},
+    },
+  },
+})
+```
+
+```rust Rust
+let products = client.index("products");
+let inspiration = client.index("inspiration");
+
+let mut multi_search = client.multi_search();
+multi_search
+  .with_search_query_and_weight(
+    products
+      .search()
+      .with_query("summer dress")
+      .with_hybrid("text", 0.7)
+      .build(),
+    1.0,
+  )
+  .with_search_query_and_weight(
+    inspiration
+      .search()
+      .with_media(json!({ "image": "https://example.com/summer-outfit.jpg" }))
+      .with_hybrid("image", 1.0)
+      .build(),
+    0.6,
+  );
+let response = multi_search
+  .with_federation(FederationOptions::default())
+  .execute::<serde_json::Value>()
+  .await
+  .unwrap();
+```
+</CodeGroup>

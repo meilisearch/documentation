@@ -21,4 +21,73 @@ curl \
     }
   }'
 ```
+
+```javascript JS
+client.renderTemplate({
+  template: {
+    kind: 'documentTemplate',
+    indexUid: 'movies',
+    embedder: 'OpenAI'
+  },
+  input: {
+    kind: 'inlineDocument',
+    inline: {
+      id: 'some new docid',
+      title: 'My New Movie',
+      overview: 'A nice overview for my new movie'
+    }
+  }
+})
+```
+
+```python Python
+client.render_template(
+  template={
+    'kind': 'documentTemplate',
+    'indexUid': 'movies',
+    'embedder': 'OpenAI'
+  },
+  input={
+    'kind': 'inlineDocument',
+    'inline': {
+      'id': 'some new docid',
+      'title': 'My New Movie',
+      'overview': 'A nice overview for my new movie'
+    }
+  }
+)
+```
+
+```java Java
+RenderTemplateRequest request = new RenderTemplateRequest()
+  .setTemplate(Map.of(
+    "kind", "documentTemplate",
+    "indexUid", "movies",
+    "embedder", "OpenAI"))
+  .setInput(Map.of(
+    "kind", "inlineDocument",
+    "inline", Map.of(
+      "id", "some new docid",
+      "title", "My New Movie",
+      "overview", "A nice overview for my new movie")));
+client.renderTemplate(request);
+```
+
+```go Go
+client.RenderTemplate(context.Background(), &meilisearch.RenderTemplateParams{
+  Template: meilisearch.Template{
+    Kind:     meilisearch.DocumentTemplate,
+    IndexUID: meilisearch.StringPtr("movies"),
+    Embedder: meilisearch.StringPtr("OpenAI"),
+  },
+  Input: &meilisearch.TempelateInput{
+    Kind: meilisearch.InlineDocument,
+    Inline: map[string]any{
+      "id":       "some new docid",
+      "title":    "My New Movie",
+      "overview": "A nice overview for my new movie",
+    },
+  },
+})
+```
 </CodeGroup>

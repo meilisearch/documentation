@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_NAME \
+  --q 'a mountain sunset with snow' \
+  --hybrid '{"embedder":"MULTIMODAL_EMBEDDER_NAME"}'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/INDEX_NAME/search' \
@@ -13,11 +21,80 @@ curl \
   }'
 ```
 
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index INDEX_NAME \
-  --q 'a mountain sunset with snow' \
-  --hybrid '{"embedder":"MULTIMODAL_EMBEDDER_NAME"}'
+```javascript JS
+client.index('INDEX_NAME').search('a mountain sunset with snow', {
+  hybrid: {
+    embedder: 'MULTIMODAL_EMBEDDER_NAME'
+  }
+})
+```
+
+```python Python
+client.index('INDEX_NAME').search('a mountain sunset with snow', {
+  'hybrid': {
+    'embedder': 'MULTIMODAL_EMBEDDER_NAME'
+  }
+})
+```
+
+```php PHP
+$client->index('INDEX_NAME')->search('a mountain sunset with snow', [
+  'hybrid' => [
+    'embedder' => 'MULTIMODAL_EMBEDDER_NAME'
+  ]
+]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("a mountain sunset with snow")
+  .hybrid(Hybrid.builder().embedder("MULTIMODAL_EMBEDDER_NAME").build())
+  .build();
+client.index("INDEX_NAME").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').search('a mountain sunset with snow', {
+  hybrid: { embedder: 'MULTIMODAL_EMBEDDER_NAME' }
+})
+```
+
+```go Go
+client.Index("INDEX_NAME").Search(context.Background(), "a mountain sunset with snow", &meilisearch.SearchRequest{
+  Hybrid: &meilisearch.SearchRequestHybrid{
+    Embedder: "MULTIMODAL_EMBEDDER_NAME",
+  },
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Hybrid = new HybridSearch { Embedder = "MULTIMODAL_EMBEDDER_NAME" }
+};
+await client.Index("INDEX_NAME").SearchAsync<Movie>("a mountain sunset with snow", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<serde_json::Value> = client
+  .index("INDEX_NAME")
+  .search()
+  .with_query("a mountain sunset with snow")
+  .with_hybrid("MULTIMODAL_EMBEDDER_NAME", 0.5)
+  .execute()
+  .await
+  .unwrap();
+```
+
+```dart Dart
+await client.index('INDEX_NAME').search(
+      'a mountain sunset with snow',
+      SearchQuery(
+        hybrid: HybridSearch(
+          embedder: 'MULTIMODAL_EMBEDDER_NAME',
+          semanticRatio: 0.5,
+        ),
+      ),
+    );
 ```
 </CodeGroup>

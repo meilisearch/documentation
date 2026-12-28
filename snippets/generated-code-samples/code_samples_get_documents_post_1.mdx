@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili document list \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --filter '(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English' \
+  --fields title,genres,rating,language --limit 3
+```
+
 ```bash cURL
 curl \
   -X POST MEILISEARCH_URL/indexes/books/documents/fetch \
@@ -10,14 +18,6 @@ curl \
     "fields": ["title", "genres", "rating", "language"],
     "limit": 3
   }'
-```
-
-```bash CLI
-meili document list \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --filter '(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English' \
-  --fields title,genres,rating,language --limit 3
 ```
 
 ```javascript JS
@@ -41,7 +41,7 @@ client.index('books').get_documents({
 ```php PHP
 $client->index('books')->getDocuments(
   (new DocumentsQuery())
-    ->setFilter('(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English')
+    ->setFilter(['(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English'])
     ->setLimit(3)
     ->setFields(['title', 'genres', 'rating', 'language'])
 );
@@ -66,33 +66,34 @@ client.index('books').get_documents(
 ```go Go
 var result meilisearch.DocumentsResult
 
-client.Index("books").GetDocuments(&meilisearch.DocumentsQuery{
+client.Index("books").GetDocuments(context.Background(), &meilisearch.DocumentsQuery{
   Fields: []string{"title", "genres", "rating", "language"},
   Filter: "(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English",
+  Limit: 3,
 }, &result)
 ```
 
 ```csharp C#
-await client.Index("movies").GetDocumentsAsync<Movie>(new DocumentsQuery() {
+await client.Index("books").GetDocumentsAsync<Book>(new DocumentsQuery() {
     Limit = 3,
-    Fields = new List<string> { "title", "genres", "rating", "language"},
-    Filter = "(rating > 3 AND (genres=Adventure OR genres=Fiction)) AND language=English"
+    Fields = new List<string> { "title", "genres", "rating", "language" },
+    Filter = "(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English"
 });
 ```
 
 ```rust Rust
 let index = client.index("books");
-let documents: DocumentsResults = DocumentsQuery::new(&index)
+let documents: DocumentsResults<Book> = DocumentsQuery::new(&index)
   .with_filter("(rating > 3 AND (genres = Adventure OR genres = Fiction)) AND language = English")
   .with_fields(["title", "genres", "rating", "language"])
-  .with_limit(2)
-  .execute::<Movies>()
+  .with_limit(3)
+  .execute()
   .await
   .unwrap();
 ```
 
 ```dart Dart
-await client.index('movies').getDocuments(
+await client.index('books').getDocuments(
       params: DocumentsQuery(
         filterExpression: Meili.and([
           'language'.toMeiliAttribute().eq('English'.toMeiliValue()),

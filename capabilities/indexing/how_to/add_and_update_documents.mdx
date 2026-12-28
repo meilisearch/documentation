@@ -9,6 +9,9 @@ import CodeSamplesDeleteOneDocument1 from '/snippets/generated-code-samples/code
 import CodeSamplesGetDocumentsPostWithFilter1 from '/snippets/generated-code-samples/code_samples_get_documents_post_with_filter_1.mdx';
 import CodeSamplesAddOrReplaceDocumentsCsv1 from '/snippets/generated-code-samples/code_samples_add_or_replace_documents_csv_1.mdx';
 import CodeSamplesAddOrReplaceDocumentsNdjson1 from '/snippets/generated-code-samples/code_samples_add_or_replace_documents_ndjson_1.mdx';
+import CodeSamplesAddAndUpdateDocuments1 from '/snippets/generated-code-samples/code_samples_add_and_update_documents_1.mdx';
+import CodeSamplesAddAndUpdateDocuments2 from '/snippets/generated-code-samples/code_samples_add_and_update_documents_2.mdx';
+import CodeSamplesAddAndUpdateDocuments3 from '/snippets/generated-code-samples/code_samples_add_and_update_documents_3.mdx';
 
 Meilisearch provides three document operations: add or replace, add or update, and delete. This guide explains the difference between each operation and when to use them.
 
@@ -150,20 +153,7 @@ Meilisearch also supports batch deletion and deletion by filter:
 
 All three operations support sending multiple documents in a single request. Send an array of documents in the request body:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/documents' \
-  -H 'Content-Type: application/json' \
-  --data-binary '[
-    { "id": 1, "title": "Movie One" },
-    { "id": 2, "title": "Movie Two" },
-    { "id": 3, "title": "Movie Three" }
-  ]'
-```
-
-</CodeGroup>
+<CodeSamplesAddAndUpdateDocuments1 />
 
 Batch operations are processed as a single [task](/capabilities/indexing/tasks_and_batches/async_operations). Meilisearch handles large batches efficiently, so prefer sending documents in bulk rather than one at a time.
 
@@ -171,19 +161,7 @@ Batch operations are processed as a single [task](/capabilities/indexing/tasks_a
 
 By default, both `POST` and `PUT` document operations create new documents if no document with the given primary key exists. To change this behavior, add the `skipCreation=true` query parameter to your request. When enabled, Meilisearch silently ignores any documents whose primary key does not match an existing document in the index.
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/documents?skipCreation=true' \
-  -H 'Content-Type: application/json' \
-  --data-binary '[
-    { "id": 1, "title": "Updated Title" },
-    { "id": 99999, "title": "This document does not exist" }
-  ]'
-```
-
-</CodeGroup>
+<CodeSamplesAddAndUpdateDocuments2 />
 
 In this example, only document `1` is updated. Document `99999` is ignored because it does not already exist in the index.
 
@@ -193,18 +171,7 @@ This is useful when you want to safely update fields for existing documents with
 
 Use `POST /indexes/{index_uid}/documents/fetch` to retrieve specific documents by their primary keys:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/documents/fetch' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "ids": ["id1", "id2", "id3"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesAddAndUpdateDocuments3 />
 
 Meilisearch returns the matching documents in the `results` array. Note that documents are not returned in the order you queried them, and non-existent IDs are silently ignored.
 

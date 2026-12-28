@@ -1,5 +1,21 @@
 <CodeGroup>
 
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  \
+  --federation '{}' \
+  --queries '[
+    { "indexUid": "chats", "q": "rotondo" },
+    {
+      "indexUid": "profiles",
+      "q": "rotondo",
+      "federationOptions": { "weight": 1.2 }
+    },
+    { "indexUid": "tickets", "q": "rotondo" }
+  ]'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/multi-search' \
@@ -25,19 +41,112 @@ curl \
   }'
 ```
 
-```bash CLI
-meili multi-search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  \
-  --federation '{}' \
-  --queries '[
-    { "indexUid": "chats", "q": "rotondo" },
+```javascript JS
+client.multiSearch({
+  federation: {},
+  queries: [
     {
-      "indexUid": "profiles",
-      "q": "rotondo",
-      "federationOptions": { "weight": 1.2 }
+      indexUid: 'chats',
+      q: 'rotondo'
     },
-    { "indexUid": "tickets", "q": "rotondo" }
-  ]'
+    {
+      indexUid: 'profiles',
+      q: 'rotondo',
+      federationOptions: { weight: 1.2 }
+    },
+    {
+      indexUid: 'tickets',
+      q: 'rotondo'
+    }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {'indexUid': 'chats', 'q': 'rotondo'},
+    {'indexUid': 'profiles', 'q': 'rotondo', 'federationOptions': {'weight': 1.2}},
+    {'indexUid': 'tickets', 'q': 'rotondo'}
+  ],
+  federation={}
+)
+```
+
+```php PHP
+$client->multiSearch([
+    (new MultiSearchQuery())
+      ->setIndexUid('chats')
+      ->setQuery('rotondo'),
+    (new MultiSearchQuery())
+      ->setIndexUid('profiles')
+      ->setQuery('rotondo')
+      ->setFederationOptions((new FederationOptions())->setWeight(1.2)),
+    (new MultiSearchQuery())
+      ->setIndexUid('tickets')
+      ->setQuery('rotondo')
+  ],
+  new MultiSearchFederation()
+);
+```
+
+```java Java
+MultiSearchRequest multiSearchRequest = new MultiSearchRequest();
+multiSearchRequest.addQuery(new IndexSearchRequest("chats").setQuery("rotondo"));
+multiSearchRequest.addQuery(new IndexSearchRequest("profiles")
+  .setQuery("rotondo")
+  .setFederationOptions(new FederationOptions().setWeight(1.2)));
+multiSearchRequest.addQuery(new IndexSearchRequest("tickets").setQuery("rotondo"));
+
+client.multiSearch(multiSearchRequest, new MultiSearchFederation());
+```
+
+```ruby Ruby
+client.multi_search(
+  federation: {},
+  queries: [
+    { index_uid: 'chats', q: 'rotondo' },
+    { index_uid: 'profiles', q: 'rotondo', federation_options: { weight: 1.2 } },
+    { index_uid: 'tickets', q: 'rotondo' }
+  ]
+)
+```
+
+```go Go
+client.MultiSearch(context.Background(), &meilisearch.MultiSearchRequest{
+  Federation: &meilisearch.MultiSearchFederation{},
+  Queries: []*meilisearch.SearchRequest{
+    {
+      IndexUID: "chats",
+      Query:    "rotondo",
+    },
+    {
+      IndexUID:          "profiles",
+      Query:             "rotondo",
+      FederationOptions: &meilisearch.SearchFederationOptions{Weight: 1.2},
+    },
+    {
+      IndexUID: "tickets",
+      Query:    "rotondo",
+    },
+  },
+})
+```
+
+```rust Rust
+let chats = client.index("chats");
+let profiles = client.index("profiles");
+let tickets = client.index("tickets");
+
+let mut multi_search = client.multi_search();
+multi_search
+  .with_search_query(chats.search().with_query("rotondo").build())
+  .with_search_query_and_weight(profiles.search().with_query("rotondo").build(), 1.2)
+  .with_search_query(tickets.search().with_query("rotondo").build());
+let response = multi_search
+  .with_federation(FederationOptions::default())
+  .execute::<serde_json::Value>()
+  .await
+  .unwrap();
 ```
 </CodeGroup>

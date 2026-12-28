@@ -27,7 +27,7 @@ client.index('articles').separator_tokens
 ```
 
 ```go Go
-client.Index("articles").GetSeparatorTokens()
+client.Index("articles").GetSeparatorTokens(context.Background())
 ```
 
 ```csharp C#
@@ -35,15 +35,15 @@ await client.Index("movies").GetSeparatorTokensAsync();
 ```
 
 ```rust Rust
-let task: TaskInfo = client
-  .index('articles')
+let separator_tokens: Vec<String> = client
+  .index("articles")
   .get_separator_tokens()
   .await
   .unwrap();
 ```
 
 ```swift Swift
-client.index("books").getSeparatorTokens { result in
+client.index("articles").getSeparatorTokens { result in
   // handle result
 }
 ```

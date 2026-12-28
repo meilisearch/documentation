@@ -1,0 +1,74 @@
+<CodeGroup>
+
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --faceting '{"maxValuesPerFacet":200}'
+```
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/products/settings/faceting' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "maxValuesPerFacet": 200
+  }'
+```
+
+```javascript JS
+client.index('products').updateFaceting({
+  maxValuesPerFacet: 200
+})
+```
+
+```python Python
+client.index('products').update_faceting_settings({
+  'maxValuesPerFacet': 200
+})
+```
+
+```php PHP
+$client->index('products')->updateFaceting(['maxValuesPerFacet' => 200]);
+```
+
+```java Java
+Faceting newFaceting = new Faceting();
+newFaceting.setMaxValuesPerFacet(200);
+client.index("products").updateFacetingSettings(newFaceting);
+```
+
+```ruby Ruby
+client.index('products').update_faceting(max_values_per_facet: 200)
+```
+
+```go Go
+client.Index("products").UpdateFaceting(context.Background(), &meilisearch.Faceting{
+  MaxValuesPerFacet: 200,
+})
+```
+
+```csharp C#
+await client.Index("products").UpdateFacetingAsync(new Faceting { MaxValuesPerFacet = 200 });
+```
+
+```rust Rust
+let faceting = FacetingSettings {
+  max_values_per_facet: Some(200),
+  sort_facet_values_by: None,
+};
+
+let task: TaskInfo = client
+  .index("products")
+  .set_faceting(&faceting)
+  .await
+  .unwrap();
+```
+
+```dart Dart
+await client
+    .index('products')
+    .updateFaceting(Faceting(maxValuesPerFacet: 200));
+```
+</CodeGroup>

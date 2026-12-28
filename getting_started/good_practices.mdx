@@ -4,6 +4,9 @@ sidebarTitle: Good practices
 description: Best practices for formatting documents, chunking content, batching requests, and optimizing indexing performance in Meilisearch.
 ---
 
+import CodeSamplesAddMoviesJson1 from '/snippets/generated-code-samples/code_samples_add_movies_json_1.mdx';
+import CodeSamplesGoodPracticesSettings1 from '/snippets/generated-code-samples/code_samples_good_practices_settings_1.mdx';
+
 Follow these guidelines to get the most out of Meilisearch, whether you're indexing a few hundred documents or scaling to millions.
 
 ## Document formatting
@@ -107,23 +110,11 @@ When sending multiple batches, you don't need to wait for each task to complete 
 
 Always configure your index settings (ranking rules, filterable attributes, searchable attributes) **before** adding documents. Changing settings after indexing triggers a full reindex of all documents.
 
-```bash
-# 1. Create the index and configure settings
-curl -X PATCH 'MEILISEARCH_URL/indexes/movies/settings' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer API_KEY' \
-  --data-binary '{
-    "searchableAttributes": ["title", "overview"],
-    "filterableAttributes": ["genre", "release_year"],
-    "sortableAttributes": ["release_year", "rating"]
-  }'
+<CodeSamplesGoodPracticesSettings1 />
 
-# 2. Then add documents
-curl -X POST 'MEILISEARCH_URL/indexes/movies/documents' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer API_KEY' \
-  --data-binary @movies.json
-```
+Then add documents:
+
+<CodeSamplesAddMoviesJson1 />
 
 ### Restrict searchable attributes
 

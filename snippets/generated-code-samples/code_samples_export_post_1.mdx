@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili export \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  \
+  --url TARGET_INSTANCE_URL --indexes '{"*":{"overrideSettings":true}}'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/export' \
@@ -13,13 +20,6 @@ curl \
       }
     }
   }'
-```
-
-```bash CLI
-meili export \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  \
-  --url TARGET_INSTANCE_URL --indexes '{"*":{"overrideSettings":true}}'
 ```
 
 ```python Python
@@ -49,12 +49,22 @@ ExportRequest request = ExportRequest.builder().url("TARGET_INSTANCE_URL").index
 client.export(request);
 ```
 
+```go Go
+client.Export(context.Background(), &meilisearch.ExportParams{
+  URL: "TARGET_INSTANCE_URL",
+  Indexes: map[string]meilisearch.IndexExportOptions{
+    "*": {OverrideSettings: true},
+  },
+})
+```
+
 ```dart Dart
 await client.export(
   ExportQuery(
-    url: exportSinkUrl,
-    apiKey: 'new_instance_api_key',
-    payloadSize: "100 MiB",
+    url: 'TARGET_INSTANCE_URL',
+    indexes: {
+      '*': ExportIndexOptions(overrideSettings: true),
+    },
   ),
 );
 ```

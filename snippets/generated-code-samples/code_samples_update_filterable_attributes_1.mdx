@@ -1,5 +1,24 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --data '{
+    "filterableAttributes": [
+      "genres",
+      "director",
+      {
+        "attributePatterns": ["*_ratings"],
+        "features": {
+          "facetSearch": false,
+          "filter": { "equality": true, "comparison": false }
+        }
+      }
+    ]
+  }'
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/movies/settings/filterable-attributes' \
@@ -19,25 +38,6 @@ curl \
       }
     }
   ]'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies \
-  --data '{
-    "filterableAttributes": [
-      "genres",
-      "director",
-      {
-        "attributePatterns": ["*_ratings"],
-        "features": {
-          "facetSearch": false,
-          "filter": { "equality": true, "comparison": false }
-        }
-      }
-    ]
-  }'
 ```
 
 ```javascript JS
@@ -108,44 +108,35 @@ client.index('movies').update_filterable_attributes([
 filterableAttributes := []interface{}{
   "genres",
   "director",
-  AttributeRule{
-    AttributePatterns: []string{"tag"}
-    Features: AttributeFeatures{
+  meilisearch.AttributeRule{
+    AttributePatterns: []string{"*_ratings"},
+    Features: meilisearch.AttributeFeatures{
       FacetSearch: false,
-      Filter: FilterFeatures{
+      Filter: meilisearch.FilterFeatures{
         Equality:   true,
         Comparison: false,
-      }
-    }
+      },
+    },
   },
-  map[string]interface{}{
-    "attributePatterns": []interface{}{"year"}
-    "features": map[string]interface{}{
-      "facetSearch": false,
-      "filter": map[string]interface{}{
-        "equality":   true,
-        "comparison": true,
-      }
-    }
-  }
 }
-client.Index("movies").UpdateFilterableAttributes(&filterableAttributes)
+client.Index("movies").UpdateFilterableAttributes(context.Background(), &filterableAttributes)
 ```
 
 ```csharp C#
 var attributes = new FilterableAttribute[]
 {
+    "genres",
     "director",
     new FilterableAttribute
     {
-        AttributePatterns = new[] { "genres" },
+        AttributePatterns = new[] { "*_ratings" },
         Features = new FilterableAttributeFeatures
         {
-            FacetSearch = true,
+            FacetSearch = false,
             Filter = new FilterableAttributeFilterFeatures
             {
                 Equality = true,
-                Comparison = true,
+                Comparison = false,
             },
         },
     },
@@ -161,15 +152,13 @@ use meilisearch_sdk::settings::{
   FilterFeatureModes,
 };
 
-// Mixed legacy + new syntax
 let filterable_attributes: Vec<FilterableAttribute> = vec![
-  // legacy: plain attribute name
-  "author".into(),
-  // new syntax: settings object
+  "genres".into(),
+  "director".into(),
   FilterableAttribute::Settings(FilterableAttributesSettings {
-    attribute_patterns: vec!["genre".to_string()],
+    attribute_patterns: vec!["*_ratings".to_string()],
     features: FilterFeatures {
-      facet_search: true,
+      facet_search: false,
       filter: FilterFeatureModes { equality: true, comparison: false },
     },
   }),
@@ -183,7 +172,7 @@ let task: TaskInfo = client
 ```
 
 ```swift Swift
-client.index("movies").updateFilterableAttributes(["genre", "director"]) { (result) in
+client.index("movies").updateFilterableAttributes(["genres", "director"]) { (result) in
     switch result {
     case .success(let task):
         print(task)

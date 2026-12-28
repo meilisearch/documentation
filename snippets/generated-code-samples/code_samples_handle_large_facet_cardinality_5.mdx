@@ -1,0 +1,103 @@
+<CodeGroup>
+
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --faceting '{"sortFacetValuesBy":{"brand":"count"}}'
+```
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/products/settings/faceting' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "sortFacetValuesBy": {
+      "brand": "count"
+    }
+  }'
+```
+
+```javascript JS
+client.index('products').updateFaceting({
+  sortFacetValuesBy: {
+    brand: 'count'
+  }
+})
+```
+
+```python Python
+client.index('products').update_faceting_settings({
+  'sortFacetValuesBy': {
+    'brand': 'count'
+  }
+})
+```
+
+```php PHP
+$client->index('products')->updateFaceting([
+  'sortFacetValuesBy' => ['brand' => 'count']
+]);
+```
+
+```java Java
+Faceting newFaceting = new Faceting();
+HashMap<String, FacetSortValue> facetSortValues = new HashMap<>();
+facetSortValues.put("brand", FacetSortValue.COUNT);
+newFaceting.setSortFacetValuesBy(facetSortValues);
+client.index("products").updateFacetingSettings(newFaceting);
+```
+
+```ruby Ruby
+client.index('products').update_faceting(
+  sort_facet_values_by: {
+    brand: 'count'
+  }
+)
+```
+
+```go Go
+client.Index("products").UpdateFaceting(context.Background(), &meilisearch.Faceting{
+  SortFacetValuesBy: map[string]meilisearch.SortFacetType{
+    "brand": meilisearch.SortFacetTypeCount,
+  },
+})
+```
+
+```csharp C#
+var faceting = new Faceting
+{
+    SortFacetValuesBy = new Dictionary<string, SortFacetValuesByType>
+    {
+        ["brand"] = SortFacetValuesByType.Count
+    }
+};
+await client.Index("products").UpdateFacetingAsync(faceting);
+```
+
+```rust Rust
+let mut sort_facet_values_by = BTreeMap::new();
+sort_facet_values_by.insert(String::from("brand"), FacetSortValue::Count);
+let faceting = FacetingSettings {
+  max_values_per_facet: None,
+  sort_facet_values_by: Some(sort_facet_values_by),
+};
+
+let task: TaskInfo = client
+  .index("products")
+  .set_faceting(&faceting)
+  .await
+  .unwrap();
+```
+
+```dart Dart
+await client.index('products').updateFaceting(
+      Faceting(
+        sortFacetValuesBy: {
+          'brand': FacetingSortTypes.count,
+        },
+      ),
+    );
+```
+</CodeGroup>

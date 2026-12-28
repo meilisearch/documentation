@@ -1,0 +1,105 @@
+<CodeGroup>
+
+```bash CLI
+meili facet-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --facet-name brand --facet-query ni --q 'running shoes' \
+  --filter 'price < 200'
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/products/facet-search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "facetName": "brand",
+    "facetQuery": "ni",
+    "q": "running shoes",
+    "filter": "price < 200"
+  }'
+```
+
+```javascript JS
+client.index('products').searchForFacetValues({
+  facetName: 'brand',
+  facetQuery: 'ni',
+  q: 'running shoes',
+  filter: 'price < 200'
+})
+```
+
+```python Python
+client.index('products').facet_search('brand', 'ni', {
+  'q': 'running shoes',
+  'filter': 'price < 200'
+})
+```
+
+```php PHP
+$client->index('products')->facetSearch(
+  (new FacetSearchQuery())
+    ->setFacetName('brand')
+    ->setFacetQuery('ni')
+    ->setQuery('running shoes')
+    ->setFilter(['price < 200'])
+);
+```
+
+```java Java
+FacetSearchRequest fsr = FacetSearchRequest.builder()
+  .facetName("brand")
+  .facetQuery("ni")
+  .q("running shoes")
+  .filter(new String[] {"price < 200"})
+  .build();
+client.index("products").facetSearch(fsr);
+```
+
+```ruby Ruby
+client.index('products').facet_search('brand', 'ni', q: 'running shoes', filter: 'price < 200')
+```
+
+```go Go
+client.Index("products").FacetSearch(context.Background(), &meilisearch.FacetSearchRequest{
+  FacetName:  "brand",
+  FacetQuery: "ni",
+  Q:          "running shoes",
+  Filter:     "price < 200",
+})
+```
+
+```csharp C#
+var query = new FacetSearchQuery
+{
+    FacetQuery = "ni",
+    Query = "running shoes",
+    Filter = "price < 200"
+};
+await client.Index("products").FacetSearchAsync("brand", query);
+```
+
+```rust Rust
+let res = client
+  .index("products")
+  .facet_search("brand")
+  .with_facet_query("ni")
+  .with_search_query("running shoes")
+  .with_filter("price < 200")
+  .execute()
+  .await
+  .unwrap();
+```
+
+```dart Dart
+await client.index('products').facetSearch(
+      FacetSearchQuery(
+        facetName: 'brand',
+        facetQuery: 'ni',
+        q: 'running shoes',
+        filter: 'price < 200',
+      ),
+    );
+```
+</CodeGroup>

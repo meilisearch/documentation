@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --q 'white shirt' --distinct sku
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/products/search' \
@@ -11,19 +18,12 @@ curl \
   }'
 ```
 
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index products \
-  --q 'white shirt' --distinct sku
-```
-
 ```javascript JS
 client.index('products').search('white shirt', { distinct: 'sku' })
 ```
 
 ```python Python
-client.index('products').search('white shirt', { distinct: 'sku' })
+client.index('products').search('white shirt', {'distinct': 'sku'})
 ```
 
 ```php PHP
@@ -44,21 +44,21 @@ client.index('products').search('white shirt', {
 ```
 
 ```go Go
-client.Index("products").Search("white shirt", &meilisearch.SearchRequest{
+client.Index("products").Search(context.Background(), "white shirt", &meilisearch.SearchRequest{
   Distinct: "sku",
 })
 ```
 
 ```csharp C#
-var params = new SearchQuery()
+var searchParams = new SearchQuery()
 {
   Distinct = "sku"
 };
-await client.Index("products").SearchAsync<Product>("white shirt", params);
+await client.Index("products").SearchAsync<Product>("white shirt", searchParams);
 ```
 
 ```rust Rust
-let res = client
+let results: SearchResults<serde_json::Value> = client
   .index("products")
   .search()
   .with_query("white shirt")

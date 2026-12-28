@@ -1,15 +1,15 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X GET 'MEILISEARCH_URL/tasks/0' \
-  -H 'Authorization: Bearer aSampleMasterKey'
-```
-
 ```bash CLI
 meili task view \
   --project-url MEILISEARCH_URL --project-api-key aSampleMasterKey \
   --id 0
+```
+
+```bash cURL
+curl \
+  -X GET 'MEILISEARCH_URL/tasks/0' \
+  -H 'Authorization: Bearer aSampleMasterKey'
 ```
 
 ```javascript JS
@@ -33,15 +33,15 @@ client.task(0)
 ```
 
 ```go Go
-client.GetTask(0)
+client.GetTask(context.Background(), 0)
 ```
 
 ```csharp C#
-TaskInfo task = await client.GetTaskAsync(0);
+TaskResource task = await client.GetTaskAsync(0);
 ```
 
 ```rust Rust
-client
+let task: Task = client
   .get_task(0)
   .await
   .unwrap();

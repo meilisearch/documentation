@@ -65,7 +65,7 @@ function getCodeSampleKeysFromDocImports() {
   const keys = new Set();
   const componentRe = /CodeSamples[A-Za-z0-9]+/g;
   const root = process.cwd();
-  const skipDirs = new Set(['node_modules', 'generated-code-samples', '.git']);
+  const skipDirs = new Set(['node_modules', 'generated-code-samples', '.git', '__fixtures__']);
 
   function walk(dir) {
     const entries = fs.readdirSync(dir, { withFileTypes: true });

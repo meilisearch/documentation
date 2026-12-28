@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --typo-tolerance '{"minWordSizeForTypos":{"oneTypo":4,"twoTypos":10}}'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/movies/settings/typo-tolerance' \
@@ -11,13 +18,6 @@ curl \
       "twoTypos": 10
     }
   }'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies \
-  --typo-tolerance '{"minWordSizeForTypos":{"oneTypo":4,"twoTypos":10}}'
 ```
 
 ```javascript JS
@@ -61,17 +61,17 @@ client.index("movies").updateTypoToleranceSettings(typoTolerance);
 ```
 
 ```ruby Ruby
-index('books').update_typo_tolerance({
+client.index('books').update_typo_tolerance({
   min_word_size_for_typos: {
-    one_typo: 4,
-    two_typos: 10
+    oneTypo: 4,
+    twoTypos: 10
   }
 })
 ```
 
 ```go Go
-client.Index("movies").UpdateTypoTolerance(&meilisearch.TypoTolerance{
-  MinWordSizeForTypos: meilisearch.MinWordSizeForTypos{
+client.Index("movies").UpdateTypoTolerance(context.Background(), &meilisearch.TypoTolerance{
+  MinWordSizeForTypos: &meilisearch.MinWordSizeForTypos{
     OneTypo: 4,
     TwoTypos: 10,
   },
@@ -80,7 +80,7 @@ client.Index("movies").UpdateTypoTolerance(&meilisearch.TypoTolerance{
 
 ```csharp C#
 var typoTolerance = new TypoTolerance {
-  MinWordSizeTypos = new TypoTolerance.TypoSize {
+  MinWordSizeForTypos = new TypoTolerance.TypoSize {
     OneTypo = 4,
     TwoTypos = 10
   }
@@ -90,15 +90,12 @@ await client.Index("movies").UpdateTypoToleranceAsync(typoTolerance);
 ```
 
 ```rust Rust
-let min_word_size_for_typos = MinWordSizeForTypos {
-  one_typo: Some(4),
-  two_typos: Some(12)
-};
 let typo_tolerance = TypoToleranceSettings {
-  enabled: Some(true),
-  disable_on_attributes: Some(vec![]),
-  disable_on_words: Some(vec!["title".to_string()]),
-  min_word_size_for_typos: Some(min_word_size_for_typos),
+  min_word_size_for_typos: Some(MinWordSizeForTypos {
+    one_typo: Some(4),
+    two_typos: Some(10),
+  }),
+  ..TypoToleranceSettings::default()
 };
 
 let task: TaskInfo = client
@@ -106,6 +103,20 @@ let task: TaskInfo = client
   .set_typo_tolerance(&typo_tolerance)
   .await
   .unwrap();
+```
+
+```swift Swift
+let typoTolerance = TypoTolerance(
+    minWordSizeForTypos: TypoTolerance.MinWordSize(oneTypo: 4, twoTypos: 10)
+)
+client.index("movies").updateTypoTolerance(typoTolerance) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
 ```
 
 ```dart Dart

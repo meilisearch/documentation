@@ -1,0 +1,20 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/chats/WORKSPACE_NAME/indexes/products' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "description": "Product catalog with hiking, camping, and climbing equipment. Each product has a name, description, price, category, brand, weight, and customer rating.",
+    "searchParameters": {
+      "limit": 5,
+      "hybrid": {
+        "semanticRatio": 0.7,
+        "embedder": "my-embedder"
+      },
+      "attributesToRetrieve": ["name", "description", "price", "category", "rating"]
+    }
+  }'
+```
+</CodeGroup>

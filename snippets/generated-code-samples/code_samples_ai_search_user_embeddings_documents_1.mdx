@@ -1,16 +1,5 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/INDEX_NAME/documents' \
-  -H 'Authorization: Bearer API_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '[
-    { "id": 0, "_vectors": { "EMBEDDER_NAME": [0, 0.8, -0.2]}, "text": "frying pan" },
-    { "id": 1, "_vectors": { "EMBEDDER_NAME": [1, -0.2, 0]}, "text": "baking dish" }
-  ]'
-```
-
 ```bash CLI
 meili document add \
   --project-url MEILISEARCH_URL --project-api-key API_KEY \
@@ -27,5 +16,118 @@ meili document add \
       "text": "baking dish"
     }
   ]'
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/INDEX_NAME/documents' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '[
+    { "id": 0, "_vectors": { "EMBEDDER_NAME": [0, 0.8, -0.2]}, "text": "frying pan" },
+    { "id": 1, "_vectors": { "EMBEDDER_NAME": [1, -0.2, 0]}, "text": "baking dish" }
+  ]'
+```
+
+```javascript JS
+client.index('INDEX_NAME').addDocuments([
+  { id: 0, _vectors: { EMBEDDER_NAME: [0, 0.8, -0.2] }, text: 'frying pan' },
+  { id: 1, _vectors: { EMBEDDER_NAME: [1, -0.2, 0] }, text: 'baking dish' }
+])
+```
+
+```python Python
+client.index('INDEX_NAME').add_documents([
+  {'id': 0, '_vectors': {'EMBEDDER_NAME': [0, 0.8, -0.2]}, 'text': 'frying pan'},
+  {'id': 1, '_vectors': {'EMBEDDER_NAME': [1, -0.2, 0]}, 'text': 'baking dish'}
+])
+```
+
+```php PHP
+$client->index('INDEX_NAME')->addDocuments([
+  ['id' => 0, '_vectors' => ['EMBEDDER_NAME' => [0, 0.8, -0.2]], 'text' => 'frying pan'],
+  ['id' => 1, '_vectors' => ['EMBEDDER_NAME' => [1, -0.2, 0]], 'text' => 'baking dish']
+]);
+```
+
+```java Java
+client.index("INDEX_NAME").addDocuments("["
+  + "{\"id\": 0, \"_vectors\": {\"EMBEDDER_NAME\": [0, 0.8, -0.2]}, \"text\": \"frying pan\"},"
+  + "{\"id\": 1, \"_vectors\": {\"EMBEDDER_NAME\": [1, -0.2, 0]}, \"text\": \"baking dish\"}"
+  + "]");
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').add_documents([
+  { id: 0, _vectors: { EMBEDDER_NAME: [0, 0.8, -0.2] }, text: 'frying pan' },
+  { id: 1, _vectors: { EMBEDDER_NAME: [1, -0.2, 0] }, text: 'baking dish' }
+])
+```
+
+```go Go
+documents := []map[string]interface{}{
+  {"id": 0, "_vectors": map[string]interface{}{"EMBEDDER_NAME": []float64{0, 0.8, -0.2}}, "text": "frying pan"},
+  {"id": 1, "_vectors": map[string]interface{}{"EMBEDDER_NAME": []float64{1, -0.2, 0}}, "text": "baking dish"},
+}
+client.Index("INDEX_NAME").AddDocuments(context.Background(), documents, nil)
+```
+
+```csharp C#
+var documents = new[]
+{
+    new { id = 0, _vectors = new Dictionary<string, double[]> { { "EMBEDDER_NAME", new[] { 0, 0.8, -0.2 } } }, text = "frying pan" },
+    new { id = 1, _vectors = new Dictionary<string, double[]> { { "EMBEDDER_NAME", new[] { 1, -0.2, 0 } } }, text = "baking dish" }
+};
+await client.Index("INDEX_NAME").AddDocumentsAsync(documents);
+```
+
+```rust Rust
+let documents = vec![
+  json!({ "id": 0, "_vectors": { "EMBEDDER_NAME": [0, 0.8, -0.2] }, "text": "frying pan" }),
+  json!({ "id": 1, "_vectors": { "EMBEDDER_NAME": [1, -0.2, 0] }, "text": "baking dish" }),
+];
+let task: TaskInfo = client
+  .index("INDEX_NAME")
+  .add_documents(&documents, None)
+  .await
+  .unwrap();
+```
+
+```swift Swift
+let documentJsonString = """
+[
+  { "id": 0, "_vectors": { "EMBEDDER_NAME": [0, 0.8, -0.2] }, "text": "frying pan" },
+  { "id": 1, "_vectors": { "EMBEDDER_NAME": [1, -0.2, 0] }, "text": "baking dish" }
+]
+"""
+let documents: Data = documentJsonString.data(using: .utf8)!
+
+client.index("INDEX_NAME").addDocuments(documents: documents) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('INDEX_NAME').addDocuments([
+  {
+    'id': 0,
+    '_vectors': {
+      'EMBEDDER_NAME': [0, 0.8, -0.2]
+    },
+    'text': 'frying pan',
+  },
+  {
+    'id': 1,
+    '_vectors': {
+      'EMBEDDER_NAME': [1, -0.2, 0]
+    },
+    'text': 'baking dish',
+  },
+]);
 ```
 </CodeGroup>

@@ -1,5 +1,25 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index films \
+  --data '{
+    "foreignKeys": [
+      { "fieldName": "actor_ids", "foreignIndexUid": "actors" }
+    ],
+    "filterableAttributes": [
+      {
+        "attributePatterns": ["actor_ids"],
+        "features": {
+          "facetSearch": false,
+          "filter": { "equality": true, "comparison": false }
+        }
+      }
+    ]
+  }'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/films/settings' \
@@ -21,26 +41,6 @@ curl \
             "equality": true,
             "comparison": false
           }
-        }
-      }
-    ]
-  }'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index films \
-  --data '{
-    "foreignKeys": [
-      { "fieldName": "actor_ids", "foreignIndexUid": "actors" }
-    ],
-    "filterableAttributes": [
-      {
-        "attributePatterns": ["actor_ids"],
-        "features": {
-          "facetSearch": false,
-          "filter": { "equality": true, "comparison": false }
         }
       }
     ]

@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili document delete \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --filter 'genres = action OR genres = adventure' --yes
+```
+
 ```bash cURL
 curl \
   -X POST MEILISEARCH_URL/indexes/movies/documents/delete \
@@ -8,13 +15,6 @@ curl \
   --data-binary '{
     "filter": "genres = action OR genres = adventure"
   }'
-```
-
-```bash CLI
-meili document delete \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies \
-  --filter 'genres = action OR genres = adventure' --yes
 ```
 
 ```javascript JS
@@ -28,7 +28,7 @@ client.index('movies').delete_documents(filter='genres=action OR genres=adventur
 ```
 
 ```php PHP
-$client->index('movies')->deleteDocuments(['filter' => 'genres = action OR genres = adventure']);
+$client->index('movies')->deleteDocumentsByFilter('genres = action OR genres = adventure');
 ```
 
 ```java Java
@@ -41,7 +41,7 @@ client.index('movies').delete_documents(filter: 'genres = action OR genres = adv
 ```
 
 ```go Go
-client.Index("movies").DeleteDocumentsByFilter("genres=action OR genres=adventure")
+client.Index("movies").DeleteDocumentsByFilter(context.Background(), "genres = action OR genres = adventure", nil)
 ```
 
 ```csharp C#
@@ -50,9 +50,11 @@ await client.Index("movies").DeleteDocumentsAsync(new DeleteDocumentsQuery() { F
 
 ```rust Rust
 let index = client.index("movies");
-let task = DocumentDeletionQuery::new(&index)
-  .with_filter("genres = action OR genres = adventure")
-  .execute()
+let task: TaskInfo = index
+  .delete_documents_with(
+    DocumentDeletionQuery::new(&index)
+      .with_filter("genres = action OR genres = adventure"),
+  )
   .await
   .unwrap();
 ```

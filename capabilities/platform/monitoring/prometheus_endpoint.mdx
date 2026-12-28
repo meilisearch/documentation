@@ -3,6 +3,9 @@ title: Prometheus endpoint
 description: Expose Meilisearch instance metrics in Prometheus format for scraping by Prometheus, Grafana, or any compatible monitoring stack.
 ---
 
+import CodeSamplesExperimentalGetMetrics1 from '/snippets/generated-code-samples/code_samples_experimental_get_metrics_1.mdx';
+import CodeSamplesUpdateExperimentalFeatures1 from '/snippets/generated-code-samples/code_samples_update_experimental_features_1.mdx';
+
 Meilisearch can expose internal metrics through a `GET /metrics` endpoint in the [Prometheus text exposition format](https://prometheus.io/docs/instrumenting/exposition_formats/). You can scrape this endpoint with Prometheus, visualize it in Grafana, or feed it into any compatible monitoring stack.
 
 <Note>
@@ -31,12 +34,7 @@ export MEILI_EXPERIMENTAL_ENABLE_METRICS=true
 
 **At runtime, with the experimental features API** (no restart required):
 
-```sh
-curl -X PATCH "${MEILISEARCH_URL}/experimental-features" \
-  -H 'Authorization: Bearer MASTER_KEY' \
-  -H 'Content-Type: application/json' \
-  --data '{"metrics": true}'
-```
+<CodeSamplesUpdateExperimentalFeatures1 />
 
 The runtime setting is persisted in the database. On startup, the effective value is the CLI flag or environment variable **OR** the persisted value. This means a flag at launch enables the endpoint even if the persisted setting is `false`, and a persisted `true` survives restarts without the flag.
 
@@ -49,10 +47,7 @@ If your instance has a master key configured, requests to `/metrics` must be aut
 
 If no master key is configured, no authentication is required.
 
-```sh
-curl "${MEILISEARCH_URL}/metrics" \
-  -H 'Authorization: Bearer MASTER_KEY'
-```
+<CodeSamplesExperimentalGetMetrics1 />
 
 ## Response format
 

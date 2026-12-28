@@ -1,0 +1,40 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/movies/documents/edit' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "function": "doc.title = doc.title.to_upper()"
+  }'
+```
+
+```javascript JS
+client.index('movies').updateDocumentsByFunction({
+  function: 'doc.title = doc.title.to_upper()'
+})
+```
+
+```python Python
+client.update_documents_by_function('movies', {
+  'function': 'doc.title = doc.title.to_upper()'
+})
+```
+
+```php PHP
+$client->index('movies')->updateDocumentsByFunction('doc.title = doc.title.to_upper()');
+```
+
+```ruby Ruby
+client.index('movies').update_documents_by_function(
+  function: 'doc.title = doc.title.to_upper()'
+)
+```
+
+```go Go
+client.Index("movies").UpdateDocumentsByFunction(context.Background(), &meilisearch.UpdateDocumentByFunctionRequest{
+  Function: "doc.title = doc.title.to_upper()",
+})
+```
+</CodeGroup>

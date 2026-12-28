@@ -1,15 +1,15 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X GET 'MEILISEARCH_URL/tasks?limit=2&from=10 \
-  -H 'Authorization: Bearer API_KEY'
-```
-
 ```bash CLI
 meili task list \
   --project-url MEILISEARCH_URL --project-api-key API_KEY \
   --limit 2 --from 10
+```
+
+```bash cURL
+curl \
+  -X GET 'MEILISEARCH_URL/tasks?limit=2&from=10' \
+  -H 'Authorization: Bearer API_KEY'
 ```
 
 ```javascript JS
@@ -24,7 +24,7 @@ client.get_tasks({
 ```
 
 ```php PHP
-$taskQuery = (new TasksQuery())->setLimit(2)->setFrom(10));
+$taskQuery = (new TasksQuery())->setLimit(2)->setFrom(10);
 $client->getTasks($taskQuery);
 ```
 
@@ -41,23 +41,23 @@ client.tasks(limit: 2, from: 10)
 ```
 
 ```go Go
-client.GetTasks(&meilisearch.TasksQuery{
+client.GetTasks(context.Background(), &meilisearch.TasksQuery{
   Limit: 2,
   From: 10,
-});
+})
 ```
 
 ```csharp C#
-ResourceResults<TaskInfo> taskResult = await client.GetTasksAsync(new TasksQuery { Limit = 2, From = 10 });
+var taskResult = await client.GetTasksAsync(new TasksQuery { Limit = 2, From = 10 });
 ```
 
 ```rust Rust
-let mut query = TasksSearchQuery::new(&client)
-    .with_limit(2)
-    .with_from(10)
-    .execute()
-    .await
-    .unwrap();
+let tasks: TasksResults = TasksSearchQuery::new(&client)
+  .with_limit(2)
+  .with_from(10)
+  .execute()
+  .await
+  .unwrap();
 ```
 
 ```swift Swift

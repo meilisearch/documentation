@@ -1,0 +1,72 @@
+<CodeGroup>
+
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies --q galxy
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "q": "galxy"
+  }'
+```
+
+```javascript JS
+client.index('movies').search('galxy')
+```
+
+```python Python
+client.index('movies').search('galxy')
+```
+
+```php PHP
+$client->index('movies')->search('galxy');
+```
+
+```java Java
+client.index("movies").search("galxy");
+```
+
+```ruby Ruby
+client.index('movies').search('galxy')
+```
+
+```go Go
+client.Index("movies").Search(context.Background(), "galxy", &meilisearch.SearchRequest{})
+```
+
+```csharp C#
+await client.Index("movies").SearchAsync<Movie>("galxy");
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("galxy")
+  .execute()
+  .await
+  .unwrap();
+```
+
+```swift Swift
+let searchParameters = SearchParameters(query: "galxy")
+client.index("movies").search(searchParameters) { (result: Result<Searchable<Movie>, Swift.Error>) in
+    switch result {
+    case .success(let searchResult):
+        print(searchResult)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('movies').search('galxy');
+```
+</CodeGroup>

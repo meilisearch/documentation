@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --ranking-rules words,sort,typo,proximity,attributeRank,wordPosition,exactness
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/books/settings/ranking-rules' \
@@ -14,13 +21,6 @@ curl \
     "wordPosition",
     "exactness"
   ]'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --ranking-rules words,sort,typo,proximity,attributeRank,wordPosition,exactness
 ```
 
 ```javascript JS
@@ -87,10 +87,11 @@ rankingRules := []string{
   "sort",
   "typo",
   "proximity",
-  "attribute",
+  "attributeRank",
+  "wordPosition",
   "exactness",
 }
-client.Index("books").UpdateRankingRules(&rankingRules)
+client.Index("books").UpdateRankingRules(context.Background(), &rankingRules)
 ```
 
 ```csharp C#
@@ -100,7 +101,8 @@ await client.Index("books").UpdateRankingRulesAsync(new[]
     "sort",
     "typo",
     "proximity",
-    "attribute",
+    "attributeRank",
+    "wordPosition",
     "exactness"
 });
 ```
@@ -111,7 +113,8 @@ let ranking_rules = [
   "sort",
   "typo",
   "proximity",
-  "attribute",
+  "attributeRank",
+  "wordPosition",
   "exactness"
 ];
 
@@ -128,7 +131,8 @@ let rankingRules: [String] = [
   "sort",
   "typo",
   "proximity",
-  "attribute",
+  "attributeRank",
+  "wordPosition",
   "exactness"
 ]
 client.index("books").updateRankingRules(rankingRules) { (result) in
@@ -142,7 +146,14 @@ client.index("books").updateRankingRules(rankingRules) { (result) in
 ```
 
 ```dart Dart
-await client.index('books').updateRankingRules(
-    ['words', 'sort', 'typo', 'proximity', 'attribute', 'exactness']);
+await client.index('books').updateRankingRules([
+  'words',
+  'sort',
+  'typo',
+  'proximity',
+  'attributeRank',
+  'wordPosition',
+  'exactness'
+]);
 ```
 </CodeGroup>

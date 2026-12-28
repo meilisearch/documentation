@@ -1,0 +1,58 @@
+<CodeGroup>
+
+```bash CLI
+meili export \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --url https://destination-instance.example.com \
+  --api-key destination-api-key
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/export' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "url": "https://destination-instance.example.com",
+    "apiKey": "destination-api-key"
+  }'
+```
+
+```python Python
+client.export(
+  url='https://destination-instance.example.com',
+  api_key='destination-api-key'
+)
+```
+
+```php PHP
+$client->export(
+  (new ExportQuery('https://destination-instance.example.com'))
+    ->setApiKey('destination-api-key')
+);
+```
+
+```java Java
+ExportRequest request = ExportRequest.builder()
+  .url("https://destination-instance.example.com")
+  .apiKey("destination-api-key")
+  .build();
+client.export(request);
+```
+
+```go Go
+client.Export(context.Background(), &meilisearch.ExportParams{
+  URL:    "https://destination-instance.example.com",
+  APIKey: "destination-api-key",
+})
+```
+
+```dart Dart
+await client.export(
+  ExportQuery(
+    url: 'https://destination-instance.example.com',
+    apiKey: 'destination-api-key',
+  ),
+);
+```
+</CodeGroup>

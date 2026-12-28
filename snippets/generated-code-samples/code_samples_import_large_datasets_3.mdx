@@ -1,0 +1,95 @@
+<CodeGroup>
+
+```bash CLI
+meili task list \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index-ids products --statuses enqueued,processing
+```
+
+```bash cURL
+curl \
+  -X GET 'MEILISEARCH_URL/tasks?indexUids=products&statuses=enqueued,processing' \
+  -H 'Authorization: Bearer API_KEY'
+```
+
+```javascript JS
+client.tasks.getTasks({
+  indexUids: ['products'],
+  statuses: ['enqueued', 'processing']
+})
+```
+
+```python Python
+client.get_tasks({
+  'indexUids': ['products'],
+  'statuses': ['enqueued', 'processing']
+})
+```
+
+```php PHP
+$client->getTasks(
+  (new TasksQuery())
+    ->setIndexUids(['products'])
+    ->setStatuses(['enqueued', 'processing'])
+);
+```
+
+```java Java
+TasksQuery query = new TasksQuery()
+  .setIndexUids(new String[] {"products"})
+  .setStatuses(new String[] {"enqueued", "processing"});
+client.getTasks(query);
+```
+
+```ruby Ruby
+client.tasks(index_uids: ['products'], statuses: ['enqueued', 'processing'])
+```
+
+```go Go
+client.GetTasks(context.Background(), &meilisearch.TasksQuery{
+  IndexUIDS: []string{"products"},
+  Statuses: []meilisearch.TaskStatus{
+    meilisearch.TaskStatusEnqueued,
+    meilisearch.TaskStatusProcessing,
+  },
+})
+```
+
+```csharp C#
+await client.GetTasksAsync(new TasksQuery
+{
+    IndexUids = new List<string> { "products" },
+    Statuses = new List<TaskInfoStatus> { TaskInfoStatus.Enqueued, TaskInfoStatus.Processing }
+});
+```
+
+```rust Rust
+let mut query = TasksSearchQuery::new(&client);
+let tasks = query
+  .with_index_uids(["products"])
+  .with_statuses(["enqueued", "processing"])
+  .execute()
+  .await
+  .unwrap();
+```
+
+```swift Swift
+client.getTasks(params: TasksQuery(statuses: [.enqueued, .processing], indexUids: ["products"])) { result in
+  switch result {
+  case .success(let taskResult):
+    print(taskResult)
+  case .failure(let error):
+    print(error)
+  }
+}
+```
+
+```dart Dart
+await client.getTasks(
+  params: TasksQuery(
+    indexUids: ['products'],
+    statuses: ['enqueued', 'processing'],
+  ),
+);
+```
+</CodeGroup>

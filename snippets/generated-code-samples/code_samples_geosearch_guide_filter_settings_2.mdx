@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index neighborhoods \
+  --filterable-attributes _geojson
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/neighborhoods/settings/filterable-attributes' \
@@ -8,10 +15,58 @@ curl \
   --data-binary '["_geojson"]'
 ```
 
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index neighborhoods \
-  --filterable-attributes _geojson
+```javascript JS
+client.index('neighborhoods').updateFilterableAttributes(['_geojson'])
+```
+
+```python Python
+client.index('neighborhoods').update_filterable_attributes(['_geojson'])
+```
+
+```php PHP
+$client->index('neighborhoods')->updateFilterableAttributes(['_geojson']);
+```
+
+```java Java
+client.index("neighborhoods").updateFilterableAttributesSettings(new String[] {"_geojson"});
+```
+
+```ruby Ruby
+client.index('neighborhoods').update_filterable_attributes(['_geojson'])
+```
+
+```go Go
+client.Index("neighborhoods").UpdateFilterableAttributes(context.Background(), &[]interface{}{
+  "_geojson",
+})
+```
+
+```csharp C#
+await client.Index("neighborhoods").UpdateFilterableAttributesAsync(new[] { "_geojson" });
+```
+
+```rust Rust
+let task: TaskInfo = client
+  .index("neighborhoods")
+  .set_filterable_attributes(["_geojson"])
+  .await
+  .unwrap();
+```
+
+```swift Swift
+client.index("neighborhoods").updateFilterableAttributes(["_geojson"]) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client
+    .index('neighborhoods')
+    .updateFilterableAttributes(['_geojson']);
 ```
 </CodeGroup>

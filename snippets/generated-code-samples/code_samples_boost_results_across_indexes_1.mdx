@@ -1,0 +1,154 @@
+<CodeGroup>
+
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --federation '{}' \
+  --queries '[
+    {
+      "indexUid": "products",
+      "q": "wireless headphones",
+      "federationOptions": { "weight": 1.5 }
+    },
+    {
+      "indexUid": "blog_posts",
+      "q": "wireless headphones",
+      "federationOptions": { "weight": 0.8 }
+    }
+  ]'
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/multi-search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "federation": {},
+    "queries": [
+      {
+        "indexUid": "products",
+        "q": "wireless headphones",
+        "federationOptions": { "weight": 1.5 }
+      },
+      {
+        "indexUid": "blog_posts",
+        "q": "wireless headphones",
+        "federationOptions": { "weight": 0.8 }
+      }
+    ]
+  }'
+```
+
+```javascript JS
+client.multiSearch({
+  federation: {},
+  queries: [
+    {
+      indexUid: 'products',
+      q: 'wireless headphones',
+      federationOptions: { weight: 1.5 }
+    },
+    {
+      indexUid: 'blog_posts',
+      q: 'wireless headphones',
+      federationOptions: { weight: 0.8 }
+    }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {
+      'indexUid': 'products',
+      'q': 'wireless headphones',
+      'federationOptions': {'weight': 1.5}
+    },
+    {
+      'indexUid': 'blog_posts',
+      'q': 'wireless headphones',
+      'federationOptions': {'weight': 0.8}
+    }
+  ],
+  federation={}
+)
+```
+
+```php PHP
+$client->multiSearch([
+    (new MultiSearchQuery())
+      ->setIndexUid('products')
+      ->setQuery('wireless headphones')
+      ->setFederationOptions((new FederationOptions())->setWeight(1.5)),
+    (new MultiSearchQuery())
+      ->setIndexUid('blog_posts')
+      ->setQuery('wireless headphones')
+      ->setFederationOptions((new FederationOptions())->setWeight(0.8))
+  ],
+  new MultiSearchFederation()
+);
+```
+
+```java Java
+MultiSearchRequest multiSearchRequest = new MultiSearchRequest();
+multiSearchRequest.addQuery(new IndexSearchRequest("products")
+  .setQuery("wireless headphones")
+  .setFederationOptions(new FederationOptions().setWeight(1.5)));
+multiSearchRequest.addQuery(new IndexSearchRequest("blog_posts")
+  .setQuery("wireless headphones")
+  .setFederationOptions(new FederationOptions().setWeight(0.8)));
+
+client.multiSearch(multiSearchRequest, new MultiSearchFederation());
+```
+
+```ruby Ruby
+client.multi_search(
+  federation: {},
+  queries: [
+    { index_uid: 'products', q: 'wireless headphones', federation_options: { weight: 1.5 } },
+    { index_uid: 'blog_posts', q: 'wireless headphones', federation_options: { weight: 0.8 } }
+  ]
+)
+```
+
+```go Go
+client.MultiSearch(context.Background(), &meilisearch.MultiSearchRequest{
+  Federation: &meilisearch.MultiSearchFederation{},
+  Queries: []*meilisearch.SearchRequest{
+    {
+      IndexUID:          "products",
+      Query:             "wireless headphones",
+      FederationOptions: &meilisearch.SearchFederationOptions{Weight: 1.5},
+    },
+    {
+      IndexUID:          "blog_posts",
+      Query:             "wireless headphones",
+      FederationOptions: &meilisearch.SearchFederationOptions{Weight: 0.8},
+    },
+  },
+})
+```
+
+```rust Rust
+let products = client.index("products");
+let blog_posts = client.index("blog_posts");
+
+let mut multi_search = client.multi_search();
+multi_search
+  .with_search_query_and_weight(
+    products.search().with_query("wireless headphones").build(),
+    1.5,
+  )
+  .with_search_query_and_weight(
+    blog_posts.search().with_query("wireless headphones").build(),
+    0.8,
+  );
+let response = multi_search
+  .with_federation(FederationOptions::default())
+  .execute::<serde_json::Value>()
+  .await
+  .unwrap();
+```
+</CodeGroup>

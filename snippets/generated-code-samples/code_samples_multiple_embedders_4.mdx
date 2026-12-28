@@ -1,0 +1,92 @@
+<CodeGroup>
+
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --hybrid '{"embedder":"image","semanticRatio":1.0}' \
+  --data '{"media":{"image":"https://example.com/shoe.jpg"}}'
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/products/search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "media": {
+      "image": "https://example.com/shoe.jpg"
+    },
+    "hybrid": {
+      "embedder": "image",
+      "semanticRatio": 1.0
+    }
+  }'
+```
+
+```javascript JS
+client.index('products').search(null, {
+  media: {
+    image: 'https://example.com/shoe.jpg'
+  },
+  hybrid: {
+    embedder: 'image',
+    semanticRatio: 1
+  }
+})
+```
+
+```python Python
+client.index('products').search('', {
+  'media': {
+    'image': 'https://example.com/shoe.jpg'
+  },
+  'hybrid': {
+    'embedder': 'image',
+    'semanticRatio': 1.0
+  }
+})
+```
+
+```php PHP
+$client->index('products')->search(null, [
+  'media' => [
+    'image' => 'https://example.com/shoe.jpg'
+  ],
+  'hybrid' => [
+    'embedder' => 'image',
+    'semanticRatio' => 1.0
+  ]
+]);
+```
+
+```ruby Ruby
+client.index('products').search('', {
+  media: { image: 'https://example.com/shoe.jpg' },
+  hybrid: { embedder: 'image', semanticRatio: 1.0 }
+})
+```
+
+```go Go
+client.Index("products").Search(context.Background(), "", &meilisearch.SearchRequest{
+  Media: map[string]any{
+    "image": "https://example.com/shoe.jpg",
+  },
+  Hybrid: &meilisearch.SearchRequestHybrid{
+    Embedder:      "image",
+    SemanticRatio: meilisearch.FloatPtr(1.0),
+  },
+})
+```
+
+```rust Rust
+let results: SearchResults<serde_json::Value> = client
+  .index("products")
+  .search()
+  .with_media(json!({ "image": "https://example.com/shoe.jpg" }))
+  .with_hybrid("image", 1.0)
+  .execute()
+  .await
+  .unwrap();
+```
+</CodeGroup>

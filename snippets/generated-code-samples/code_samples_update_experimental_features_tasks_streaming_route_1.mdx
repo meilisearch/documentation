@@ -1,0 +1,28 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/experimental-features' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{ "tasksStreamingRoute": true }'
+```
+
+```javascript JS
+client.updateExperimentalFeatures({
+  tasksStreamingRoute: true
+})
+```
+
+```python Python
+client.update_experimental_features({'tasksStreamingRoute': True})
+```
+
+```java Java
+client.experimentalFeatures(Map.of("tasksStreamingRoute", true));
+```
+
+```ruby Ruby
+client.update_experimental_features(tasks_streaming_route: true)
+```
+</CodeGroup>

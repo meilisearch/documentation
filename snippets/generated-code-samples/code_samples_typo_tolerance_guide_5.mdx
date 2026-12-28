@@ -1,0 +1,84 @@
+<CodeGroup>
+
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --typo-tolerance '{"disableOnNumbers":true}'
+```
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/products/settings/typo-tolerance' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "disableOnNumbers": true
+  }'
+```
+
+```javascript JS
+client.index('products').updateTypoTolerance({
+  disableOnNumbers: true
+})
+```
+
+```python Python
+client.index('products').update_typo_tolerance({
+  'disableOnNumbers': True
+})
+```
+
+```php PHP
+$client->index('products')->updateTypoTolerance([
+  'disableOnNumbers' => true
+]);
+```
+
+```java Java
+TypoTolerance typoTolerance = new TypoTolerance();
+typoTolerance.setDisableOnNumbers(true);
+client.index("products").updateTypoToleranceSettings(typoTolerance);
+```
+
+```ruby Ruby
+client.index('products').update_typo_tolerance(disable_on_numbers: true)
+```
+
+```go Go
+client.Index("products").UpdateTypoTolerance(context.Background(), &meilisearch.TypoTolerance{
+  DisableOnNumbers: meilisearch.BoolPtr(true),
+})
+```
+
+```csharp C#
+var typoTolerance = new TypoTolerance
+{
+    DisableOnNumbers = true
+};
+await client.Index("products").UpdateTypoToleranceAsync(typoTolerance);
+```
+
+```rust Rust
+let typo_tolerance = TypoToleranceSettings {
+  disable_on_numbers: Some(true),
+  ..TypoToleranceSettings::default()
+};
+
+let task: TaskInfo = client
+  .index("products")
+  .set_typo_tolerance(&typo_tolerance)
+  .await
+  .unwrap();
+```
+
+```swift Swift
+let typoTolerance = TypoTolerance(disableOnNumbers: true)
+let task = try await client.index("movies").updateTypoTolerance(typoTolerance)
+```
+
+```dart Dart
+final toUpdate = TypoTolerance(disableOnNumbers: true);
+await client.index('products').updateTypoTolerance(toUpdate);
+```
+</CodeGroup>

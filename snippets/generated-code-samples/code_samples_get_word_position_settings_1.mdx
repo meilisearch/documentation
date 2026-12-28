@@ -10,7 +10,15 @@ curl \
 client.index('INDEX_NAME').getWordPosition();
 ```
 
+```php PHP
+$client->index('INDEX_NAME')->getWordPosition();
+```
+
 ```go Go
-client.Index("books").GetWordPosition()
+client.Index("books").GetWordPosition(context.Background())
+```
+
+```swift Swift
+let wordPosition = try await self.client.index("books").getWordPosition()
 ```
 </CodeGroup>

@@ -1,5 +1,9 @@
 <CodeGroup>
 
+```bash CLI
+meili team add --name 'Search team' --organization-id 1
+```
+
 ```bash cURL
 curl \
   -X POST 'https://api.meilisearch.com/api/v2/teams' \
@@ -9,9 +13,5 @@ curl \
     "name": "Search team",
     "organizationId": 1
   }'
-```
-
-```bash CLI
-meili team add --name 'Search team' --organization-id 1
 ```
 </CodeGroup>

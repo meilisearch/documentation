@@ -1,15 +1,15 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X GET 'MEILISEARCH_URL/keys?limit=3' \
-  -H 'Authorization: Bearer MASTER_KEY'
-```
-
 ```bash CLI
 meili key list \
   --project-url MEILISEARCH_URL --project-api-key MASTER_KEY \
   --limit 3
+```
+
+```bash cURL
+curl \
+  -X GET 'MEILISEARCH_URL/keys?limit=3' \
+  -H 'Authorization: Bearer MASTER_KEY'
 ```
 
 ```javascript JS
@@ -34,13 +34,13 @@ client.keys(limit: 3)
 ```
 
 ```go Go
-client.GetKeys(&meilisearch.KeysQuery{
-  Limit: 3
-});
+client.GetKeys(context.Background(), &meilisearch.KeysQuery{
+  Limit: 3,
+})
 ```
 
 ```csharp C#
-ResourceResults<Key> keyResult = await client.GetKeysAsync(new KeysQuery { Limit = 3 });
+ResourceResults<IEnumerable<Key>> keyResult = await client.GetKeysAsync(new KeysQuery { Limit = 3 });
 ```
 
 ```rust Rust

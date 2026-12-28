@@ -1,17 +1,17 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies --q 'american ninja'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/search' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-Type: application/json' \
   --data-binary '{ "q": "american ninja" }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies --q 'american ninja'
 ```
 
 ```javascript JS
@@ -35,7 +35,7 @@ client.index('movies').search('american ninja')
 ```
 
 ```go Go
-client.Index("movies").Search("american ninja", &meilisearch.SearchRequest{})
+client.Index("movies").Search(context.Background(), "american ninja", &meilisearch.SearchRequest{})
 ```
 
 ```csharp C#

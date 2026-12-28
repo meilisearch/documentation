@@ -1,0 +1,44 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/network' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "shards": {
+      "shard-a": { "removeRemotes": ["ms-03"] }
+    }
+  }'
+```
+
+```javascript JS
+client.removeRemotesFromShard('shard-a', ['ms-03'])
+```
+
+```python Python
+client.add_or_update_networks({
+  'shards': {
+    'shard-a': {'removeRemotes': ['ms-03']}
+  }
+})
+```
+
+```php PHP
+$client->removeRemotesFromShard('shard-a', ['ms-03']);
+```
+
+```go Go
+client.UpdateNetwork(context.Background(), &meilisearch.UpdateNetworkRequest{
+  Shards: meilisearch.NewOpt(map[string]meilisearch.Opt[meilisearch.UpdateRemoteShard]{
+    "shard-a": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{
+      RemoveRemotes: meilisearch.NewOpt([]string{"ms-03"}),
+    }),
+  }),
+})
+```
+
+```dart Dart
+await client.removeRemotesFromShard('shard-a', ['ms-03']);
+```
+</CodeGroup>

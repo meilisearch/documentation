@@ -1,6 +1,6 @@
 ---
 title: Phrase search
-description: Use exact phrase matching with quotes to find documents containing a specific sequence of words.
+description: "Use quotes for exact phrase matching in Meilisearch: find documents containing a specific word sequence, combine phrases, and pick a matching strategy."
 ---
 
 import CodeSamplesPhraseSearch1 from '/snippets/generated-code-samples/code_samples_phrase_search_1.mdx';
@@ -51,19 +51,7 @@ For example, with the query `"science fiction" adventure comedy`:
 
 You can include more than one quoted phrase in a query:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "q": "\"star wars\" \"empire strikes\""
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesPhraseSearch1 />
 
 Each quoted phrase must appear as an exact sequence in the matching documents.
 

@@ -1,0 +1,88 @@
+<CodeGroup>
+
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --federation '{"distinct":"client_name"}' \
+  --queries '[
+    { "indexUid": "profiles", "q": "Nguyen" },
+    { "indexUid": "chats", "q": "Nguyen" },
+    { "indexUid": "tickets", "q": "Nguyen" }
+  ]'
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/multi-search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "federation": {
+      "distinct": "client_name"
+    },
+    "queries": [
+      { "indexUid": "profiles", "q": "Nguyen" },
+      { "indexUid": "chats", "q": "Nguyen" },
+      { "indexUid": "tickets", "q": "Nguyen" }
+    ]
+  }'
+```
+
+```javascript JS
+client.multiSearch({
+  federation: {
+    distinct: 'client_name'
+  },
+  queries: [
+    { indexUid: 'profiles', q: 'Nguyen' },
+    { indexUid: 'chats', q: 'Nguyen' },
+    { indexUid: 'tickets', q: 'Nguyen' }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {'indexUid': 'profiles', 'q': 'Nguyen'},
+    {'indexUid': 'chats', 'q': 'Nguyen'},
+    {'indexUid': 'tickets', 'q': 'Nguyen'}
+  ],
+  federation={'distinct': 'client_name'}
+)
+```
+
+```php PHP
+$client->multiSearch([
+    (new MultiSearchQuery())->setIndexUid('profiles')->setQuery('Nguyen'),
+    (new MultiSearchQuery())->setIndexUid('chats')->setQuery('Nguyen'),
+    (new MultiSearchQuery())->setIndexUid('tickets')->setQuery('Nguyen')
+  ],
+  (new MultiSearchFederation())->setDistinct('client_name')
+);
+```
+
+```ruby Ruby
+client.multi_search(
+  federation: { distinct: 'client_name' },
+  queries: [
+    { index_uid: 'profiles', q: 'Nguyen' },
+    { index_uid: 'chats', q: 'Nguyen' },
+    { index_uid: 'tickets', q: 'Nguyen' }
+  ]
+)
+```
+
+```go Go
+client.MultiSearch(context.Background(), &meilisearch.MultiSearchRequest{
+  Federation: &meilisearch.MultiSearchFederation{
+    Distinct: "client_name",
+  },
+  Queries: []*meilisearch.SearchRequest{
+    {IndexUID: "profiles", Query: "Nguyen"},
+    {IndexUID: "chats", Query: "Nguyen"},
+    {IndexUID: "tickets", Query: "Nguyen"},
+  },
+})
+```
+</CodeGroup>

@@ -1,18 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_UID \
+  --facet-search false
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/INDEX_UID/settings/facet-search' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-Type: application/json' \
   --data-binary 'false'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index INDEX_UID \
-  --facet-search false
 ```
 
 ```javascript JS
@@ -32,7 +32,7 @@ client.index('INDEX_UID').update_facet_search_setting(false)
 ```
 
 ```go Go
-client.Index("books").UpdateFacetSearch(false)
+client.Index("books").UpdateFacetSearch(context.Background(), false)
 ```
 
 ```csharp C#
@@ -45,5 +45,9 @@ let task: TaskInfo = client
   .set_facet_search(false)
   .await
   .unwrap();
+```
+
+```swift Swift
+let task = try await self.client.index("books").updateFacetSearch(false)
 ```
 </CodeGroup>

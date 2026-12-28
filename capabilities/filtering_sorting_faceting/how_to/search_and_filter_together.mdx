@@ -3,6 +3,8 @@ title: Search and filter together
 description: Combine keyword queries with filters to refine results and understand how facet counts change based on the search query.
 ---
 
+import CodeSamplesSearchAndFilterTogether1 from '/snippets/generated-code-samples/code_samples_search_and_filter_together_1.mdx';
+
 Filters and search queries work together in Meilisearch. When you combine a query with filters, the results are first filtered, then ranked by relevancy within the filtered set. Facet distributions also update dynamically to reflect only the filtered and queried results.
 
 This guide explains how these interactions work and how to use them effectively.
@@ -21,20 +23,7 @@ This means `facetDistribution` counts change depending on the query. If you sear
 
 Start with a products index configured with filterable and searchable attributes:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/products/settings' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "filterableAttributes": ["category", "brand", "price"],
-    "sortableAttributes": ["price"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesSearchAndFilterTogether1 />
 
 Search for "running shoes" while filtering by category and requesting facet distributions:
 

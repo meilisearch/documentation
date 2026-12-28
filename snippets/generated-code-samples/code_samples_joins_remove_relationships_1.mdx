@@ -1,5 +1,11 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index deals --foreign-keys '[]'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/deals/settings' \
@@ -8,11 +14,5 @@ curl \
   --data-binary '{
     "foreignKeys": []
   }'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index deals --foreign-keys '[]'
 ```
 </CodeGroup>

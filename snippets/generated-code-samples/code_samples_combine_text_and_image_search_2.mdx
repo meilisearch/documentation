@@ -1,0 +1,179 @@
+<CodeGroup>
+
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --federation '{}' \
+  --queries '[
+    {
+      "indexUid": "products",
+      "q": "comfortable running shoes",
+      "hybrid": { "embedder": "text", "semanticRatio": 0.8 }
+    },
+    {
+      "indexUid": "products",
+      "media": { "image": "https://example.com/red-sneaker.jpg" },
+      "hybrid": { "embedder": "image", "semanticRatio": 1.0 }
+    }
+  ]'
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/multi-search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "federation": {},
+    "queries": [
+      {
+        "indexUid": "products",
+        "q": "comfortable running shoes",
+        "hybrid": {
+          "embedder": "text",
+          "semanticRatio": 0.8
+        }
+      },
+      {
+        "indexUid": "products",
+        "media": {
+          "image": "https://example.com/red-sneaker.jpg"
+        },
+        "hybrid": {
+          "embedder": "image",
+          "semanticRatio": 1.0
+        }
+      }
+    ]
+  }'
+```
+
+```javascript JS
+client.multiSearch({
+  federation: {},
+  queries: [
+    {
+      indexUid: 'products',
+      q: 'comfortable running shoes',
+      hybrid: {
+        embedder: 'text',
+        semanticRatio: 0.8
+      }
+    },
+    {
+      indexUid: 'products',
+      media: {
+        image: 'https://example.com/red-sneaker.jpg'
+      },
+      hybrid: {
+        embedder: 'image',
+        semanticRatio: 1
+      }
+    }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {
+      'indexUid': 'products',
+      'q': 'comfortable running shoes',
+      'hybrid': {'embedder': 'text', 'semanticRatio': 0.8}
+    },
+    {
+      'indexUid': 'products',
+      'media': {'image': 'https://example.com/red-sneaker.jpg'},
+      'hybrid': {'embedder': 'image', 'semanticRatio': 1.0}
+    }
+  ],
+  federation={}
+)
+```
+
+```php PHP
+$client->multiSearch([
+    (new MultiSearchQuery())
+      ->setIndexUid('products')
+      ->setQuery('comfortable running shoes')
+      ->setHybrid((new HybridSearchOptions())->setEmbedder('text')->setSemanticRatio(0.8)),
+    (new MultiSearchQuery())
+      ->setIndexUid('products')
+      ->setMedia(['image' => 'https://example.com/red-sneaker.jpg'])
+      ->setHybrid((new HybridSearchOptions())->setEmbedder('image')->setSemanticRatio(1.0))
+  ],
+  new MultiSearchFederation()
+);
+```
+
+```ruby Ruby
+client.multi_search(
+  federation: {},
+  queries: [
+    {
+      index_uid: 'products',
+      q: 'comfortable running shoes',
+      hybrid: { embedder: 'text', semanticRatio: 0.8 }
+    },
+    {
+      index_uid: 'products',
+      media: { image: 'https://example.com/red-sneaker.jpg' },
+      hybrid: { embedder: 'image', semanticRatio: 1.0 }
+    }
+  ]
+)
+```
+
+```go Go
+client.MultiSearch(context.Background(), &meilisearch.MultiSearchRequest{
+  Federation: &meilisearch.MultiSearchFederation{},
+  Queries: []*meilisearch.SearchRequest{
+    {
+      IndexUID: "products",
+      Query:    "comfortable running shoes",
+      Hybrid: &meilisearch.SearchRequestHybrid{
+        Embedder:      "text",
+        SemanticRatio: meilisearch.FloatPtr(0.8),
+      },
+    },
+    {
+      IndexUID: "products",
+      Media: map[string]any{
+        "image": "https://example.com/red-sneaker.jpg",
+      },
+      Hybrid: &meilisearch.SearchRequestHybrid{
+        Embedder:      "image",
+        SemanticRatio: meilisearch.FloatPtr(1.0),
+      },
+    },
+  },
+})
+```
+
+```rust Rust
+let products = client.index("products");
+
+let mut multi_search = client.multi_search();
+multi_search
+  .with_search_query(
+    products
+      .search()
+      .with_query("comfortable running shoes")
+      .with_hybrid("text", 0.8)
+      .build(),
+  )
+  .with_search_query(
+    products
+      .search()
+      .with_media(json!({ "image": "https://example.com/red-sneaker.jpg" }))
+      .with_hybrid("image", 1.0)
+      .build(),
+  );
+let response = multi_search
+  .with_federation(FederationOptions::default())
+  .execute::<serde_json::Value>()
+  .await
+  .unwrap();
+```
+</CodeGroup>

@@ -4,6 +4,9 @@ sidebarTitle: Importer CLI
 description: Efficiently import large CSV, NDJSON, or JSON datasets into Meilisearch using the official CLI tool.
 ---
 
+import CodeSamplesMeilisearchImporter1 from '/snippets/generated-code-samples/code_samples_meilisearch_importer_1.mdx';
+import CodeSamplesMeilisearchImporter2 from '/snippets/generated-code-samples/code_samples_meilisearch_importer_2.mdx';
+
 The official [meilisearch-importer](https://github.com/meilisearch/meilisearch-importer) is a high-performance CLI tool for bulk importing large datasets into Meilisearch. It handles millions of documents with automatic retry logic and progress tracking.
 
 ## Features
@@ -16,7 +19,7 @@ The official [meilisearch-importer](https://github.com/meilisearch/meilisearch-i
 
 ## Prerequisites
 
-- A Meilisearch instance ([Cloud](https://cloud.meilisearch.com) or [self-hosted](/resources/self_hosting/getting_started/quick_start))
+- A Meilisearch instance. The fastest way to get one is a [Meilisearch Cloud project](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=docs&utm_medium=meilisearch-importer-quick-start): 14-day free trial, no credit card required. You can also [run Meilisearch locally](/resources/self_hosting/getting_started/quick_start) for development
 - One of:
   - [Rust/Cargo](https://rustup.rs/) installed (for building from source)
   - Pre-built binary from releases
@@ -156,18 +159,11 @@ Importing products.ndjson to index 'products'...
 
 Verify your import:
 
-```bash
-curl "${MEILISEARCH_URL}/indexes/products/stats" \
-  -H "Authorization: Bearer ${MEILISEARCH_KEY}"
-```
+<CodeSamplesMeilisearchImporter1 />
 
 Test a search:
 
-```bash
-curl "${MEILISEARCH_URL}/indexes/products/search" \
-  -H "Authorization: Bearer ${MEILISEARCH_KEY}" \
-  -d '{"q": "test"}'
-```
+<CodeSamplesMeilisearchImporter2 />
 
 ## Next steps
 

@@ -1,17 +1,5 @@
 <CodeGroup>
 
-```bash cURL
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings/chat' \
-  -H 'Authorization: Bearer API_KEY' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "description": "An index of movies.",
-    "documentTemplate": "A movie titled '{{doc.title}}' released in {{ doc.release_date }}",
-    "documentTemplateMaxBytes": 400
-  }'
-```
-
 ```bash CLI
 meili settings update \
   --project-url MEILISEARCH_URL --project-api-key API_KEY \
@@ -21,5 +9,53 @@ meili settings update \
     "documentTemplate": "A movie titled '\''{{doc.title}}'\'' released in {{ doc.release_date }}",
     "documentTemplateMaxBytes": 400
   }'
+```
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings/chat' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "description": "An index of movies.",
+    "documentTemplate": "A movie titled '\''{{doc.title}}'\'' released in {{ doc.release_date }}",
+    "documentTemplateMaxBytes": 400
+  }'
+```
+
+```javascript JS
+client.index('INDEX_NAME').updateChat({
+  description: 'An index of movies.',
+  documentTemplate: "A movie titled '{{doc.title}}' released in {{ doc.release_date }}",
+  documentTemplateMaxBytes: 400
+})
+```
+
+```python Python
+client.index('INDEX_NAME').update_settings({
+  'chat': {
+    'description': 'An index of movies.',
+    'documentTemplate': "A movie titled '{{doc.title}}' released in {{ doc.release_date }}",
+    'documentTemplateMaxBytes': 400
+  }
+})
+```
+
+```php PHP
+$client->index('INDEX_NAME')->updateChat([
+  'description' => 'An index of movies.',
+  'documentTemplate' => 'A movie titled \'{{doc.title}}\' released in {{ doc.release_date }}',
+  'documentTemplateMaxBytes' => 400
+]);
+```
+
+```go Go
+client.Index("INDEX_NAME").UpdateSettings(context.Background(), &meilisearch.Settings{
+  Chat: &meilisearch.Chat{
+    Description:              "An index of movies.",
+    DocumentTemplate:         "A movie titled '{{doc.title}}' released in {{ doc.release_date }}",
+    DocumentTemplateMaxBytes: 400,
+  },
+})
 ```
 </CodeGroup>

@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili document list \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --filter 'genres = Action AND rating > 8'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/documents/fetch' \
@@ -10,10 +17,58 @@ curl \
   }'
 ```
 
-```bash CLI
-meili document list \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies \
-  --filter 'genres = Action AND rating > 8'
+```javascript JS
+client.index('movies').getDocuments({
+  filter: 'genres = Action AND rating > 8'
+})
+```
+
+```python Python
+client.index('movies').get_documents({
+  'filter': 'genres = Action AND rating > 8'
+})
+```
+
+```php PHP
+$client->index('movies')->getDocuments(
+  (new DocumentsQuery())->setFilter(['genres = Action AND rating > 8'])
+);
+```
+
+```java Java
+DocumentsQuery query = new DocumentsQuery().setFilter(new String[] {"genres = Action AND rating > 8"});
+client.index("movies").getDocuments(query, TargetClassName.class);
+```
+
+```ruby Ruby
+client.index('movies').get_documents(filter: 'genres = Action AND rating > 8')
+```
+
+```go Go
+var result meilisearch.DocumentsResult
+client.Index("movies").GetDocuments(context.Background(), &meilisearch.DocumentsQuery{
+  Filter: "genres = Action AND rating > 8",
+}, &result)
+```
+
+```csharp C#
+await client.Index("movies").GetDocumentsAsync<Movie>(new DocumentsQuery { Filter = "genres = Action AND rating > 8" });
+```
+
+```rust Rust
+let index = client.index("movies");
+let documents: DocumentsResults<Movie> = DocumentsQuery::new(&index)
+  .with_filter("genres = Action AND rating > 8")
+  .execute()
+  .await
+  .unwrap();
+```
+
+```dart Dart
+await client.index('movies').getDocuments(
+      params: DocumentsQuery(
+        filter: 'genres = Action AND rating > 8',
+      ),
+    );
 ```
 </CodeGroup>

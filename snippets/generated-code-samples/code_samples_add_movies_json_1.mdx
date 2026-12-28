@@ -1,17 +1,17 @@
 <CodeGroup>
 
+```bash CLI
+meili document add \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies --file movies.json
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movies/documents'\
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-Type: application/json' \
   --data-binary @movies.json
-```
-
-```bash CLI
-meili document add \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies --file movies.json
 ```
 
 ```javascript JS
@@ -35,7 +35,7 @@ $client->index('movies')->addDocuments($movies);
 ```
 
 ```java Java
-import com.meilisearch.sdk;
+import com.meilisearch.sdk.*;
 import org.json.JSONArray;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -57,16 +57,17 @@ client.index('movies').add_documents(movies)
 
 ```go Go
 import (
+  "context"
   "encoding/json"
   "os"
 )
 
 file, _ := os.ReadFile("movies.json")
 
-var movies interface{}
-json.Unmarshal([]byte(file), &movies)
+var movies []map[string]interface{}
+json.Unmarshal(file, &movies)
 
-client.Index("movies").AddDocuments(&movies, nil)
+client.Index("movies").AddDocuments(context.Background(), movies, nil)
 ```
 
 ```csharp C#
@@ -86,10 +87,14 @@ use meilisearch_sdk::{
 };
 use serde::{Serialize, Deserialize};
 use std::{io::prelude::*, fs::File};
-use futures::executor::block_on;
 
-fn main() { block_on(async move {
-  let client = Client::new("MEILISEARCH_URL", Some("masterKey"));
+#[tokio::main]
+async fn main() {
+  let client = Client::new(
+    "MEILISEARCH_URL",
+    Some("masterKey"),
+  )
+  .unwrap();
 
   // reading and parsing the file
   let mut file = File::open("movies.json")
@@ -107,7 +112,7 @@ fn main() { block_on(async move {
     .add_documents(&movies_docs, None)
     .await
     .unwrap();
-})}
+}
 ```
 
 ```swift Swift

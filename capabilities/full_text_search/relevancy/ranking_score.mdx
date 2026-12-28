@@ -4,25 +4,16 @@ sidebarTitle: Ranking score
 description: Learn how Meilisearch computes the _rankingScore for each document and which index settings influence it.
 ---
 
+import CodeSamplesRankingScore1 from '/snippets/generated-code-samples/code_samples_ranking_score_1.mdx';
+import CodeSamplesRankingScore2 from '/snippets/generated-code-samples/code_samples_ranking_score_2.mdx';
+
 The `_rankingScore` is a normalized value between `0.0` and `1.0` that represents how relevant a document is to a given search query. A score of `1.0` means the document is a perfect match, while a score closer to `0.0` means it is a weak match. Meilisearch does not return the ranking score by default; you must explicitly request it.
 
 ## Requesting the ranking score
 
 To include `_rankingScore` in search results, set `showRankingScore` to `true` in your search request:
 
-<CodeGroup>
-
-```sh
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "batman dark knight",
-    "showRankingScore": true
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesRankingScore1 />
 
 Each document in the response will include a `_rankingScore` field:
 
@@ -52,20 +43,7 @@ Each document in the response will include a `_rankingScore` field:
 
 For a deeper understanding of why a document received a particular score, set `showRankingScoreDetails` to `true`. This adds a detailed global ranking score field, `_rankingScoreDetails`, to each document in the response. `_rankingScoreDetails` is an object containing one nested object per active ranking rule, showing how each rule contributed to the document's overall score:
 
-<CodeGroup>
-
-```sh
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "batman dark knight",
-    "showRankingScore": true,
-    "showRankingScoreDetails": true
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesRankingScore2 />
 
 The response includes a `_rankingScoreDetails` object for each document:
 

@@ -1,0 +1,220 @@
+<CodeGroup>
+
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --embedders '{
+    "hybrid": {
+      "source": "composite",
+      "searchEmbedder": {
+        "source": "huggingFace",
+        "model": "BAAI/bge-base-en-v1.5"
+      },
+      "indexingEmbedder": {
+        "source": "rest",
+        "url": "https://your-embedding-api.example.com/embed",
+        "request": { "input": "{{text}}" },
+        "response": { "data": [{ "embedding": "{{embedding}}" }] },
+        "dimensions": 768
+      }
+    }
+  }'
+```
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/movies/settings/embedders' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "hybrid": {
+      "source": "composite",
+      "searchEmbedder": {
+        "source": "huggingFace",
+        "model": "BAAI/bge-base-en-v1.5"
+      },
+      "indexingEmbedder": {
+        "source": "rest",
+        "url": "https://your-embedding-api.example.com/embed",
+        "request": {
+          "input": "{{text}}"
+        },
+        "response": {
+          "data": [
+            {
+              "embedding": "{{embedding}}"
+            }
+          ]
+        },
+        "dimensions": 768
+      }
+    }
+  }'
+```
+
+```javascript JS
+client.index('movies').updateEmbedders({
+  hybrid: {
+    source: 'composite',
+    searchEmbedder: {
+      source: 'huggingFace',
+      model: 'BAAI/bge-base-en-v1.5'
+    },
+    indexingEmbedder: {
+      source: 'rest',
+      url: 'https://your-embedding-api.example.com/embed',
+      request: {
+        input: '{{text}}'
+      },
+      response: {
+        data: [
+          {
+            embedding: '{{embedding}}'
+          }
+        ]
+      },
+      dimensions: 768
+    }
+  }
+})
+```
+
+```python Python
+client.index('movies').update_embedders({
+  'hybrid': {
+    'source': 'composite',
+    'searchEmbedder': {
+      'source': 'huggingFace',
+      'model': 'BAAI/bge-base-en-v1.5'
+    },
+    'indexingEmbedder': {
+      'source': 'rest',
+      'url': 'https://your-embedding-api.example.com/embed',
+      'request': {
+        'input': '{{text}}'
+      },
+      'response': {
+        'data': [
+          {'embedding': '{{embedding}}'}
+        ]
+      },
+      'dimensions': 768
+    }
+  }
+})
+```
+
+```php PHP
+$client->index('movies')->updateEmbedders([
+  'hybrid' => [
+    'source' => 'composite',
+    'searchEmbedder' => [
+      'source' => 'huggingFace',
+      'model' => 'BAAI/bge-base-en-v1.5'
+    ],
+    'indexingEmbedder' => [
+      'source' => 'rest',
+      'url' => 'https://your-embedding-api.example.com/embed',
+      'request' => [
+        'input' => '{{text}}'
+      ],
+      'response' => [
+        'data' => [
+          [
+            'embedding' => '{{embedding}}'
+          ]
+        ]
+      ],
+      'dimensions' => 768
+    ]
+  ]
+]);
+```
+
+```ruby Ruby
+client.index('movies').update_embedders(
+  hybrid: {
+    source: 'composite',
+    search_embedder: {
+      source: 'huggingFace',
+      model: 'BAAI/bge-base-en-v1.5'
+    },
+    indexing_embedder: {
+      source: 'rest',
+      url: 'https://your-embedding-api.example.com/embed',
+      request: {
+        input: '{{text}}'
+      },
+      response: {
+        data: [
+          { embedding: '{{embedding}}' }
+        ]
+      },
+      dimensions: 768
+    }
+  }
+)
+```
+
+```go Go
+client.Index("movies").UpdateEmbedders(context.Background(), map[string]meilisearch.Embedder{
+  "hybrid": {
+    Source: meilisearch.CompositeEmbedderSource,
+    SearchEmbedder: &meilisearch.Embedder{
+      Source: meilisearch.HuggingFaceEmbedderSource,
+      Model:  "BAAI/bge-base-en-v1.5",
+    },
+    IndexingEmbedder: &meilisearch.Embedder{
+      Source: meilisearch.RestEmbedderSource,
+      URL:    "https://your-embedding-api.example.com/embed",
+      Request: map[string]interface{}{
+        "input": "{{text}}",
+      },
+      Response: map[string]interface{}{
+        "data": []interface{}{
+          map[string]interface{}{"embedding": "{{embedding}}"},
+        },
+      },
+      Dimensions: 768,
+    },
+  },
+})
+```
+
+```rust Rust
+let embedders = HashMap::from([(
+  String::from("hybrid"),
+  Embedder {
+    source: Some(EmbedderSource::Composite),
+    search_embedder: Some(Box::new(Embedder {
+      source: Some(EmbedderSource::HuggingFace),
+      model: Some(String::from("BAAI/bge-base-en-v1.5")),
+      ..Embedder::default()
+    })),
+    indexing_embedder: Some(Box::new(Embedder {
+      source: Some(EmbedderSource::Rest),
+      url: Some(String::from("https://your-embedding-api.example.com/embed")),
+      request: Some(json!({
+        "input": "{{text}}"
+      })),
+      response: Some(json!({
+        "data": [
+          {
+            "embedding": "{{embedding}}"
+          }
+        ]
+      })),
+      dimensions: Some(768),
+      ..Embedder::default()
+    })),
+    ..Embedder::default()
+  }
+)]);
+let task: TaskInfo = client
+  .index("movies")
+  .set_embedders(&embedders)
+  .await
+  .unwrap();
+```
+</CodeGroup>

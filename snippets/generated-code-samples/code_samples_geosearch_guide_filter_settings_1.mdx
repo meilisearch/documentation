@@ -1,18 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index restaurants \
+  --filterable-attributes _geo
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/restaurants/settings/filterable-attributes' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-type:application/json' \
   --data-binary '["_geo"]'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index restaurants \
-  --filterable-attributes _geo
 ```
 
 ```javascript JS
@@ -48,12 +48,12 @@ client.index('restaurants').update_filterable_attributes(['_geo'])
 filterableAttributes := []interface{}{
   "_geo",
 }
-client.Index("restaurants").UpdateFilterableAttributes(&filterableAttributes)
+client.Index("restaurants").UpdateFilterableAttributes(context.Background(), &filterableAttributes)
 ```
 
 ```csharp C#
 List<string> attributes = new() { "_geo" };
-TaskInfo result = await client.Index("movies").UpdateFilterableAttributesAsync(attributes);
+TaskInfo result = await client.Index("restaurants").UpdateFilterableAttributesAsync(attributes);
 ```
 
 ```rust Rust

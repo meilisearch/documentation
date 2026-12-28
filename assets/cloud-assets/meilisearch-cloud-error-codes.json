@@ -4,6 +4,16 @@
     "title": "Account temporarily locked",
     "description": "Too many failed login attempts. Please try again in 30 minutes."
   },
+  "addon_not_enabled": {
+    "statusCode": 422,
+    "title": "The add-on is not enabled on this project.",
+    "apiV2": true
+  },
+  "addon_not_found": {
+    "statusCode": 404,
+    "title": "Add-on not found.",
+    "apiV2": true
+  },
   "bad_request": {
     "statusCode": 400,
     "title": "Bad request",
@@ -79,6 +89,11 @@
     "title": "Boolean parameters must be `true` or `false`.",
     "apiV2": true
   },
+  "invalid_config": {
+    "statusCode": 400,
+    "title": "`config` must be an object.",
+    "apiV2": true
+  },
   "invalid_id": {
     "statusCode": 400,
     "title": "Ids must be integers.",
@@ -92,6 +107,11 @@
   "invalid_offset": {
     "statusCode": 400,
     "title": "`offset` must be a non-negative integer.",
+    "apiV2": true
+  },
+  "invalid_quantity": {
+    "statusCode": 400,
+    "title": "`quantity` must be an integer of at least 1.",
     "apiV2": true
   },
   "invalid_token": {
@@ -206,8 +226,8 @@
   },
   "organization_not_self_serve": {
     "statusCode": 403,
-    "title": "Operation not allowed",
-    "description": "This operation is not available for your organization. Please contact support."
+    "title": "Only self-serve organizations can perform this action.",
+    "apiV2": true
   },
   "password_login_sso_enforced": {
     "statusCode": 422,
@@ -219,13 +239,13 @@
   },
   "project_billing_address_missing": {
     "statusCode": 422,
-    "title": "Missing billing address",
-    "description": "The customer billing address is missing"
+    "title": "The organization has no billing address. Add one in the dashboard first.",
+    "apiV2": true
   },
   "project_billing_information_missing": {
     "statusCode": 422,
-    "title": "Missing billing information",
-    "description": "The billing information are missing"
+    "title": "The organization has no billing information. Add a payment method and a billing address in the dashboard first.",
+    "apiV2": true
   },
   "project_cannot_be_updated": {
     "statusCode": 423,
@@ -282,10 +302,15 @@
     "title": "Project not found.",
     "apiV2": true
   },
+  "project_not_running": {
+    "statusCode": 423,
+    "title": "The project must be running.",
+    "apiV2": true
+  },
   "project_payment_method_missing": {
     "statusCode": 422,
-    "title": "Missing payment method",
-    "description": "The payment method is missing"
+    "title": "The organization has no payment method. Add one in the dashboard first.",
+    "apiV2": true
   },
   "project_resource_invalid": {
     "statusCode": 422,
@@ -327,11 +352,6 @@
     "title": "The version doesn't exist or isn't available.",
     "apiV2": true
   },
-  "project_version_missing": {
-    "statusCode": 422,
-    "title": "Missing version for project",
-    "description": "The version is missing"
-  },
   "promo_code_invalid": {
     "statusCode": 422,
     "title": "Promo code is invalid",
@@ -347,20 +367,30 @@
     "title": "Scalekit request failed",
     "description": "%{details}"
   },
+  "search_rule_invalid": {
+    "statusCode": 422,
+    "title": "Meilisearch refused the search rule.",
+    "apiV2": true
+  },
   "search_rules_active_limit_reached": {
     "statusCode": 403,
-    "title": "Search rules active limit reached",
-    "description": "All of the %{details} rules are currently active, deactivate some rules or add more packs to increase the limit."
+    "title": "All the active search rules of the project are used. Deactivate a rule or add `search_rules_extra` packs to activate more.",
+    "apiV2": true
   },
   "search_rules_free_limit_reached": {
     "statusCode": 403,
-    "title": "Search rules limit reached",
-    "description": "Limit of %{details} free rules reached, you have to buy the add-on to keep adding more rules."
+    "title": "All the free active search rules of the project are used. Enable the `search_rules` add-on to activate more.",
+    "apiV2": true
   },
   "search_rules_paid_limit_reached": {
     "statusCode": 403,
     "title": "Search rules limit reached",
     "description": "Limit of %{details} reached, add extra packs to define more rules."
+  },
+  "search_rules_version_unsupported": {
+    "statusCode": 422,
+    "title": "Search rules need Meilisearch v1.50 or later. Update the project version first.",
+    "apiV2": true
   },
   "sso_name_missing": {
     "statusCode": 422,

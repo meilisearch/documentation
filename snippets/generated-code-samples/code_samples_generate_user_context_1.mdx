@@ -1,0 +1,67 @@
+<CodeGroup>
+
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --q 'running shoes' \
+  --data '{
+    "personalize": {
+      "userContext": "Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week."
+    }
+  }'
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/products/search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "q": "running shoes",
+    "personalize": {
+      "userContext": "Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week."
+    }
+  }'
+```
+
+```javascript JS
+client.index('products').search('running shoes', {
+  personalize: {
+    userContext: 'Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week.'
+  }
+})
+```
+
+```python Python
+client.index('products').search('running shoes', {
+  'personalize': {
+    'userContext': 'Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week.'
+  }
+})
+```
+
+```php PHP
+$client->index('products')->search('running shoes', [
+  'personalize' => [
+    'userContext' => 'Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week.'
+  ]
+]);
+```
+
+```ruby Ruby
+client.index('products').search('running shoes', {
+  personalize: {
+    userContext: 'Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week.'
+  }
+})
+```
+
+```go Go
+client.Index("products").Search(context.Background(), "running shoes", &meilisearch.SearchRequest{
+  Personalize: &meilisearch.SearchRequestPersonalize{
+    UserContext: "Prefers lightweight trail running shoes from Salomon or Hoka, mid-range budget, runs 30 miles per week.",
+  },
+})
+```
+</CodeGroup>

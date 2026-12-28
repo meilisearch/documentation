@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili key add \
+  --project-url MEILISEARCH_URL --project-api-key MASTER_KEY \
+  \
+  --description 'Add documents: Products API key' --actions documents.add \
+  --indexes products --expires-at 2042-04-02T00:42:42Z
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/keys' \
@@ -13,20 +21,12 @@ curl \
   }'
 ```
 
-```bash CLI
-meili key add \
-  --project-url MEILISEARCH_URL --project-api-key MASTER_KEY \
-  \
-  --description 'Add documents: Products API key' --actions documents.add \
-  --indexes products --expires-at 2042-04-02T00:42:42Z
-```
-
 ```javascript JS
 client.createKey({
   description: 'Add documents: Products API key',
   actions: ['documents.add'],
   indexes: ['products'],
-  expiresAt: '2021-11-13T00:00:00Z'
+  expiresAt: new Date('2042-04-02T00:42:42Z')
 })
 ```
 
@@ -40,12 +40,12 @@ client.create_key(options={
 ```
 
 ```php PHP
-$client->createKey([
-  'description' => 'Add documents: Products API key',
-  'actions' => ['documents.add'],
-  'indexes' => ['products'],
-  'expiresAt' => '2042-04-02T00:42:42Z',
-]);
+$client->createKey(new CreateKeyQuery(
+  actions: [KeyAction::DocumentsAdd],
+  indexes: ['products'],
+  description: 'Add documents: Products API key',
+  expiresAt: new DateTimeImmutable('2042-04-02T00:42:42Z')
+));
 ```
 
 ```java Java
@@ -72,7 +72,7 @@ client.create_key(
 ```
 
 ```go Go
-client.CreateKey(&meilisearch.Key{
+client.CreateKey(context.Background(), &meilisearch.Key{
   Description: "Add documents: Products API key",
   Actions: []string{"documents.add"},
   Indexes: []string{"products"},
@@ -88,13 +88,13 @@ Key keyOptions = new Key
     Indexes = new string[] { "products" },
     ExpiresAt = DateTime.Parse("2042-04-02T00:42:42Z")
 };
-Key createdKey = await this.client.CreateKeyAsync(keyOptions);
+Key createdKey = await client.CreateKeyAsync(keyOptions);
 ```
 
 ```rust Rust
 let mut key_options = KeyBuilder::new();
 key_options
-  .with_name("Add documents: Products API key")
+  .with_description("Add documents: Products API key")
   .with_action(Action::DocumentsAdd)
   .with_expires_at(time::macros::datetime!(2042 - 04 - 02 00:42:42 UTC))
   .with_index("products");
@@ -107,7 +107,7 @@ let new_key = client
 ```swift Swift
 let keyParams = KeyParams(
   description: "Add documents: Products API key",
-  actions: ["documents.add"],
+  actions: [.documentsAdd],
   indexes: ["products"],
   expiresAt: "2042-04-02T00:42:42Z"
 )
@@ -126,6 +126,6 @@ await client.createKey(
     description: 'Add documents: Products API key',
     actions: ['documents.add'],
     indexes: ['products'],
-    expiresAt: DateTime(2042, 04, 02));
+    expiresAt: DateTime.utc(2042, 04, 02, 0, 42, 42));
 ```
 </CodeGroup>

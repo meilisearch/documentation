@@ -10,7 +10,15 @@ curl \
 client.index('INDEX_NAME').resetWordPosition();
 ```
 
+```php PHP
+$client->index('INDEX_NAME')->resetWordPosition();
+```
+
 ```go Go
-client.Index("books").ResetWordPosition()
+client.Index("books").ResetWordPosition(context.Background())
+```
+
+```swift Swift
+let task = try await self.client.index("books").resetWordPosition()
 ```
 </CodeGroup>

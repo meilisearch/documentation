@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_NAME \
+  --vector 0,1,2 --hybrid '{"embedder":"EMBEDDER_NAME"}'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/INDEX_NAME/search' \
@@ -13,11 +20,13 @@ curl \
   }'
 ```
 
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index INDEX_NAME \
-  --vector 0,1,2 --hybrid '{"embedder":"EMBEDDER_NAME"}'
+```javascript JS
+client.index('INDEX_NAME').search(null, {
+  vector: [0, 1, 2],
+  hybrid: {
+    embedder: 'EMBEDDER_NAME'
+  }
+})
 ```
 
 ```python Python
@@ -29,13 +38,68 @@ client.index('books').search('',{
 })
 ```
 
+```php PHP
+$client->index('INDEX_NAME')->search(null, [
+  'vector' => [0, 1, 2],
+  'hybrid' => [
+    'embedder' => 'EMBEDDER_NAME'
+  ]
+]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .vector(new Double[] {0.0, 1.0, 2.0})
+  .hybrid(Hybrid.builder().embedder("EMBEDDER_NAME").build())
+  .build();
+client.index("INDEX_NAME").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('INDEX_NAME').search('', {
+  vector: [0, 1, 2],
+  hybrid: { embedder: 'EMBEDDER_NAME' }
+})
+```
+
+```go Go
+client.Index("INDEX_NAME").Search(context.Background(), "", &meilisearch.SearchRequest{
+  Vector: []float32{0, 1, 2},
+  Hybrid: &meilisearch.SearchRequestHybrid{
+    Embedder: "EMBEDDER_NAME",
+  },
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Vector = new double[] { 0, 1, 2 },
+    Hybrid = new HybridSearch { Embedder = "EMBEDDER_NAME" }
+};
+await client.Index("INDEX_NAME").SearchAsync<Movie>(null, searchQuery);
+```
+
 ```rust Rust
-let results = index
+let results: SearchResults<serde_json::Value> = index
   .search()
   .with_vector(&[0.0, 1.0, 2.0])
   .with_hybrid("EMBEDDER_NAME", 1.0)
   .execute()
   .await
   .unwrap();
+```
+
+```dart Dart
+await client.index('INDEX_NAME').search(
+      '',
+      SearchQuery(
+        vector: [0, 1, 2],
+        hybrid: HybridSearch(
+          embedder: 'EMBEDDER_NAME',
+          semanticRatio: 0.5,
+        ),
+      ),
+    );
 ```
 </CodeGroup>

@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --stop-words the,of,to
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/movies/settings/stop-words' \
@@ -10,13 +17,6 @@ curl \
     "of",
     "to"
   ]'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies \
-  --stop-words the,of,to
 ```
 
 ```javascript JS
@@ -40,8 +40,8 @@ client.index('movies').update_stop_words(['of', 'the', 'to'])
 ```
 
 ```go Go
-stopWords := []string{"of", "the", "to"}
-client.Index("movies").UpdateStopWords(&stopWords)
+stopWords := []string{"the", "of", "to"}
+client.Index("movies").UpdateStopWords(context.Background(), &stopWords)
 ```
 
 ```csharp C#
@@ -58,7 +58,7 @@ let task: TaskInfo = client
 ```
 
 ```swift Swift
-let stopWords: [String] = ["of", "the", "to"]
+let stopWords: [String] = ["the", "of", "to"]
 client.index("movies").updateStopWords(stopWords) { (result) in
     switch result {
     case .success(let task):
@@ -70,6 +70,6 @@ client.index("movies").updateStopWords(stopWords) { (result) in
 ```
 
 ```dart Dart
-await client.index('movies').updateStopWords(['of', 'the', 'to']);
+await client.index('movies').updateStopWords(['the', 'of', 'to']);
 ```
 </CodeGroup>

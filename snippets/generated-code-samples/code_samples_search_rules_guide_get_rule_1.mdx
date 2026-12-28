@@ -5,4 +5,28 @@ curl \
   -X GET 'MEILISEARCH_URL/dynamic-search-rules/invoice-help' \
   -H 'Authorization: Bearer API_KEY'
 ```
+
+```javascript JS
+client.getDynamicSearchRule('invoice-help')
+```
+
+```python Python
+client.get_dynamic_search_rule('invoice-help')
+```
+
+```php PHP
+$client->getDynamicSearchRule('invoice-help');
+```
+
+```java Java
+client.getDynamicSearchRule("invoice-help");
+```
+
+```go Go
+client.GetSearchRule(context.Background(), "invoice-help")
+```
+
+```csharp C#
+await client.GetDynamicSearchRuleAsync("invoice-help");
+```
 </CodeGroup>

@@ -1,0 +1,108 @@
+<CodeGroup>
+
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --filterable-attributes genres,release_date,rating \
+  --sortable-attributes rating,release_date
+```
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/indexes/movies/settings' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "filterableAttributes": ["genres", "release_date", "rating"],
+    "sortableAttributes": ["rating", "release_date"]
+  }'
+```
+
+```javascript JS
+client.index('movies').updateSettings({
+  filterableAttributes: ['genres', 'release_date', 'rating'],
+  sortableAttributes: ['rating', 'release_date']
+})
+```
+
+```python Python
+client.index('movies').update_settings({
+  'filterableAttributes': ['genres', 'release_date', 'rating'],
+  'sortableAttributes': ['rating', 'release_date']
+})
+```
+
+```php PHP
+$client->index('movies')->updateSettings([
+  'filterableAttributes' => ['genres', 'release_date', 'rating'],
+  'sortableAttributes' => ['rating', 'release_date']
+]);
+```
+
+```java Java
+Settings settings = new Settings();
+settings.setFilterableAttributes(new String[] {"genres", "release_date", "rating"});
+settings.setSortableAttributes(new String[] {"rating", "release_date"});
+client.index("movies").updateSettings(settings);
+```
+
+```ruby Ruby
+client.index('movies').update_settings(
+  filterable_attributes: ['genres', 'release_date', 'rating'],
+  sortable_attributes: ['rating', 'release_date']
+)
+```
+
+```go Go
+client.Index("movies").UpdateSettings(context.Background(), &meilisearch.Settings{
+  FilterableAttributes: []string{"genres", "release_date", "rating"},
+  SortableAttributes:   []string{"rating", "release_date"},
+})
+```
+
+```csharp C#
+var settings = new Settings
+{
+    FilterableAttributes = new FilterableAttribute[] { "genres", "release_date", "rating" },
+    SortableAttributes = new[] { "rating", "release_date" }
+};
+await client.Index("movies").UpdateSettingsAsync(settings);
+```
+
+```rust Rust
+let settings = Settings::new()
+  .with_filterable_attributes(["genres", "release_date", "rating"])
+  .with_sortable_attributes(["rating", "release_date"]);
+
+let task: TaskInfo = client
+  .index("movies")
+  .set_settings(&settings)
+  .await
+  .unwrap();
+```
+
+```swift Swift
+let settings = Setting(
+    filterableAttributes: ["genres", "release_date", "rating"],
+    sortableAttributes: ["rating", "release_date"]
+)
+client.index("movies").updateSettings(settings) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('movies').updateSettings(
+      IndexSettings(
+        filterableAttributes: ['genres', 'release_date', 'rating'],
+        sortableAttributes: ['rating', 'release_date'],
+      ),
+    );
+```
+</CodeGroup>

@@ -1,0 +1,20 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'https://api.meilisearch.com/api/v2/projects/343/search-rules/black-friday' \
+  -H 'Authorization: Bearer MANAGEMENT_API_TOKEN' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "description": "Black Friday deals",
+    "active": true,
+    "conditions": {
+      "query": { "isEmpty": true }
+    },
+    "actions": {
+      "pin": [{ "indexUid": "products", "id": "42", "position": 0 }],
+      "scale": []
+    }
+  }'
+```
+</CodeGroup>

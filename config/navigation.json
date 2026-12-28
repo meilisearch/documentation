@@ -51,7 +51,8 @@
             "getting_started/frameworks/laravel",
             "getting_started/frameworks/strapi",
             "getting_started/frameworks/rails",
-            "getting_started/frameworks/symfony"
+            "getting_started/frameworks/symfony",
+            "getting_started/frameworks/drupal"
           ]
         },
         {
@@ -149,6 +150,7 @@
               "group": "How to",
               "pages": [
                 "capabilities/hybrid_search/how_to/choose_an_embedder",
+                "capabilities/hybrid_search/how_to/fix_embedding_errors",
                 "capabilities/hybrid_search/how_to/search_with_user_provided_embeddings",
                 "capabilities/hybrid_search/how_to/image_search_with_multimodal",
                 "capabilities/hybrid_search/how_to/image_search_with_user_embeddings"
@@ -242,7 +244,8 @@
                 "capabilities/multi_search/how_to/boost_results_across_indexes",
                 "capabilities/multi_search/how_to/search_with_different_filters",
                 "capabilities/multi_search/how_to/build_unified_search_bar",
-                "capabilities/multi_search/how_to/combine_text_and_image_search"
+                "capabilities/multi_search/how_to/combine_text_and_image_search",
+                "capabilities/multi_search/how_to/build_curated_sections"
               ]
             }
           ]
@@ -917,6 +920,7 @@
         },
         {
           "group": "Management API",
+          "tag": "Experimental",
           "pages": [
             "reference/management-api/authentication",
             "reference/management-api/pagination",
@@ -926,6 +930,7 @@
         },
         {
           "group": "Management API Routes",
+          "tag": "Experimental",
           "openapi": {
             "source": "assets/cloud-assets/meilisearch-cloud-openapi-mintlify.json",
             "directory": "reference/management-api"
@@ -939,7 +944,8 @@
         {
           "group": "Comparisons",
           "pages": [
-            "resources/comparisons/alternatives"
+            "resources/comparisons/alternatives",
+            "resources/comparisons/cloud_vs_self_hosted"
           ]
         },
         {
@@ -1039,6 +1045,7 @@
             "resources/demos/flickr",
             "resources/demos/hackersearch",
             "resources/demos/personalized_search",
+            "resources/demos/drupal_meili_kitchen",
             "resources/demos/playground",
             "resources/demos/music",
             "resources/demos/geosearch",
@@ -1092,6 +1099,8 @@
           "root": "changelog",
           "expanded": false,
           "pages": [
+            "changelog/v1.60",
+            "changelog/v1.59",
             "changelog/v1.58",
             "changelog/v1.57",
             "changelog/v1.56",

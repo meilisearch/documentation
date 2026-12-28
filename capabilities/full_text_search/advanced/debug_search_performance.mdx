@@ -3,6 +3,11 @@ title: Debug search performance
 description: Use the showPerformanceDetails parameter to get detailed timing breakdowns for each stage of a search query.
 ---
 
+import CodeSamplesDebugSearchPerformance1 from '/snippets/generated-code-samples/code_samples_debug_search_performance_1.mdx';
+import CodeSamplesDebugSearchPerformance2 from '/snippets/generated-code-samples/code_samples_debug_search_performance_2.mdx';
+import CodeSamplesDebugSearchPerformance3 from '/snippets/generated-code-samples/code_samples_debug_search_performance_3.mdx';
+import CodeSamplesDebugSearchPerformance4 from '/snippets/generated-code-samples/code_samples_debug_search_performance_4.mdx';
+
 When a search query is slower than expected, it can be difficult to tell which part of the pipeline is responsible. The `showPerformanceDetails` parameter returns per-stage timing information so you can pinpoint bottlenecks without guesswork.
 
 ## How it works
@@ -21,19 +26,7 @@ This parameter is supported on all search routes:
 
 Add `showPerformanceDetails` to a standard search request:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "glass",
-    "showPerformanceDetails": true
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesDebugSearchPerformance1 />
 
 The response includes the usual search results along with a `performanceDetails` object:
 
@@ -107,29 +100,7 @@ When using `showPerformanceDetails` at the `federation` level, you see these sta
 
 In multi-search requests, set `showPerformanceDetails` on each individual query that you want to profile:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/multi-search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "queries": [
-      {
-        "indexUid": "movies",
-        "q": "glass",
-        "showPerformanceDetails": true
-      },
-      {
-        "indexUid": "actors",
-        "q": "samuel",
-        "showPerformanceDetails": true
-      }
-    ]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesDebugSearchPerformance2 />
 
 Each result in the response includes its own `performanceDetails`, letting you compare timing across indexes and queries.
 
@@ -137,42 +108,13 @@ Each result in the response includes its own `performanceDetails`, letting you c
 
 For federated multi-search, set `showPerformanceDetails` in the `federation` object to get timing details for the combined search:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/multi-search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "federation": {
-      "showPerformanceDetails": true
-    },
-    "queries": [
-      { "indexUid": "movies", "q": "glass" },
-      { "indexUid": "books", "q": "glass" }
-    ]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesDebugSearchPerformance3 />
 
 ## Similar documents
 
 The similar documents endpoint also supports `showPerformanceDetails`:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/movies/similar' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "id": "143",
-    "showPerformanceDetails": true
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesDebugSearchPerformance4 />
 
 ## Practical tips
 

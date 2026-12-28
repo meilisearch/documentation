@@ -1,18 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili key list \
+  --project-url MEILISEARCH_URL --project-api-key MASTER_KEY
+```
+
 ```bash cURL
 curl \
   -X GET 'MEILISEARCH_URL/keys' \
   -H 'Authorization: Bearer MASTER_KEY'
 ```
 
-```bash CLI
-meili key list \
-  --project-url MEILISEARCH_URL --project-api-key MASTER_KEY
-```
-
 ```javascript JS
-const client = new MeiliSearch({ host: 'MEILISEARCH_URL', apiKey: 'masterKey' })
+const client = new Meilisearch({ host: 'MEILISEARCH_URL', apiKey: 'masterKey' })
 client.getKeys()
 ```
 
@@ -32,13 +32,13 @@ client.getKeys();
 ```
 
 ```ruby Ruby
-client = MeiliSearch::Client.new('MEILISEARCH_URL', 'masterKey')
+client = Meilisearch::Client.new('MEILISEARCH_URL', 'masterKey')
 client.keys
 ```
 
 ```go Go
 client := meilisearch.New("MEILISEARCH_URL", meilisearch.WithAPIKey("masterKey"))
-client.GetKeys(nil);
+client.GetKeys(context.Background(), nil)
 ```
 
 ```csharp C#
@@ -47,11 +47,15 @@ var keys = await client.GetKeysAsync();
 ```
 
 ```rust Rust
-let client = Client::new("MEILISEARCH_URL", Some("MASTER_KEY")); let keys = client .get_keys() .await .unwrap();
+let client = Client::new("MEILISEARCH_URL", Some("MASTER_KEY")).unwrap();
+let keys = client
+  .get_keys()
+  .await
+  .unwrap();
 ```
 
 ```swift Swift
-client = try MeiliSearch(host: "MEILISEARCH_URL", apiKey: "masterKey")
+let client = try MeiliSearch(host: "MEILISEARCH_URL", apiKey: "masterKey")
 client.getKeys { result in
     switch result {
     case .success(let keys):

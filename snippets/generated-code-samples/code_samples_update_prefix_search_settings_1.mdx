@@ -1,18 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index INDEX_UID \
+  --prefix-search disabled
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/INDEX_UID/settings/prefix-search' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-Type: application/json' \
   --data-binary '"disabled"'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index INDEX_UID \
-  --prefix-search disabled
 ```
 
 ```javascript JS
@@ -32,7 +32,7 @@ client.index('INDEX_UID').update_prefix_search('disabled')
 ```
 
 ```go Go
-client.Index("books").UpdatePrefixSearch("disabled")
+client.Index("books").UpdatePrefixSearch(context.Background(), "disabled")
 ```
 
 ```csharp C#
@@ -45,5 +45,9 @@ let task: TaskInfo = client
   .set_prefix_search(PrefixSearchSettings::Disabled)
   .await
   .unwrap();
+```
+
+```swift Swift
+let task = try await self.client.index("books").updatePrefixSearch("disabled")
 ```
 </CodeGroup>

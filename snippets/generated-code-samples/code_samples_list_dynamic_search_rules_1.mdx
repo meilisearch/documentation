@@ -27,10 +27,16 @@ Results<DynamicSearchRule> rules = client.listDynamicSearchRules(query);
 ```
 
 ```go Go
-client.ListSearchRules(&meilisearch.SearchRulesParams{})
+client.ListSearchRules(context.Background(), &meilisearch.SearchRulesParams{
+  Limit: 20,
+})
 ```
 
 ```csharp C#
 await client.ListDynamicSearchRulesAsync();
+```
+
+```swift Swift
+let rules = try await self.client.listDynamicSearchRules()
 ```
 </CodeGroup>

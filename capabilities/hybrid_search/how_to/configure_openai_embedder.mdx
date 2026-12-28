@@ -4,6 +4,8 @@ sidebarTitle: OpenAI
 description: Set up the OpenAI embedder to use models like text-embedding-3-small for semantic and hybrid search.
 ---
 
+import CodeSamplesConfigureOpenaiEmbedder1 from '/snippets/generated-code-samples/code_samples_configure_openai_embedder_1.mdx';
+
 The OpenAI embedder connects Meilisearch to OpenAI's embedding API to generate vectors for your documents and queries. This is one of the easiest ways to enable [semantic search](/capabilities/hybrid_search/overview), as Meilisearch has built-in support for OpenAI through the `openAi` source.
 
 <Note>
@@ -52,26 +54,7 @@ In this configuration:
 
 Send the embedder configuration to Meilisearch using the update settings endpoint:
 
-<CodeGroup>
-
-```sh
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "embedders": {
-      "my-openai": {
-        "source": "openAi",
-        "model": "text-embedding-3-small",
-        "apiKey": "OPEN_AI_API_KEY",
-        "documentTemplate": "A product named '\''{{doc.name}}'\'' described as '\''{{doc.description}}'\''"
-      }
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesConfigureOpenaiEmbedder1 />
 
 Replace `MEILISEARCH_URL` with the address of your Meilisearch project, `INDEX_NAME` with your index name, `MEILISEARCH_KEY` with your Meilisearch API key, and `OPEN_AI_API_KEY` with your [OpenAI API key](https://platform.openai.com/api-keys).
 

@@ -4,6 +4,9 @@ sidebarTitle: Optimize facet performance
 description: Reduce indexing time and search latency by tuning faceting settings, using granular filterable attributes, and disabling unused facet features.
 ---
 
+import CodeSamplesUpdateFacetSearchSettings1 from '/snippets/generated-code-samples/code_samples_update_facet_search_settings_1.mdx';
+import CodeSamplesUpdateFacetingSettingsMaxValuesPerFacet1 from '/snippets/generated-code-samples/code_samples_update_faceting_settings_max_values_per_facet_1.mdx';
+
 Faceting adds overhead at both indexing and search time. Every filterable attribute requires Meilisearch to build internal data structures, and every facet distribution request computes counts across all matching documents. This page covers the main levers you can use to minimize that cost.
 
 ## Use granular filterable attributes
@@ -74,19 +77,7 @@ The fewer features enabled, the less work Meilisearch does during indexing. The 
 
 The `maxValuesPerFacet` setting (default: 100) controls how many distinct values Meilisearch returns per attribute in the `facetDistribution` response. If your UI only displays 10 or 20 facet values per category, computing counts for 100 is unnecessary work.
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/products/settings/faceting' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "maxValuesPerFacet": 20
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesUpdateFacetingSettingsMaxValuesPerFacet1 />
 
 Set this to the number of values you actually display. If your sidebar shows the top 10 brands, set `maxValuesPerFacet` to 10 or 15 (a small margin lets you implement "Show more" without a separate request).
 
@@ -98,17 +89,7 @@ Facet search lets users type inside a facet group to find specific values (e.g.,
 
 ### Disable globally for an index
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PUT 'MEILISEARCH_URL/indexes/products/settings/facet-search' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary 'false'
-```
-
-</CodeGroup>
+<CodeSamplesUpdateFacetSearchSettings1 />
 
 This disables the `/indexes/{index_uid}/facet-search` endpoint entirely. Documents are still indexed for regular facet distribution, but Meilisearch skips the additional processing needed for facet search.
 

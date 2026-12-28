@@ -1,18 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --typo-tolerance '{"enabled":false}'
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/movies/settings/typo-tolerance' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-Type: application/json' \
   --data-binary '{ "enabled": false }'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies \
-  --typo-tolerance '{"enabled":false}'
 ```
 
 ```javascript JS
@@ -40,12 +40,12 @@ client.index("movies").updateTypoToleranceSettings(typoTolerance);
 ```
 
 ```ruby Ruby
-index('books').update_typo_tolerance({ enabled: false })
+client.index('books').update_typo_tolerance({ enabled: false })
 ```
 
 ```go Go
-client.Index("movies").UpdateTypoTolerance(&meilisearch.TypoTolerance{
-  Enabled: false,
+client.Index("movies").UpdateTypoTolerance(context.Background(), &meilisearch.TypoTolerance{
+  Enabled: meilisearch.BoolPtr(false),
 })
 ```
 
@@ -59,9 +59,7 @@ await client.Index("movies").UpdateTypoToleranceAsync(typoTolerance);
 ```rust Rust
 let typo_tolerance = TypoToleranceSettings {
   enabled: Some(false),
-  disable_on_attributes: None,
-  disable_on_words: None,
-  min_word_size_for_typos: None,
+  ..TypoToleranceSettings::default()
 };
 
 let task: TaskInfo = client
@@ -69,6 +67,18 @@ let task: TaskInfo = client
   .set_typo_tolerance(&typo_tolerance)
   .await
   .unwrap();
+```
+
+```swift Swift
+let typoTolerance = TypoTolerance(enabled: false)
+client.index("movies").updateTypoTolerance(typoTolerance) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
 ```
 
 ```dart Dart

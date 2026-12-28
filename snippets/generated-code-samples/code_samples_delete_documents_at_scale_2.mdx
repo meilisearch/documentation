@@ -1,0 +1,68 @@
+<CodeGroup>
+
+```bash CLI
+meili document delete \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index products \
+  --filter "status = 'archived'" --yes
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/products/documents/delete' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "filter": "status = '\''archived'\''"
+  }'
+```
+
+```javascript JS
+client.index('products').deleteDocuments({
+  filter: "status = 'archived'"
+})
+```
+
+```python Python
+client.index('products').delete_documents(filter="status = 'archived'")
+```
+
+```php PHP
+$client->index('products')->deleteDocumentsByFilter('status = \'archived\'');
+```
+
+```java Java
+client.index("products").deleteDocumentsByFilter("status = 'archived'");
+```
+
+```ruby Ruby
+client.index('products').delete_documents(filter: "status = 'archived'")
+```
+
+```go Go
+client.Index("products").DeleteDocumentsByFilter(context.Background(), "status = 'archived'", nil)
+```
+
+```csharp C#
+await client.Index("products").DeleteDocumentsAsync(new DeleteDocumentsQuery { Filter = "status = 'archived'" });
+```
+
+```rust Rust
+let index = client.index("products");
+let task: TaskInfo = index
+  .delete_documents_with(
+    DocumentDeletionQuery::new(&index)
+      .with_filter("status = 'archived'"),
+  )
+  .await
+  .unwrap();
+```
+
+```dart Dart
+await client.index('products').deleteDocuments(
+      DeleteDocumentsQuery(
+        filter: "status = 'archived'",
+      ),
+    );
+```
+</CodeGroup>

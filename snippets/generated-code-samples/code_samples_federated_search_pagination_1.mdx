@@ -1,0 +1,67 @@
+<CodeGroup>
+
+```bash CLI
+meili multi-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --federation '{"page":2,"hitsPerPage":10}' \
+  --queries '[
+    { "indexUid": "profiles", "q": "Nguyen" },
+    { "indexUid": "chats", "q": "Nguyen" },
+    { "indexUid": "tickets", "q": "Nguyen" }
+  ]'
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/multi-search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "federation": {
+      "page": 2,
+      "hitsPerPage": 10
+    },
+    "queries": [
+      { "indexUid": "profiles", "q": "Nguyen" },
+      { "indexUid": "chats", "q": "Nguyen" },
+      { "indexUid": "tickets", "q": "Nguyen" }
+    ]
+  }'
+```
+
+```javascript JS
+client.multiSearch({
+  federation: {
+    page: 2,
+    hitsPerPage: 10
+  },
+  queries: [
+    { indexUid: 'profiles', q: 'Nguyen' },
+    { indexUid: 'chats', q: 'Nguyen' },
+    { indexUid: 'tickets', q: 'Nguyen' }
+  ]
+})
+```
+
+```python Python
+client.multi_search(
+  [
+    {'indexUid': 'profiles', 'q': 'Nguyen'},
+    {'indexUid': 'chats', 'q': 'Nguyen'},
+    {'indexUid': 'tickets', 'q': 'Nguyen'}
+  ],
+  federation={'page': 2, 'hitsPerPage': 10}
+)
+```
+
+```ruby Ruby
+client.multi_search(
+  federation: { page: 2, hits_per_page: 10 },
+  queries: [
+    { index_uid: 'profiles', q: 'Nguyen' },
+    { index_uid: 'chats', q: 'Nguyen' },
+    { index_uid: 'tickets', q: 'Nguyen' }
+  ]
+)
+```
+</CodeGroup>

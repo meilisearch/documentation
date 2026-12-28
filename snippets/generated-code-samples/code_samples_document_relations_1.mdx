@@ -1,0 +1,125 @@
+<CodeGroup>
+
+```bash CLI
+meili document add \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index actors \
+  --data '[
+    { "id": 1, "name": "Tom Hanks", "born": 1956 },
+    { "id": 2, "name": "Robin Wright", "born": 1966 },
+    { "id": 3, "name": "Gary Sinise", "born": 1955 }
+  ]'
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/actors/documents' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '[
+    { "id": 1, "name": "Tom Hanks", "born": 1956 },
+    { "id": 2, "name": "Robin Wright", "born": 1966 },
+    { "id": 3, "name": "Gary Sinise", "born": 1955 }
+  ]'
+```
+
+```javascript JS
+client.index('actors').addDocuments([
+  { id: 1, name: 'Tom Hanks', born: 1956 },
+  { id: 2, name: 'Robin Wright', born: 1966 },
+  { id: 3, name: 'Gary Sinise', born: 1955 }
+])
+```
+
+```python Python
+client.index('actors').add_documents([
+  {'id': 1, 'name': 'Tom Hanks', 'born': 1956},
+  {'id': 2, 'name': 'Robin Wright', 'born': 1966},
+  {'id': 3, 'name': 'Gary Sinise', 'born': 1955}
+])
+```
+
+```php PHP
+$client->index('actors')->addDocuments([
+  ['id' => 1, 'name' => 'Tom Hanks', 'born' => 1956],
+  ['id' => 2, 'name' => 'Robin Wright', 'born' => 1966],
+  ['id' => 3, 'name' => 'Gary Sinise', 'born' => 1955]
+]);
+```
+
+```java Java
+client.index("actors").addDocuments("["
+  + "{\"id\": 1, \"name\": \"Tom Hanks\", \"born\": 1956},"
+  + "{\"id\": 2, \"name\": \"Robin Wright\", \"born\": 1966},"
+  + "{\"id\": 3, \"name\": \"Gary Sinise\", \"born\": 1955}"
+  + "]");
+```
+
+```ruby Ruby
+client.index('actors').add_documents([
+  { id: 1, name: 'Tom Hanks', born: 1956 },
+  { id: 2, name: 'Robin Wright', born: 1966 },
+  { id: 3, name: 'Gary Sinise', born: 1955 }
+])
+```
+
+```go Go
+documents := []map[string]interface{}{
+  {"id": 1, "name": "Tom Hanks", "born": 1956},
+  {"id": 2, "name": "Robin Wright", "born": 1966},
+  {"id": 3, "name": "Gary Sinise", "born": 1955},
+}
+client.Index("actors").AddDocuments(context.Background(), documents, nil)
+```
+
+```csharp C#
+var actors = new[]
+{
+    new { id = 1, name = "Tom Hanks", born = 1956 },
+    new { id = 2, name = "Robin Wright", born = 1966 },
+    new { id = 3, name = "Gary Sinise", born = 1955 }
+};
+await client.Index("actors").AddDocumentsAsync(actors);
+```
+
+```rust Rust
+let actors = vec![
+  json!({ "id": 1, "name": "Tom Hanks", "born": 1956 }),
+  json!({ "id": 2, "name": "Robin Wright", "born": 1966 }),
+  json!({ "id": 3, "name": "Gary Sinise", "born": 1955 }),
+];
+let task: TaskInfo = client
+  .index("actors")
+  .add_documents(&actors, None)
+  .await
+  .unwrap();
+```
+
+```swift Swift
+let documentJsonString = """
+[
+  { "id": 1, "name": "Tom Hanks", "born": 1956 },
+  { "id": 2, "name": "Robin Wright", "born": 1966 },
+  { "id": 3, "name": "Gary Sinise", "born": 1955 }
+]
+"""
+let documents: Data = documentJsonString.data(using: .utf8)!
+
+client.index("actors").addDocuments(documents: documents) { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('actors').addDocuments([
+  {'id': 1, 'name': 'Tom Hanks', 'born': 1956},
+  {'id': 2, 'name': 'Robin Wright', 'born': 1966},
+  {'id': 3, 'name': 'Gary Sinise', 'born': 1955},
+]);
+```
+</CodeGroup>

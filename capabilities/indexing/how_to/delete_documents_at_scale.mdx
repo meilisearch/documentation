@@ -3,25 +3,19 @@ title: Delete documents at scale
 description: Remove large numbers of documents efficiently using batch deletion, filter-based deletion, and lifecycle management strategies.
 ---
 
+import CodeSamplesDeleteAllDocuments1 from '/snippets/generated-code-samples/code_samples_delete_all_documents_1.mdx';
+import CodeSamplesDeleteDocumentsAtScale1 from '/snippets/generated-code-samples/code_samples_delete_documents_at_scale_1.mdx';
+import CodeSamplesDeleteDocumentsAtScale3 from '/snippets/generated-code-samples/code_samples_delete_documents_at_scale_3.mdx';
+import CodeSamplesDeleteDocumentsAtScale2 from '/snippets/generated-code-samples/code_samples_delete_documents_at_scale_2.mdx';
+import CodeSamplesGetTask1 from '/snippets/generated-code-samples/code_samples_get_task_1.mdx';
+
 When you need to remove thousands or millions of documents from an index, deleting them one at a time is impractical. Meilisearch provides batch deletion and filter-based deletion for removing documents efficiently.
 
 ## Delete by filter
 
 Filter-based deletion removes all documents matching a [filter expression](/capabilities/filtering_sorting_faceting/advanced/filter_expression_syntax). This is the most efficient way to delete large sets of documents when they share a common attribute.
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/products/documents/delete' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "filter": "status = '\''archived'\''"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesDeleteDocumentsAtScale2 />
 
 The filter expression supports the same syntax as [search filters](/capabilities/filtering_sorting_faceting/advanced/filter_expression_syntax), including `AND`, `OR`, and comparison operators.
 
@@ -69,17 +63,7 @@ The attribute used in the filter must be listed in [`filterableAttributes`](/ref
 
 When you know the exact document IDs to remove, send them as an array:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/products/documents/delete-batch' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '["id1", "id2", "id3", "id4", "id5"]'
-```
-
-</CodeGroup>
+<CodeSamplesDeleteDocumentsAtScale3 />
 
 For very large ID lists, split them into batches. Each request creates a [task](/capabilities/indexing/tasks_and_batches/async_operations), and tasks are processed sequentially:
 
@@ -107,7 +91,7 @@ Deletion operations are asynchronous. The response returns a `taskUid` you can u
 
 ```json
 {
-  "taskUid": 128,
+  "taskUid": 1,
   "indexUid": "products",
   "status": "enqueued",
   "type": "documentDeletion"
@@ -118,15 +102,7 @@ Deletion operations are asynchronous. The response returns a `taskUid` you can u
 
 Check the task to see how many documents were deleted:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X GET 'MEILISEARCH_URL/tasks/128' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY'
-```
-
-</CodeGroup>
+<CodeSamplesGetTask1 />
 
 The completed task includes the count of deleted documents:
 
@@ -134,7 +110,7 @@ The completed task includes the count of deleted documents:
 
 ```json
 {
-  "uid": 128,
+  "uid": 1,
   "status": "succeeded",
   "type": "documentDeletion",
   "details": {
@@ -159,15 +135,7 @@ The completed task includes the count of deleted documents:
 
 To remove every document in an index while keeping the index settings:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X DELETE 'MEILISEARCH_URL/indexes/products/documents' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY'
-```
-
-</CodeGroup>
+<CodeSamplesDeleteAllDocuments1 />
 
 This is useful when your data pipeline does full replacements. Delete all documents, then re-import the current dataset.
 
@@ -188,19 +156,7 @@ If your data has a natural lifecycle (listings expire, events pass, articles are
 
 </CodeGroup>
 
-<CodeGroup>
-
-```bash
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/listings/settings' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "filterableAttributes": ["status", "expires_at"]
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesDeleteDocumentsAtScale1 />
 
 Then run periodic cleanup jobs:
 

@@ -1,5 +1,22 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --ranking-rules words,typo,proximity,attributeRank,sort,wordPosition,exactness,release_date:desc,rank:desc \
+  --distinct-attribute movie_id --searchable-attributes title,overview,genres \
+  --displayed-attributes title,overview,genres,release_date \
+  --stop-words the,a,an --sortable-attributes title,release_date \
+  --synonyms '{"wolverine":["xmen","logan"],"logan":["wolverine"]}' \
+  --typo-tolerance '{
+    "minWordSizeForTypos": { "oneTypo": 8, "twoTypos": 10 },
+    "disableOnAttributes": ["title"]
+  }' \
+  --pagination '{"maxTotalHits":5000}' --faceting '{"maxValuesPerFacet":200}' \
+  --search-cutoff-ms 150
+```
+
 ```bash cURL
 curl \
   -X PATCH 'MEILISEARCH_URL/indexes/movies/settings' \
@@ -60,23 +77,6 @@ curl \
     },
     "searchCutoffMs": 150
   }'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movies \
-  --ranking-rules words,typo,proximity,attributeRank,sort,wordPosition,exactness,release_date:desc,rank:desc \
-  --distinct-attribute movie_id --searchable-attributes title,overview,genres \
-  --displayed-attributes title,overview,genres,release_date \
-  --stop-words the,a,an --sortable-attributes title,release_date \
-  --synonyms '{"wolverine":["xmen","logan"],"logan":["wolverine"]}' \
-  --typo-tolerance '{
-    "minWordSizeForTypos": { "oneTypo": 8, "twoTypos": 10 },
-    "disableOnAttributes": ["title"]
-  }' \
-  --pagination '{"maxTotalHits":5000}' --faceting '{"maxValuesPerFacet":200}' \
-  --search-cutoff-ms 150
 ```
 
 ```javascript JS
@@ -307,8 +307,9 @@ client.index('movies').update_settings({
     'words',
     'typo',
     'proximity',
-    'attribute',
+    'attributeRank',
     'sort',
+    'wordPosition',
     'exactness',
     'release_date:desc',
     'rank:desc'
@@ -338,11 +339,18 @@ client.index('movies').update_settings({
     wolverine: ['xmen', 'logan'],
     logan: ['wolverine']
   },
+  typo_tolerance: {
+    minWordSizeForTypos: {
+      oneTypo: 8,
+      twoTypos: 10
+    },
+    disableOnAttributes: ['title']
+  },
   pagination: {
-    max_total_hits: 5000
+    maxTotalHits: 5000
   },
   faceting: {
-    max_values_per_facet: 200
+    maxValuesPerFacet: 200
   },
   search_cutoff_ms: 150
 })
@@ -355,8 +363,9 @@ settings := meilisearch.Settings{
     "words",
     "typo",
     "proximity",
-    "attribute",
+    "attributeRank",
     "sort",
+    "wordPosition",
     "exactness",
     "release_date:desc",
     "rank:desc",
@@ -387,7 +396,7 @@ settings := meilisearch.Settings{
     "logan":     []string{"wolverine"},
   },
   TypoTolerance: &meilisearch.TypoTolerance{
-    MinWordSizeForTypos: meilisearch.MinWordSizeForTypos{
+    MinWordSizeForTypos: &meilisearch.MinWordSizeForTypos{
       OneTypo:  8,
       TwoTypos: 10,
     },
@@ -401,7 +410,7 @@ settings := meilisearch.Settings{
   },
   SearchCutoffMs: 150,
 }
-client.Index("movies").UpdateSettings(&settings)
+client.Index("movies").UpdateSettings(context.Background(), &settings)
 ```
 
 ```csharp C#
@@ -412,8 +421,9 @@ Settings newSettings = new Settings
     "words",
     "typo",
     "proximity",
-    "attribute",
+    "attributeRank",
     "sort",
+    "wordPosition",
     "exactness",
     "release_date:desc",
     "rank:desc"
@@ -428,7 +438,6 @@ Settings newSettings = new Settings
       { "wolverine", new string[] { "xmen", "logan" } },
       { "logan", new string[] { "wolverine" } },
   },
-  FilterableAttributes = new FilterableAttribute[] { },
   TypoTolerance = new TypoTolerance
   {
       DisableOnAttributes = new string[] { "title" },
@@ -438,9 +447,11 @@ Settings newSettings = new Settings
           TwoTypos = 10
       }
   },
+  Pagination = new Pagination { MaxTotalHits = 5000 },
+  Faceting = new Faceting { MaxValuesPerFacet = 200 },
   SearchCutoffMs = 150
 };
-TaskInfo task = await client.Index("movies").UpdateSettingsAsync(newFilters);
+TaskInfo task = await client.Index("movies").UpdateSettingsAsync(newSettings);
 ```
 
 ```rust Rust
@@ -448,15 +459,13 @@ let mut synonyms = std::collections::HashMap::new();
 synonyms.insert(String::from("wolverine"), vec!["xmen", "logan"]);
 synonyms.insert(String::from("logan"), vec!["wolverine"]);
 
-let min_word_size_for_typos = MinWordSizeForTypos {
-  one_typo: Some(4),
-  two_typos; Some(12)
-}
 let typo_tolerance = TypoToleranceSettings {
-  enabled: Some(true),
+  min_word_size_for_typos: Some(MinWordSizeForTypos {
+    one_typo: Some(8),
+    two_typos: Some(10),
+  }),
   disable_on_attributes: Some(vec!["title".to_string()]),
-  disable_on_words: Some(vec![])
-  min_word_size_for_typos: Some(min_word_size_for_typos),
+  ..TypoToleranceSettings::default()
 };
 
 let settings = Settings::new()
@@ -464,8 +473,9 @@ let settings = Settings::new()
     "words",
     "typo",
     "proximity",
-    "attribute",
+    "attributeRank",
     "sort",
+    "wordPosition",
     "exactness",
     "release_date:desc",
     "rank:desc"
@@ -493,6 +503,8 @@ let settings = Settings::new()
   ])
   .with_synonyms(synonyms)
   .with_typo_tolerance(typo_tolerance)
+  .with_pagination(PaginationSetting { max_total_hits: 5000 })
+  .with_max_values_per_facet(200)
   .with_search_cutoff(150);
 
 let task: TaskInfo = client
@@ -507,8 +519,9 @@ let settings = Setting(rankingRules: [
     "words",
     "typo",
     "proximity",
-    "attribute",
+    "attributeRank",
     "sort",
+    "wordPosition",
     "exactness",
     "release_date:desc",
     "rank:desc"
@@ -532,7 +545,11 @@ let settings = Setting(rankingRules: [
 sortableAttributes: [
     "title",
     "release_date"
-])
+], pagination: Pagination(maxTotalHits: 5000),
+typoTolerance: TypoTolerance(
+    minWordSizeForTypos: TypoTolerance.MinWordSize(oneTypo: 8, twoTypos: 10),
+    disableOnAttributes: ["title"]
+), searchCutoffMs: 150)
 client.index("movies").updateSettings(settings) { (result) in
     switch result {
     case .success(let task):
@@ -550,8 +567,9 @@ await client.index('movies').updateSettings(
           'words',
           'typo',
           'proximity',
-          'attribute',
+          'attributeRank',
           'sort',
+          'wordPosition',
           'exactness',
           'release_date:desc',
           'rank:desc'
@@ -570,6 +588,15 @@ await client.index('movies').updateSettings(
           'wolverine': ['xmen', 'logan'],
           'logan': ['wolverine'],
         },
+        typoTolerance: TypoTolerance(
+          minWordSizeForTypos: MinWordSizeForTypos(
+            oneTypo: 8,
+            twoTypos: 10,
+          ),
+          disableOnAttributes: ['title'],
+        ),
+        pagination: Pagination(maxTotalHits: 5000),
+        faceting: Faceting(maxValuesPerFacet: 200),
       ),
     );
 ```

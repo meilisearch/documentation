@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --q 'science fiction' --sort price:asc
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/books/search' \
@@ -9,13 +16,6 @@ curl \
     "q": "science fiction",
     "sort": ["price:asc"]
   }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --q 'science fiction' --sort price:asc
 ```
 
 ```javascript JS
@@ -44,7 +44,7 @@ client.index('books').search('science fiction', { sort: ['price:asc'] })
 ```
 
 ```go Go
-resp, err := client.Index("books").Search("science fiction", &meilisearch.SearchRequest{
+resp, err := client.Index("books").Search(context.Background(), "science fiction", &meilisearch.SearchRequest{
   Sort: []string{
     "price:asc",
   },
@@ -60,7 +60,7 @@ await client.Index("books").SearchAsync<Book>("science fiction", sq);
 ```
 
 ```rust Rust
-let results: SearchResults<Books> = client
+let results: SearchResults<Book> = client
   .index("books")
   .search()
   .with_query("science fiction")

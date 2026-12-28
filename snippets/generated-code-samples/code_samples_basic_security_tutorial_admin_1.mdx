@@ -1,5 +1,11 @@
 <CodeGroup>
 
+```bash CLI
+meili index add \
+  --project-url MEILISEARCH_URL --project-api-key DEFAULT_ADMIN_API_KEY \
+  --id medical_records --primary-key id
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes' \
@@ -11,17 +17,66 @@ curl \
   }'
 ```
 
-```bash CLI
-meili index add \
-  --project-url MEILISEARCH_URL --project-api-key DEFAULT_ADMIN_API_KEY \
-  --id medical_records --primary-key id
+```javascript JS
+client.createIndex('medical_records', { primaryKey: 'id' })
+```
+
+```python Python
+client = Client('MEILISEARCH_URL', 'DEFAULT_ADMIN_API_KEY')
+client.create_index('medical_records', {'primaryKey': 'id'})
+```
+
+```php PHP
+$client = new Client('MEILISEARCH_URL', 'DEFAULT_ADMIN_API_KEY');
+$client->createIndex('medical_records', ['primaryKey' => 'id']);
+```
+
+```java Java
+Client client = new Client(new Config("MEILISEARCH_URL", "DEFAULT_ADMIN_API_KEY"));
+client.createIndex("medical_records", "id");
+```
+
+```ruby Ruby
+client = Meilisearch::Client.new('MEILISEARCH_URL', 'DEFAULT_ADMIN_API_KEY')
+client.create_index('medical_records', primary_key: 'id')
+```
+
+```go Go
+client := meilisearch.New("MEILISEARCH_URL", meilisearch.WithAPIKey("DEFAULT_ADMIN_API_KEY"))
+client.CreateIndex(context.Background(), &meilisearch.IndexConfig{
+  Uid:        "medical_records",
+  PrimaryKey: "id",
+})
+```
+
+```csharp C#
+MeilisearchClient client = new MeilisearchClient("MEILISEARCH_URL", "DEFAULT_ADMIN_API_KEY");
+await client.CreateIndexAsync("medical_records", "id");
 ```
 
 ```rust Rust
-let client = Client::new("MEILISEARCH_URL", Some("DEFAULT_ADMIN_API_KEY"));
+let client = Client::new("MEILISEARCH_URL", Some("DEFAULT_ADMIN_API_KEY")).unwrap();
 let task = client
   .create_index("medical_records", Some("id"))
   .await
   .unwrap();
+```
+
+```swift Swift
+let client = try MeiliSearch(host: "MEILISEARCH_URL", apiKey: "DEFAULT_ADMIN_API_KEY")
+client.createIndex(uid: "medical_records", primaryKey: "id") { (result) in
+    switch result {
+    case .success(let task):
+        print(task)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+final client =
+    MeiliSearchClient('MEILISEARCH_URL', 'DEFAULT_ADMIN_API_KEY');
+await client.createIndex('medical_records', primaryKey: 'id');
 ```
 </CodeGroup>

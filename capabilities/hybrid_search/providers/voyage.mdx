@@ -4,6 +4,8 @@ sidebarTitle: Voyage AI
 description: Set up Meilisearch with Voyage AI's v3.5 embedding models for semantic search.
 ---
 
+import CodeSamplesVoyageEmbedder1 from '/snippets/generated-code-samples/code_samples_voyage_embedder_1.mdx';
+
 Voyage AI provides high-quality embedding models optimized for search and retrieval. This guide shows you how to configure Meilisearch with Voyage AI embeddings using the REST embedder.
 
 ## Requirements
@@ -57,32 +59,7 @@ Update your index settings with the Voyage AI embedder configuration:
 
 Send this configuration to Meilisearch:
 
-```sh
-curl \
-  -X PATCH 'MEILISEARCH_URL/indexes/INDEX_NAME/settings' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "embedders": {
-      "voyage": {
-        "source": "rest",
-        "apiKey": "<VOYAGE_API_KEY>",
-        "documentTemplate": "A product named '\''{{doc.name}}'\'': {{doc.description}}",
-        "url": "https://api.voyageai.com/v1/embeddings",
-        "request": {
-          "model": "voyage-4-lite",
-          "input": ["{{text}}", "{{..}}"]
-        },
-        "response": {
-          "data": [
-            { "embedding": "{{embedding}}" },
-            "{{..}}"
-          ]
-        }
-      }
-    }
-  }'
-```
+<CodeSamplesVoyageEmbedder1 />
 
 Replace `<VOYAGE_API_KEY>` with your actual Voyage AI API key. Adjust `model` depending on your quality and cost requirements.
 

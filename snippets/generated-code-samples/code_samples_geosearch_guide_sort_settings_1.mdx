@@ -1,18 +1,18 @@
 <CodeGroup>
 
+```bash CLI
+meili settings update \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index restaurants \
+  --sortable-attributes _geo
+```
+
 ```bash cURL
 curl \
   -X PUT 'MEILISEARCH_URL/indexes/restaurants/settings/sortable-attributes' \
   -H 'Authorization: Bearer API_KEY' \
   -H 'Content-type:application/json' \
   --data-binary '["_geo"]'
-```
-
-```bash CLI
-meili settings update \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index restaurants \
-  --sortable-attributes _geo
 ```
 
 ```javascript JS
@@ -45,7 +45,7 @@ client.index('restaurants').update_sortable_attributes(['_geo'])
 sortableAttributes := []string{
   "_geo",
 }
-client.Index("restaurants").UpdateSortableAttributes(&sortableAttributes)
+client.Index("restaurants").UpdateSortableAttributes(context.Background(), &sortableAttributes)
 ```
 
 ```csharp C#

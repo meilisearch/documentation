@@ -1,0 +1,105 @@
+<CodeGroup>
+
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --q 'feel-good adventure movie' \
+  --hybrid '{"semanticRatio":0.7,"embedder":"hybrid"}'
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "q": "feel-good adventure movie",
+    "hybrid": {
+      "semanticRatio": 0.7,
+      "embedder": "hybrid"
+    }
+  }'
+```
+
+```javascript JS
+client.index('movies').search('feel-good adventure movie', {
+  hybrid: {
+    semanticRatio: 0.7,
+    embedder: 'hybrid'
+  }
+})
+```
+
+```python Python
+client.index('movies').search('feel-good adventure movie', {
+  'hybrid': {
+    'semanticRatio': 0.7,
+    'embedder': 'hybrid'
+  }
+})
+```
+
+```php PHP
+$client->index('movies')->search('feel-good adventure movie', [
+  'hybrid' => [
+    'semanticRatio' => 0.7,
+    'embedder' => 'hybrid'
+  ]
+]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("feel-good adventure movie")
+  .hybrid(Hybrid.builder().semanticRatio(0.7).embedder("hybrid").build())
+  .build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('feel-good adventure movie', {
+  hybrid: { semanticRatio: 0.7, embedder: 'hybrid' }
+})
+```
+
+```go Go
+client.Index("movies").Search(context.Background(), "feel-good adventure movie", &meilisearch.SearchRequest{
+  Hybrid: &meilisearch.SearchRequestHybrid{
+    SemanticRatio: meilisearch.FloatPtr(0.7),
+    Embedder:      "hybrid",
+  },
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Hybrid = new HybridSearch { SemanticRatio = 0.7, Embedder = "hybrid" }
+};
+await client.Index("movies").SearchAsync<Movie>("feel-good adventure movie", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("feel-good adventure movie")
+  .with_hybrid("hybrid", 0.7)
+  .execute()
+  .await
+  .unwrap();
+```
+
+```dart Dart
+await client.index('movies').search(
+      'feel-good adventure movie',
+      SearchQuery(
+        hybrid: HybridSearch(
+          embedder: 'hybrid',
+          semanticRatio: 0.7,
+        ),
+      ),
+    );
+```
+</CodeGroup>

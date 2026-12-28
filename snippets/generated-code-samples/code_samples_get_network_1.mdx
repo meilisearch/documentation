@@ -19,7 +19,7 @@ $client->getNetwork();
 ```
 
 ```go Go
-client.GetNetwork();
+client.GetNetwork(context.Background())
 ```
 
 ```rust Rust
@@ -27,5 +27,9 @@ let network = client
   .get_network_state()
   .await
   .unwrap();
+```
+
+```dart Dart
+await client.getNetwork();
 ```
 </CodeGroup>

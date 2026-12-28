@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili facet-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --facet-query c --facet-name genres
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/books/facet-search' \
@@ -9,13 +16,6 @@ curl \
     "facetQuery": "c",
     "facetName": "genres"
 }'
-```
-
-```bash CLI
-meili facet-search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --facet-query c --facet-name genres
 ```
 
 ```javascript JS
@@ -47,18 +47,16 @@ client.index('books').facet_search('genres', 'c')
 ```
 
 ```go Go
-client.Index("books").FacetSearch(&meilisearch.FacetSearchRequest{
+client.Index("books").FacetSearch(context.Background(), &meilisearch.FacetSearchRequest{
   FacetQuery: "c",
   FacetName: "genres",
-  ExhaustiveFacetCount: true
 })
 ```
 
 ```csharp C#
-var query = new SearchFacetsQuery()
+var query = new FacetSearchQuery()
 {
-  FacetQuery = "c",
-  ExhaustiveFacetCount: true
+  FacetQuery = "c"
 };
 await client.Index("books").FacetSearchAsync("genres", query);
 ```

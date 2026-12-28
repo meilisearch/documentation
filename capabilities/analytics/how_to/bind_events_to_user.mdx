@@ -6,6 +6,7 @@ description: This guide shows you how to manually differentiate users across sea
 
 import CodeSamplesAnalyticsEventBindSearch1 from '/snippets/generated-code-samples/code_samples_analytics_event_bind_search_1.mdx';
 import CodeSamplesAnalyticsEventBindEvent1 from '/snippets/generated-code-samples/code_samples_analytics_event_bind_event_1.mdx';
+import CodeSamplesAnalyticsEventBindUser1 from '/snippets/generated-code-samples/code_samples_analytics_event_bind_user_1.mdx';
 
 ## Assign user IDs to search requests
 
@@ -31,24 +32,7 @@ If using HTTP headers, include an `X-MS-USER-ID` header with your query:
 
 If you prefer to include the user ID in your event payload, include a `userId` field with your request:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/events' \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer MEILISEARCH_KEY' \
-  --data-binary '{
-    "eventType": "click",
-    "eventName": "Search Result Clicked",
-    "indexUid": "products",
-    "objectId": "0",
-    "position": 0,
-    "userId": "SEARCH_USER_ID"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesAnalyticsEventBindUser1 />
 
 <Warning>
 It is mandatory to specify a user ID when sending analytics events.

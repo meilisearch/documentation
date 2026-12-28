@@ -3,6 +3,8 @@ title: Personalize ecommerce search
 description: End-to-end example of implementing personalized search for an ecommerce store.
 ---
 
+import CodeSamplesPersonalizeEcommerceSearch1 from '/snippets/generated-code-samples/code_samples_personalize_ecommerce_search_1.mdx';
+
 This guide walks through a complete ecommerce personalization implementation. You will set up an [embedder](/capabilities/hybrid_search/overview) with personalization, collect user signals, build user profiles, and send personalized search requests that return different results for different shoppers.
 
 ## Step 1: Set up your product index
@@ -108,21 +110,7 @@ Example output: `"Frequently buys electronics. Prefers Samsung, Sony. Budget-con
 
 Pass the user profile string in the `personalize` search parameter:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/products/search' \
-  -H 'Content-Type: application/json' \
-  --data-binary '{
-    "q": "headphones",
-    "personalize": {
-      "userContext": "Frequently buys electronics. Prefers Samsung, Sony. Budget-conscious shopper. Recently searched for wireless earbuds, portable speakers."
-    }
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesPersonalizeEcommerceSearch1 />
 
 ## Step 5: Compare results for different profiles
 

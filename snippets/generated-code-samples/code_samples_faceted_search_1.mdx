@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --q classic --facets genres,rating,language
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/books/search' \
@@ -11,13 +18,6 @@ curl \
     "genres", "rating", "language"
   ]
 }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --q classic --facets genres,rating,language
 ```
 
 ```javascript JS
@@ -53,7 +53,7 @@ client.index('books').search('classic', {
 ```
 
 ```go Go
-resp, err := client.Index("books").Search("classic", &meilisearch.SearchRequest{
+resp, err := client.Index("books").Search(context.Background(), "classic", &meilisearch.SearchRequest{
   Facets: []string{
     "genres",
     "rating",
@@ -81,9 +81,23 @@ let results: SearchResults<Book> = SearchQuery::new(&books)
   .unwrap();
 ```
 
+```swift Swift
+let searchParameters = SearchParameters(
+    query: "classic",
+    facets: ["genres", "rating", "language"]
+)
+client.index("books").search(searchParameters) { (result: Result<Searchable<Book>, Swift.Error>) in
+    switch result {
+    case .success(let searchResult):
+        print(searchResult)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
 ```dart Dart
-await client
-    .index('books')
-    .search('', SearchQuery(facets: ['genres', 'rating', 'language']));
+await client.index('books').search(
+    'classic', SearchQuery(facets: ['genres', 'rating', 'language']));
 ```
 </CodeGroup>

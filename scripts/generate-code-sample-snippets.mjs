@@ -6,13 +6,13 @@ import fetch from 'node-fetch';
 const SDK = [
   {
     language: 'bash',
-    label: 'cURL',
-    project: 'documentation'
+    label: 'CLI',
+    project: 'cli'
   },
   {
     language: 'bash',
-    label: 'CLI',
-    project: 'cli'
+    label: 'cURL',
+    project: 'documentation'
   },
   {
     language: 'javascript',

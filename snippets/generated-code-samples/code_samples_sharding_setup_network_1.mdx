@@ -1,0 +1,187 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X PATCH 'MEILISEARCH_URL/network' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "leader": "ms-00",
+    "self": "ms-00",
+    "remotes": {
+      "ms-00": {
+        "url": "http://ms-00.example.com:7700",
+        "searchApiKey": "SEARCH_KEY_00",
+        "writeApiKey": "WRITE_KEY_00"
+      },
+      "ms-01": {
+        "url": "http://ms-01.example.com:7701",
+        "searchApiKey": "SEARCH_KEY_01",
+        "writeApiKey": "WRITE_KEY_01"
+      },
+      "ms-02": {
+        "url": "http://ms-02.example.com:7702",
+        "searchApiKey": "SEARCH_KEY_02",
+        "writeApiKey": "WRITE_KEY_02"
+      }
+    },
+    "shards": {
+      "shard-a": { "remotes": ["ms-00"] },
+      "shard-b": { "remotes": ["ms-01"] },
+      "shard-c": { "remotes": ["ms-02"] }
+    }
+  }'
+```
+
+```javascript JS
+client.initializeNetwork({
+  self: 'ms-00',
+  remotes: {
+    'ms-00': {
+      url: 'http://ms-00.example.com:7700',
+      searchApiKey: 'SEARCH_KEY_00',
+      writeApiKey: 'WRITE_KEY_00'
+    },
+    'ms-01': {
+      url: 'http://ms-01.example.com:7701',
+      searchApiKey: 'SEARCH_KEY_01',
+      writeApiKey: 'WRITE_KEY_01'
+    },
+    'ms-02': {
+      url: 'http://ms-02.example.com:7702',
+      searchApiKey: 'SEARCH_KEY_02',
+      writeApiKey: 'WRITE_KEY_02'
+    }
+  },
+  shards: {
+    'shard-a': { remotes: ['ms-00'] },
+    'shard-b': { remotes: ['ms-01'] },
+    'shard-c': { remotes: ['ms-02'] }
+  }
+})
+```
+
+```python Python
+client.add_or_update_networks({
+  'leader': 'ms-00',
+  'self': 'ms-00',
+  'remotes': {
+    'ms-00': {
+      'url': 'http://ms-00.example.com:7700',
+      'searchApiKey': 'SEARCH_KEY_00',
+      'writeApiKey': 'WRITE_KEY_00'
+    },
+    'ms-01': {
+      'url': 'http://ms-01.example.com:7701',
+      'searchApiKey': 'SEARCH_KEY_01',
+      'writeApiKey': 'WRITE_KEY_01'
+    },
+    'ms-02': {
+      'url': 'http://ms-02.example.com:7702',
+      'searchApiKey': 'SEARCH_KEY_02',
+      'writeApiKey': 'WRITE_KEY_02'
+    }
+  },
+  'shards': {
+    'shard-a': {'remotes': ['ms-00']},
+    'shard-b': {'remotes': ['ms-01']},
+    'shard-c': {'remotes': ['ms-02']}
+  }
+})
+```
+
+```php PHP
+$client->initializeNetwork([
+  'leader' => 'ms-00',
+  'self' => 'ms-00',
+  'remotes' => [
+    'ms-00' => [
+      'url' => 'http://ms-00.example.com:7700',
+      'searchApiKey' => 'SEARCH_KEY_00',
+      'writeApiKey' => 'WRITE_KEY_00'
+    ],
+    'ms-01' => [
+      'url' => 'http://ms-01.example.com:7701',
+      'searchApiKey' => 'SEARCH_KEY_01',
+      'writeApiKey' => 'WRITE_KEY_01'
+    ],
+    'ms-02' => [
+      'url' => 'http://ms-02.example.com:7702',
+      'searchApiKey' => 'SEARCH_KEY_02',
+      'writeApiKey' => 'WRITE_KEY_02'
+    ]
+  ],
+  'shards' => [
+    'shard-a' => ['remotes' => ['ms-00']],
+    'shard-b' => ['remotes' => ['ms-01']],
+    'shard-c' => ['remotes' => ['ms-02']]
+  ]
+]);
+```
+
+```go Go
+client.UpdateNetwork(context.Background(), &meilisearch.UpdateNetworkRequest{
+  Leader: meilisearch.String("ms-00"),
+  Self:   meilisearch.String("ms-00"),
+  Remotes: meilisearch.NewOpt(map[string]meilisearch.Opt[meilisearch.UpdateRemote]{
+    "ms-00": meilisearch.NewOpt(meilisearch.UpdateRemote{
+      URL:          meilisearch.String("http://ms-00.example.com:7700"),
+      SearchAPIKey: meilisearch.String("SEARCH_KEY_00"),
+      WriteAPIKey:  meilisearch.String("WRITE_KEY_00"),
+    }),
+    "ms-01": meilisearch.NewOpt(meilisearch.UpdateRemote{
+      URL:          meilisearch.String("http://ms-01.example.com:7701"),
+      SearchAPIKey: meilisearch.String("SEARCH_KEY_01"),
+      WriteAPIKey:  meilisearch.String("WRITE_KEY_01"),
+    }),
+    "ms-02": meilisearch.NewOpt(meilisearch.UpdateRemote{
+      URL:          meilisearch.String("http://ms-02.example.com:7702"),
+      SearchAPIKey: meilisearch.String("SEARCH_KEY_02"),
+      WriteAPIKey:  meilisearch.String("WRITE_KEY_02"),
+    }),
+  }),
+  Shards: meilisearch.NewOpt(map[string]meilisearch.Opt[meilisearch.UpdateRemoteShard]{
+    "shard-a": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{
+      Remotes: meilisearch.NewOpt([]string{"ms-00"}),
+    }),
+    "shard-b": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{
+      Remotes: meilisearch.NewOpt([]string{"ms-01"}),
+    }),
+    "shard-c": meilisearch.NewOpt(meilisearch.UpdateRemoteShard{
+      Remotes: meilisearch.NewOpt([]string{"ms-02"}),
+    }),
+  }),
+})
+```
+
+```dart Dart
+await client.updateNetwork(
+  UpdateNetworkOptions(
+    leader: 'ms-00',
+    self: 'ms-00',
+    remotes: {
+      'ms-00': Remote(
+        url: 'http://ms-00.example.com:7700',
+        searchApiKey: 'SEARCH_KEY_00',
+        writeApiKey: 'WRITE_KEY_00',
+      ),
+      'ms-01': Remote(
+        url: 'http://ms-01.example.com:7701',
+        searchApiKey: 'SEARCH_KEY_01',
+        writeApiKey: 'WRITE_KEY_01',
+      ),
+      'ms-02': Remote(
+        url: 'http://ms-02.example.com:7702',
+        searchApiKey: 'SEARCH_KEY_02',
+        writeApiKey: 'WRITE_KEY_02',
+      ),
+    },
+    shards: {
+      'shard-a': Shard(remotes: ['ms-00']),
+      'shard-b': Shard(remotes: ['ms-01']),
+      'shard-c': Shard(remotes: ['ms-02']),
+    },
+  ),
+);
+```
+</CodeGroup>

@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movie_ratings \
+  --q Avengers --filter 'release_date > 795484800'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/movie_ratings/search' \
@@ -9,13 +16,6 @@ curl \
     "q": "Avengers",
     "filter": "release_date > 795484800"
   }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index movie_ratings \
-  --q Avengers --filter 'release_date > 795484800'
 ```
 
 ```javascript JS
@@ -46,13 +46,13 @@ client.index('movie_ratings').search('Avengers', { filter: 'release_date > 79548
 ```
 
 ```go Go
-resp, err := client.Index("movie_ratings").Search("Avengers", &meilisearch.SearchRequest{
-  Filter: "release_date > \"795484800\"",
+resp, err := client.Index("movie_ratings").Search(context.Background(), "Avengers", &meilisearch.SearchRequest{
+  Filter: "release_date > 795484800",
 })
 ```
 
 ```csharp C#
-SearchQuery filters = new SearchQuery() { Filter = "release_date > \"795484800\"" };
+SearchQuery filters = new SearchQuery() { Filter = "release_date > 795484800" };
 var movies = await client.Index("movie_ratings").SearchAsync<Movie>("Avengers", filters);
 ```
 

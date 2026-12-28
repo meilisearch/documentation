@@ -1,5 +1,12 @@
 <CodeGroup>
 
+```bash CLI
+meili facet-search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index books \
+  --facet-query fiction --facet-name genres --filter 'rating > 3'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/books/facet-search' \
@@ -12,17 +19,10 @@ curl \
   }'
 ```
 
-```bash CLI
-meili facet-search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index books \
-  --facet-query fiction --facet-name genres --filter 'rating > 3'
-```
-
 ```javascript JS
 client.index('books').searchForFacetValues({
   facetQuery: 'fiction',
-  facetName: 'genres'
+  facetName: 'genres',
   filter: 'rating > 3'
 })
 ```
@@ -52,7 +52,7 @@ client.index('books').facet_search('genres', 'fiction', filter: 'rating > 3')
 ```
 
 ```go Go
-client.Index("books").FacetSearch(&meilisearch.FacetSearchRequest{
+client.Index("books").FacetSearch(context.Background(), &meilisearch.FacetSearchRequest{
   FacetQuery: "fiction",
   FacetName: "genres",
   Filter: "rating > 3",
@@ -60,7 +60,7 @@ client.Index("books").FacetSearch(&meilisearch.FacetSearchRequest{
 ```
 
 ```csharp C#
-var query = new SearchFacetsQuery()
+var query = new FacetSearchQuery()
 {
   FacetQuery = "fiction",
   Filter = "rating > 3"

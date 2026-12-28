@@ -4,6 +4,7 @@ description: Filter search results within a rectangular geographic area defined 
 ---
 
 import CodeSamplesGeosearchGuideFilterUsage3 from '/snippets/generated-code-samples/code_samples_geosearch_guide_filter_usage_3.mdx';
+import CodeSamplesFilterByGeoBoundingBox1 from '/snippets/generated-code-samples/code_samples_filter_by_geo_bounding_box_1.mdx';
 
 The `_geoBoundingBox` filter returns documents located within a rectangle defined by its top-right and bottom-left coordinates. This is especially useful for map-based interfaces where you want to display results that fit within the current viewport.
 
@@ -102,18 +103,7 @@ const results = await client.index('restaurants').search('', {
 
 You can combine `_geoBoundingBox` with any other filter using `AND` and `OR` operators:
 
-<CodeGroup>
-
-```bash
-curl \
-  -X POST 'MEILISEARCH_URL/indexes/restaurants/search' \
-  -H 'Content-type:application/json' \
-  --data-binary '{
-    "filter": "_geoBoundingBox([45.494181, 9.214024], [45.449484, 9.179175]) AND type = pizza"
-  }'
-```
-
-</CodeGroup>
+<CodeSamplesFilterByGeoBoundingBox1 />
 
 <CardGroup cols={2}>
   <Card title="Geo search overview" icon="globe" href="/capabilities/geo_search/getting_started">

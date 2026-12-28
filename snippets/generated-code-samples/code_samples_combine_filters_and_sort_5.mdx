@@ -1,0 +1,113 @@
+<CodeGroup>
+
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index movies \
+  --q '' --filter 'genres = Action' \
+  --sort rating:desc,release_date:desc
+```
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    "q": "",
+    "filter": "genres = Action",
+    "sort": ["rating:desc", "release_date:desc"]
+  }'
+```
+
+```javascript JS
+client.index('movies').search('', {
+  filter: 'genres = Action',
+  sort: ['rating:desc', 'release_date:desc']
+})
+```
+
+```python Python
+client.index('movies').search('', {
+  'filter': 'genres = Action',
+  'sort': ['rating:desc', 'release_date:desc']
+})
+```
+
+```php PHP
+$client->index('movies')->search('', [
+  'filter' => 'genres = Action',
+  'sort' => ['rating:desc', 'release_date:desc']
+]);
+```
+
+```java Java
+SearchRequest searchRequest = SearchRequest.builder()
+  .q("")
+  .filter(new String[] {"genres = Action"})
+  .sort(new String[] {"rating:desc", "release_date:desc"})
+  .build();
+client.index("movies").search(searchRequest);
+```
+
+```ruby Ruby
+client.index('movies').search('', {
+  filter: 'genres = Action',
+  sort: ['rating:desc', 'release_date:desc']
+})
+```
+
+```go Go
+client.Index("movies").Search(context.Background(), "", &meilisearch.SearchRequest{
+  Filter: "genres = Action",
+  Sort:   []string{"rating:desc", "release_date:desc"},
+})
+```
+
+```csharp C#
+var searchQuery = new SearchQuery
+{
+    Filter = "genres = Action",
+    Sort = new[] { "rating:desc", "release_date:desc" }
+};
+await client.Index("movies").SearchAsync<Movie>("", searchQuery);
+```
+
+```rust Rust
+let results: SearchResults<Movie> = client
+  .index("movies")
+  .search()
+  .with_query("")
+  .with_filter("genres = Action")
+  .with_sort(&["rating:desc", "release_date:desc"])
+  .execute()
+  .await
+  .unwrap();
+```
+
+```swift Swift
+let searchParameters = SearchParameters(
+    query: "",
+    filter: "genres = Action",
+    sort: ["rating:desc", "release_date:desc"]
+)
+client.index("movies").search(searchParameters) { (result: Result<Searchable<Movie>, Swift.Error>) in
+    switch result {
+    case .success(let searchResult):
+        print(searchResult)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+```dart Dart
+await client.index('movies').search(
+      '',
+      SearchQuery(
+        filter: 'genres = Action',
+        sort: ['rating:desc', 'release_date:desc'],
+      ),
+    );
+```
+</CodeGroup>

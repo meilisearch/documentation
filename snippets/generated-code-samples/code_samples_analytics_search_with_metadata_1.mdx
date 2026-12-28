@@ -1,0 +1,51 @@
+<CodeGroup>
+
+```bash cURL
+curl \
+  -X POST 'MEILISEARCH_URL/indexes/movies/search' \
+  -H 'Authorization: Bearer API_KEY' \
+  -H 'Content-Type: application/json' \
+  -H 'Meili-Include-Metadata: true' \
+  --data-binary '{
+    "q": "action hero"
+  }'
+```
+
+```javascript JS
+client.index('movies').search('action hero', {}, {
+  headers: { 'Meili-Include-Metadata': 'true' }
+})
+```
+
+```python Python
+client = Client('MEILISEARCH_URL', 'API_KEY', custom_headers={'Meili-Include-Metadata': 'true'})
+client.index('movies').search('action hero')
+```
+
+```php PHP
+$client->index('movies')->search('action hero', includeMetadata: true);
+```
+
+```go Go
+client.Index("movies").Search(context.Background(), "action hero", &meilisearch.SearchRequest{
+  IncludeMetadata: true,
+})
+```
+
+```swift Swift
+let client = try MeiliSearch(
+    host: "MEILISEARCH_URL",
+    apiKey: "API_KEY",
+    headers: ["Meili-Include-Metadata": "true"]
+)
+let searchParameters = SearchParameters(query: "action hero")
+client.index("movies").search(searchParameters) { (result: Result<Searchable<Movie>, Swift.Error>) in
+    switch result {
+    case .success(let searchResult):
+        print(searchResult)
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+</CodeGroup>

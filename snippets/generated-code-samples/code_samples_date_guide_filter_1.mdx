@@ -1,5 +1,13 @@
 <CodeGroup>
 
+```bash CLI
+meili search \
+  --project-url MEILISEARCH_URL --project-api-key API_KEY \
+  --index games \
+  --q '' \
+  --filter 'release_timestamp >= 1514761200 AND release_timestamp < 1672527600'
+```
+
 ```bash cURL
 curl \
   -X POST 'MEILISEARCH_URL/indexes/games/search' \
@@ -9,14 +17,6 @@ curl \
     "q": "",
     "filter": "release_timestamp >= 1514761200 AND release_timestamp < 1672527600"
   }'
-```
-
-```bash CLI
-meili search \
-  --project-url MEILISEARCH_URL --project-api-key API_KEY \
-  --index games \
-  --q '' \
-  --filter 'release_timestamp >= 1514761200 AND release_timestamp < 1672527600'
 ```
 
 ```javascript JS
@@ -49,7 +49,7 @@ client.index('games').search('', {
 ```
 
 ```go Go
-client.Index("games").Search("", &meilisearch.SearchRequest{
+client.Index("games").Search(context.Background(), "", &meilisearch.SearchRequest{
   Filter: "release_timestamp >= 1514761200 AND release_timestamp < 1672527600",
 })
 ```
@@ -91,11 +91,11 @@ await client.index('games').search(
         filterExpression: Meili.and([
           Meili.gte(
             'release_timestamp'.toMeiliAttribute(),
-            Meili.value(DateTime(2017, 12, 31, 23, 0)),
+            Meili.value(DateTime.utc(2017, 12, 31, 23, 0)),
           ),
           Meili.lt(
             'release_timestamp'.toMeiliAttribute(),
-            Meili.value(DateTime(2022, 12, 31, 23, 0)),
+            Meili.value(DateTime.utc(2022, 12, 31, 23, 0)),
           ),
         ]),
       ),
