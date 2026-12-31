@@ -119,6 +119,11 @@
     "title": "The provided token is invalid.",
     "apiV2": true
   },
+  "mfa_already_enabled": {
+    "statusCode": 409,
+    "title": "MFA already enabled",
+    "description": "Multi-factor authentication is already enabled for this account. Disable it before setting it up again."
+  },
   "mfa_cannot_disable_required": {
     "statusCode": 403,
     "title": "Cannot disable required MFA",
