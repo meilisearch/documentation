@@ -110,7 +110,7 @@ File must contain an array of objects:
 | `--api-key` | Meilisearch API key | None |
 | `--index` | Target index name | Required |
 | `--files` | One or more input file paths | Required |
-| `--batch-size` | Maximum size of each batch (CSV and NDJSON) | `20 MiB` |
+| `--batch-size` | Target size of each batch (CSV and NDJSON). A record larger than this is sent in its own batch | `20 MiB` |
 | `--primary-key` | Primary key field | Auto-detected |
 
 ## Performance tuning
