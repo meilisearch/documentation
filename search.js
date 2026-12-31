@@ -1,5 +1,5 @@
 const MEILISEARCH_HOST = 'https://ms-909f535664f8-173.lon.meilisearch.io'
-const MEILISEARCH_KEY = '776dc6a11c118bd1640c3a9ff9679f920bc384238534fc4861fcde0152e7fd68' // Public search-only API key
+const MEILISEARCH_KEY = 'd761f4207f242f492806467c172f1cbc64c0269fc00354e2a9632d142305ac01' // Public search-only API key
 
 // Production docs (meilisearch.com/docs) use the production index and hybrid search.
 // Mintlify PR previews (*.mintlify.site), local dev, and other hosts use staging (no embedders).
