@@ -188,6 +188,7 @@ const broken = scanMdxFiles(validPaths);
 
 if (broken.length === 0) {
   console.log("No broken internal links found.");
+  fs.rmSync(path.join(REPO_ROOT, "broken-links.txt"), { force: true });
   process.exit(0);
 }
 
