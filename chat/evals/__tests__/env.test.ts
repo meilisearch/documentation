@@ -7,13 +7,13 @@ import { evalEnv } from "../env.ts";
 describe("evalEnv", () => {
   it("uses the ingestion admin key when the search key is unset", () => {
     const cwd = mkdtempSync(join(tmpdir(), "chat-eval-"));
-    const env = evalEnv(cwd, { MEILISEARCH_ADMIN_KEY: "admin-key" });
+    const env = evalEnv(cwd, { MEILISEARCH_API_KEY: "admin-key" });
     expect(env.MEILISEARCH_SEARCH_KEY).toBe("admin-key");
   });
 
   it("keeps an explicit search key", () => {
     const cwd = mkdtempSync(join(tmpdir(), "chat-eval-"));
-    const env = evalEnv(cwd, { MEILISEARCH_SEARCH_KEY: "search-key", MEILISEARCH_ADMIN_KEY: "admin-key" });
+    const env = evalEnv(cwd, { MEILISEARCH_SEARCH_KEY: "search-key", MEILISEARCH_API_KEY: "admin-key" });
     expect(env.MEILISEARCH_SEARCH_KEY).toBe("search-key");
   });
 
@@ -24,7 +24,7 @@ describe("evalEnv", () => {
       [
         "# base config",
         'MEILISEARCH_URL="http://from-dotenv:7700"',
-        "export MEILISEARCH_ADMIN_KEY='dotenv-admin-key'",
+        "export MEILISEARCH_API_KEY='dotenv-admin-key'",
         "OPENAI_API_KEY=from-dotenv # inline comment",
       ].join("\n"),
     );
@@ -36,7 +36,7 @@ describe("evalEnv", () => {
     });
 
     expect(env.MEILISEARCH_URL).toBe("http://from-evals:7700");
-    expect(env.MEILISEARCH_ADMIN_KEY).toBe("dotenv-admin-key");
+    expect(env.MEILISEARCH_API_KEY).toBe("dotenv-admin-key");
     expect(env.MEILISEARCH_SEARCH_KEY).toBe("dotenv-admin-key");
     expect(env.OPENAI_API_KEY).toBe("from-dotenv");
     expect(env.SHELL_ONLY).toBe("keep-me");
