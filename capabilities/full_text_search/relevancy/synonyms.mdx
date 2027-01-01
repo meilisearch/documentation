@@ -180,6 +180,8 @@ Meilisearch only fetches synonyms for search terms that are between 1 and 3 word
 
 For example, if you set `"lord of the rings"` as a synonym for `"lotr"`, searching for `"lotr"` will return documents containing `"lord of the rings"`. However, if you search for `"lord of the rings"`, Meilisearch will not return documents containing `"lotr"` because the search term has more than 3 words.
 
+If you map `S.W.A.T.` to `swat`, a search for `S.W.A.T.` skips this synonym because the default tokenizer splits the abbreviation into four tokens. Add `S.W.A.T.` to your [custom dictionary](/capabilities/full_text_search/how_to/configure_dictionary) so Meilisearch treats it as a single token. Wait for reindexing to finish before testing the synonym.
+
 ## Maximum number of synonyms per term
 
 A single term may have up to 50 synonyms. Meilisearch silently ignores any synonyms beyond this limit. For example, if you configure 51 synonyms for `book`, Meilisearch will only return results containing the term itself and the first 50 synonyms.
