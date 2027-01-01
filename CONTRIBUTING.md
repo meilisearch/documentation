@@ -83,7 +83,7 @@ The [ingest workflow](.github/workflows/ingest-chat-indexes.yml) updates the Ask
 | `npm run chat:test` | The assistant, the widget, and `chat/shared/` |
 | `npm run ingest:test` | Ingestion, plus `chat/shared/` (ingestion imports those helpers) |
 | `npm run ingest:integration` | The Meilisearch sink. Fails if `MEILI_TEST_URL` is unset. |
-| `npm run chat:eval` | The docs assistant against the indexes in `.env`. Needs `OPENAI_API_KEY` and costs money. Uses `MEILISEARCH_SEARCH_KEY`, or `MEILISEARCH_ADMIN_KEY` when the search key is unset. `.env.evals` overrides the URL and index names. Not part of `npm test`. |
+| `npm run chat:eval` | The docs assistant against the indexes in `.env`. Needs `OPENAI_API_KEY` and costs money. Uses `MEILISEARCH_SEARCH_KEY`, or `MEILISEARCH_API_KEY` when the search key is unset. `.env.evals` overrides the URL and index names. Not part of `npm test`. |
 | `npm run test:watch` | The unit tests in watch mode |
 | `npm run typecheck` | `scripts/ingest` and `chat/` |
 

@@ -46,12 +46,12 @@ function readEnvFile(path: string): Record<string, string> {
 
 /**
  * `.env`, then `.env.evals` on top of the shell.
- * The ingestion admin key is used when the chat search key is unset, so one `.env` can run both.
+ * The ingestion key is used when the chat search key is unset, so one `.env` can run both.
  */
 export function evalEnv(cwd = process.cwd(), shell: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
   const dotEnv = readEnvFile(join(cwd, ".env"));
   const dotEnvEvals = readEnvFile(join(cwd, ".env.evals"));
   const env: NodeJS.ProcessEnv = { ...shell, ...dotEnv, ...dotEnvEvals };
-  if (!env.MEILISEARCH_SEARCH_KEY && env.MEILISEARCH_ADMIN_KEY) env.MEILISEARCH_SEARCH_KEY = env.MEILISEARCH_ADMIN_KEY;
+  if (!env.MEILISEARCH_SEARCH_KEY && env.MEILISEARCH_API_KEY) env.MEILISEARCH_SEARCH_KEY = env.MEILISEARCH_API_KEY;
   return env;
 }
