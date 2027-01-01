@@ -57,9 +57,11 @@ If your query is `Hello - World`:
 
 ## Maximum number of attributes per index
 
-**Limitation:** Meilisearch can index a maximum of **65,536 attributes per index**. If an index contains more than 65,536 attributes, an error will be thrown.
+**Limitation:** Meilisearch can index a maximum of **65,536 attributes per index**. If an index contains more than 65,536 attributes, Meilisearch throws a [`max_fields_limit_exceeded`](/reference/errors#max_fields_limit_exceeded) error.
 
 **Explanation:** This limit is enforced for performance and storage reasons. Overly large internal data structures (resulting from documents with too many fields) lead to overly large databases on disk, and slower search performance.
+
+The limit applies to the total number of distinct fields across all documents in the index, not to the number of fields in a single document. Keys of nested objects count as fields, so storing dynamic values as keys can exhaust the limit even when each document looks small. For example, indexing documents shaped like `{ "users": { "kero": 1, "tamo": 2 } }` creates one field per username. If usernames are unbounded, the index eventually reaches 65,536 fields and further documents that add new fields fail with `max_fields_limit_exceeded`. Prefer a fixed schema, such as `{ "users": [{ "name": "kero", "score": 1 }] }`, where values stay values instead of becoming field names.
 
 ## Maximum number of documents in an index
 
